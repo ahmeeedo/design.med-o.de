@@ -3,10 +3,10 @@
  * size/width/3xl) and the examples, one `section` gap apart; the examples run past the right and bottom edge of the
  * screen, which cuts them – the hero fills the viewport below the header, so <main> gives up its bottom padding here
  * and the footer starts below the fold. The intro starts 96 px below the header, the examples 40 px: the hero adds
- * that to the top padding of <main> (space/8). The intro starts at the page margin, like every page without a
- * sidebar. Below 1024 px everything stacks and the hero takes its natural height; below 640 px the headline steps
- * down to display/md, as in the mobile design (78:2827). The page has the aurora backdrop (gradient/aurora); it runs
- * through the header, which is translucent on every page.
+ * that to the top padding of <main> (space/8). From 1024 px the intro starts one section gap (96 px) from the edge
+ * of the screen; below it the hero keeps the page margin. Below 1024 px everything stacks and the hero takes its
+ * natural height; below 640 px the headline steps down to display/md, as in the mobile design (78:2827). The page
+ * has the aurora backdrop (gradient/aurora); it runs through the header, which is translucent on every page.
  */
 /* Rows one `items` gap apart (intro, then the example switch), columns one `section` gap apart. */
 .hero {
@@ -59,7 +59,8 @@
     align-items: start;
     block-size: calc(100dvh - var(--medo-space-16) - var(--medo-space-8));
     overflow: hidden;
-    padding-inline: var(--medo-layout-margin) 0;
+    /* The intro one section gap from the edge of the screen; the examples run off the other edge. */
+    padding-inline: var(--medo-layout-gap-section) 0;
   }
 
   .intro {

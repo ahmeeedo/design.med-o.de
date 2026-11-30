@@ -2,16 +2,20 @@
  * Theme compare (Figma 67:2257): a framed area (border/default, radius/xl) where both theme copies lie on top of
  * each other, each on its own surface/canvas. The scene is a grid instead of the design's free positions: the sign-up
  * card, the two small panels beside it and the alert below – the same parts, aligned to the spacing rules. The
- * badges sit 24 px from the corners. The handle on the divider (44 px, surface/raised, a 2 px action/primary ring and
- * the grip icon) follows the split; the whole picture drags it. Below 640 px the Settings card replaces the scene
- * (Figma 79:2562).
+ * badges sit 24 px from the corners. The picture is the slider's track; the handle on the divider is its thumb (44 px,
+ * surface/raised, a 2 px action/primary ring and the grip icon) and shows the focus ring when the keyboard moves it.
+ * Below 640 px the Settings card replaces the scene (Figma 79:2562).
  */
 .compare {
   position: relative;
-  display: grid;
   overflow: hidden;
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-xl);
+}
+
+.track {
+  position: relative;
+  display: grid;
   cursor: ew-resize;
   /* Horizontal drags move the split; the page still scrolls vertically on touch. */
   touch-action: pan-y;
@@ -30,8 +34,14 @@
   background: var(--medo-color-surface-raised);
   box-shadow: var(--medo-shadow-elevation-2);
   color: var(--medo-color-text-primary);
-  translate: -50% -50%;
+  /* React Aria places the thumb at the value and centers it horizontally; this centers it vertically. */
+  translate: 0 -50%;
+  outline: none;
   transition: scale var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+}
+
+.handle[data-focus-visible] {
+  box-shadow: var(--medo-shadow-focus-ring), var(--medo-shadow-elevation-2);
 }
 
 .handle svg {
@@ -39,8 +49,8 @@
   block-size: var(--medo-size-icon-md);
 }
 
-.compare[data-dragging] .handle,
-.compare:hover .handle {
+.handle[data-dragging],
+.track:hover .handle {
   scale: 1.08;
 }
 
@@ -106,10 +116,6 @@
   display: none;
   inline-size: 100%;
   max-inline-size: var(--medo-size-width-xl);
-}
-
-.slider {
-  max-inline-size: var(--medo-size-width-2xl);
 }
 
 @media (max-width: 639.98px) {

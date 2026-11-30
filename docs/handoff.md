@@ -47,7 +47,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Overview | Free, at least one section |
 
 - **Component data blocks** (`components/mdx/components.tsx`): `<Playground />`, `<UsageWhen />`, `<UsageRules />`, `<A11yNotes />`, `<KeyboardTable />`, `<TestingStatus />`, `<ScreenReaderSteps />` and `<StorybookCard />` read the page's component from the `@med-o/ui` manifest. The front matter `status` and `storybookId` must match the manifest, or the build fails. The Playground renders Button only; a new component goes into `components/playground.tsx` and `PLAYGROUND_COMPONENTS`, and the build names what is missing.
-- **Spec images:** SVG exports from the Figma library under `public/spec/<page>/`, written as Markdown images with alt text that names the labeled parts (`components/mdx/spec-image.tsx`).
+- **Spec images:** SVGs under `public/spec/<page>/` whose colors are token variables, written as Markdown images (or `<SpecImage />`) with alt text that names the labeled parts. The page puts them inline (`components/mdx/spec-image.tsx`), so they follow Light, Dark and a custom brand. Any source works – a Figma export, a hand-drawn SVG: run `node scripts/spec-svg.mjs <file>` on it, which turns every color into its token and fails on a color it does not know (add that one to `COLORS` once). `npm run check:content` fails on a spec image with a raw color.
+- **Diagrams of tokens are markup, not images:** the layering model on Colors is `<LayeringModel />` (`components/color-samples.tsx`) – real surfaces with their names as text, in Light and Dark.
 
 ### Decisions phase 2 follows
 
@@ -62,8 +63,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Logos only where the brand's terms allow it** (`public/brands/README.md`); every other brand shows its name as text.
 - **React Aria texts in en-US only** (`next.config.ts`): this saves 5 to 14 kB per page. A second site language needs its locale added there.
 - **The theme select is in the header** (`components/theme-select.tsx`), on every page; between 768 and 1023 px "Give feedback" is an icon button so the actions fit. A language select, when it comes, goes next to it.
-- **Pages without a sidebar center their column** (`Container`), as before; only the Showcase highlights leave it: a full-width area whose start padding equals the left edge of the centered container (`showcase.module.css`, `.bleed`), so the row starts in line with the sections and `Carousel bleed` takes it to the right edge of the screen. A mouse drags the carousel row and the Light and Dark split.
-- **Home runs off the screen:** the example wall has three columns of at least 320 px that grow with the screen (`example-wall.module.css`), cut by the right and bottom edge of the viewport (no bottom padding on `<main>` there); the intro and the wall are one `section` gap apart. E-Commerce and Lifestyle are fetched in the browser's idle time, so the first tab switch shows them at once.
+- **Pages without a sidebar center their column** (`Container`), as before; only the Showcase highlights leave it: a full-width area whose start padding equals the left edge of the centered container (`showcase.module.css`, `.bleed`), so the row starts in line with the sections and `Carousel bleed` takes it to the right edge of the screen. A mouse drags the carousel row. The Light and Dark compare is a React Aria slider: the picture is its track and the handle on the divider its thumb, so the same handle works with the pointer, the keyboard and a screen reader – no second control below it. The reasons above it use `ListRowIcon size="lg" tone="brand"`.
+- **Home runs off the screen:** the example wall has three columns of at least 320 px that grow with the screen (`example-wall.module.css`), cut by the right and bottom edge of the viewport (no bottom padding on `<main>` there); the intro starts one `section` gap (96 px) from the edge of the screen and from the wall; the header keeps the page margin. E-Commerce and Lifestyle are fetched in the browser's idle time, so the first tab switch shows them at once.
 - **Backdrop:** Home lays `gradient/aurora` over the page (`home.module.css`), and the header is `translucent` on every page so the backdrop continues under it. No other page has a backdrop; a Foundations page for the gradient on the site would come with the token's docs.
 - **The footer is one line with the legal links** (`components/site-footer.tsx`); Updates, GitHub and Storybook are in the header. It renders after `<main>` through `PageMain`, so on docs pages it sits in the page column and the sidebar stays in place to the end (`app/docs/layout.tsx`).
 - **Lifestyle examples show real songs and albums** (`components/examples/home-lifestyle.tsx`): titles, artists and lengths as released. The covers are `public/examples/covers/<artist>-<album>.jpg`, 600 × 600 px JPEGs re-encoded at quality 80 (about 25 to 150 kB).
@@ -167,7 +168,6 @@ Per page, before it counts as done:
   - a designed Open Graph image;
   - an Example block for patterns (live example with Show code);
   - mobile frames for guides, patterns and foundations;
-  - Dark versions of spec images;
   - "Before you update" and a version range filter on the Changelog;
   - text-only logo slots on Updates;
   - an npm trademark notice.
@@ -198,7 +198,6 @@ Open issues, filed in the design system repo, grouped by what they block:
   - `List` has no cross type.
   - `medo-prose` body text color differs from the docs Figma.
   - `Highlight` has no brand tone.
-  - Spec images do not adapt to Dark mode.
 - **Behavior before hydration:**
   - Tag fades in on insert under reduced motion.
   - A scrolling code block is focusable only after hydration.
@@ -216,7 +215,7 @@ Open issues, filed in the design system repo, grouped by what they block:
 | Experimental components | Not in phase 2. They get pages in phase 3, before the launch, because the launch scope is all components. Until then they change too often. |
 | Alert Dialog | One page with Dialog, as in Storybook; the docs tree lists Alert Dialog as a link to that section. |
 | Storybook MDX pages after the move | Stay until the launch; in phase 3 each one becomes a short page that links to the new one. |
-| Spec images | Exported from Figma as SVG and committed; an export script follows only if updates become frequent. |
+| Spec images | SVGs with token colors, inlined: `scripts/spec-svg.mjs` converts any export, the check keeps raw colors out. Diagrams of tokens are markup. |
 
 ## Figma
 

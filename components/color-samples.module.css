@@ -118,3 +118,65 @@
     display: none;
   }
 }
+
+/*
+ * Layering model: two stages, Light and Dark, each a page surface with a container and an inset inside it. Every level
+ * names itself with a numbered marker and its token; the marker is action/primary with text/on-action, as the markers
+ * of the spec images. Side by side from 640 px, stacked below.
+ */
+.layering {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--medo-size-width-xl), 100%), 1fr));
+  gap: var(--medo-layout-gap-items);
+}
+
+.layeringStage {
+  display: grid;
+  gap: var(--medo-layout-gap-content);
+  margin: 0;
+  padding: var(--medo-space-6);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  color: var(--medo-color-text-primary);
+}
+
+.layeringTheme {
+  margin: 0;
+}
+
+.layerContainer {
+  display: grid;
+  gap: var(--medo-layout-gap-content);
+  padding: var(--medo-space-4);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+}
+
+.layerInset {
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-md);
+}
+
+.layerLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+  font: var(--medo-typography-body-sm);
+}
+
+.layerToken {
+  font: var(--medo-typography-code-sm);
+  color: var(--medo-color-text-secondary);
+}
+
+.marker {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--medo-space-6);
+  block-size: var(--medo-space-6);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-action-primary);
+  color: var(--medo-color-text-on-action);
+  font: var(--medo-typography-label-sm-strong);
+}

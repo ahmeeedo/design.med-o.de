@@ -79,7 +79,9 @@ export default function Showcase() {
               <Grid as="ul" minItemSize="var(--medo-size-width-xl)" gap="items" className={styles.reasons}>
                 {REASONS.map((reason) => (
                   <Stack as="li" key={reason.title} gap="content" align="start">
-                    <ListRowIcon>{reason.icon}</ListRowIcon>
+                    <ListRowIcon size="lg" tone="brand">
+                      {reason.icon}
+                    </ListRowIcon>
                     <h3 className="medo-text-heading-sm">{reason.title}</h3>
                     <p className="medo-text-body-sm medo-text-secondary">{reason.text}</p>
                   </Stack>
@@ -92,7 +94,7 @@ export default function Showcase() {
                   Light and Dark, built in
                 </h2>
                 <p className="medo-text-body-lg medo-text-secondary">
-                  Every token has a value for both themes. Move the slider to compare – the markup stays the same.
+                  Every token has a value for both themes. Drag the handle to compare – the markup stays the same.
                 </p>
               </Stack>
               <ShowcaseThemeCompare />
