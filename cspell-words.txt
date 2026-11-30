@@ -9,4 +9,5 @@ Pagefind
 prerendered
 Shiki
 Storybook
+Turbopack
 WCAG

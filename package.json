@@ -15,7 +15,7 @@
     "test:screenshots": "playwright test screenshots.spec",
     "check:js-budget": "node scripts/js-budget.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",
+    "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs && node scripts/check-component-routes.mjs",
     "check:samples": "node scripts/check-samples.mjs",
     "check:spelling": "cspell lint --no-progress --no-config-search --show-suggestions",
     "check:sitemap": "node scripts/check-sitemap.mjs",

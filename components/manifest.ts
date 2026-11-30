@@ -49,6 +49,8 @@ const Component = z.looseObject({
   title: z.string(),
   status: z.enum(['experimental', 'beta', 'stable', 'deprecated']),
   storybookId: z.string(),
+  /** Where the component comes from: its subpath export and export name (Toast, a function, has no name). */
+  import: z.looseObject({ path: z.string(), name: z.string().optional() }),
   figma: z.url().optional(),
   subtitle: z.string().optional(),
   description: z.string().optional(),

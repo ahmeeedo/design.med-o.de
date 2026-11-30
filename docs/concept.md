@@ -52,7 +52,7 @@ Decision: **Next.js 16** (App Router, static export) with React 19 and @med-o/ui
 
 | Risk | What it means here | How we limit it |
 |---|---|---|
-| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 270 kB JavaScript (gzip) per page checked in CI |
+| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 300 kB JavaScript (gzip) per page checked in CI |
 | Static export limits | No redirects, headers, ISR, server actions or on-request image resizing | Redirects and headers in nginx; images resized at build time (see Images); the site has no server logic |
 | Server and client components | `"use client"` boundaries to place correctly | @med-o/ui is marked `"use client"`; pages stay server components, examples are client components |
 | Fast major releases | About one major a year | Upgrade once per major; content and examples do not depend on Next.js APIs |
@@ -232,13 +232,13 @@ The same bar as the components: checks run on every pull request and a failing o
 |---|---|---|
 | Accessibility | WCAG 2.2 AA, axe on every page in Light and Dark; keyboard path through header, search and one example per page | Playwright + axe |
 | Screen reader | Manual run of the site's own flows (search, navigation, theme switch) before launch, like a component | NVDA, VoiceOver, TalkBack |
-| Performance | Lighthouse on mobile, one page per template: accessibility, best practices and SEO score 100 (blocking); performance 95+ and LCP under 2.5 s warn until the library `Image` shows images before hydration; no page over 270 kB of JavaScript (gzip) | Lighthouse CI, budget script |
+| Performance | Lighthouse on mobile, one page per template: accessibility, best practices and SEO score 100 (blocking); performance 95+ and LCP under 2.5 s warn until the library `Image` shows images before hydration; no page over 300 kB of JavaScript (gzip) | Lighthouse CI, budget script |
 | Content | Required sections present; front matter valid; no broken internal links; code samples type-check | Content schema, link checker, `tsc` |
 | Visual | Screenshots of each template page: Light and Dark at 1440 px, Light at 390 px | Playwright |
 | SEO | Title and description per page, canonical URLs, sitemap, Open Graph image per page | Next.js sitemap, build check |
 | Spelling | US English, the design system's word list | cspell |
 
-The JavaScript budget is 270 kB gzip per page and stops regressions. After phase 1 the largest page loads 268.6 kB (the Button tabs). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB. The next lever is in the design system: library modules that import components they render only in some cases.
+The JavaScript budget is 300 kB gzip per page and stops regressions; it was 270 until phase 2 put every component on the site, each component page on its own route (the measurements are in docs/handoff.md). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
 
 ## Hosting and operations
 

@@ -34,9 +34,9 @@ Checks (each one is a job in `.github/workflows/ci.yml`):
 - `test:a11y` – axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, at 1440 and 390 px.
 - `test:keyboard` – the keyboard path through header, search and menu.
 - `test:screenshots` – every template page against its reference in `tests/screenshots/` (references come from CI; see `tests/screenshots.spec.mts`).
-- `check:js-budget` – JavaScript per page, at most 270 kB gzip.
+- `check:js-budget` – JavaScript per page, at most 300 kB gzip.
 - `check:links` – every internal link reaches a file.
-- `check:content` – the content schema: required sections per page type.
+- `check:content` – the content schema (required sections per page type) and one route per component page.
 - `check:samples` – `ts` and `tsx` code samples in MDX type-check against the installed packages.
 - `check:spelling` – US English with the project's word list (`cspell-words.txt`).
 - `check:sitemap` – the sitemap lists every page and nothing else.

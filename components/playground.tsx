@@ -3,25 +3,21 @@
  * stage, and below it the controls the package manifest lists for it, each with a visible label. The control kind
  * decides the field: a choice of five or more options is a Select, a smaller choice a segmented Toggle button group,
  * an on/off value a Switch. The server (components/mdx/components.tsx) turns the manifest into these controls and
- * fails the build for a kind or a component this file does not render yet, so phase 2 extends it on purpose.
- * The state lives here only; nothing goes to the URL.
+ * fails the build for a kind this file does not render yet, so phase 2 extends it on purpose.
+ * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
+ * imports none and a page ships only its own component. The state lives here only; nothing goes to the URL.
  */
 'use client';
 
 import { useId, useState, type ComponentType, type ReactNode } from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
-import { Button, FieldLabel, Option, Select, Switch, ToggleButton, ToggleButtonGroup } from '@med-o/ui';
+import { FieldLabel, Option, Select, Switch, ToggleButton, ToggleButtonGroup } from '@med-o/ui';
 import styles from './playground.module.css';
 
 /** A control as the server prepares it from the manifest. */
 export type PlaygroundControl =
   | { name: string; kind: 'choice'; options: string[]; default: string; mapping?: Record<string, string> }
   | { name: string; kind: 'boolean'; default: boolean };
-
-/** The components the Playground can render, by manifest name. Add one here and in PLAYGROUND_COMPONENTS. */
-const COMPONENTS: Record<string, ComponentType<Record<string, unknown>>> = {
-  Button: Button as ComponentType<Record<string, unknown>>,
-};
 
 /** What a mapped option passes to the prop it maps to (icon: start → startIcon). */
 const MAPPED: Record<string, ReactNode> = {
@@ -82,9 +78,16 @@ function ChoiceField({ control, value, onChange }: { control: Extract<Playground
   );
 }
 
-export function Playground({ component, label, controls }: { component: string; label: string; controls: PlaygroundControl[] }) {
+export function Playground({
+  component: Component,
+  label,
+  controls,
+}: {
+  component: ComponentType<Record<string, unknown>>;
+  label: string;
+  controls: PlaygroundControl[];
+}) {
   const [values, setValues] = useState<Values>(() => Object.fromEntries(controls.map((c) => [c.name, c.default])));
-  const Component = COMPONENTS[component];
   const set = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));
 
   const props: Record<string, unknown> = {};
