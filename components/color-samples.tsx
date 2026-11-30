@@ -149,3 +149,47 @@ export function ColorFlow({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/** The levels of the layering model: marker, name and token, from the page inwards. */
+const LAYERS = [
+  { name: 'Page', token: 'surface/canvas' },
+  { name: 'Container', token: 'surface/default' },
+  { name: 'Inset', token: 'surface/subtle' },
+];
+
+/**
+ * The layering model (Figma Foundation · Colors, "Layering model"): page, container and inset as real surfaces, once
+ * in Light and once in Dark, each level with its number and token as text. No image: the surfaces are the tokens
+ * themselves, so a custom brand shows here too. The numbers match the list below it in the MDX.
+ */
+export async function LayeringModel() {
+  const layers = await Promise.all(LAYERS.map(async (layer) => ({ ...layer, cssVar: (await tokenByName(layer.token)).cssVar })));
+  const [page, container, inset] = layers;
+  const label = (index: number) => (
+    <span className={styles.layerLabel}>
+      <span className={styles.marker} aria-hidden="true">
+        {index + 1}
+      </span>
+      <span>
+        {layers[index].name} <code className={styles.layerToken}>{layers[index].token}</code>
+      </span>
+    </span>
+  );
+
+  return (
+    <div className={styles.layering}>
+      {(['light', 'dark'] as const).map((theme) => (
+        <figure key={theme} data-theme={theme} className={styles.layeringStage} style={{ background: `var(${page.cssVar})` }}>
+          <figcaption className={`medo-text-label-sm medo-text-secondary ${styles.layeringTheme}`}>{theme === 'light' ? 'Light' : 'Dark'}</figcaption>
+          {label(0)}
+          <div className={styles.layerContainer} style={{ background: `var(${container.cssVar})` }}>
+            {label(1)}
+            <div className={styles.layerInset} style={{ background: `var(${inset.cssVar})` }}>
+              {label(2)}
+            </div>
+          </div>
+        </figure>
+      ))}
+    </div>
+  );
+}

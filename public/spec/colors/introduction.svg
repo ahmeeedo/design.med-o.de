@@ -1,19 +1,19 @@
 <svg width="824" height="464" viewBox="0 0 824 464" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="824" height="464" fill="#F5F5F5"/>
+<rect width="824" height="464" fill="none"/>
 <g id="Foundation &#194;&#183; Colors &#194;&#183; Overview &#194;&#183; Desktop">
-<rect width="1440" height="5010" transform="translate(-328 -482)" fill="white"/>
+<rect width="1440" height="5010" transform="translate(-328 -482)" fill="var(--medo-color-surface-default)"/>
 <g id="Body">
 <g id="Page">
 <g id="Introduction">
 <g id="Video player" clip-path="url(#clip0_93_429)">
 <g id="Video" clip-path="url(#clip1_93_429)">
-<rect width="824" height="464" fill="#F1F5F9"/>
+<rect width="824" height="464" fill="var(--medo-color-surface-subtle)"/>
 <rect id="Image" width="824" height="464" fill="url(#pattern0_93_429)"/>
 </g>
 <g id="Pause">
-<path d="M768 428C768 416.954 776.954 408 788 408C799.046 408 808 416.954 808 428C808 439.046 799.046 448 788 448C776.954 448 768 439.046 768 428Z" fill="black" fill-opacity="0.6"/>
+<path d="M768 428C768 416.954 776.954 408 788 408C799.046 408 808 416.954 808 428C808 439.046 799.046 448 788 448C776.954 448 768 439.046 768 428Z" fill="var(--medo-color-overlay-media)"/>
 <g id="Icon">
-<path id="Stroke" d="M783.833 421.333H785.5C785.96 421.333 786.333 421.707 786.333 422.167V433.833C786.333 434.294 785.96 434.667 785.5 434.667H783.833C783.373 434.667 783 434.294 783 433.833V422.167C783 421.707 783.373 421.333 783.833 421.333ZM790.5 421.333H792.167C792.627 421.333 793 421.707 793 422.167V433.833C793 434.294 792.627 434.667 792.167 434.667H790.5C790.04 434.667 789.667 434.294 789.667 433.833V422.167C789.667 421.707 790.04 421.333 790.5 421.333Z" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+<path id="Stroke" d="M783.833 421.333H785.5C785.96 421.333 786.333 421.707 786.333 422.167V433.833C786.333 434.294 785.96 434.667 785.5 434.667H783.833C783.373 434.667 783 434.294 783 433.833V422.167C783 421.707 783.373 421.333 783.833 421.333ZM790.5 421.333H792.167C792.627 421.333 793 421.707 793 422.167V433.833C793 434.294 792.627 434.667 792.167 434.667H790.5C790.04 434.667 789.667 434.294 789.667 433.833V422.167C789.667 421.707 790.04 421.333 790.5 421.333Z" stroke="var(--medo-color-text-on-media)" stroke-width="1.5" stroke-linecap="round"/>
 </g>
 </g>
 </g>

@@ -1,0 +1,16 @@
+/*
+ * A spec image: the inlined SVG at its own width at most, scaled down with the column, with the radius of the image
+ * frames (radius/lg). Its colors are token variables, so the drawing follows the theme of the page.
+ */
+.spec {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--medo-radius-lg);
+}
+
+.spec > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
