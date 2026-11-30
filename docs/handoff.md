@@ -35,6 +35,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 
 - **Content:** a page without tabs is one file, `content/docs/<area>/<page>.mdx` (guides, patterns, overview). A component or foundation page is a folder with one file per tab; the first tab (`guidelines.mdx` or `overview.mdx`) holds the front matter, every other tab file sets `tab`. `components/docs-content.ts` checks the front matter per page type and fails the build on a wrong field.
 - **Routes and MDX maps:** every docs area has its own route under `app/docs/<area>/` and its own MDX map in `components/mdx/<area>.tsx`. Read the header of `components/docs-route.ts` (how to add an area route) and of `components/mdx/base.tsx` (which map builds on which). Each map's header lists its authoring forms.
+- **Component pages** have one route each: `app/docs/components/<page>/[[...tab]]/page.tsx`, which imports the page's library components from their subpath (`@med-o/ui/button`) and passes them on. The header of `components/component-route.tsx` has the file to copy; `npm run check:content` fails when a content folder has no route.
 - **Content schema** (`components/content-schema.ts`): the required "##" sections per page type, in order. A missing or misplaced section fails the build.
 
 | Type | Required sections |
@@ -51,7 +52,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 ### Decisions phase 2 follows
 
 - **Tabs are routes** (`/docs/components/button/styling`): each tab has its own title, search entry and section anchors.
-- **One route per docs area:** Next ships every client component in a route's modules on every page of that route, so each area loads only its own client code.
+- **One route per docs area:** Next ships every client component in a route's modules on every page of that route, so each area loads only its own client code. **Components go one step further, one route per page:** a component page's Playground and examples are client code, and with one shared route every component page would load every component (12 more components took the Button page from 269 to 342 kB).
 - **Figma first:** build only what an approved screen shows. Everything else is a design step, done in Figma before code.
 - **Previous and next links and a designed Open Graph image wait for a Figma design.** Until then every page shares `public/og.png` (`scripts/og-image.mjs`).
 - **No count badges on tabs:** nothing on a docs page is a count.
@@ -73,13 +74,13 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 
 | Job | npm script | What it checks |
 |---|---|---|
-| `lint` | `npm run lint`, `npm run check:content` | ESLint, types, front matter and required sections |
+| `lint` | `npm run lint`, `npm run check:content` | ESLint, types, front matter, required sections, one route per component page |
 | `samples` | `npm run check:samples` | `ts` and `tsx` code samples in MDX type-check |
 | `spelling` | `npm run check:spelling` | US English with `cspell-words.txt` |
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
 | `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu |
-| `budget` | `npm run check:js-budget` | JavaScript per page, at most 270 kB gzip |
+| `budget` | `npm run check:js-budget` | JavaScript per page, at most 300 kB gzip |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
 | `screenshots` | `npm run test:screenshots` | Every template page against its reference in `tests/screenshots/` |
@@ -92,7 +93,15 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 
 ### JavaScript budget
 
-The limit is 270 kB gzip per page (`scripts/js-budget.mjs`). After phase 1 the largest pages are the Button tabs at 268.6 kB, the Changelog at 267.0 kB and the Form pattern at 266.7 kB. Measure every new area route and every live example before you merge it. The lever is in the design system: library modules that import components they render only in some cases.
+The limit is 300 kB gzip per page (`scripts/js-budget.mjs`), raised from 270 for phase 2 on purpose. Measured before phase 2:
+
+| Setup | Button page | Imprint |
+|---|---|---|
+| Phase 1 | 268.7 kB | 249.7 kB |
+| 12 more components in the shared components map | 342 kB | – |
+| The whole library on another route | 290 kB | 258 kB |
+
+The site shell (React, Next, header, search, theme select) loads about 250 kB, and React Aria's basics for Select, Dialog and Popover are most of the library part. Turbopack merges modules into blocks that all routes share, so every component on the site adds a little to every page; turning that off (`turbopackScopeHoisting: false`) costs 28 kB on every page, and the chunking options and `optimizePackageImports` did not help. Measure every new route and every live example before you merge it.
 
 ## Phase 2: content
 
@@ -152,7 +161,7 @@ Per page, before it counts as done:
 
 ### What phase 1 learned
 
-- **The budget is close to its limit.** The largest pages are at 266 to 269 kB of 270. A page that needs more waits for a design system fix first, or the budget is raised on purpose, never by accident.
+- **The budget was close to its limit.** The largest pages were at 266 to 269 kB of 270; it is 300 now, with one route per component page (see "JavaScript budget"). A page that needs more waits for a fix first, or the budget is raised on purpose, never by accident.
 - **Design steps that wait for Figma:**
   - previous and next links;
   - a designed Open Graph image;
@@ -166,7 +175,7 @@ Per page, before it counts as done:
 ### Checks to add in phase 2
 
 - A check that every page in the docs tree exists and every Beta or Stable component in the manifest has a page.
-- The JavaScript budget stays at 270 kB per page; see "What phase 1 learned".
+- The JavaScript budget stays at 300 kB per page; see "JavaScript budget".
 
 ### Design system work phase 2 needs
 

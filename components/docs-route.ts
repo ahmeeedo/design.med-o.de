@@ -13,6 +13,8 @@
  *   3. The MDX map: the area's own components/mdx/<area>.tsx, or base / content when they are enough.
  * A static route next to [page] (such as app/docs/overview/changelog) wins over [page]; list its segment in `skip`,
  * so [page] never generates the same path from a content file.
+ * Components are the exception: one route per page (components/component-route.tsx), because a component page's
+ * live examples are client code that would otherwise ship on every component page.
  */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';

@@ -14,8 +14,13 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.mjs';
 
-/** Maximum gzip kB of JavaScript per page, or null to report only. Measured: 262.4 kB on the docs page. */
-const BUDGET_KB = 270;
+/**
+ * Maximum gzip kB of JavaScript per page, or null to report only. 300 since phase 2: the site shell loads about 250,
+ * a docs page about 270, and with every component on the site (each on its own route) a component page measured
+ * 290 plus its own component. Turbopack merges modules into blocks all routes share, so each component on the site
+ * adds a little to every page; 300 leaves room for that, nothing more.
+ */
+const BUDGET_KB = 300;
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {
