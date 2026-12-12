@@ -1,0 +1,69 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the popover – color, type, structure and sizes.
+---
+
+## Color
+
+The panel is a raised surface, the same as Menu and Listbox. It has no hover, pressed or disabled state of its own: the controls inside bring theirs.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Panel | Background | `surface-raised` |
+| Panel | Border | `border-default` |
+| Panel | Shadow | `shadow-elevation-2` |
+| Title | Text color | `text-primary` |
+| Body, Toggletip text | Text color | `text-primary` |
+
+In forced colors the border takes the system color `CanvasText`.
+
+## Typography
+
+Title and body have the same size; the weight sets the title apart. The text of a Toggletip has the style of the body.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Body | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size md. Padding and gaps are fixed; the height follows the content. The distance to the trigger is 8 px and is set in the component, not by a token.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Panel | Width | 320 / 20 | `size-width-xl` |
+| Panel | Distance to the window edge | 16 / 1 | `space-4` |
+| Panel | Border width | 1 | `border-width-thin` |
+| Panel | Border radius | 8 / 0.5 | `radius-md` |
+| Panel | Padding | 16 / 1 | `space-4` |
+| Header, body, footer | Gap | 12 / 0.75 | `space-3` |
+| Title, close button | Gap | 8 / 0.5 | `space-2` |
+| Footer | Padding top | 4 / 0.25 | `space-1` |
+| Panel | Layer | 500 | `layer-popover` |
+
+The body reaches 4 px into the padding on every side (`space-1`), so the focus rings of its controls are not cut off when it scrolls. The close button is an Icon Button in sm, the footer buttons are Buttons in sm.
+
+A Toggletip is tighter:
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Panel | Width | 240 / 15 | `size-width-md` |
+| Panel | Padding | 12 / 0.75 | `space-3` |
+| Text, link | Gap | 4 / 0.25 | `space-1` |
+
+In a Bottom Sheet the body has 8 px padding above (`space-2`) and 16 px on the sides and below (`space-4`).
+
+The panel fades in over 250 ms (`motion-duration-normal`, `motion-easing-enter`) and grows from 96 % of its size, from the trigger, with `motion-spring-snappy`. It fades out in 100 ms (`motion-duration-fast`, `motion-easing-exit`) and shrinks to 98 % while it does. With reduced motion it only fades, in 100 ms.
+
+## Sizes
+
+The size sets the width, and `auto` also removes the padding. The widths of `sm`, `md`, `lg` and `fit` are capped at the window minus 16 px on each side (`space-4`).
+
+| Size | Width | Padding |
+| --- | --- | --- |
+| `sm` | 240 · `size-width-md` | 16 · `space-4` |
+| `md` | 320 · `size-width-xl` | 16 · `space-4` |
+| `lg` | 400 · `size-width-2xl` | 16 · `space-4` |
+| `fit` | Content, at most 400 · `size-width-2xl` | 16 · `space-4` |
+| `auto` | Content | None. Header and footer keep 16 · `space-4`. |

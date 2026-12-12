@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Alert does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The Alert itself takes no focus. Only its actions and the close button do.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Put the severity into the title: “Payment failed”, not “Payment”. The icon is hidden from screen readers, so the words are all they get of the tone.
+- Place the alert before the content it is about. An alert that is there when the page loads is not announced; it is read in page order.
+- Write action labels that work on their own: “Choose a plan”, not “Click here”. Screen reader users often move from button to button without the text around them.
+- Offer the close button only when it is safe to hide the message. A danger alert stays until the problem is solved, because hiding it hides a problem that still exists.
+- Show one banner at a time. Every banner pushes the page down and comes before the app in the reading order.
+- Keep to two actions. Every action is one more Tab stop before the content below.
+
+## Development recommendations
+
+- Set `announce` only on an alert that appears after the page has loaded. Without it the alert has no role and no live region, which is right for a message that is part of the page from the start.
+- Don’t set `role` next to `announce`. `announce` picks the role from the tone and wins over your own.
+- Remove the alert yourself in `onDismiss` and move the focus to a sensible place, such as the next heading or the control that brings it back. The Alert keeps no open state, and the close button that had the focus is gone.
+- Set `dismissLabel` when a page has more than one dismissible alert: “Dismiss storage warning”. The built-in name is “Dismiss” for every one of them.
+- Pass text or inline elements as `title`. It renders in a paragraph, so a heading or a list inside it is invalid HTML; paragraphs and lists belong in the description.
+- Pass the actions as `<Button variant="text" size="sm">` and handle them with `onPress`.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

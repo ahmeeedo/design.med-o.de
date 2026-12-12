@@ -1,0 +1,103 @@
+---
+title: Icon Button
+excerpt: Starts an action that is shown as an icon alone – close, edit, copy, more.
+type: component
+component: Icon Button
+status: beta
+storybookId: components-actions-icon-button--docs
+area: components
+order: 5
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Icon Button is a square button with an icon instead of a label. It saves space where an action repeats or is known from its icon, such as close, edit or copy. Its name is set in code and shows as a tooltip, so every user gets the same words. It shares the styles of the Button and is built on React Aria, so it works the same with mouse, touch, keyboard and screen readers.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><IconAction variant="secondary" icon="link" label="Copy link" shortcut="Mod+Shift+C" /></Example>
+
+- Container – the square clickable area. Its fill comes from the variant; ghost has none until you hover or press it.
+- Icon – one Lucide icon in the center. It is decorative: the name comes from the label.
+- Tooltip – shows the name above the button, 8 px away. It opens after 500 ms of hover and at once on keyboard focus.
+- Shortcut (optional) – the keys that run the action, dimmed after the name in the tooltip.
+
+### Sizes
+
+md is the default. The sizes are the heights of the Button, so an Icon Button lines up with the buttons next to it. The icon grows with the button: 16, 20 and 24 px.
+
+| Size | Width and height | Use for |
+| --- | --- | --- |
+| sm | 32 px | Dense areas: toolbars, table rows, card headers. |
+| md | 40 px | The default for pages, forms and dialogs. |
+| lg | 48 px | Touch-first layouts. |
+
+The media variants are 28 px at sm. Their hit area stays 44 px, so a small button on a thumbnail is still easy to hit.
+
+### Alignment and spacing
+
+An Icon Button is always a square: its width is its height, and it never stretches with its container.
+
+- Place it at the end of the object it acts on: the end of a row, the top right corner of a card or dialog.
+- Icon Buttons side by side are 4 px apart (`space-1`), as in the Bulk Action Bar and the file list of Upload.
+- Next to a Button with a label, keep 8 px (`space-2`), the gap of a Button group.
+- Keep 8 px free around a sm media button. Its hit area reaches that far beyond the circle.
+- Below 640 px it keeps its size and place. It does not go full width like a Button in a stacked Button group.
+- More than three in a row: keep the most used and move the rest into a Menu.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Name (`aria-label`) | Not visible | Sentence case, a verb and its object: “Close dialog”, “Copy link”. In a list, add the object: “Delete Q3-Report.pdf”. |
+| Tooltip | `caption` | The name, unless you set your own text. A few words, at most one sentence. |
+| Shortcut | `caption` | Written as `Mod+K`. `Mod` shows as ⌘ on Apple devices and Ctrl elsewhere. |
+| Name of a link in a new tab | Not visible | The component adds “(opens in a new tab)”. Don’t write it into the label. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><IconAction icon="delete" label="Delete Budget 2027" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An icon that reads without its tooltip: a trash can deletes.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><IconAction icon="automation" label="Run automation" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An action without a common icon. It needs a Button with a label.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Ghost" body="The default. No fill until you hover or press it, so many of them fit in toolbars, table rows and headers."><IconAction icon="edit" label="Rename Q3-Report.pdf" /></ExampleRow>
+  <ExampleRow title="Secondary" body="A filled square for an action that stands alone and must be seen as a button, such as Download next to a title."><IconAction variant="secondary" icon="download" label="Download Q3-Report.pdf" /></ExampleRow>
+  <ExampleRow title="Primary" body="The one action that must stand out where a label does not fit. If there is room, use a Button with a label."><IconAction variant="primary" icon="add" label="Upload file" /></ExampleRow>
+  <ExampleRow title="Danger" body="A destructive action with high emphasis. In rows that repeat, use ghost with the same icon, so the list stays calm."><IconAction variant="danger" icon="delete" label="Delete Invoice 2041" /></ExampleRow>
+  <ExampleRow title="Media" body="On photos and video: a dark circle keeps the white icon readable on any image. sm is 28 px with a 44 px hit area."><MediaPhoto /></ExampleRow>
+  <ExampleRow title="Media ghost" body="Player controls on a gradient bar. It has no fill, so the gradient behind it carries the contrast."><MediaBar /></ExampleRow>
+  <ExampleRow title="Link" body="With href it renders a link in the same look. Use it for navigation that has no room for text, such as Help in a header."><IconAction variant="secondary" icon="external" label="Open Icon Button in Storybook" href="https://storybook.med-o.de/?path=/docs/components-actions-icon-button--docs" target="_blank" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Button" subtitle="Has a visible label. Use it when the icon alone is not clear." />
+  <RelatedComponent component="Toggle Button" subtitle="Stays pressed – for on/off, such as bold or mute." />
+  <RelatedComponent component="Menu" subtitle="Holds the actions that do not fit. Opens from an Icon Button." />
+  <RelatedComponent component="Tooltip" subtitle="The label on hover and focus, for other triggers." />
+</Grid>

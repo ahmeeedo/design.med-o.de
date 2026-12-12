@@ -1,0 +1,114 @@
+---
+title: Card
+excerpt: A container for one topic – a title, optional media, content and actions.
+type: component
+component: Card
+status: beta
+storybookId: components-data-display-card--docs
+area: components
+order: 40
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Card holds one topic on its own surface: a title, optional media, a short text and actions. It sets the topic apart from the page and from the cards next to it. It renders an `article` with a real heading, so the topic shows up in the page outline. With `href`, the title becomes a link that covers the whole card.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><CardAnatomy /></Example>
+
+- Container – the surface that holds everything. Its background, border and shadow come from the variant.
+- Media (optional) – an image or a video, on top at 16:9 or on the left. It takes the corners of the card.
+- Title – a heading that names the topic. Every card has one.
+- Subtitle (optional) – one line under the title, such as a date, a category or a status.
+- Header actions (optional) – actions for the whole card, next to the title, such as an Icon Button that opens a Menu.
+- Body (optional) – the content: text, a list or fields.
+- Footer (optional) – the buttons that finish a task in the card. It sits at the bottom edge.
+
+### Sizes
+
+The Card has one size. Its width follows the column it sits in and its height follows its content. The density sets the padding; `standard` is the default.
+
+| Density | Padding | Use for |
+| --- | --- | --- |
+| `standard` | 24 px | The default for pages and dashboards. |
+| `compact` | 16 px | Dense layouts, narrow columns and phones. |
+
+The variant Plain has no padding at either density, because it has no surface to keep text away from.
+
+### Alignment and spacing
+
+A Card fills the width of its column and has no margin of its own. The Grid or Stack around it sets the distance to its neighbors.
+
+- Several cards: 16 px apart below 640 px and 24 px apart from 640 px, between columns and between rows (`layout-gap-items`). A Grid sets this gap by default.
+- Cards in one row are equally high. The footer sticks to the bottom edge, so the buttons of all cards in the row line up.
+- Inside: header, body and footer are 16 px apart (`space-4`), title and subtitle 4 px (`space-1`).
+- Media on top spans the full width at 16:9, without padding. Media on the left is 200 px wide (`size-width-sm`) and as high as the card.
+- Below 640 px, the card itself does not change: one column of a Grid gives it the full width. Use `compact` there to win 16 px of text width.
+- Below 640 px, the horizontal layout keeps its 200 px of media, which leaves little room for text. Use the vertical layout on phones.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-sm` | Sentence case, no period. Names the topic: “Soil report”. |
+| Subtitle | `body-sm` | One line: a date, a category or a status. |
+| Body | `body-sm` | A short summary. Long text belongs on the detail page. |
+| Footer buttons | `label-md` | Start with a verb: “Approve”. The main action comes last. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><CardExample title="Soil report" subtitle="Updated 2 hours ago">Lab results for the six samples from the north slope.</CardExample></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the topic in the title.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><CardExample title="Details" subtitle="Updated 2 hours ago">Lab results for the six samples from the north slope.</CardExample></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A title that needs the body to make sense.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <ExampleRow title="Outlined" body="The default: a border on the default surface. Use it for most cards on a page."><CardExample title="Drainage plan" subtitle="Updated yesterday">Pipes and outlets along the access road.</CardExample></ExampleRow>
+    <ExampleRow title="Elevated" body="A shadow lifts the card off the page. Use it for a card that needs attention or that can be dragged."><CardExample variant="elevated" title="Permit expires soon" subtitle="Due March 28">Renew the building permit to keep the site open.</CardExample></ExampleRow>
+    <ExampleRow title="Filled" body="A subtle fill without a border. Use it inside white areas, such as a panel or another card, where one more border adds noise."><CardExample onPanel variant="filled" density="compact" title="Site contact" subtitle="Hillside office">Mara Jensen, weekdays from 8 am to 4 pm.</CardExample></ExampleRow>
+    <ExampleRow title="Brand" body="The brand surface with a brand border. Use it once per view, for the one topic you want to promote."><CardExample variant="brand" title="Invite your team" subtitle="3 seats left">Surveys are faster with others. Invite people by email.</CardExample></ExampleRow>
+    <ExampleRow title="Plain" body="No surface, no border and no padding; the media keeps its round corners. Use it for editorial content, such as a list of articles."><CardExample variant="plain" photo="night" title="Lights on the access road" subtitle="Field note · 4 min read">What the new lamps change after dark.</CardExample></ExampleRow>
+    <ExampleRow title="Link card" body="With href the whole card opens the topic. The title is the one link; the card shows hover, pressed and focus. Use it for teasers."><CardExample href="#" photo="day" title="East quarry survey" subtitle="Survey · 24 photos">Photos, measurements and notes from the visit on April 2.</CardExample></ExampleRow>
+    <ExampleRow title="With actions" body="Buttons in the footer finish a task in the card. Use it when users act on the topic without opening it."><CardActions /></ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Horizontal</h3>
+      <p className="medo-text-body-md medo-text-secondary">Media on the left, 200 px wide, and the content next to it. Use it for teasers below each other; `compact` keeps a long list short.</p>
+    </Stack>
+    <Example><CardList /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Grid" subtitle="Puts several cards in columns and sets the gap between them." />
+  <RelatedComponent component="List View" subtitle="Rows of similar objects to scan and act on. A card holds one topic." />
+  <RelatedComponent component="Table" subtitle="Compares objects by their values in columns." />
+  <RelatedComponent component="Image & Media" subtitle="The image or video in the media of a card." />
+</Grid>

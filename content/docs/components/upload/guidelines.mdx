@@ -1,0 +1,142 @@
+---
+title: Upload
+excerpt: Adds files by drag and drop or by choosing them, and shows each file with its progress, its size or its error.
+type: component
+component: Upload
+status: beta
+storybookId: components-forms-upload--docs
+area: components
+order: 20
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Upload adds files to a form or a record: you drop them on a drop zone or choose them with a button, and each file becomes a row with its progress, its size or its error. `UploadField` is the ready composition. It checks type, size and count in the browser before anything is sent, and it is controlled: your app holds the list of files, uploads them and updates the status of each one. It is built on React Aria DropZone and FileTrigger, so the system file picker, paste and screen readers work without extra code.
+
+The examples on this page upload nothing. A file you add stays in your browser, and a timer moves its progress.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><UploadExample label="Project documents" files="anatomy" /></Example>
+
+- Label – names what to add. A required field shows an asterisk after it.
+- Drop zone – the dashed area with an icon, a title and the button. Files that are dropped or pasted here are added.
+- Button – “Choose files” opens the system file picker. It is always there, so nobody has to drag.
+- Hint – the allowed types and the largest size, before anyone chooses a file.
+- File list – one row per file, in the order the files were added.
+- File row – a type icon or a thumbnail, the file name and a meta line: the size when the file is done, the progress while it uploads, the reason when it failed.
+- Progress bar – below the meta line while the file uploads. In this example the upload is held, so the bar stays visible.
+- Actions – icon buttons at the end of the row: Cancel while the file uploads, Remove when it is done, Retry and Remove after an error.
+- Error message – what is wrong with the field, such as “Add at least one file.” It shows in the drop zone below the hint; below the File trigger it replaces the hint.
+
+### Sizes
+
+Upload has one size and no size prop. The layout decides the measures, and below 640 px the File trigger takes the place of the drop zone.
+
+| Layout | Measure | Use for |
+| --- | --- | --- |
+| `auto` | Drop zone with a 32 px button, rows with a 40 px icon | The default. Below 640 px it shows the File trigger. |
+| `list` | As `auto` | A drop zone at every width. |
+| `compact` | File trigger with a 40 px button, rows with a 40 px icon | Forms with many fields. |
+| `grid` | Drop zone, tiles of 136 px | Images only. Below 640 px it shows the File trigger. |
+
+### Alignment and spacing
+
+The field fills the width of its container, so the column it sits in sets its width. Label, drop zone and list sit 8 px apart (`space-2`).
+
+- The drop zone centers its content with 32 px padding (`space-8`) and 12 px between icon, title, button and hint (`space-3`).
+- The File trigger aligns to the start, like a text field: label, button and hint 8 px apart (`space-2`), and 12 px to the list (`space-3`).
+- File rows sit 8 px apart (`space-2`). A row has 12 px padding and 12 px between icon, text and actions (`space-3`).
+- Tiles are 136 px wide and 8 px apart (`space-2`). As many as fit share a row, the rest wrap.
+- In a form the Upload is one field: align it with the start edge of the other fields and keep the field distance, 24 px (`layout-gap-fields`).
+- Below 640 px `auto` and `grid` show the File trigger, because touch devices have no drag and drop. The actions of a row grow from 32 px to 44 px, and the field distance drops to 16 px.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun, 1–3 words: “Site photos”. |
+| Title | `label-md` | Built in: “Drag and drop files here”. |
+| Button | `label-md` | Built in: “Choose files”. |
+| Hint | `caption` | “PDF or JPG · max. 10 MB each”. |
+| File name | `label-md` | One line, cut in the middle. |
+| Meta line | `caption` | “1.6 of 2.4 MB · 67 %”. Never cut. |
+| File error | `caption` | A sentence. No error codes. |
+| Field error | `body-sm` | “Add at least one file.” |
+| Caption | `caption` | The file name, or the problem. |
+
+The label names what to add. Replace the title through `texts` when only one kind of file is allowed: “Drag and drop photos here”. The button says “Choose file” when `maxFiles` is 1.
+
+The hint gives the types, then the size. It is built from `typesLabel` and `maxSize`; below the File trigger it is `body-sm`, like the helper text of a field. The field error says what to do.
+
+A long file name is cut in the middle, so its start and its extension stay visible. The meta line shows the size, and the progress while the file uploads. A file error says what happened and how to fix it. Below a tile the caption is the file name; after an error it names the problem in a few words: “Too large · 14 MB”.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><UploadExample label="Signed contract" layout="compact" files="errorSentence" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next, at the file.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><UploadExample label="Countersigned offer" layout="compact" files="errorCode" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An error code tells nobody whether to try again or to pick another file.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Drop zone and list</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default, `layout="auto"`. Use it where adding files is a main task and there is room for the zone. Images show a thumbnail, other files a type icon.</p>
+    </Stack>
+    <Example><UploadExample label="Planning documents" files="planning" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <ExampleRow title="File trigger" body="A label, a button and the hint, with layout compact. Use it in forms with many fields, where a drop zone would take too much room."><UploadExample label="Attachments" layout="compact" /></ExampleRow>
+    <ExampleRow title="Single file" body="With maxFiles 1 the button says “Choose file”, the picker takes one file and the hint drops “each”."><UploadExample label="Handover protocol" layout="compact" maxFiles={1} acceptedFileTypes={['.pdf']} typesLabel="PDF" /></ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Grid</h3>
+      <p className="medo-text-body-md medo-text-secondary">Tiles in place of rows, `layout="grid"`. Use it only where nothing but images is allowed. Progress and Retry sit on the image, Remove in its top corner.</p>
+    </Stack>
+    <Example><UploadExample label="Site photos" layout="grid" files="photos" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">File states</h3>
+      <p className="medo-text-body-md medo-text-secondary">Every file has its own state: uploading with progress and Cancel, done with its size and Remove, failed with the reason, Retry and Remove. A file that is too large can’t be tried again, so it only has Remove. The first upload here is held.</p>
+    </Stack>
+    <Example><UploadExample label="Tender documents" files="states" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <ExampleRow title="Invalid" body="An error of the whole field, such as a required upload that is empty when the form is sent. In a drop zone the dashed border turns red too."><UploadExample label="Proof of insurance" layout="compact" isRequired errorMessage="Add at least one file." /></ExampleRow>
+    <ExampleRow title="Disabled" body="Files can’t be added right now, and keyboard focus skips the button. Say why in the hint."><UploadExample label="Acceptance report" layout="compact" isDisabled hint="You can add files after the inspection." /></ExampleRow>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Progress" subtitle="Shows how far any work is. Upload uses its small bar in every file row." />
+  <RelatedComponent component="Form" subtitle="Validates all fields on submit and passes the Upload its error." />
+  <RelatedComponent component="Image & Media" subtitle="Shows images and video that are already there. Upload adds new ones." />
+  <RelatedComponent component="Icon Button" subtitle="One action as an icon. The actions of a file row are Icon Buttons." />
+</Grid>

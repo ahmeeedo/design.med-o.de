@@ -1,0 +1,87 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the avatar and its group – color, type, structure and sizes.
+---
+
+## Color
+
+Initials take one of six pairs of background and text color; the icon and “+N” are neutral. An Avatar is not interactive, so only the “+N” button of a group has hover, pressed and focus colors.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container: icon, “+N” | Background | `surface-subtle` |
+| Icon, “+N” | Text color | `text-secondary` |
+| Container: blue | Background | `avatar-blue-surface` |
+| Initials: blue | Text color | `avatar-blue-text` |
+| Container: violet | Background | `avatar-violet-surface` |
+| Initials: violet | Text color | `avatar-violet-text` |
+| Container: pink | Background | `avatar-pink-surface` |
+| Initials: pink | Text color | `avatar-pink-text` |
+| Container: amber | Background | `avatar-amber-surface` |
+| Initials: amber | Text color | `avatar-amber-text` |
+| Container: green | Background | `avatar-green-surface` |
+| Initials: green | Text color | `avatar-green-text` |
+| Container: teal | Background | `avatar-teal-surface` |
+| Initials: teal | Text color | `avatar-teal-text` |
+| Image | Inner border | `avatar-image-border` |
+| Status: online | Background | `feedback-success-solid` |
+| Status: away | Background | `feedback-warning-solid` |
+| Status: busy | Background | `feedback-danger-solid` |
+| Status: offline | Background | `border-strong` |
+| Status | Ring | `surface-default` |
+| Avatar in a group | Ring | `surface-default` |
+| “+N” button: hover | Overlay | `state-hover` |
+| “+N” button: pressed | Overlay | `state-pressed` |
+| “+N” button: focus | Box shadow | `shadow-focus-ring` |
+
+In the high contrast mode of the operating system the backgrounds go away. The container then gets a border, and every status dot takes the text color of the system, so the shapes stay visible.
+
+## Typography
+
+Initials are capitals on one line, with a line height of 1, so they sit in the middle of the container. Every size has its own text style.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Initials (xs) | 9 px / 0.5625 rem | Semibold (600) | `typography-avatar-xs` |
+| Initials (sm) | 10 px / 0.625 rem | Semibold (600) | `typography-avatar-sm` |
+| Initials (md) | 12 px / 0.75 rem | Semibold (600) | `typography-avatar-md` |
+| Initials (lg) | 15 px / 0.9375 rem | Semibold (600) | `typography-avatar-lg` |
+| Initials (xl) | 20 px / 1.25 rem | Semibold (600) | `typography-avatar-xl` |
+| Initials (2xl) | 28 px / 1.75 rem | Semibold (600) | `typography-avatar-2xl` |
+| “+N” (md, lg) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| “+N” (xs, sm) | 11 px / 0.6875 rem | Medium (500) | `typography-label-xs` |
+
+## Structure
+
+Size md. Width and height are the same and fixed; an Avatar has no padding and no margin.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Width, height | 32 / 2 | `space-8` |
+| Container: circle | Border radius | Full | `radius-full` |
+| Container: square | Border radius | 8 / 0.5 | `radius-md` |
+| Icon | Size | 16 / 1 | None – 50 % of the container |
+| Image | Inner border width | 1 / 0.0625 | `border-width-thin` |
+| Status | Size | 10 / 0.625 | `space-2` + `space-0-5` |
+| Status | Border radius | Full | `radius-full` |
+| Status | Ring width | 2 / 0.125 | `border-width-thick` |
+| Avatar in a group | Ring width | 2 / 0.125 | `border-width-thick` |
+| Avatar in a group | Overlap | 8 / 0.5 | None – 25 % of the container |
+| Container: high contrast mode | Border width | 1 / 0.0625 | `border-width-thin` |
+
+The focus ring of the “+N” button lies outside the 2 px ring of the group: a 2 px halo and a 2 px ring from `shadow-focus-ring`.
+
+## Sizes
+
+Six sizes. The size sets the container, the radius of the square, the initials, the icon and the status dot. The values are px.
+
+| Size | Container | Radius, square | Initials | Icon | Status |
+| --- | --- | --- | --- | --- | --- |
+| `xs` | 20 · `space-5` | 4 · `radius-sm` | `avatar-xs` | 12 | 8 · `space-2` |
+| `sm` | 24 · `space-6` | 4 · `radius-sm` | `avatar-sm` | 14 | 8 · `space-2` |
+| `md` | 32 · `space-8` | 8 · `radius-md` | `avatar-md` | 16 | 10 · `space-2` + `space-0-5` |
+| `lg` | 40 · `space-10` | 8 · `radius-md` | `avatar-lg` | 20 | 10 · `space-2` + `space-0-5` |
+| `xl` | 56 · `space-12` + `space-2` | 12 · `radius-lg` | `avatar-xl` | 28 | 14 · `space-3` + `space-0-5` |
+| `2xl` | 80 · `space-20` | 12 · `radius-lg` | `avatar-2xl` | 40 | 14 · `space-3` + `space-0-5` |
+
+The icon is 60 % of the container at `xs`, 58 % at `sm` and 50 % from `md` on; these values have no token. A group takes `xs` to `lg`, and its overlap is 5, 6, 8 and 10 px.

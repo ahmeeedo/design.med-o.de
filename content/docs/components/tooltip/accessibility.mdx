@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Tooltip does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The Tooltip never takes focus. The keys act on its trigger.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Use icons people know for icon-only buttons. A tooltip does not open on touch, so there the icon has to explain itself.
+- Write the text so that it works as the name of the control: “Copy link”, not “Link”. On an Icon Button both are the same words, so people who see the tooltip and people who hear the name can talk about the same button.
+- Keep everything people need to finish a task on the page: formats, errors, prices. A tooltip closes as soon as the pointer or the focus moves on, and when the trigger is pressed.
+- Don’t put a tooltip on text, an icon or a disabled control. They take no keyboard focus, so people who use a keyboard never see it.
+- Give every button in a row its own tooltip. After the first one, the next opens without the delay, so people can scan a toolbar by moving along it.
+
+## Development recommendations
+
+- Wrap the trigger and the Tooltip in `TooltipTrigger`. It links the two: while the tooltip is open, the trigger points to it with `aria-describedby`, so a screen reader reads the text after the name.
+- Still set `aria-label` on a trigger without a visible label. The tooltip is a description that exists only while it is open, so it cannot be the name.
+- Don’t add a Tooltip to an Icon Button or an icon-only Toggle Button. They show their `aria-label` as a tooltip themselves; change the text with `tooltip` and turn it off with `tooltip={false}` when the name is visible next to the button.
+- Use a control that takes keyboard focus as the trigger: a Button, an Icon Button, a Toggle Button or a Link. `TooltipTrigger` hands hover and focus to that control, so plain text, an icon or a disabled button opens no tooltip.
+- A `shortcut` only shows the keys. Register the shortcut in your app, and on an Icon Button pass it as `Mod+C`: the button formats it for the platform and sets `aria-keyshortcuts`.
+- Keep the timing of `TooltipTrigger`: 500 ms `delay` and 100 ms `closeDelay`. The 100 ms let the pointer cross the gap to the tooltip, which stays open while the pointer is on it (WCAG 1.4.13).
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

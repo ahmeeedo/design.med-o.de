@@ -16,13 +16,25 @@
  *   export const generateMetadata = route.generateMetadata;
  *   export default route.Page;
  *
- * The Playground fails the build when the route does not pass the manifest's export; MDX fails on a component it
- * does not know. scripts/check-component-routes.mjs fails when a content folder has no route or a route no content.
+ * A component that is complete with a label (Button, Badge) needs nothing more: the Playground renders the manifest's
+ * export. A composition (a Menu with trigger and items, a Table with rows) gets its own files next to page.tsx, both
+ * 'use client':
+ *
+ *   playground.tsx   export function MenuPlayground(values) – renders the composition from the control values.
+ *   examples.tsx     examples for the MDX that need state, handlers or render functions.
+ *
+ *   const route = componentRoute('menu', { Menu, MenuItem, MenuExample }, { playground: { stage: MenuPlayground } });
+ *
+ * `playground.controls` names the manifest controls to show, in order; without it the Playground shows every choice
+ * and on/off control (components/mdx/components.tsx).
+ *
+ * The Playground fails the build when the route passes neither the manifest's export nor a stage; MDX fails on a
+ * component it does not know. scripts/check-component-routes.mjs fails when a content folder has no route or a route no content.
  */
 import type { Metadata } from 'next';
 import { DocsPage } from './docs-page';
 import { docForParams, docsMetadata, docsStaticParams } from './docs-route';
-import { componentsComponentsFor, type RouteComponents } from './mdx/components';
+import { componentsComponentsFor, type PlaygroundOptions, type RouteComponents } from './mdx/components';
 
 const AREA = 'components';
 
@@ -30,7 +42,7 @@ interface Props {
   params: Promise<{ tab?: string[] }>;
 }
 
-export function componentRoute(page: string, components: RouteComponents) {
+export function componentRoute(page: string, components: RouteComponents, options: { playground?: PlaygroundOptions } = {}) {
   return {
     async generateStaticParams() {
       const params = (await docsStaticParams(AREA, { tabs: true })).filter((p) => p.page === page);
@@ -42,7 +54,7 @@ export function componentRoute(page: string, components: RouteComponents) {
     },
     async Page({ params }: Props) {
       const doc = await docForParams(AREA, { page, ...(await params) });
-      return <DocsPage doc={doc} components={await componentsComponentsFor(doc, components)} />;
+      return <DocsPage doc={doc} components={await componentsComponentsFor(doc, components, options.playground)} />;
     },
   };
 }

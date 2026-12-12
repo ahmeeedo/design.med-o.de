@@ -1,0 +1,67 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the pagination – color, type, structure and sizes.
+---
+
+## Color
+
+Page items, previous and next are ghost buttons. The current page is filled with `action-selected`, never with the primary color, so it does not compete with the main action of the page.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Page item, arrows | Text color | `text-primary` |
+| Page item, arrows: hover | Background | `state-hover` |
+| Page item, arrows: pressed | Background | `state-pressed` |
+| Current page | Background | `action-selected` |
+| Current page | Text color | `text-brand` |
+| Current page: hover | Background | `action-selected-hover` |
+| Current page: pressed | Background | `action-selected-pressed` |
+| Focus ring | Box shadow (inset) | `focus-ring` |
+| Arrows: disabled | Text color | `text-disabled` |
+| Ellipsis | Text color | `text-secondary` |
+| Summary, rows label | Text color | `text-secondary` |
+| Compact label | Text color | `text-primary` |
+
+## Typography
+
+All numbers are tabular, so the items keep their width from page to page. The current page is bold.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Page item (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Current page (`md`) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Page item (`lg`) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Current page (`lg`) | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Ellipsis | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Summary, rows label | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Compact label | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+
+## Structure
+
+Size `md`. The Pagination is as wide as its container; the page list has a fixed width that follows the number of items. “Rows per page” is a Select in size `sm`.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Page item | Height | 40 / 2.5 | `size-control-md` |
+| Page item | Min width | 40 / 2.5 | `size-control-md` |
+| Page item | Padding left, right | 8 / 0.5 | `space-2` |
+| Page item | Border radius | 8 / 0.5 | `radius-md` |
+| Arrows | Width, height | 40 / 2.5 | `size-control-md` |
+| Arrow icon | Size | 20 / 1.25 | `size-icon-md` |
+| Page list | Gap between items | 4 / 0.25 | `space-1` |
+| Summary, page list | Gap | 24 / 1.5 | `space-6` |
+| Summary, page list | Gap when wrapped | 16 / 1 | `space-4` |
+| Summary, rows per page | Gap | 24 / 1.5 | `space-6` |
+| Summary, rows per page | Gap when wrapped | 8 / 0.5 | `space-2` |
+| Rows label, select | Gap | 8 / 0.5 | `space-2` |
+| Rows select | Width | 80 / 5 | `size-width-3xs` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+Two sizes for the full form; the compact form always uses `lg`. The current page takes the strong style of the same label, and the ellipsis keeps `label-md` in both sizes.
+
+| Size | Item | Icon | Number |
+| --- | --- | --- | --- |
+| `md` | 40 · `size-control-md` | 20 · `size-icon-md` | `label-md` |
+| `lg` | 48 · `size-control-lg` | 24 · `size-icon-lg` | `label-lg` |

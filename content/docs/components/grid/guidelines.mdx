@@ -1,0 +1,116 @@
+---
+title: Grid
+excerpt: Arranges cards, tiles and page areas in equal columns with one gap between them.
+type: component
+component: Grid
+status: beta
+storybookId: components-layout-grid--docs
+area: components
+order: 2
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Grid arranges cards, tiles and page areas in equal columns. By default it fits as many columns as the width allows, so one grid works from phone to desktop without breakpoints. The gap between the items is always the spacing rule `items` – the same distance as the gutter of the layout grid.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><GridProjects /></Example>
+
+- Grid – the container. It fills the width of its parent and sets the columns and the gap.
+- Column – all columns are equally wide. Their number comes from the width, from `columns` or from the layout grid.
+- Gap – the space between the items, the same between columns and between rows. It comes from a spacing rule.
+- Item – every direct child takes one column: a Card, a tile or a page area. It stretches to the width of its column.
+- Grid item (optional) – wraps a child that spans several columns or the whole row.
+
+### Sizes
+
+A Grid has one size: it fills the width of its parent. You don’t set a size – the columns decide how wide an item is. The default is as many columns as fit.
+
+| Columns | Column width | Use for |
+| --- | --- | --- |
+| As many as fit (default) | At least 240 px (`size-width-md`). Set another minimum with `minItemSize`. | Cards and tiles whose number changes. |
+| A fixed number | With `columns={3}`: an equal share of the width, on every screen. | Content that always has the same count, such as three key figures. |
+| Layout grid | With `columns="layout"`: 4 columns below 640 px, 8 from 640 px and 12 from 1024 px. | Page areas, such as content and sidebar. |
+
+### Alignment and spacing
+
+A Grid has no margin of its own. The Stack or Container around it sets the distance to its neighbors, for example the rule `group` between two groups of a section: 32 px below 640 px, 40 px from 640 px and 48 px from 1024 px (`layout-gap-group`).
+
+- Gap: items sit 16 px apart below 640 px and 24 px apart from 640 px, between columns and between rows (`layout-gap-items`).
+- Width: columns share the width equally. A row that is not full keeps its empty columns, so one or two cards are as wide as the cards in a full row.
+- Below 640 px, the default: two columns of 240 px and their 16 px gap need 496 px, so a phone shows one column. An item never gets wider than the grid, even when the grid is narrower than 240 px.
+- Below 640 px, a number of columns: the count stays, so the items get narrow. Use it only for small items.
+- Below 640 px, the layout grid: it has 4 columns, and an item that spans more fills the row. Content on 8 and a sidebar on 4 columns sit below each other.
+
+## Content
+
+A Grid has no text of its own. These rules apply to what you put inside it.
+
+- Put one kind of item into a grid: cards with cards, tiles with tiles. Equal columns make the items look equally important.
+- Put the heading and the intro text of a section above the grid, not inside it. Every direct child becomes an item, so a heading inside takes a column.
+- Keep the content of the items similar in length. A row is as high as its tallest item, so one long card leaves empty space in the cards next to it.
+- Order the items by importance. The grid fills each row from the start, so the first item stays first in one column and in four.
+- Don’t refer to an item by its place, such as “the card on the right”. The number of columns changes with the width.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><GridSection /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Put the heading above the grid.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><GridSection headingInGrid /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A heading inside the grid takes the place of a card.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Columns that fit</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default. The grid shows as many columns as fit, each at least 240 px wide, and moves the other items to the next row. Use it for cards and tiles – it needs no breakpoints.</p>
+    </Stack>
+    <Example><GridProjects count={5} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Fixed columns</h3>
+      <p className="medo-text-body-md medo-text-secondary">A set number of equal columns on every screen. Use it for content that always has the same count and stays readable in a narrow column, such as three key figures.</p>
+    </Stack>
+    <Example><GridFigures /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Layout grid</h3>
+      <p className="medo-text-body-md medo-text-secondary">The 4, 8 or 12 columns of the page. Each area is a Grid item that says how many columns it spans, and a span is never wider than the grid: content on 8 and a sidebar on 4 columns sit side by side from 1024 px and below each other on a phone.</p>
+    </Stack>
+    <Example><GridPageAreas /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Stack" subtitle="Elements of one block below or next to each other, without columns." />
+  <RelatedComponent component="Container" subtitle="Sets the width and the page margin of the content a grid sits in." />
+  <RelatedComponent component="Card" subtitle="One topic with a title – the item most grids hold." />
+  <RelatedComponent component="List View" subtitle="Rows to scan in order, not an overview in columns." />
+</Grid>

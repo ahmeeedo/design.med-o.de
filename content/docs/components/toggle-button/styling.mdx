@@ -1,0 +1,80 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the toggle button – color, type, structure and sizes.
+---
+
+## Color
+
+Off, a toggle button has no fill. On, the fill and the text color change together, so the state never depends on one color alone.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Label, icon | Text color | `text-secondary` |
+| Container: hover | Background | `state-hover` |
+| Container: pressed | Background | `state-pressed` |
+| Label, icon: hover, pressed | Text color | `text-primary` |
+| Container: selected | Background | `action-selected` |
+| Container: selected, hover | Background | `action-selected-hover` |
+| Container: selected, pressed | Background | `action-selected-pressed` |
+| Label, icon: selected | Text color | `text-brand` |
+| Label, icon: selected, pressed | Text color | `text-brand-hover` |
+| Focus ring | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Label, icon: disabled | Text color | `text-disabled` |
+| Container: selected, disabled | Background | `action-disabled` |
+| Segmented group | Background | `surface-default` |
+| Segmented group | Border (inset) | `border-default` |
+| Indicator | Background | `action-selected` |
+| Indicator: hover | Background | `action-selected-hover` |
+| Indicator: pressed | Background | `action-selected-pressed` |
+| Indicator: disabled | Background | `action-disabled` |
+| Toolbar separator | Background | `border-default` |
+
+## Typography
+
+Labels are sentence case and never wrap. The items of a segmented group are sm or md, so their labels always use `typography-label-md`.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (sm, md) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Label (lg) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+
+## Structure
+
+Size md. A toggle button uses the structure of the Button; the groups add a container, gaps and the separator.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Height | 40 / 2.5 | `size-control-md` |
+| Container | Padding left, right | 16 / 1 | `space-4` |
+| Container | Border radius | 8 / 0.5 | `radius-md` |
+| Icon | Size | 16 / 1 | `size-icon-sm` |
+| Icon, label | Gap | 8 / 0.5 | `space-2` |
+| Container (icon only) | Width | 40 / 2.5 | `size-control-md` |
+| Icon (icon only) | Size | 20 / 1.25 | `size-icon-md` |
+| Segmented group | Padding | 4 / 0.25 | `space-1` |
+| Segmented group | Gap between items | 2 / 0.125 | `space-0-5` |
+| Segmented group | Border radius | 8 / 0.5 | `radius-md` |
+| Segmented group | Border width (inset) | 1 / 0.0625 | `border-width-thin` |
+| Segmented item, indicator | Border radius | 4 / 0.25 | `radius-sm` |
+| Toolbar group | Gap between items | 4 / 0.25 | `space-1` |
+| Toolbar | Gap between groups | 4 / 0.25 | `space-1` |
+| Toolbar separator | Width | 1 / 0.0625 | `border-width-thin` |
+| Toolbar separator | Height | 24 / 1.5 | `size-icon-lg` |
+| Toolbar separator | Margin left, right | 4 / 0.25 | `space-1` |
+
+## Sizes
+
+Three heights, the same as the Button. An icon-only toggle is as wide as it is high and has a larger icon.
+
+| Size | Height | Padding | Gap | Icon | Icon (icon only) | Label |
+| --- | --- | --- | --- | --- | --- | --- |
+| sm | 32 · `size-control-sm` | 12 · `space-3` | 4 · `space-1` | 16 · `size-icon-sm` | 16 · `size-icon-sm` | `label-md` |
+| md | 40 · `size-control-md` | 16 · `space-4` | 8 · `space-2` | 16 · `size-icon-sm` | 20 · `size-icon-md` | `label-md` |
+| lg | 48 · `size-control-lg` | 20 · `space-5` | 8 · `space-2` | 20 · `size-icon-md` | 24 · `size-icon-lg` | `label-lg` |
+
+A group is md or lg and sets the size of its items. A segmented group adds 4 px padding around items that are one size smaller.
+
+| Group size | Segmented: group height | Segmented: item | Toolbar: item |
+| --- | --- | --- | --- |
+| md | 40 px | sm, 32 px | md, 40 px |
+| lg | 48 px | md, 40 px | lg, 48 px |

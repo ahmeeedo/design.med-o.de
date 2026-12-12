@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Tabs do for accessibility, the keys they use and how they are tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write labels that work on their own: “Activity”, not “More”. Screen reader users move through the tabs without seeing the panel.
+- Keep to 2 to 6 tabs. Tabs that scrolled out of the track are easy to miss, most of all with a screen magnifier.
+- Don’t let a count carry the message alone: the panel shows the same items. A count is small and easy to overlook.
+- Use icons only together with labels. The icon is hidden from screen readers, so the label carries the meaning.
+- Hide a tab that someone can never use instead of disabling it. A disabled tab takes no focus, so nothing can explain why it is closed.
+- Use `lg` in touch-first layouts. Its tabs are 40 px high, where `md` has 32 px.
+
+## Development recommendations
+
+- Name the list with `aria-label` on the TabList when no visible heading names the tabs. With several tab lists on a page, each needs its own name.
+- Give every Tab a TabPanel with the same `id`. The selected tab points to its panel, and a missing panel leaves that reference empty.
+- Set `countLabel` next to `count`: “3 new”. Without it screen readers only read the number.
+- Set `keyboardActivation="manual"` when a panel loads data or a tab is a link (`href`). The arrow keys then only move the focus, and Enter or Space selects – no load per key press.
+- Keep the selected tab in the URL with `selectedKey` and `onSelectionChange`. Reload, shared links and the back button then open the same view.
+- Leave `keepMounted` on for panels with fields, so input survives a switch. Set it to `false` only for heavy panels, such as large tables or charts.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

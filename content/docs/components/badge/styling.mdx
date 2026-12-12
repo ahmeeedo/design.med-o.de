@@ -1,0 +1,83 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the badge, the count and the dot – color, type, structure and sizes.
+---
+
+## Color
+
+Every tone sets one background and one text color; the leading dot and the icon take the text color. A Badge is not interactive, so it has no hover, pressed, focus or disabled colors.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `surface-subtle` |
+| Label, dot, icon | Text color | `text-secondary` |
+| Container: brand | Background | `surface-brand-subtle` |
+| Label, dot, icon: brand | Text color | `text-brand` |
+| Container: success | Background | `feedback-success-surface` |
+| Label, dot, icon: success | Text color | `feedback-success-text` |
+| Container: warning | Background | `feedback-warning-surface` |
+| Label, dot, icon: warning | Text color | `feedback-warning-text` |
+| Container: danger | Background | `feedback-danger-surface` |
+| Label, dot, icon: danger | Text color | `feedback-danger-text` |
+| Container: info | Background | `feedback-info-surface` |
+| Label, dot, icon: info | Text color | `feedback-info-text` |
+| Count | Background | `feedback-danger-solid` |
+| Count | Text color | `feedback-danger-on-solid` |
+| Count: brand | Background | `action-primary` |
+| Count: brand | Text color | `text-on-action` |
+| Count: neutral | Background | `surface-inverse` |
+| Count: neutral | Text color | `text-inverse` |
+| Dot | Background | `text-secondary` |
+| Dot: brand | Background | `action-primary` |
+| Dot: success | Background | `feedback-success-solid` |
+| Dot: warning | Background | `feedback-warning-solid` |
+| Dot: danger | Background | `feedback-danger-solid` |
+| Dot: info | Background | `feedback-info-solid` |
+
+In the high contrast mode of the operating system the backgrounds go away. The container and the count then get a border, and both dots take the text color of the system, so the shapes stay visible.
+
+## Typography
+
+Labels are sentence case and never wrap. Counts use tabular figures, so numbers with the same count of digits are equally wide.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (sm, md) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Count (md) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Count (sm) | 11 px / 0.6875 rem | Medium (500) | `typography-label-xs` |
+
+## Structure
+
+Size md. Height, padding and gap are fixed; the width follows the label or the number.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Height | 24 / 1.5 | `space-6` |
+| Container | Padding left, right | 8 / 0.5 | `space-2` |
+| Container | Border radius | 4 / 0.25 | `radius-sm` |
+| Dot or icon, label | Gap | 4 / 0.25 | `space-1` |
+| Leading dot | Size | 6 / 0.375 | `space-1-5` |
+| Leading dot | Border radius | Full | `radius-full` |
+| Icon | Size | 12 / 0.75 | `space-3` |
+| Count | Height, min width | 20 / 1.25 | `space-5` |
+| Count | Padding left, right | 4 / 0.25 | `space-1` |
+| Count | Border radius | Full | `radius-full` |
+| Dot | Size | 8 / 0.5 | `space-2` |
+| Dot | Border radius | Full | `radius-full` |
+| Container, count: high contrast mode | Border width | 1 / 0.0625 | `border-width-thin` |
+
+The icon’s stroke is set to 3 of its 24 units, which is 1.5 px at 12 px. This value has no token.
+
+## Sizes
+
+Two heights for the Badge and two for the count. The dot has one size.
+
+| Size | Height | Padding | Label |
+| --- | --- | --- | --- |
+| Badge sm | 20 · `space-5` | 6 · `space-1-5` | `label-sm` |
+| Badge md | 24 · `space-6` | 8 · `space-2` | `label-sm` |
+| Count sm | 16 · `space-4` | 4 · `space-1` | `label-xs` |
+| Count md | 20 · `space-5` | 4 · `space-1` | `label-sm` |
+| Dot | 8 · `space-2` | None | None |
+
+The height of a count is also its smallest width, so a single digit sits in a circle.

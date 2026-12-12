@@ -1,0 +1,155 @@
+---
+title: Navigation
+excerpt: Takes people from page to page – a header for websites, a side navigation and a tab bar for apps.
+type: component
+component: Navigation
+status: beta
+storybookId: components-navigation-navigation--docs
+area: components
+order: 33
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Navigation is a set of components that take people from page to page: `SiteHeader` for websites, `SideNav`, `AppHeader` and `BottomTabBar` for apps, and `SkipLink` for every page. They share one item, `NavItem`, which takes its form from its container. `NavList` puts the same items into a navigation of your own, such as the pages of an account. The links are built on React Aria, so they work with any router.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+The header of a website is the typical case. Below 768 px its links and actions move into a menu.
+
+<Example><NavigationSite name="Website" group="Solutions" /></Example>
+
+- Bar – the header itself. It sticks to the top of the page and shows a line below it once the page scrolls.
+- Logo – a link to the home page. Its name says so: “Harbor home”.
+- Links – up to 5 items in a row, one per main page.
+- Current page – the one link with a background and a bold label.
+- Group (optional) – a button with a chevron. It opens a panel with more links.
+- Actions (optional) – at most 2 links in the look of a Button at the end of the bar, the primary one last.
+- Menu button – replaces links and actions below 768 px. It opens them as a fullscreen menu.
+
+### Sizes
+
+Every part has one size. The container decides the form of an item, so you don’t set it.
+
+| Form | Measure | Use for |
+| --- | --- | --- |
+| `header` | 36 px high | Links in the site header, in a row, without icons. |
+| `sidebar` | 36 px high | The side navigation and a nav list: icon, label, and a count or a badge. |
+| `rail` | 40 × 40 px | The collapsed side navigation: the icon alone, the label as a tooltip. |
+| `sheet` | 48 px high | The fullscreen menu and the “More” sheet, with larger text for touch. |
+
+The site header and the app header are 64 px high and 56 px on small screens. The side navigation is 280 px wide and 64 px as a rail. An item in the bottom tab bar is at least 56 px high. A label that does not fit in the sidebar wraps, and its item grows.
+
+### Alignment and spacing
+
+The site header spans the page and stays at its top; the side navigation sits at the start edge and is as high as its container.
+
+- Site header: 32 px padding on both sides and 32 px between logo, links and actions (`space-8`). Links are 4 px apart (`space-1`), actions 8 px (`space-2`).
+- The links follow the logo, or sit in the exact middle of the bar with `align="center"`. The actions are always at the end.
+- A group in the header opens a panel 280 px wide, 8 px below its button (`space-2`).
+- Below 768 px the site header shows the logo, the primary action and the menu button, with 16 px padding at the start and 8 px at the end. In the fullscreen menu the actions are pinned to the bottom, full width, the primary one on top.
+- Side navigation: items are 2 px apart (`space-0-5`), the list has 12 px padding on both sides (`space-3`). A group indents its links by 28 px, so they line up with its label; a second level indents by 16 px more (`space-4`).
+- From 640 to 1023 px the side navigation is always the rail, and it expands as a Drawer over the page. Below 640 px it is hidden and the bottom tab bar takes over, fixed to the bottom edge.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Link | `label-md` | A noun, 1–2 words: “Projects”. The same name in the header, the sidebar, the tab bar and the page title. |
+| Current link | `label-md-strong` | The same label. Only the weight changes. |
+| Link in a sheet | `label-lg` | The same label as on desktop, in the fullscreen menu and the “More” sheet. |
+| Group | `label-md` | A noun that covers its pages: “Settings”. It is a button, not a page. |
+| Section title | `overline` | 1–2 words that name a part of the app: “Workspace”. |
+| Action | `label-md` | A verb, as on a Button: “Log in”, “Get started”. |
+| Page title | `heading-md` | The title of the app header: the label of the current item. |
+| Tab bar label | `caption` | One word, always visible. |
+| User | `label-md`, `caption` | The name, and the email address below it. Both are cut with an ellipsis when they are too long. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><NavigationLabels name="Short labels" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the page with a noun.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><NavigationLabels name="Long labels" long /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A phrase with a verb reads like an action and fills the bar.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Site header</h3>
+      <p className="medo-text-body-md medo-text-secondary">The header of a website: logo, up to 5 links and a list of at most 2 actions. The links follow the logo. Use it for marketing sites and other sites with few main pages.</p>
+    </Stack>
+    <Example><NavigationSite name="Product site" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Centered, with free actions</h3>
+      <p className="medo-text-body-md medo-text-secondary">The links sit in the middle of the bar, and the end holds any content in place of the action list, here a search button and a link in the look of a Button. Free actions show from 768 px; below, you choose what stays in the bar and what goes into the menu.</p>
+    </Stack>
+    <Example><NavigationHelpSite name="Help site" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Translucent</h3>
+      <p className="medo-text-body-md medo-text-secondary">The header has no background at the top of the page, so a gradient or a hero image runs through it. Once the page scrolls, it gets the surface at 80 % with a blur, and the links stay readable. This example follows the scroll position of this page.</p>
+    </Stack>
+    <Example><NavigationSite name="Launch page" translucent /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Compact</h3>
+      <p className="medo-text-body-md medo-text-secondary">Below 768 px the header shows the logo, the primary action and the menu button. The menu opens fullscreen with large links, groups that open in place and the actions pinned to the bottom. The switch happens in CSS; force it only for a preview like this one.</p>
+    </Stack>
+    <Example><NavigationSite name="Phone site" layout="mobile" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Side navigation and app header</h3>
+      <p className="medo-text-body-md medo-text-secondary">The frame of an app: many pages with icons, counts, a titled section and a group on the side, and the page title with its actions at the top. The app header also takes a search field, which shows from 640 px. The button next to the logo collapses the side navigation to the rail. Below 640 px the bottom tab bar replaces it.</p>
+    </Stack>
+    <Example><NavigationApp name="Workspace" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Bottom tab bar</h3>
+      <p className="medo-text-body-md medo-text-secondary">The main destinations of an app on a phone, in reach of the thumb: at most 4 and “More”, which opens the others in a Bottom Sheet. The labels are always visible, and a dot marks something new.</p>
+    </Stack>
+    <Example><NavigationTabBar name="Phone app" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <ExampleRow title="Nav list" body="A named navigation of your own in the sidebar form, such as the pages of an account. An item takes an icon, a count and an icon after the label for a page on another site; a section gives a part of the list a title."><NavigationAccount name="Account" /></ExampleRow>
+    <ExampleRow title="Rail" body="The side navigation collapsed to 64 px. The label shows as a tooltip on hover and on focus, an unread count turns into a dot and a plain total is hidden."><NavigationForm name="Collapsed workspace" variant="rail" /></ExampleRow>
+    <ExampleRow title="Filter and badges" body="For a long tree, such as docs. The filter hides what does not match and opens groups with a match. Groups nest two levels in the sidebar, and a badge marks a page that is not final."><NavigationTree name="Help center" /></ExampleRow>
+    <ExampleRow title="Skip link" body="The first stop of the keyboard on every page. It is hidden until it has the focus and jumps over the navigation to the content."><NavigationSkipLink label="Skip to the example text" /></ExampleRow>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Tabs" subtitle="Switch between views of one page. Navigation opens another page." />
+  <RelatedComponent component="Breadcrumbs" subtitle="Show where the page sits and lead back up, level by level." />
+  <RelatedComponent component="Menu" subtitle="Runs actions. A navigation group is a list of links, not a menu." />
+  <RelatedComponent component="Drawer" subtitle="Holds the side navigation from 640 to 1023 px." />
+</Grid>

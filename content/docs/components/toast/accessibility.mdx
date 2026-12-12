@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Toast does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+A new toast is announced without taking the focus, so the keyboard stays where the user is working. F6 moves the focus into the region when the user wants to act on a toast.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Name the object in the message: “Q3-Report.pdf deleted”, not “Deleted”. The message is announced on its own, away from the row or button it belongs to.
+- Offer every action a second time elsewhere in the app, such as “Restore” in the trash. A toast with an action leaves after 8 seconds, which can be over before a keyboard or screen reader user reaches it.
+- Put the failure into the words: “Could not save changes”. A toast has no icon and no tone, so the text is the only thing that tells an error from a confirmation.
+- Use an Alert or an Alert Dialog for an error the user must read to go on. A toast never takes the focus, so it can be missed.
+- Prefer a toast with “Undo” to a dialog that asks first when the action can be reversed. A dialog stops every user every time; the toast is only there for those who need it.
+- Send one toast per action. At most three are visible, and each new one is one more announcement that interrupts the user.
+
+## Development recommendations
+
+- Call `toast()` in the handler of the action, once its result is known. A toast that shows on render or on page load is announced before the user has done anything.
+- Don’t move the focus into a toast from code. The region is a landmark that F6 reaches, and the focus returns to where it was when the toast closes.
+- Pass the action as `{ label, onAction }` and don’t close the toast in `onAction`. Pressing the action runs it and closes the toast.
+- Don’t read `onClose` as “dismissed by the user”. It runs for every way of closing: the timeout, the close button, Esc and the action.
+- Keep the key that `toast()` returns and call `toast.close(key)` when the message no longer applies, such as an error after a retry that worked. A persistent toast stays and is read as current until something closes it.
+- Set `aria-label` and `closeLabel` on `ToastRegion` only when you need other words. The built-in names of the region and the close button are localized.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

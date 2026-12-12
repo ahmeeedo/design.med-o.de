@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Stack does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+A Stack is not interactive, so it takes no focus. The Tab key moves through the items inside it in the order they are written.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Order the items the way they are read: top to bottom, start to end. The focus and screen readers go through them in this order.
+- Give a group a heading or a label, not only a wider gap. Space shows sighted people what belongs together, but a screen reader does not announce it.
+- Set `wrap` on a horizontal Stack whose labels can grow. At 200% zoom or in a longer language, a row that cannot wrap is cut off or scrolls sideways.
+- Keep `justify="between"` for narrow rows. On a wide page it moves a title and its action far apart, and people who magnify the screen see only one of them.
+
+## Development recommendations
+
+- Choose the element with `as`, by what the content is. The default `div` says nothing, which is right for pure layout.
+- With `as="ul"` or `as="ol"`, make every child an `li`, for example a nested `<Stack as="li">`. Screen readers then announce the number of items.
+- Name a Stack that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. Without a name, a section is no landmark and two `nav` elements cannot be told apart.
+- Put a `legend` first in a Stack with `as="fieldset"`. It names the group for every field inside.
+- Leave out an item that has nothing to show. An empty element still gets a gap, and an empty `li` still counts as a list item.
+- Don’t switch `direction` in JavaScript by the window width. Use `wrap`: it follows the space the Stack really has, and the server renders the same HTML for every screen.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   // Images are resized at build time; the export has no server to optimize them on request.
   images: { unoptimized: true },
+  // `next dev` would write a rules file for coding tools into the repo root. The repo keeps no such files.
+  agentRules: false,
   turbopack: {
     // The plugin types its locale list as readonly, which Next's JSON loader options do not accept; it is a plain array.
     rules: optimizeLocales.turbopack({ locales: ['en-US'] }).rules as NonNullable<NextConfig['turbopack']>['rules'],

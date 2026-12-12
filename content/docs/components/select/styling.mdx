@@ -1,0 +1,106 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the select – color, type, structure and sizes.
+---
+
+## Color
+
+The field has the colors of a Text Field. The border carries the state: hover, open or focused, invalid, read-only and disabled.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Field | Background | `surface-default` |
+| Field | Border | `border-strong` |
+| Field: hover | Border | `border-strong-hover` |
+| Value | Text color | `text-primary` |
+| Placeholder | Text color | `text-secondary` |
+| Leading icon, chevron | Color | `text-secondary` |
+| Tag | Background | `action-secondary` |
+| Tag | Text color | `text-primary` |
+| Clear button | Color | `text-secondary` |
+| Clear button: hover | Background | `state-hover` |
+| Clear button: pressed | Background | `state-pressed` |
+| Clear button: hover, pressed | Color | `text-primary` |
+| Clear button: focus | Box shadow (inset) | `focus-ring` |
+| Field: open, focus | Border, box shadow (inset) | `focus-ring` |
+| Field: invalid | Border | `border-danger` |
+| Field: read-only | Background | `surface-subtle` |
+| Field: read-only | Border | `border-default` |
+| Field: disabled | Background | `action-disabled` |
+| Field: disabled | Border | `border-default` |
+| Value, placeholder, icons: disabled | Color | `text-disabled` |
+| Tag: disabled | Text color | `text-disabled` |
+| Label | Text color | `text-primary` |
+| Label: required marker | Text color | `text-danger` |
+| Label: disabled | Text color | `text-disabled` |
+| Description | Text color | `text-secondary` |
+| Error text, error icon | Text color | `text-danger` |
+| List | Background | `surface-raised` |
+| List | Border | `border-default` |
+| List | Shadow | `shadow-elevation-2` |
+
+The field has no pressed color: a press opens the list. A disabled tag loses its background, so only its text is left. The description keeps its color when the field is disabled, because it often says why. The options in the list take their colors from the Listbox.
+
+## Typography
+
+Value and placeholder are body text in one line. A value that is too long is cut with an ellipsis; labels, descriptions and errors wrap.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Value, placeholder (`sm`, `md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Value, placeholder (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Tag (`sm`, `md`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Tag (`lg`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+Label, description and error text stay at 14 px in every size. The options use the type of the Listbox: `body-sm` in the list of `sm` and `md`, `body-md` in the list of `lg` and in the Bottom Sheet.
+
+## Structure
+
+Size `md`. Height, padding and gaps are fixed; the field is as wide as its container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Height | 40 / 2.5 | `size-control-md` |
+| Field | Padding left, right | 12 / 0.75 | `space-3` |
+| Field | Border width | 1 / 0.0625 | `border-width-thin` |
+| Field | Border radius | 8 / 0.5 | `radius-md` |
+| Icon, value, chevron | Gap | 8 / 0.5 | `space-2` |
+| Leading icon | Size | 16 / 1 | `size-icon-sm` |
+| Chevron | Size | 16 / 1 | `size-icon-sm` |
+| Clear button | Size | 24 / 1.5 | `size-icon-lg` |
+| Clear button | Icon size | 16 / 1 | `size-icon-sm` |
+| Clear button | Border radius | 4 / 0.25 | `radius-sm` |
+| Clear button | Gap to the chevron | 8 / 0.5 | `space-2` |
+| Tags | Gap | 4 / 0.25 | `space-1` |
+| Tag | Height | 24 / 1.5 | `space-6` |
+| Tag | Padding left, right | 8 / 0.5 | `space-2` |
+| Field with tags | Padding at the start | 8 / 0.5 | `space-2` |
+| Focus line | Width inside the border | 1 / 0.0625 | `border-width-thin` |
+| Label, field, description | Gap | 4 / 0.25 | `space-1` |
+| Label, description | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Error icon | Size | 16 / 1 | `size-icon-sm` |
+| Error icon, text | Gap | 4 / 0.25 | `space-1` |
+| Label at the start | Column width | 64 / 4 | `space-16` |
+| Label at the start | Gap to the field | 12 / 0.75 | `space-3` |
+| List | Min width | The width of the field | – |
+| List | Max height | 320 / 20 | `size-width-xl` |
+| List | Border radius | 8 / 0.5 | `radius-md` |
+
+The focus line sits inside the field: the 1 px border takes the color `focus-ring` and 1 px of the same color is added inside, so the field does not grow. The list opens 4 px below the field and is never wider than the screen minus 16 px (`space-4`) on each side.
+
+The chevron turns by 180° while the list is open, with a spring of 520 ms (`motion-spring-snappy`). With reduced motion it turns in 100 ms (`motion-duration-fast`). The border changes its color over 100 ms.
+
+## Sizes
+
+Three heights, the same as a Text Field. In `lg` the padding, the icons, the clear button, the text and the tags grow with the field.
+
+| Size | Height | Padding | Icons | Clear | Text | Tag |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sm` | 32 · `size-control-sm` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` | 24 · `label-sm` |
+| `md` | 40 · `size-control-md` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` | 24 · `label-sm` |
+| `lg` | 48 · `size-control-lg` | 16 · `space-4` | 20 · `size-icon-md` | 32 · `size-control-sm` | `body-md` | 32 · `label-md` |
+
+A field with tags starts them closer to the edge: 4 px (`space-1`) in `sm`, 8 px (`space-2`) in `md` and `lg`. The icon of the clear button is 16 px in `sm` and `md` and 20 px in `lg`.

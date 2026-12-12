@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Slider does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The keys move the thumb that has the focus. In a range, Tab goes from the first thumb to the second, and in a SliderField on to the number inputs.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give every slider a visible label that names what the value sets: “Image quality”. The label is the name of the thumb, and without it “80%” means nothing.
+- Use a SliderField when people may know the number they want, and for every range filter. Dragging to an exact value is hard with a tremor or on a small screen; typing it is not.
+- Choose the step so that the range has about 100 steps or fewer. An arrow key moves one step and Page Up moves 10 % of the range, so a range of 1,000 steps takes many presses to fine-tune.
+- Don’t put information only into the limits or the ticks. Both are hidden from screen readers, so the label and the value have to be enough on their own.
+- Say why a slider is disabled in the text next to it. The Slider has no description of its own, it only fades to 50 %, and keyboard focus skips it.
+
+## Development recommendations
+
+- Set `label`, or `aria-label` when the context names the slider. In a range the thumbs are named “Minimum” and “Maximum” plus the label; set `thumbLabels` when the label is not plain text, because then only the two words are left.
+- Pass a number for one thumb and an array of two numbers for a range, as `value` with `onChange` or as `defaultValue`. The array is what makes it a range, and `onChange` gets the value in the same shape, not an event.
+- With a percent format, work in fractions: `maxValue={1}` and `step={0.01}`. The format multiplies by 100, so the defaults of 0 to 100 would read as “10,000%”.
+- Define `formatOptions` outside your component or memoize it. The Slider builds its number format from this object, and a new object on every render builds it again.
+- Check the step count before you set `showTicks`. Ticks only render when the range has 10 steps or fewer; with more the prop does nothing and gives no warning.
+- Hold the value of a SliderField in your state: it takes `value` and `onChange` only, no `defaultValue`. Its inputs clamp to the limits when you leave them, and in a range to each other.
+- Set the width on the container. The Slider fills its container and takes `className`, but no `style`.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

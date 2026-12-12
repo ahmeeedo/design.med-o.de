@@ -1,0 +1,38 @@
+---
+tab: styling
+excerpt: The tokens behind the container – its width, the page margin and the sizes.
+---
+
+## Color
+
+A Container sets no color. It has no background, no border and no shadow, so the surface of the page shows through.
+
+## Typography
+
+A Container sets no type: text inside it keeps the style it has.
+
+## Structure
+
+One element with a width limit and padding on both sides. The limit applies to the content and the page margin comes on top, so the box is at most 1344 px wide on desktop. Auto margins put it in the middle; start sets the left one to 0.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Width | 100 % | – |
+| Content area | Max width | 1280 / 80 | `container-xl` |
+| Page margin, below 640 px | Padding left, right | 16 / 1 | `layout-margin` |
+| Page margin, from 640 px | Padding left, right | 24 / 1.5 | `layout-margin` |
+| Page margin, from 1024 px | Padding left, right | 32 / 2 | `layout-margin` |
+| Container | Margin left, right | Auto | – |
+| Container: start | Margin left | 0 | – |
+
+## Sizes
+
+Five sizes. Only the width limit changes; the padding is the same for all of them. The last column is the whole box on desktop: the limit plus the page margin of 32 px on each side.
+
+| Size | Max width, px / rem | Token | Box on desktop |
+| --- | --- | --- | --- |
+| `prose` | 680 / 42.5 | `container-prose` | 744 |
+| `md` | 768 / 48 | `container-md` | 832 |
+| `lg` | 1024 / 64 | `container-lg` | 1088 |
+| `xl` | 1280 / 80 | `container-xl` | 1344 |
+| `full` | No limit | – | No limit |

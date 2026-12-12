@@ -1,0 +1,78 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the progress bar, the spinner and the skeleton – color, type, structure and sizes.
+---
+
+## Color
+
+The status changes the fill and, for an error, the description. A Spinner has no color of its own by default: it takes the text color of its parent, so it fits every button.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Track | Background | `surface-subtle` |
+| Fill | Background | `action-primary` |
+| Fill: success | Background | `feedback-success-solid` |
+| Fill: error | Background | `feedback-danger-solid` |
+| Label | Text color | `text-primary` |
+| Value | Text color | `text-secondary` |
+| Description | Text color | `text-secondary` |
+| Description: error | Text color | `text-danger` |
+| Spinner: brand | Stroke | `text-brand` |
+| Spinner: neutral | Stroke | `text-secondary` |
+| Spinner: on-brand | Stroke | `text-on-brand` |
+| Skeleton | Background | `surface-subtle` |
+
+The ring behind the arc of a Spinner is the same color at 20% opacity. It keeps the shape visible, also without motion.
+
+## Typography
+
+Only the Progress bar has text. The value uses tabular figures and stays on one line, so it does not jump while it counts.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Value | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Description | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+
+## Structure
+
+The default sizes. A Progress bar and a Skeleton fill the width of their container; the heights and gaps are fixed.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Progress bar | Gap between header, track and description | 8 / 0.5 | `space-2` |
+| Header | Gap between label and value, at least | 16 / 1 | `space-4` |
+| Track | Height | 8 / 0.5 | `space-2` |
+| Track, fill | Border radius | Full | `radius-full` |
+| Spinner | Width, height | 20 / 1.25 | `space-5` |
+| Skeleton: text | Height | 12 / 0.75 | `space-3` |
+| Skeleton: text | Border radius | 4 / 0.25 | `radius-sm` |
+| Skeleton: text | Gap between lines | 8 / 0.5 | `space-2` |
+| Skeleton: circle | Width, height | 40 / 2.5 | `space-10` |
+| Skeleton: circle | Border radius | Full | `radius-full` |
+| Skeleton: rect | Height | 96 / 6 | `space-24` |
+| Skeleton: rect | Border radius | 8 / 0.5 | `radius-md` |
+
+The fill is as wide as the value in percent of the track. The indeterminate segment is 30% of the track, and the last of several skeleton lines is 60% wide. The arc of a Spinner is a quarter of its ring.
+
+The fill follows a new value in 680 ms (`motion-spring-smooth-duration`), with reduced motion in 100 ms (`motion-duration-fast`). The indeterminate segment crosses the track from start to end every 1.5 s; with reduced motion it stands at the start, 40% wide. A Spinner turns once in 0.8 s, with reduced motion in 1.6 s. A Skeleton fades to 50% opacity and back, 1.5 s each way; with reduced motion it is static.
+
+## Sizes
+
+A Progress bar has two sizes and a Spinner four. The size of a bar changes the height of the track only; type and gaps stay the same.
+
+| Size | Track height |
+| --- | --- |
+| `md` | 8 · `space-2` |
+| `sm` | 4 · `space-1` |
+
+The stroke of a Spinner grows with its size.
+
+| Size | Width, height | Stroke |
+| --- | --- | --- |
+| `sm` | 16 · `space-4` | 2 px |
+| `md` | 20 · `space-5` | 2 px |
+| `lg` | 24 · `space-6` | 2.5 px |
+| `xl` | 40 · `space-10` | 4 px |
+
+A Skeleton has no sizes. Its shape sets the measures in the Structure table, and `width` and `height` replace them.

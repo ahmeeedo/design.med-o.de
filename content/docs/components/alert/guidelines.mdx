@@ -1,0 +1,104 @@
+---
+title: Alert
+excerpt: Shows a message inside the page that stays until its cause is gone or it is dismissed.
+type: component
+component: Alert
+status: beta
+storybookId: components-feedback-alert--docs
+area: components
+order: 27
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Alert is a message inside the page that stays: it is there until its cause is gone or the user dismisses it. Every alert has a title, an icon and a tone, so color is never the only signal. It is plain markup with no behavior of its own; only the optional close button is an Icon Button.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><AlertAnatomy /></Example>
+
+- Container – a tinted surface with a border. Its colors come from the tone.
+- Icon – shows the tone together with the color. It is set by the tone and is decorative.
+- Title – says what happened. The only part every alert needs.
+- Description (optional) – says what to do next. It can hold several paragraphs or a list.
+- Actions (optional) – at most two text buttons below the text, the main one first.
+- Close button (optional) – an Icon Button in the top corner at the end. It appears when you set `onDismiss`.
+
+### Sizes
+
+The Alert has one size. You don’t set it: the text decides the height, the container the width. The variant changes the padding, not the type or the icon.
+
+| Variant | Padding | Icon | Use for |
+| --- | --- | --- | --- |
+| Inline | 16 px | 20 px | A message in the content, above the area it is about. |
+| Banner | 8 px above and below, 24 px on the sides | 20 px | A state of the whole app, full width above the header. |
+
+### Alignment and spacing
+
+An inline Alert fills the width of its container and has no margin of its own. Place it above the content it is about and keep 16 px (`layout-gap-content`) to that content.
+
+- Icon, text and close button sit 12 px apart (`space-3`). In an inline alert the icon and the close button stay on the first line when the text wraps; in a banner they are centered on its height.
+- The actions start 12 px below the text and sit 16 px apart (`space-4`). Text buttons have no padding, so the usual 8 px would join them.
+- A banner has no radius and only a bottom border, so it sits flush with the top and the sides of the page. Show one banner at a time – the most urgent one.
+- In a banner, title, description and actions share one line, 12 px apart (`space-3`). What does not fit wraps to the next line.
+- Long words and addresses break instead of widening the page.
+- Below 640 px nothing changes: the text wraps and a second action moves below the first when the two no longer fit side by side.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `label-md` | Sentence case. Says what happened: “Your trial ends in 3 days”. |
+| Description | `body-sm` | Says what to do next: “Choose a plan to keep your projects.” |
+| Action | `label-md` | 1–3 words, starts with a verb: “Choose a plan”. |
+| Banner title | `label-md` | Fits one line on a desktop: “Maintenance on Sunday, 2–4 am.” |
+
+Write the title so that it works alone, and leave the description out when the title says it all. Keep the description to one or two sentences.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><AlertMessage tone="danger" title="Payment failed">Check your card details and try again.</AlertMessage></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><AlertMessage tone="danger" title="Error">Something went wrong.</AlertMessage></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A title that names neither the cause nor a way forward.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Info" body="Good to know, nothing is at risk: a new feature, a changed setting. Info is the default tone."><AlertMessage title="CSV export is here">Find it in the export menu of every report.</AlertMessage></ExampleRow>
+  <ExampleRow title="Success" body="Something is done and the result stays relevant. For feedback right after an action, use a Toast."><AlertMessage tone="success" title="Domain verified">Emails now come from your own address.</AlertMessage></ExampleRow>
+  <ExampleRow title="Warning" body="A risk ahead. Nothing has failed yet, and the user can still prevent it."><AlertMessage tone="warning" title="Trial ends in 3 days">Pick a plan to keep your projects.</AlertMessage></ExampleRow>
+  <ExampleRow title="Danger" body="Something failed or blocks the user. It stays until the problem is solved."><AlertMessage tone="danger" title="Sync failed">Check your connection and try again.</AlertMessage></ExampleRow>
+  <ExampleRow title="With actions" body="A way forward right in the alert. At most two text buttons, the main one first."><AlertActions /></ExampleRow>
+  <ExampleRow title="Dismissible" body="A close button, only when it is safe to hide the message. Danger alerts usually stay until the problem is solved."><AlertDismissible /></ExampleRow>
+  <ExampleRow title="Banner" body="Full width above the app header, for a state of the whole app such as maintenance or an outage. One at a time."><AlertBanner /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Toast" subtitle="Short feedback after an action. It disappears on its own." />
+  <RelatedComponent component="Alert Dialog" subtitle="A decision that needs an answer before the user goes on." />
+  <RelatedComponent component="Text Field" subtitle="Label, input and error text as one unit – for the error of one field." />
+  <RelatedComponent component="Badge" subtitle="A short status label on one object, not a message." />
+</Grid>

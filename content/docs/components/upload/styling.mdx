@@ -1,0 +1,143 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the upload – color, type, structure and sizes.
+---
+
+## Color
+
+The drop zone, a file row and a file tile each have their own states. Button, Icon Button and Progress inside them keep their own tokens.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Label | Text color | `text-primary` |
+| Label: required marker | Text color | `text-danger` |
+| Drop zone | Background | `surface-default` |
+| Drop zone | Border, dashed | `border-strong` |
+| Icon tile | Background | `surface-subtle` |
+| Icon tile | Icon color | `text-secondary` |
+| Title | Text color | `text-primary` |
+| Hint | Text color | `text-secondary` |
+| Drop zone: drop target | Background | `surface-brand-subtle` |
+| Drop zone: drop target | Border, solid | `action-primary` |
+| Icon tile: drop target | Background | `surface-default` |
+| Icon tile: drop target | Icon color | `text-brand` |
+| Drop zone: focus | Border, solid | `focus-ring` |
+| Drop zone: invalid | Border, dashed | `border-danger` |
+| Error text, error icon | Text color | `text-danger` |
+
+A disabled drop zone has no colors of its own: the whole zone goes to 50 % opacity. Background and border change over 100 ms (`motion-duration-fast`).
+
+A file row sits on its own surface, so a list reads as separate files.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Row | Background | `surface-default` |
+| Row | Border | `border-default` |
+| Type icon | Background | `surface-subtle` |
+| Type icon | Icon color | `text-secondary` |
+| File name | Text color | `text-primary` |
+| Meta line | Text color | `text-secondary` |
+| Done icon | Color | `feedback-success-text` |
+| Row: error | Border | `border-danger` |
+| Meta line: error | Text color | `feedback-danger-text` |
+
+A file tile puts its states on the image, on a dark overlay that is the same in Light and Dark.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Tile | Background | `surface-subtle` |
+| Placeholder icon | Color | `text-secondary` |
+| Caption | Text color | `text-secondary` |
+| Overlay | Background | `overlay-media` |
+| Overlay: text, icon | Color | `text-on-media` |
+| Progress on the image | Fill | `text-on-media` |
+| Progress on the image | Track | `surface-on-media` |
+| Retry: hover | Tint | `state-hover-on-media` |
+| Retry: pressed | Tint | `state-pressed-on-media` |
+| Retry: focus | Box shadow | `shadow-focus-ring-inset` |
+| Tile: error | Border | `border-danger` |
+| Caption: error | Text color | `feedback-danger-text` |
+
+## Typography
+
+Names and titles are labels, everything that explains is smaller. The meta line uses tabular numbers, so the progress does not jump while it counts.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Hint (drop zone) | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Hint (File trigger) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| File name | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Meta line | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Caption | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Overlay text | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+
+## Structure
+
+The field fills the width of its container; padding, gaps and the sizes of icons are fixed. The height follows the number of files.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Gap: label, drop zone, list | 8 / 0.5 | `space-2` |
+| Field: compact | Gap: File trigger, list | 12 / 0.75 | `space-3` |
+| File trigger | Gap: label, button, hint | 8 / 0.5 | `space-2` |
+| Label | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Drop zone | Padding | 32 / 2 | `space-8` |
+| Drop zone | Gap | 12 / 0.75 | `space-3` |
+| Drop zone | Border radius | 12 / 0.75 | `radius-lg` |
+| Drop zone | Border width | 1 / 0.0625 | `border-width-thin` |
+| Drop zone: drop target, focus | Border and inset ring | 2 / 0.125 | 2 × `border-width-thin` |
+| Icon tile | Width, height | 48 / 3 | `size-control-lg` |
+| Icon tile | Icon size | 24 / 1.5 | `size-icon-lg` |
+| Error icon | Size | 16 / 1 | `size-icon-sm` |
+| List | Gap between files | 8 / 0.5 | `space-2` |
+
+The drop zone gets its second pixel from an inset ring, so the content does not move when the border changes.
+
+A file row:
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Row | Padding | 12 / 0.75 | `space-3` |
+| Row | Gap | 12 / 0.75 | `space-3` |
+| Row | Border radius | 8 / 0.5 | `radius-md` |
+| Row | Border width | 1 / 0.0625 | `border-width-thin` |
+| Type icon, thumbnail | Width, height | 40 / 2.5 | `size-control-md` |
+| Type icon, thumbnail | Border radius | 4 / 0.25 | `radius-sm` |
+| Type icon | Icon size | 20 / 1.25 | `size-icon-md` |
+| File name, meta line | Gap | 2 / 0.125 | `space-0-5` |
+| Meta icon | Size | 14 / 0.875 | `space-3` + `space-0-5` |
+| Meta icon, text | Gap | 4 / 0.25 | `space-1` |
+| Progress bar | Margin above | 4 / 0.25 | `space-1` |
+| Progress bar | Height | 4 / 0.25 | `space-1` |
+| Actions | Gap | 4 / 0.25 | `space-1` |
+
+A file tile:
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Tile | Width | 136 / 8.5 | 2 × `space-16` + `space-2` |
+| Image | Aspect ratio | 1:1 | – |
+| Image | Border radius | 8 / 0.5 | `radius-md` |
+| Image, caption | Gap | 8 / 0.5 | `space-2` |
+| Tile: error | Border width | 2 / 0.125 | `border-width-thick` |
+| Overlay | Padding left, right | 24 / 1.5 | `space-6` |
+| Overlay | Gap | 8 / 0.5 | `space-2` |
+| Overlay, placeholder | Icon size | 24 / 1.5 | `size-icon-lg` |
+| Remove button | Distance to top and end | 8 / 0.5 | `space-2` |
+
+A new file fades in over 250 ms (`motion-duration-normal`) and moves up 8 px (`space-2`) with a spring of 680 ms (`motion-spring-smooth`). With reduced motion it only fades, over 100 ms.
+
+## Sizes
+
+Upload has no size prop. The layout sets the measures, and below 640 px the actions of a row grow to touch targets.
+
+| Layout | Button | File | Actions |
+| --- | --- | --- | --- |
+| `auto`, `list` | 32 · `size-control-sm` | Row, 40 · `size-control-md` icon | 32 · `size-control-sm` |
+| `compact` | 40 · `size-control-md` | Row, 40 · `size-control-md` icon | 32 · `size-control-sm` |
+| `grid` | 32 · `size-control-sm` | Tile, 136 | 28 on the image |
+
+Below 640 px `auto` and `grid` show the File trigger with its 40 px button, and the actions of a row are 44 px (`space-10` + `space-1`). The 28 px button on a tile has a hit area of 44 px at every width.

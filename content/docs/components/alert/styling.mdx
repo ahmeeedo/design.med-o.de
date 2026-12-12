@@ -1,0 +1,67 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the alert – color, type, structure and sizes.
+---
+
+## Color
+
+Info is the default. Every tone uses the same elements with its own `feedback-*` tokens; title and description keep their text colors in every tone. The actions and the close button bring their own colors as a Button and an Icon Button.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `feedback-info-surface` |
+| Container | Border | `feedback-info-border` |
+| Icon | Color | `feedback-info-text` |
+| Title | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Container: success | Background | `feedback-success-surface` |
+| Container: success | Border | `feedback-success-border` |
+| Icon: success | Color | `feedback-success-text` |
+| Container: warning | Background | `feedback-warning-surface` |
+| Container: warning | Border | `feedback-warning-border` |
+| Icon: warning | Color | `feedback-warning-text` |
+| Container: danger | Background | `feedback-danger-surface` |
+| Container: danger | Border | `feedback-danger-border` |
+| Icon: danger | Color | `feedback-danger-text` |
+
+## Typography
+
+Title and description share one size and differ in weight and color. Both wrap, and long words break.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+The inline variant. Padding and gaps are fixed; the width follows the container and the height follows the text.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Padding | 16 / 1 | `space-4` |
+| Container | Padding at the end | 12 / 0.75 | `space-3` |
+| Container | Border width | 1 / 0.0625 | `border-width-thin` |
+| Container | Border radius | 8 / 0.5 | `radius-md` |
+| Icon, content, close button | Gap | 12 / 0.75 | `space-3` |
+| Icon | Size | 20 / 1.25 | `size-icon-md` |
+| Title, description, actions | Gap | 4 / 0.25 | `space-1` |
+| Description | Space between paragraphs | 8 / 0.5 | `space-2` |
+| Actions | Margin above, added to the gap | 8 / 0.5 | `space-2` |
+| Actions | Gap between buttons | 16 / 1 | `space-4` |
+| Close button | Margin above and below | −6 / −0.375 | `space-1-5` |
+
+The close button is an Icon Button of 32 px. The negative margin centers it on the 20 px first line, so it does not make a one-line alert higher.
+
+An alert that appears fades in over 250 ms (`motion-duration-normal`) and settles 4 px (`space-1`) into its place. With reduced motion it only fades.
+
+## Sizes
+
+The Alert has one size. The banner changes the frame around the same icon and text.
+
+| Variant | Padding | Border | Radius | Content |
+| --- | --- | --- | --- | --- |
+| Inline | 16 · `space-4` | All sides | 8 · `radius-md` | Stacked |
+| Banner | 8 · `space-2`, sides 24 · `space-6` | Bottom only | 0 | In one line, wraps |
+
+In a banner the icon and the close button are centered on its height, and the actions and the close button have no margin.

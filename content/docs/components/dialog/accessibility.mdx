@@ -1,0 +1,55 @@
+---
+tab: accessibility
+excerpt: What the Dialog does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+An Alert Dialog differs in four points:
+
+<List type="check" size="md">
+  <ListItem>Its role is `alertdialog`: screen readers read the title and the text when it opens.</ListItem>
+  <ListItem>Focus starts on Cancel, so an accidental Enter never deletes, and returns to the trigger.</ListItem>
+  <ListItem>A click on the scrim never closes it, and it has no close button.</ListItem>
+  <ListItem>The icon shows the tone and is hidden from screen readers. The title carries the meaning.</ListItem>
+</List>
+
+## Keyboard
+
+<KeyboardTable />
+
+When the body scrolls, it takes the focus as well, so the arrow keys scroll it. While a blocking action runs, Esc does nothing.
+
+An Alert Dialog holds only its two buttons:
+
+| Key | Action |
+| --- | --- |
+| Tab / Shift + Tab | Moves between the buttons. The focus stays inside. |
+| Esc | Cancels. The action does not run. |
+| Enter / Space | Runs the focused button. |
+
+## Design recommendations
+
+- Name the task in the title and take up its verb in the main action: “Invite member” and “Send invite”. A screen reader announces the title first, so the button is clear before the user reaches it.
+- Put the field the user fills in first at the top. The focus starts in the first field, and a field in the wrong place makes keyboard users go back.
+- Keep the close button when the dialog has no main action. Without a footer there is no Cancel, and the X is then the only visible way out.
+- Don’t rely on red for a destructive action. The title and the button name what is deleted, and the icon of an Alert Dialog only repeats the tone.
+- Write the Cancel label of an Alert Dialog so it says what stays: “Keep editing”. The focus starts there and Esc chooses it, so it has to be the safe answer.
+- Choose the shape below 640 px by the content: fullscreen for a form, because the on-screen keyboard needs the space, and a Bottom Sheet for a short text with one action.
+
+## Development recommendations
+
+- Wrap the trigger and the dialog in a `DialogTrigger` when a button opens it. The trigger then controls the open state, and the focus returns to it when the dialog closes.
+- Pass the short explanation as `description`, not as a paragraph in the body. The centered and the fullscreen dialog link it with `aria-describedby`, so it is read when the dialog opens.
+- Submit a form with `primaryAction.form` and the `id` of the form, not with a button of your own in the body. The main action then moves into the bar on mobile, and Enter in a field submits.
+- Pass the children as a function to get `close`, and call it after saving. It closes without asking, while Cancel, the X and Esc still ask when `isDirty` is set.
+- Set `isDirty` from the state of your fields and reset it when the dialog closes. A value that stays `true` makes the dialog ask “Discard changes?” the next time, before anything was typed.
+- Return a promise from `onAction`, also in an Alert Dialog, instead of closing the dialog yourself. The button shows the pending state, and a second press is ignored while it runs.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

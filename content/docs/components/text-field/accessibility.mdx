@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Text Field does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+In a multi-line field Enter adds a line and does not submit the form. A trailing action is a stop of its own: Tab moves to it after the input, and Enter or Space runs it.
+
+## Design recommendations
+
+- Put the label above the input and keep it visible. It stays readable while people type and when the browser fills in the field, and a press on it moves the focus to the input.
+- Don’t rely on the red border to show an error. A focused field shows the focus color, not the red one, so the message below, with its icon, says what is wrong.
+- Write help that people need while typing as the description, not as the placeholder. The description stays visible, and screen readers read it together with the label.
+- Say in the description why a field is disabled. The description keeps its color when the label and the input are dimmed, so it stays readable.
+- Prefer a read-only field to a disabled one when the value matters. A read-only field takes the focus, so people can read, select and copy its value.
+- Use `lg` in touch-first layouts. The input is 48 px high, which is easier to hit, and its 16 px text keeps mobile browsers from zooming in.
+
+## Development recommendations
+
+- Set `type` and `autoComplete` for known kinds of data, such as `type="email"` with `autoComplete="email"`. Touch keyboards then show the right keys, and browsers and password managers can fill in the field.
+- Let the field validate itself with `isRequired`, `type`, `pattern`, `minLength` or `validate`. Errors then appear on blur or on submit and go away as soon as the input is valid; `isInvalid` is for errors you hold yourself.
+- Pass `errorMessage` to every field that can be invalid. Without a message only the border turns red, and the component warns in the console during development.
+- Treat `characterLimit` as a soft limit: people can type past it, and the form can still be sent. Check the length in `validate` or on the server.
+- Give every `InputAction` an `aria-label` that names what it does now: “Show password”, then “Hide password”. Its icon is its only content, so without the label the button has no name.
+- Add `aria-label` to a field without `label`, and only where the context names the field, such as a table row or a filter bar. Without it the input has no name.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -1,0 +1,63 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the bulk action bar – color, type, structure and sizes.
+---
+
+## Color
+
+The floating bar is an inverse surface, so it stands out from the list in Light and Dark. Below 640 px the bar is a raised surface with the colors of the Button and the Icon Button inside it.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Bar | Background | `surface-inverse` |
+| Bar | Shadow | `shadow-elevation-3` |
+| Count, action label | Text color | `text-inverse` |
+| Divider | Background, 40 % opacity | `text-inverse-secondary` |
+| More, clear: icon | Text color | `text-inverse-secondary` |
+| Button: hover | Background | `state-hover-inverse` |
+| Button: pressed | Background | `state-pressed-inverse` |
+| Button: focus | Box shadow | `shadow-focus-ring` |
+| Mobile bar | Background | `surface-raised` |
+| Mobile bar | Border top | `border-default` |
+| Mobile bar | Shadow | `shadow-elevation-3` |
+| Mobile bar: count | Text color | `text-primary` |
+
+## Typography
+
+The count is strong and uses tabular numbers, so the bar keeps its width while the count changes. Nothing in the bar wraps.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Count | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Action label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Action label (mobile) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+
+## Structure
+
+The floating bar. Padding, gap and the height of the buttons are fixed; the width follows the count and the labels. The buttons are the ones of a Toast.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Bar | Distance to the bottom edge | 24 / 1.5 | `space-6` |
+| Bar | Padding top, right, bottom | 8 / 0.5 | `space-2` |
+| Bar | Padding left | 16 / 1 | `space-4` |
+| Bar | Gap | 8 / 0.5 | `space-2` |
+| Bar | Border radius | 12 / 0.75 | `radius-lg` |
+| Bar | Distance to the sides, at least | 16 / 1 | `space-4` |
+| Divider | Width | 1 / 0.0625 | `border-width-thin` |
+| Divider | Height | 20 / 1.25 | `space-5` |
+| Button | Height | 32 / 2 | `size-control-sm` |
+| Action | Padding left, right | 12 / 0.75 | `space-3` |
+| More, clear | Width | 32 / 2 | `size-control-sm` |
+| More, clear: icon | Size | 16 / 1 | `size-icon-sm` |
+| Button | Border radius | 4 / 0.25 | `radius-sm` |
+| Mobile bar | Border top | 1 / 0.0625 | `border-width-thin` |
+
+## Sizes
+
+The size follows the layout: the floating bar from 640 px, the full-width bar below.
+
+| Layout | Padding | Gap | Controls | Label |
+| --- | --- | --- | --- | --- |
+| Floating | 8 · `space-2`, left 16 · `space-4` | 8 · `space-2` | 32 · `size-control-sm` | `label-md` |
+| Full width | 8 · `space-2`, bottom at least the safe area | 4 · `space-1` | 48 · `size-control-lg` | `label-lg` |

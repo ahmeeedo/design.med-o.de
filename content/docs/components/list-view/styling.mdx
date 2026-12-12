@@ -1,0 +1,104 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the list view – color, type, structure and sizes.
+---
+
+## Color
+
+A row has no background of its own: it shows the surface below it, and hover, pressed and selected lie on top. The `card` variant and the list cards bring their own surface.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Title | Text color | `text-primary` |
+| Description, meta, chevron | Text color | `text-secondary` |
+| Divider | Border | `border-default` |
+| Row: hover | Background | `state-hover` |
+| Row: pressed | Background | `state-pressed` |
+| Row: selected | Background | `action-selected` |
+| Row: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Unread: meta | Text color | `text-brand` |
+| Unread: dot | Background | `action-primary` |
+| List (`card`) | Background | `surface-default` |
+| List (`card`) | Border | `border-default` |
+| List: focus | Box shadow | `shadow-focus-ring` |
+| Icon tile | Background | `surface-subtle` |
+| Icon tile | Icon color | `text-secondary` |
+| Icon tile: brand | Background | `surface-brand-subtle` |
+| Icon tile: brand | Icon color | `text-brand` |
+| List card | Background | `surface-default` |
+| List card | Border | `border-default` |
+| List card: hover | Background | `state-hover` |
+| List card: pressed | Background | `state-pressed` |
+| List card: selected | Background | `action-selected` |
+| List card: selected | Border | `action-primary` |
+| List card: focus | Box shadow | `shadow-focus-ring` |
+| Swipe action: primary | Background | `action-primary` |
+| Swipe action: primary | Text color | `text-on-action` |
+| Swipe action: danger | Background | `feedback-danger-solid` |
+| Swipe action: danger | Text color | `feedback-danger-on-solid` |
+
+A disabled row or card has no token of its own: the whole row is shown at 50 % opacity.
+
+## Typography
+
+Title and meta stay on one line. An unread row uses the strong style of the same size, so the row keeps its height.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Title: unread | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Description: unread | 14 px / 0.875 rem | Semibold (600) | `typography-body-sm-strong` |
+| Meta | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Card title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Card amount | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Card description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Card meta | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Swipe label | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+A row with a description. Padding and gaps are fixed; the width follows the container and the height follows the lines.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Row | Padding start | 16 / 1 | `space-4` |
+| Row | Padding end | 8 / 0.5 | `space-2` |
+| Row | Padding top, bottom | 12 / 0.75 | `space-3` |
+| Row | Gap between parts | 12 / 0.75 | `space-3` |
+| Leading | Size | 40 / 2.5 | `size-control-md` |
+| Title, description | Gap | 2 / 0.125 | `space-0-5` |
+| Meta, dot | Gap | 6 / 0.375 | `space-1-5` |
+| Unread dot | Size | 8 / 0.5 | `space-2` |
+| Trailing | Gap between controls | 8 / 0.5 | `space-2` |
+| Chevron | Size | 20 / 1.25 | `size-icon-md` |
+| Divider | Width | 1 / 0.0625 | `border-width-thin` |
+| List (`card`) | Border width | 1 / 0.0625 | `border-width-thin` |
+| List (`card`) | Border radius | 12 / 0.75 | `radius-lg` |
+| Empty state | Padding left, right | 16 / 1 | `space-4` |
+| Icon tile | Border radius | 8 / 0.5 | `radius-md` |
+| Icon tile | Icon size | 20 / 1.25 | `size-icon-md` |
+| List card | Padding | 16 / 1 | `space-4` |
+| List card | Border radius | 8 / 0.5 | `radius-md` |
+| List card | Gap between lines | 8 / 0.5 | `space-2` |
+| List card | Gap checkbox to content | 12 / 0.75 | `space-3` |
+| List (`cards`) | Gap between cards | 16 / 1, from 640 px 24 / 1.5 | `layout-gap-items` |
+| Swipe action | Width when open | 88 / 5.5 | `space-20` + `space-2` |
+| Swipe action | Icon size | 20 / 1.25 | `size-icon-md` |
+| Swipe action | Gap icon to label | 4 / 0.25 | `space-1` |
+
+## Sizes
+
+A row has no size prop: the lines of text set the leading size and the height. The icon tile has two sizes for use outside a list.
+
+| Row | Leading | Description | Alignment |
+| --- | --- | --- | --- |
+| 1 line | 24 · `size-icon-lg` | None | Centered |
+| 2 lines | 40 · `size-control-md` | 1 line | Centered |
+| 3 lines | 40 · `size-control-md` | Up to 2 lines | Leading and trailing at the top |
+
+| Icon tile | Tile | Icon |
+| --- | --- | --- |
+| In a row | The row’s leading size | 20 · `size-icon-md` |
+| `md` | 40 · `size-control-md` | 20 · `size-icon-md` |
+| `lg` | 48 · `size-control-lg` | 20 · `size-icon-md` |

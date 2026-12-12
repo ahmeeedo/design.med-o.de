@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Pagination does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give the list a heading above it. After a page change it is the place the focus goes to, and it tells screen reader users which list they are in.
+- Keep the summary in the full form. It is the text a screen reader hears after a change, and it shows everyone how much is left.
+- Use `lg` in touch-first layouts. Its 48 px items are easier to hit than the 40 px of `md`; the compact form always uses them.
+- Don’t mark the current page by color alone when you theme it. It has a fill and a bold number, and the bold number still shows where the fill is hard to see.
+- Use the compact form in a panel narrower than 392 px. The page list doesn’t wrap, so it would be cut off or scroll sideways there.
+- For a feed, show a “Load more” Button with the count above it (“Showing 20 of 47”). Page numbers mean nothing in a list that keeps growing.
+
+## Development recommendations
+
+- In `onChange`, scroll to the top of the list and focus its heading (`tabIndex={-1}`). If you leave the focus alone, the Pagination keeps it on the current page or on the other arrow, so it is never lost when “Next” becomes disabled.
+- Pass `totalItems`. Without it the full form has no summary, and nothing announces the new page.
+- Name each Pagination with `aria-label` when a page has more than one (“Invoice pages”). Navigation regions with the same name can’t be told apart in the list of landmarks.
+- Use `getPageHref` on websites. Every page, previous and next are then real links, so each page has a URL and the back button works.
+- Set the page to 1 in `onPageSizeChange`. The Pagination only reports the new size; the old page number can point past the end of the list.
+- Replace the built-in texts for other languages: `summary`, `pageSizeLabel`, `previousLabel`, `nextLabel`, `pageLabel` and `compactLabel`. English and German come with the package.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

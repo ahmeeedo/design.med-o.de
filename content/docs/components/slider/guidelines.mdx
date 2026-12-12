@@ -1,0 +1,156 @@
+---
+title: Slider
+excerpt: Sets an approximate value or a range by dragging a thumb along a track.
+type: component
+component: Slider
+status: beta
+storybookId: components-forms-slider--docs
+area: components
+order: 17
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Slider sets a number by moving a thumb along a track – with a pointer, a finger or the arrow keys. One thumb sets a value, two thumbs set a range from–to. The value is shown next to the label in its format, such as “80%” or “€120 – €480”, and a SliderField adds number inputs to type it. It is built on React Aria, so keyboard, touch and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <SliderPanel>
+    <Slider label="Keep deleted files for" defaultValue={30} minValue={7} maxValue={90} formatOptions={{ style: 'unit', unit: 'day', unitDisplay: 'long' }} showMinMax />
+  </SliderPanel>
+</Example>
+
+- Label – names what the value sets. It is also the name of the thumb for screen readers.
+- Value – the current value in its format, at the end of the label row. A range shows both values: “€120 – €480”.
+- Track – the line the thumb moves on. A click on it moves the nearest thumb there.
+- Fill – the colored part of the track: from the start to the thumb, or between the two thumbs of a range.
+- Thumb – the handle you drag. A range has two, and they never cross.
+- Bubble – repeats the value above the thumb while you drag, because a finger covers the thumb.
+- Ticks (optional) – a mark per step below the track, for 10 steps or fewer.
+- Limits (optional) – the minimum and the maximum below the track.
+
+### Sizes
+
+The Slider has one size. You don’t set it: the thumb is the same on every device, and the width follows the container.
+
+| Part | Measure | Note |
+| --- | --- | --- |
+| Thumb | 20 px | 40 px hit area. |
+| Track | 20 px high | The line in it is 4 px. |
+| Width | 100 % | Of the container. |
+| Input | 40 × 80 px | In a SliderField. |
+
+### Alignment and spacing
+
+The Slider fills the width of its container. Label and value share one row, the label at the start and the value at the end, at least 12 px apart (`space-3`).
+
+- The track sits 8 px below the label row (`space-2`), and the limits 8 px below the track.
+- At the minimum and the maximum the thumb ends flush with the edges of the slider. The slider then lines up with the fields above and below it.
+- In a form a slider is one field: keep the field distance, 24 px (`layout-gap-fields`).
+- A SliderField with one value puts the input after the track, 80 px wide and 16 px away (`space-4`). The label stays above the track, and the input shows the value.
+- A SliderField with a range puts two inputs below the track, 8 px away (`space-2`), which share the width, with a dash between them.
+- Below 640 px nothing changes on its own. The slider is as wide as the screen allows, and the field distance drops to 16 px.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun for what the value sets, sentence case, 1–3 words: “Image quality”. The unit belongs to the value. |
+| Value | `body-sm` | Comes from the format, with its unit: “80%”, “30 days”, “€120 – €480”. |
+| Limits | `caption` | Minimum and maximum in the format of the value: “7 days” and “90 days”. |
+| Bubble | `caption` | The value of the thumb you drag, in the same format. |
+| Input | `body-sm` | The same value in a SliderField, to type it. |
+| Thumb name | Not shown | In a range, what each thumb sets: “Minimum amount”, “Maximum amount”. Screen readers read it. |
+
+Choose a step that gives round values. A slider is for approximate values, and a round value is one people can hit on purpose.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example>
+      <SliderPanel>
+        <Slider label="Upload limit" defaultValue={250} minValue={50} maxValue={1000} step={50} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
+      </SliderPanel>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Steps of 50 MB: every position is a value that makes sense.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example>
+      <SliderPanel>
+        <Slider label="Attachment limit" defaultValue={237} maxValue={1000} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
+      </SliderPanel>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Steps of 1 MB on a range of 1,000: the track is too short to hit one value, and nobody needs 237 MB.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <ExampleRow title="Single" body="One thumb for one value. The fill runs from the start of the track to the thumb.">
+      <SliderPanel>
+        <Slider label="Image quality" defaultValue={0.8} maxValue={1} step={0.01} formatOptions={{ style: 'percent' }} />
+      </SliderPanel>
+    </ExampleRow>
+    <ExampleRow title="Range" body="Two thumbs for from–to, such as a filter. The fill runs between them, and the thumbs stop at each other.">
+      <SliderPanel>
+        <Slider label="Amount" defaultValue={[120, 480]} maxValue={1000} step={10} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} thumbLabels={['Minimum amount', 'Maximum amount']} />
+      </SliderPanel>
+    </ExampleRow>
+    <ExampleRow title="With ticks" body="A mark per step, and the thumb snaps to the marks. Only for 10 steps or fewer – with more the marks would run into each other.">
+      <SliderPanel>
+        <Slider label="Columns" defaultValue={4} minValue={2} maxValue={6} showTicks />
+      </SliderPanel>
+    </ExampleRow>
+    <ExampleRow title="With limits" body="The minimum and the maximum below the track. Use them when the label doesn’t say where the range starts and ends.">
+      <SliderPanel>
+        <Slider label="Preview zoom" defaultValue={1} minValue={0.5} maxValue={2} step={0.1} formatOptions={{ style: 'percent' }} showMinMax />
+      </SliderPanel>
+    </ExampleRow>
+    <ExampleRow title="Disabled" body="Not available right now. The whole slider fades and keyboard focus skips it, so say why in the text next to it.">
+      <SliderPanel>
+        <Slider label="Notification volume" defaultValue={0.4} maxValue={1} step={0.01} formatOptions={{ style: 'percent' }} isDisabled />
+      </SliderPanel>
+    </ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">SliderField</h3>
+      <p className="medo-text-body-md medo-text-secondary">A slider with a number input for the exact value. Drag for a rough value, type for an exact one – both stay in sync. The input takes the place of the value in the label row.</p>
+    </Stack>
+    <Example><SliderFieldSingle /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">SliderField, range</h3>
+      <p className="medo-text-body-md medo-text-secondary">Two inputs below the track, one per thumb. Use it for filters where people know their limits, such as a price or a file size. An input can’t go past the value of the other one.</p>
+    </Stack>
+    <Example><SliderFieldRange /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Text Field" subtitle="Takes an exact value that you type. A slider is for approximate ones." />
+  <RelatedComponent component="Radio" subtitle="A few named options, such as Low, Medium and High, not a scale of numbers." />
+  <RelatedComponent component="Toggle Button" subtitle="A few named options side by side, as a group in a toolbar." />
+  <RelatedComponent component="Progress" subtitle="Shows how far something is. You can’t change its value." />
+</Grid>

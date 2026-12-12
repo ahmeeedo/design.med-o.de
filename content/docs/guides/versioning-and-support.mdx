@@ -1,0 +1,216 @@
+---
+title: Versioning & support
+excerpt: What you can rely on – which browsers work, what a release may change and how ready each component is.
+type: guide
+area: guides
+order: 4
+related:
+  - /docs/overview/changelog
+  - /docs/guides/languages
+  - /docs/components/button
+---
+
+## Goal
+
+You know what an update can change before you install it, and which browsers and components you can build on. The version number, the changelog and the status of a component each make one promise, and an update is safe when you check all three.
+
+`@med-o/ui` and `@med-o/design-tokens` are released together and always share one version number. Version 0.23.0 lists 49 components: 1 is Stable, 42 are Beta and 6 are Experimental. Use Beta and Stable components in products, and Experimental ones when you can follow an API change in the next minor release.
+
+## Steps
+
+### Check the browsers of your product
+
+The packages make three separate promises about browsers: what is supported, what is the minimum and what is tested. Compare them with the browsers your users have.
+
+| Promise | Browsers | What it means |
+| --- | --- | --- |
+| Supported | The last two major versions of Chrome, Edge, Firefox, Safari on macOS and iOS, and Samsung Internet | A bug there is fixed. |
+| Minimum | Chrome and Edge 117, Safari 17.5, Firefox 129, Samsung Internet 24 | The components work from these versions on. Older versions are not supported. |
+| Tested | Chromium in Light and Dark, WebKit and Firefox in Light | Every story runs there on every pull request. Real mobile devices are not tested. |
+
+Four enhancements depend on one browser feature each. A browser without the feature shows the component without the enhancement and without an error.
+
+| Enhancement | Browser feature | Without it |
+| --- | --- | --- |
+| Entry animations, for example of an alert or a field message | `@starting-style` | The element appears at once. |
+| A text area grows with its text, from 3 to 8 rows | `field-sizing` | It stays 3 rows high and scrolls. |
+| The browser search finds text in closed accordion sections | `hidden="until-found"` | The search skips closed sections. |
+| Toasts move in a view transition when one comes or goes | `document.startViewTransition` | They change place at once. |
+
+### Install both packages in the same version
+
+`@med-o/ui` depends on exactly its own version of `@med-o/design-tokens`, so install and update both in one command.
+
+<CodeTabs label="Package manager">
+
+```bash title="npm"
+npm install @med-o/ui@latest @med-o/design-tokens@latest
+```
+
+```bash title="pnpm"
+pnpm add @med-o/ui@latest @med-o/design-tokens@latest
+```
+
+```bash title="yarn"
+yarn add @med-o/ui@latest @med-o/design-tokens@latest
+```
+
+</CodeTabs>
+
+`npm ls @med-o/design-tokens` lists every copy in the project. One copy is right: with two, your CSS imports other token values than the components are built with.
+
+### Choose the version range
+
+The range in `package.json` decides which releases an install takes on its own. While the packages are 0.x, `^0.23.0` allows patch releases only: 0.23.1, but not 0.24.0. The package managers write this range by default.
+
+```json title="package.json" lineNumbers
+{
+  "dependencies": {
+    "@med-o/design-tokens": "^0.23.0",
+    "@med-o/ui": "^0.23.0"
+  }
+}
+```
+
+A patch release holds bug fixes only, so take it without a check. Fixes go into the latest version only: when 0.24.0 is out, 0.23 gets no more patches.
+
+Releases have no fixed day. A version is published when its changes are merged and every test passed for that commit. The changelog lists 30 releases from 0.2.0 on October 28, 2026 to 0.23.0 on November 30, 2026: 22 minor and 8 patch.
+
+### Read the breaking changes before a minor update
+
+A minor release can break your code while the packages are 0.x, and the changelog marks each such change with “Breaking:”. Open the Changelog, set the filter to Breaking and read every entry between your version and the new one. Each entry ends with a sentence that starts with “Update:” and says what to do.
+
+6 of the 22 minor releases hold a breaking change, 8 changes in total. 6 of the 8 are new built-in texts, which concern you only when you pass your own language to `MessagesProvider`.
+
+Install the new version, then run your type check. A renamed prop, a removed value and a missing built-in text are TypeScript errors, so the compiler finds the places for you.
+
+```bash
+npx tsc --noEmit
+```
+
+### Replace deprecated APIs
+
+Nothing is removed without a warning: a prop, component or token is first marked `@deprecated` with its replacement, and the changelog lists it. Your editor strikes the name through, so you see it where you use it.
+
+A deprecated API keeps working for at least one more minor version while the packages are 0.x, and until the next major version from 1.0 on. A renamed token keeps its old name as an alias for the same time. The removal comes in a later release and is marked “Breaking:” like every other breaking change.
+
+### Check the status of your components
+
+Every component has one of four statuses, and the status says how far its checks have come. The sidebar shows a badge next to every component that is not Stable, and each component page shows the status at the top. The status comes with the package, in its manifest, so it changes only with a release.
+
+| Status | What it means | What it promises |
+| --- | --- | --- |
+| Experimental | New, for trying out and for feedback. | The API can still change in a minor release, marked “Breaking:” in the changelog. |
+| Beta | Complete and tested automatically: every state, axe in Light and Dark, WebKit and Firefox, screenshots. | The API has settled, and the component is ready for products. The manual checks for Stable are still open. |
+| Stable | Passes the whole checklist, including a test with real screen readers. | It changes only by the rules for breaking changes. |
+| Deprecated | Will be removed. The page names the replacement. | It keeps working for the time a deprecated API does. |
+
+A component moves from Experimental to Beta when its API has settled and every automatic check passes. It moves to Stable when the whole checklist holds, and the changelog says so, for example “`Button` is Stable”.
+
+## Examples
+
+### What a release may contain
+
+The third number is a patch, the second a minor and the first a major release. Strict semantic versioning starts with 1.0, so the same word promises more from then on.
+
+| Release | Example | May contain |
+| --- | --- | --- |
+| Patch | 0.23.1, later 1.2.1 | Bug fixes only. |
+| Minor while 0.x | 0.24.0 | New features and breaking changes, each marked “Breaking:”. |
+| Minor from 1.0 | 1.3.0 | New features only. Nothing you use stops working. |
+| Major | 2.0.0 | Breaking changes, each with how to update. |
+
+### A breaking change in the changelog
+
+A breaking entry names what changed and then what to do. This one is from 0.9.0, and “types only” says that nothing changes at runtime.
+
+```md title="CHANGELOG.md"
+## 0.9.0
+
+_Released 2026-11-08_
+
+### Minor Changes
+
+- 09348da: Improved: `TextField` with `multiline` takes only the sizes `md` and `lg`.
+
+  A small box is too tight to write in. It already rendered as `md`; now TypeScript says so.
+
+  **Breaking (types only):** `<TextField multiline size="sm" />` no longer compiles.
+  Update: use `size="md"` – the field looks the same as before.
+```
+
+Each package ships its changelog as `CHANGELOG.md`. The Updates page shows the breaking changes of the latest releases first, under “Before you update”.
+
+### What Stable requires
+
+A component is Stable when every row holds. The last row is the one a Beta component still misses.
+
+| Area | A Stable component |
+| --- | --- |
+| Design | Has its counterpart in the Figma library with the same variants and states, and uses only tokens: no hard-coded colors or sizes. |
+| Behavior | Takes behavior and semantics from React Aria Components, has a story for every state and works with the keyboard alone. |
+| Tests | Passes axe in Light and Dark, has an interaction test for every interactive behavior in Chromium, WebKit and Firefox, and has screenshot references in Light and Dark. |
+| Content | Has its built-in texts in English and German, and works at 320 px and with long content. |
+| Docs | Documents usage, examples, accessibility and styling, and describes every prop. |
+| Screen readers | Is tested by hand with NVDA on Windows, VoiceOver on iPhone and TalkBack on Android, with the result on its page. |
+
+### Check the status with a script
+
+The script reads the status of your components from the manifest in `@med-o/ui` and ends with an error code when one is Experimental or Deprecated. It reads the installed package, so it stays right after an update.
+
+```ts title="scripts/component-status.ts" lineNumbers
+import manifest from '@med-o/ui/manifest.json' with { type: 'json' };
+
+// The components your app uses, by their name in the manifest.
+const used = ['Button', 'Dialog', 'Stepper'];
+
+for (const name of used) {
+  const component = manifest.components.find((c) => c.name === name);
+  if (!component) throw new Error(`${name} is not in the manifest of ${manifest.version}`);
+
+  // Experimental can change in a minor release and Deprecated is on its way out: both end with an error code.
+  const check = component.status === 'experimental' || component.status === 'deprecated';
+  if (check) process.exitCode = 1;
+  console.log(`${check ? 'check' : 'ok   '} ${component.status.padEnd(12)} ${name}`);
+}
+```
+
+Node.js 24 runs the file as it is. With 0.23.0 it prints `stable` for Button, `beta` for Dialog and `experimental` for Stepper, and ends with the error code 1.
+
+```bash
+node scripts/component-status.ts
+```
+
+### What the packages need
+
+`@med-o/ui` needs React 19 and a project that loads ESM. `@med-o/design-tokens` has no dependencies of its own.
+
+| Requirement | Detail |
+| --- | --- |
+| React 19 | `react` and `react-dom` are peer dependencies with the range `^19.0.0`. |
+| ESM only | One module per component, each with its own import path such as `@med-o/ui/button`. |
+| Server components | `Stack`, `Grid`, `Container`, `Badge` and `Code` render in React Server Components. Every interactive component is marked `"use client"`. |
+| React Aria Components 1.22.1 or newer | Installed with `@med-o/ui`. `Toast` builds on React Aria’s toast, which React Aria still marks as unstable. |
+| Shiki 4, optional | Only `highlight` from `@med-o/ui/highlight` needs it. |
+| WCAG 2.2 AA | The accessibility target in Light and Dark. A violation is a bug: report it as an issue on GitHub. |
+
+A CI run every Monday builds a fresh Vite app and a fresh Next.js app with the newest allowed versions of React, React Aria and Next.js. A change there, such as in the toast, shows before it reaches you.
+
+## Pitfalls
+
+- Two different versions, such as `@med-o/ui` 0.23.0 with `@med-o/design-tokens` 0.22.0: the package manager installs a second copy of the tokens for the components, and your CSS still imports the older one. Update both in one command.
+- `npm update` for a fix while the packages are 0.x: it stays inside 0.23, and fixes go into the latest version only. Install `@latest` after you read the breaking changes.
+- A minor update without the changelog while the packages are 0.x: 6 of the 22 minor releases changed something you may use. Set the filter to Breaking first.
+- Beta read as “not ready”: a Beta component is complete and tested automatically, and 42 of the 49 components are Beta. Use it, and test your main flows with a screen reader, because that check is still open.
+- An Experimental component used directly on many screens: its API can change in the next minor release. Wrap it in one component of your own, so a change has one place.
+- The automatic tests as proof for phones: they run in desktop engines, and real mobile devices are not tested. Test your main flows on a phone before a release.
+- A deprecated name left in the code: it keeps working for at least one more minor version, and then its removal breaks the build. Replace it in the update that marks it.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Changelog" subtitle="Every release, with a filter for breaking changes." href="/docs/overview/changelog" density="compact" />
+  <Card title="Component status" subtitle="Every component with its status, in Storybook." href="https://storybook.med-o.de/?path=/docs/guides-component-status--docs" density="compact" />
+  <Card title="Screen reader testing" subtitle="The manual check a component needs for Stable." href="/docs/guides/screen-reader-testing" density="compact" />
+  <Card title="Languages" subtitle="Your own texts, and what a new built-in text means for them." href="/docs/guides/languages" density="compact" />
+</Grid>

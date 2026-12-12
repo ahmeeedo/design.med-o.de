@@ -1,0 +1,65 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the bottom sheet – color, type, structure and sizes.
+---
+
+## Color
+
+The sheet is a raised surface on a scrim that dims the page. It has no states of its own: the back and close buttons are ghost Icon Buttons and bring their hover, pressed and focus colors with them. In high contrast mode the sheet gets a border in the system text color, because the shadow is not drawn there.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Scrim | Background | `overlay-scrim` |
+| Sheet | Background | `surface-raised` |
+| Sheet | Shadow | `shadow-elevation-4` |
+| Sheet | Text color | `text-primary` |
+| Handle | Background | `border-default` |
+| Title | Text color | `text-primary` |
+| Footer | Border above | `border-default` |
+| Count | Text color | `text-secondary` |
+
+## Typography
+
+The sheet sets the type of its title and of the count in the footer. The content brings its own text styles.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title of the sheet | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Count in the footer | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+
+## Structure
+
+Handle, header and footer are fixed; the content between them takes the rest and scrolls. The content area has no padding, so a list can run from edge to edge. The sheet sits on `layer-modal` (400).
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Sheet | Border radius, top corners | 16 / 1 | `radius-xl` |
+| Sheet: high contrast mode | Border width | 1 / 0.0625 | `border-width-thin` |
+| Handle | Width | 32 / 2 | `space-8` |
+| Handle | Height | 4 / 0.25 | `space-1` |
+| Handle | Space above | 8 / 0.5 | `space-2` |
+| Handle | Space below | 4 / 0.25 | `space-1` |
+| Handle | Border radius | Full | `radius-full` |
+| Header | Padding at the start | 16 / 1 | `space-4` |
+| Header with back button | Padding at the start | 4 / 0.25 | `space-1` |
+| Header | Padding at the end | 8 / 0.5 | `space-2` |
+| Title, buttons | Gap | 8 / 0.5 | `space-2` |
+| Back and close button | Size | 48 / 3 | `size-control-lg` |
+| Back and close icon | Size | 24 / 1.5 | `size-icon-lg` |
+| Footer | Padding | 16 / 1 | `space-4` |
+| Footer | Gap between buttons | 8 / 0.5 | `space-2` |
+| Footer | Border above | 1 / 0.0625 | `border-width-thin` |
+| Search row | Padding above, below | 8 / 0.5 | `space-2` |
+| Search row | Padding left, right | 16 / 1 | `space-4` |
+| Listbox in a sheet | Padding left, right | 4 / 0.25 | `space-1` |
+
+The footer adds the safe area of the device to its padding below. Without a footer, the content does. The search row is what a Combobox puts above its list in the sheet.
+
+## Sizes
+
+The sheet has one width, the full width of the viewport, and two heights. No token sets the height: it is a share of the viewport height (`90dvh`), so the page behind stays visible above the sheet.
+
+| Height | Height of the sheet | Limit |
+| --- | --- | --- |
+| `content` | As high as the content | At most 90 % of the viewport |
+| `full` | 90 % of the viewport | Fixed |

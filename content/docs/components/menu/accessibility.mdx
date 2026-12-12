@@ -1,0 +1,34 @@
+---
+tab: accessibility
+excerpt: What the Menu does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Name the object in the trigger's label: “More actions for Q3-Report.pdf”, not “More”. In a list, every trigger then has its own name.
+- Give every item an icon and a verb label. The icon helps to scan, the label carries the meaning.
+- Don’t rely on color for destructive items: the label says what is deleted, and “…” says that a dialog follows.
+- Keep the menu to one submenu level. A second level is hard to reach with a pointer and with the arrow keys.
+- Don’t hide the only way to do an important task in a menu. Show the main action as a button.
+
+## Development recommendations
+
+- Handle actions in `onAction` on the Menu. It gets the `id` of the item.
+- Give the default trigger a label: `<MenuButton aria-label="More actions for Q3-Report.pdf" />`.
+- A `shortcut` only shows the keys. Register the shortcut in your app, so it also works when the menu is closed.
+- Set `title` on the Menu. Below 640 px it is the heading of the sheet.
+- Open a confirmation dialog from a destructive item, or offer Undo in a Toast.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

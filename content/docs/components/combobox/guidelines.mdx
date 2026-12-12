@@ -1,0 +1,125 @@
+---
+title: Combobox
+excerpt: A field you type into to filter a long list and pick one or several of its values.
+type: component
+component: Combobox
+status: beta
+storybookId: components-forms-combobox--docs
+area: components
+order: 10
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Combobox is a Select you can type into: typing filters the list, and the part of an option that matches is bold. Use it to pick one or several values from a long list, such as people, countries or tags. It is built on React Aria ComboBox, so the keyboard, screen readers and forms work without extra code. Below 640 px the list opens in a Bottom Sheet with its own search field.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><ComboboxPeople label="Project owner" description="Type a name or a part of it." icon="user" defaultValue="fischer" /></Example>
+
+- Label – names the value: “Project owner”. A required field shows an asterisk after it.
+- Field – looks like a Text Field and holds the parts below. Pressing its free space puts the cursor in the input.
+- Leading icon (optional) – a decorative icon before the text, such as a person or a magnifier.
+- Input – the text you type and, after a choice, the name of the chosen option. While it is empty it shows the placeholder, “Search…” by default.
+- Tags (multiple only) – one removable Tag per chosen value, in one line before the input. Values that don’t fit are counted as “+N”.
+- Clear button – removes the text and the value. It is there only while there is something to clear.
+- Chevron button – opens and closes the list. The chevron turns while the list is open.
+- Description (optional) – help below the field. The error message replaces it when the field is invalid.
+- List – the options, in a popover below the field. An option has a label and, optionally, an icon and a description. The chosen option shows a check; in a multiple Combobox every option has a checkbox.
+
+### Sizes
+
+`md` is the default. Use one size for all fields of a form.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Dense areas: toolbars, filter bars, tables. |
+| `md` | 40 px | The default for forms and dialogs. |
+| `lg` | 48 px | Touch-first layouts. The text is 16 px, so mobile browsers don’t zoom in on focus. |
+
+The list follows the field: `sm` and `md` open a list with 14 px text, `lg` one with 16 px text and larger rows. The tags are 24 px high in `sm` and `md` and 32 px in `lg`.
+
+### Alignment and spacing
+
+The field is as wide as its container, so the column of the form sets its width. Label, field and the text below sit 4 px apart (`space-1`).
+
+- Keep the field distance of a form between a Combobox and the next field: 24 px (`layout-gap-fields`), 16 px below 640 px.
+- The list opens below the field and is at least as wide as the field. A longer option makes it wider, up to the viewport minus 16 px on each side (`space-4`); then the label wraps.
+- The list is at most 320 px high (`size-width-xl`) and scrolls after that, so about eight options are visible at once.
+- In a multiple Combobox the tags stay in one line and the field keeps its height. The input keeps at least 80 px (`size-width-3xs`) for typing; tags that don’t fit become “+N”.
+- Give the field at least 320 px (`size-width-xl`) when it takes several values. At that width one tag and “+N” fit; in a narrower field the tag itself is cut.
+- Below 640 px the field becomes a button that opens a Bottom Sheet: the search field on top, the options in `lg` below. The field itself keeps its size, so set `size="lg"` in touch-first layouts.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun for the value, 1–3 words, sentence case, no colon: “Assignee”. |
+| Placeholder | `body-sm` | A short hint: “Search…”. It disappears with the first letter, so it never carries an instruction. |
+| Description | `body-sm` | One sentence on what you can type: “Type a name, e.g. ‘mul’.” |
+| Error | `body-sm` | Says what to do: “Choose a person.” |
+| Option | `body-sm` | The name people type, first: “Anna Müller”, not “Ms. Müller, Anna”. |
+| Option detail | `caption` | One detail that tells similar options apart: the team, the city, a number. |
+| Group title | `overline` | A noun for the group: “Europe”. Use titles only with two or more groups. |
+| Tag | `label-sm` | The label of the option. A tag is cut with an ellipsis at 200 px, so keep labels short. |
+| Empty list | `body-sm` | “No results for ‘xyz’” by default. Say what to type when the search has a rule: “Type at least 2 letters”. |
+
+In `lg` the field and the options use `body-md`, the option detail `body-sm` and the tags `label-md`.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><ComboboxPeople label="Contact person" description="Type a first or a last name." /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Put the instruction in the description. It stays visible while you type.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><ComboboxPeople label="Deputy" placeholder="Type a first or a last name to search" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A placeholder as the instruction is cut off in a narrow field and gone with the first letter.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Single" body="One value from a long list. After the choice the field shows the name of the option, and the list closes."><ComboboxPeople label="Approver" defaultValue="lorenz" /></ExampleRow>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Multiple</h3>
+      <p className="medo-text-body-md medo-text-secondary">Several values. Each one becomes a tag before the input, and the list stays open while you pick. Backspace in the empty input removes the last tag.</p>
+    </Stack>
+    <Example><ComboboxPeople label="Reviewers" selectionMode="multiple" overlay="popover" defaultValue={['mueller', 'kaya', 'jensen']} /></Example>
+  </Stack>
+  <ExampleRow title="Create new values" body="Multiple only. Text that matches no option exactly shows an “Add …” row at the end of the list. Use it where new values make sense, such as tags."><ComboboxTags label="Tags" /></ExampleRow>
+  <ExampleRow title="Groups" body="Options under group titles, with a line between the groups. Typing keeps the groups that still have a match."><ComboboxCountry label="Country" /></ExampleRow>
+  <ExampleRow title="Server search" body="For lists that are too long to load at once. A loading row shows that results are on their way; the results before it stay in the list."><ComboboxServer label="Customer" /></ExampleRow>
+  <ExampleRow title="Sheet" body="Below 640 px the field is a button that opens a Bottom Sheet with a search field. A single Combobox closes on the choice; a multiple one has a “Done” button."><ComboboxPeople label="Account manager" overlay="sheet" defaultValue="garcia" /></ExampleRow>
+  <ExampleRow title="Sheet as a filter" body="A multiple Combobox that applies its selection once, when the sheet closes. The button says how many results the selection gives."><ComboboxFilter label="Teams" /></ExampleRow>
+  <ExampleRow title="Required" body="An asterisk after the label. An empty field stops the form from being sent and shows its error message."><ComboboxPeople label="Budget owner" isRequired /></ExampleRow>
+  <ExampleRow title="Invalid" body="A red border and a message that says what to do. The message replaces the description."><ComboboxPeople label="Cost center owner" description="The person who signs off the costs." isInvalid errorMessage="Choose a person." /></ExampleRow>
+  <ExampleRow title="Read-only" body="Shows a value that can’t be changed here. The field stays focusable and readable, and it has no clear button and no chevron."><ComboboxPeople label="Created by" defaultValue="hansen" isReadOnly onPanel /></ExampleRow>
+  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><ComboboxPeople label="Signatory" description="Only workspace admins can change the signatory." defaultValue="eriksson" isDisabled onPanel /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Select" subtitle="For fewer than about 10 options. You pick from the list without typing." />
+  <RelatedComponent component="Text Field" subtitle="Free text. It suggests nothing and accepts any value." />
+  <RelatedComponent component="Search" subtitle="Searches the content of a site and leads to results. A Combobox sets a value." />
+  <RelatedComponent component="Tag" subtitle="Shows the chosen values of a multiple Combobox, each with a remove button." />
+</Grid>

@@ -1,0 +1,58 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the tabs – color, type, structure and sizes.
+---
+
+## Color
+
+The track is a subtle surface and the selected tab a raised thumb on it. The count is a Badge count in the neutral tone; its tokens are on the Badge page.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Track | Background | `surface-subtle` |
+| Tab: label, icon | Text color | `text-secondary` |
+| Tab: hover | Background | `state-hover` |
+| Tab: pressed | Background | `state-pressed` |
+| Tab: hover, pressed | Text color | `text-primary` |
+| Tab: selected | Text color | `text-primary` |
+| Thumb | Background | `surface-thumb` |
+| Thumb | Shadow | `shadow-elevation-1` |
+| Tab: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Tab: disabled | Text color | `text-disabled` |
+| Panel: focus | Box shadow | `shadow-focus-ring` |
+
+## Typography
+
+Labels are sentence case and stay on one line. The weight is the same for every tab, so the labels don’t shift when the selection moves.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Label (`lg`) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+
+## Structure
+
+Size `md`. Height, padding and gaps are fixed; the width of a tab follows its label. The thumb slides to the new tab in 0.52 s (`motion-spring-snappy`), and with reduced motion it appears there without a slide.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Tabs | Gap between track and panel | 16 / 1 | `space-4` |
+| Track | Padding | 4 / 0.25 | `space-1` |
+| Track | Gap between tabs | 4 / 0.25 | `space-1` |
+| Track | Border radius | 8 / 0.5 | `radius-md` |
+| Track | Fade at a scrolling edge | 32 / 2 | `space-8` |
+| Tab | Height | 32 / 2 | `size-control-sm` |
+| Tab | Padding left, right | 12 / 0.75 | `space-3` |
+| Tab, thumb | Border radius | 4 / 0.25 | `radius-sm` |
+| Icon, label, count | Gap | 8 / 0.5 | `space-2` |
+| Icon | Size | 16 / 1 | `size-icon-sm` |
+| Panel | Border radius | 4 / 0.25 | `radius-sm` |
+
+## Sizes
+
+Two sizes. The track is 8 px higher than its tabs: 40 px at `md` and 48 px at `lg`. Below 640 px tabs are always `lg`.
+
+| Size | Tab height | Padding | Icon | Label |
+| --- | --- | --- | --- | --- |
+| `md` | 32 · `size-control-sm` | 12 · `space-3` | 16 · `size-icon-sm` | `label-md` |
+| `lg` | 40 · `size-control-md` | 16 · `space-4` | 20 · `size-icon-md` | `label-lg` |

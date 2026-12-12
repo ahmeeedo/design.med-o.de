@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Select does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give every Select a visible label. The placeholder is gone once a value is chosen, so it can’t name the field.
+- In a filter bar without a visible label, write a placeholder that says what the field filters, such as “Status”, and use the same word as its name. People who see the field and people who hear it then get the same name.
+- Don’t rely on the red border to show an error. The message below says what to do: “Choose the payment terms.”
+- Use `lg` in touch-first layouts. The field is 48 px high and its text 16 px, so mobile browsers don’t zoom into it.
+- Keep option labels short and put details into the description of the option. The field shows only the label, in one line, and cuts it with an ellipsis.
+- Prefer read-only to disabled when the value still matters. A read-only Select keeps its place in the tab order and is announced as read only; keyboard focus skips a disabled one. Say why in the description – it keeps its color in both states.
+
+## Development recommendations
+
+- Use `value` with `onChange`, or `defaultValue` when you don’t hold the state. `onChange` gets the `id` of the option, an array of ids with `selectionMode="multiple"`, and `null` when a single value is cleared.
+- Set `name` on the Select. The hidden native select then submits the value with the form, and autofill and native validation work.
+- Pass `errorMessage` together with `isInvalid`, and validate on submit or blur. An error that appears while the list is open interrupts the choice.
+- Without `label`, set `aria-label`. It names the field, and it is also the name of the system picker and the title of the Bottom Sheet below 640 px.
+- For filters, set `commit="onClose"` and load the results in `onApply`. It runs once when the list closes and only if the selection changed, so the page doesn’t reload after every option.
+- Give an Option a `textValue` when its children are not plain text. The field and the system picker show this text, and type-ahead searches it.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

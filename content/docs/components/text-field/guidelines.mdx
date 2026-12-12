@@ -1,0 +1,153 @@
+---
+title: Text Field
+excerpt: Takes free text in one line or several – with a label, a description and an error message as one unit.
+type: component
+component: Text Field
+status: beta
+storybookId: components-forms-text-field--docs
+area: components
+order: 19
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Text Field takes free text: a name, an email, a password, or a longer message in a text area. Label, input, description and error message are one unit, so every field in a form looks and behaves the same. It is built on React Aria and holds a real input, so forms, validation, autofill and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <FieldWidth>
+    <IconTextField icon="mail" type="email" label="Billing email" isRequired placeholder="billing@example.com" description="Invoices and receipts go to this address." />
+  </FieldWidth>
+</Example>
+
+- Label – names the field. It sits above the input and stays visible while you type.
+- Required marker – an asterisk after the label of a field that must be filled in.
+- Input – the frame that holds the text. Its border shows the state: hover, focus, invalid, read-only, disabled.
+- Leading icon (optional) – a decorative icon before the text that hints at the kind of input.
+- Placeholder (optional) – an example of the expected input. It disappears with the first character.
+- Trailing action (optional) – an icon button at the end of the input, such as “Show password”.
+- Description (optional) – one line of help below the input.
+- Error message – takes the place of the description when the field is invalid, with an icon before it.
+- Counter (optional) – the length and the limit, at the end of the line below the input.
+
+### Sizes
+
+`md` is the default. Use one size for all fields of a form, and the same size for the buttons next to them.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Dense areas: filter bars, toolbars, table rows. Single line only. |
+| `md` | 40 px | The default, for forms used with pointer and keyboard. |
+| `lg` | 48 px | Mobile and touch. Its 16 px text keeps mobile browsers from zooming in on focus. |
+
+A multi-line field has `md` and `lg` only, because a small box is too tight to write in. Its height follows the text: 3 rows at least (78 px in `md`, 98 px in `lg`) and 8 rows at most (178 px, 218 px), then it scrolls.
+
+### Alignment and spacing
+
+A field is as wide as its container, so the layout decides the width: a form column, a dialog, a cell of a Grid.
+
+- Label, input and the text below sit 4 px apart (`space-1`). Label and text start 2 px in from the edge of the input (`space-0-5`).
+- Stack fields 24 px apart (`layout-gap-fields`). Use a Stack with `gap="fields"`, because the field sets no margin of its own.
+- Inside the input the text starts 12 px from the border (`space-3`), 16 px in `lg` (`space-4`). Icon, text and action sit 8 px apart (`space-2`).
+- The counter sits at the end of the line below the input, at least 8 px (`space-2`) from the description or the error message.
+- Give the column a width that fits the input, such as 320 px (`size-width-xl`) for a name or an email. A field that spans a wide page is hard to connect with its label and suggests more text than you expect.
+- Label, description and error message wrap and are never cut. The input does not grow with them.
+- Below 640 px nothing changes on its own: the field still fills its container. Set `size="lg"` in touch-first layouts; the distance between fields drops to 16 px.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun, 1–3 words, sentence case, no colon: “Company name”. |
+| Input text | `body-sm` | What the person types. The placeholder has the same style. |
+| Input text (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
+| Placeholder | `body-sm` | An example of the input, never an instruction: “+49 151 23456789”. |
+| Description | `body-sm` | One sentence: what to enter, or what you use it for. |
+| Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits, e.g. 68159.” |
+| Counter | `body-sm` | Written by the component: “42 / 200”, above the limit “3 too many”. |
+| Action name | Not visible | Verb and object, for screen readers: “Show password”. |
+
+Put everything a person needs while typing in the description. A placeholder is gone with the first character, so a format or a rule written there can’t be checked against the input.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example>
+      <FieldWidth>
+        <TextField label="Delivery postal code" description="5 digits, for example 68159." />
+      </FieldWidth>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Write the format in the description. It stays while the person types.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example>
+      <FieldWidth>
+        <TextField label="Billing postal code" placeholder="5 digits, for example 68159" />
+      </FieldWidth>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A format in the placeholder is gone with the first character.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Single line" body="The default: one line of free text, such as a name, an email or a title. Enter submits the form around it.">
+    <FieldWidth><TextField label="Full name" description="As it appears on your invoices." /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Required" body="An asterisk after the label marks a field that must be filled in. Screen readers announce the field as required.">
+    <FieldWidth><TextField label="Company name" isRequired /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Leading icon" body="A decorative icon before the text hints at the kind of input, such as an envelope for an email. It never replaces the label.">
+    <FieldWidth><IconTextField icon="link" type="url" label="Website" placeholder="https://example.com" /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Trailing action" body="An icon button at the end of the input acts on the value, such as showing a password. Its name says what it does now: “Show password”, then “Hide password”.">
+    <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Multi-line" body="A text area for longer text. It starts at 3 rows, grows with the text up to 8 rows and scrolls after that. Enter adds a line.">
+    <FieldWidth><TextField multiline label="Message to the customer" placeholder="e.g. Thank you for your order." description="Appears on the invoice above the total." /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Character limit" body="A counter below the input shows the length and the limit. The limit is soft: you can type past it, the counter turns red and says how many characters are too many.">
+    <FieldWidth><TextField label="Invoice title" defaultValue="Consulting, October 2026" characterLimit={60} /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Invalid" body="The border turns red and the message takes the place of the description. It says what is wrong and how to fix it, and it goes away as soon as the input is valid.">
+    <FieldWidth><TextField type="email" label="Reply-to email" defaultValue="anna@" isInvalid errorMessage="Enter a valid email address, e.g. name@example.com." /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Read-only" body="Shows a value that can’t be changed here, on a subtle background. It stays focusable, so people can select and copy the value.">
+    <FieldWidth surface><TextField label="Customer number" defaultValue="K-1042" isReadOnly /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable.">
+    <FieldWidth surface><TextField label="Workspace address" defaultValue="finance.example.com" isDisabled description="Only the owner can change the address." /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Small" body="32 px high, for dense areas such as filter bars, toolbars and table rows. Single line only.">
+    <FieldWidth><TextField size="sm" label="Discount code" /></FieldWidth>
+  </ExampleRow>
+  <ExampleRow title="Large" body="48 px high with 16 px text, for mobile and touch. Mobile browsers zoom in when a field with smaller text gets the focus.">
+    <FieldWidth><TextField size="lg" type="tel" label="Mobile number" placeholder="+49 151 23456789" /></FieldWidth>
+  </ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Select" subtitle="Chooses from a list of known values. A Text Field takes any text." />
+  <RelatedComponent component="Combobox" subtitle="A field you type into to filter a long list of options." />
+  <RelatedComponent component="Search" subtitle="The field for a search term, with a clear button and results." />
+  <RelatedComponent component="Form" subtitle="Validates text fields with the other fields and shows their errors." />
+</Grid>

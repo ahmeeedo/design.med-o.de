@@ -1,0 +1,59 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the menu – color, type, structure and sizes.
+---
+
+## Color
+
+Hover and keyboard focus look the same, because the arrow keys move the focus through the items.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Surface | Background | `surface-raised` |
+| Surface | Border | `border-default` |
+| Surface | Shadow | `shadow-elevation-2` |
+| Item label | Text color | `text-primary` |
+| Item icon, shortcut | Text color | `text-secondary` |
+| Item: hover, focus, open submenu | Background | `state-hover` |
+| Item: pressed | Background | `state-pressed` |
+| Item: disabled | Text color | `text-disabled` |
+| Danger item: label, icon | Text color | `feedback-danger-text` |
+| Danger item: hover, focus | Background | `feedback-danger-surface` |
+| Line between groups | Border | `border-default` |
+
+## Typography
+
+Labels are sentence case. A long label wraps instead of being cut.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Item label (popover) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Item label (sheet) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Shortcut | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+
+## Structure
+
+The popover. Padding and gaps are fixed; the height follows the items.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Surface | Width | 240 / 15 | `size-width-md` |
+| Surface | Min width | 200 / 12.5 | `size-width-sm` |
+| Surface | Max width | 320 / 20 | `size-width-xl` |
+| Surface | Border radius | 8 / 0.5 | `radius-md` |
+| List | Padding | 4 / 0.25 | `space-1` |
+| List | Gap between items | 4 / 0.25 | `space-1` |
+| Item | Padding | 8 / 0.5 | `space-2` |
+| Item | Border radius | 4 / 0.25 | `radius-sm` |
+| Icon, label, shortcut | Gap | 8 / 0.5 | `space-2` |
+| Icon | Size | 16 / 1 | `size-icon-sm` |
+| Group | Space above the line and below it | 4 / 0.25 | `space-1` |
+
+## Sizes
+
+The size follows the overlay: md in a popover, lg in a Bottom Sheet.
+
+| Size | Item padding | Icon | Label |
+| --- | --- | --- | --- |
+| md (popover) | 8 · `space-2` | 16 · `size-icon-sm` | `body-sm` |
+| lg (sheet) | 12 · `space-3` | 20 · `size-icon-md` | `body-md` |

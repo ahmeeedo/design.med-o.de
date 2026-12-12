@@ -1,0 +1,78 @@
+---
+title: Menu
+excerpt: A list of actions that opens from a trigger – a popover on desktop, a bottom sheet on mobile.
+type: component
+component: Menu
+status: beta
+storybookId: components-actions-menu--docs
+area: components
+order: 7
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Menu holds the actions for one object behind a trigger, such as the “…” button of a file or a table row. It keeps actions out of the way that are needed now and then. It is built on React Aria, so arrow keys, type-ahead and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><MenuGroups /></Example>
+
+- Trigger – an Icon Button with an ellipsis by default. Its label names the object: “More actions for Budget 2027”.
+- Surface – the popover that holds the list. It opens next to the trigger.
+- Item – an icon and a verb label, one action each.
+- Shortcut (optional) – the keys that run the action without the menu. Desktop only.
+- Group – related items, separated from the next group by a line.
+
+### Sizes
+
+The Menu has one size per device. You don’t set it: it follows the overlay.
+
+| Overlay | Item | Icon | Use for |
+| --- | --- | --- | --- |
+| Popover | `body-sm`, 8 px padding | 16 px | Pointer and keyboard, from 640 px. |
+| Bottom Sheet | `body-md`, 12 px padding | 20 px | Touch, below 640 px. The larger items are easier to hit. |
+
+### Alignment and spacing
+
+The popover is 240 px wide, at least 200 px and at most 320 px. A longer label wraps, so the whole action stays readable.
+
+- Place the trigger at the end of the object it belongs to: the end of a row, the top right corner of a card.
+- Put the most used action first. Order the rest by how often they are used.
+- Put destructive items last, in their own group.
+- Use one submenu level at most. Below 640 px a submenu becomes a second view with a back button.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Item label | `body-sm` | Sentence case, 1–3 words, starts with a verb: “Duplicate”. |
+| Item label, a dialog follows | `body-sm` | Ends with “…”: “Share…”, “Delete…”. |
+| Shortcut | `caption` | Written as `Mod+D`. `Mod` shows as ⌘ on Apple devices and Ctrl elsewhere. |
+| Sheet title | `heading-sm` | The object the actions apply to: “Q3-Report.pdf”. |
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Actions" body="A flat list for up to five actions. Every item has an icon and a verb label."><MenuActions /></ExampleRow>
+  <ExampleRow title="Groups" body="Related actions together, a line between the groups. Use groups from six items on, or when the actions differ in kind."><MenuGroups /></ExampleRow>
+  <ExampleRow title="Danger" body="A destructive action: red, last and in its own group. Confirm it in a dialog or offer Undo."><MenuDanger /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Select" subtitle="Chooses a value. A menu runs actions." />
+  <RelatedComponent component="Icon Button" subtitle="The default trigger of a menu." />
+  <RelatedComponent component="Bottom Sheet" subtitle="How the menu opens below 640 px." />
+  <RelatedComponent component="Popover" subtitle="Holds content and fields, not a list of actions." />
+</Grid>

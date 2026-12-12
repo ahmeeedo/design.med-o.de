@@ -1,0 +1,130 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the date and time fields and the calendar – color, type, structure and sizes.
+---
+
+## Color
+
+The field has the look of a Text Field; the segment you type in and the selected day are filled with the action color. A day that can’t be picked only loses its text color.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Field | Background | `surface-default` |
+| Field | Border | `border-strong` |
+| Field: hover | Border | `border-strong-hover` |
+| Field: focus | Border, box shadow (inset) | `focus-ring` |
+| Field: invalid | Border | `border-danger` |
+| Field: disabled | Background | `action-disabled` |
+| Field: disabled | Border | `border-default` |
+| Segment | Text color | `text-primary` |
+| Segment: empty, separator, range dash | Text color | `text-secondary` |
+| Segment: focus | Background | `action-primary` |
+| Segment: focus | Text color | `text-on-action` |
+| Segment, dash: disabled | Text color | `text-disabled` |
+| Button | Icon color | `text-secondary` |
+| Button: hover | Background | `state-hover` |
+| Button: pressed | Background | `state-pressed` |
+| Button: hover, pressed | Icon color | `text-primary` |
+| Button: focus | Box shadow (inset) | `focus-ring` |
+| Button: disabled | Icon color | `text-disabled` |
+| Label | Text color | `text-primary` |
+| Label: required marker | Text color | `text-danger` |
+| Label: disabled | Text color | `text-disabled` |
+| Description | Text color | `text-secondary` |
+| Error text, error icon | Text color | `text-danger` |
+| Day, month, year | Text color | `text-primary` |
+| Weekday, week number | Text color | `text-secondary` |
+| Day, month, year: hover | Background | `state-hover` |
+| Day, month, year: pressed | Background | `state-pressed` |
+| Day, month, year: focus | Outline | `focus-ring` |
+| Today, current month, current year | Box shadow (inset ring) | `action-primary` |
+| Today, current month, current year | Text color | `text-brand` |
+| Selected day, month, year | Background | `action-primary` |
+| Selected day, month, year | Text color | `text-on-action` |
+| Selected: hover | Background | `action-primary-hover` |
+| Selected day: pressed | Background | `action-primary-pressed` |
+| Days between start and end | Background (band) | `surface-brand-subtle` |
+| Day: disabled, unavailable, other month | Text color | `text-disabled` |
+| Selected day: invalid | Background | `feedback-danger-solid` |
+| Selected day: invalid | Text color | `feedback-danger-on-solid` |
+| Periods, time row | Border (divider) | `border-default` |
+
+The calendar has no surface of its own. In a picker it sits on a Popover or a Bottom Sheet and takes their background, border and shadow. The background of a day changes over 100 ms (`motion-duration-fast`), and days, months and years cross-fade over 250 ms (`motion-duration-normal`).
+
+## Typography
+
+Digits have the same width (tabular numbers), so a value does not move while you change it. The segments never wrap.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Segments (`md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Segments (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description, error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Weekday, week number | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Day, month, year (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Day, month, year (`lg`) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Today, selected (`md`) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Today, selected (`lg`) | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Range of years | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+
+The title of the calendar is a ghost Button and the arrows are Icon Buttons; both keep their own type and color.
+
+## Structure
+
+Size `md`. Height, padding and gaps are fixed; the field is as wide as its container, and the calendar is as wide as its days.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Height | 40 / 2.5 | `size-control-md` |
+| Field | Padding left, right | 12 / 0.75 | `space-3` |
+| Field | Border width | 1 / 0.0625 | `border-width-thin` |
+| Field | Border radius | 8 / 0.5 | `radius-md` |
+| Field | Gap between dates, dash and button | 8 / 0.5 | `space-2` |
+| Segment | Min width, line height | 24 / 1.5 | `space-6` |
+| Segment | Padding left, right | 4 / 0.25 | `space-1` |
+| Segment | Border radius | 4 / 0.25 | `radius-sm` |
+| Button | Width, height | 24 / 1.5 | `size-icon-lg` |
+| Button | Icon size | 16 / 1 | `size-icon-sm` |
+| Button | Border radius | 4 / 0.25 | `radius-sm` |
+| Button | Focus ring width (inset) | 2 / 0.125 | `focus-ring-width` |
+| Label, field, text below | Gap | 4 / 0.25 | `space-1` |
+| Label, text below | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Error icon | Size | 16 / 1 | `size-icon-sm` |
+| Calendar | Padding | 16 / 1 | `space-4` |
+| Calendar | Gap between header and days | 8 / 0.5 | `space-2` |
+| Header | Gap between the arrows | 4 / 0.25 | `space-1` |
+| Weekday row | Height | 24 / 1.5 | `space-6` |
+| Day cell | Width, height | 40 / 2.5 | `size-control-md` |
+| Day circle | Width, height | 36 / 2.25 | `size-control-md` − `space-1` |
+| Day circle, month, year | Border radius | 9999 px | `radius-full` |
+| Today | Ring width (inset) | 1 / 0.0625 | `border-width-thin` |
+| Day: focus | Outline width | 2 / 0.125 | `focus-ring-width` |
+| Range band | Height | 36 / 2.25 | Same as the day circle |
+| Two months | Gap | 32 / 2 | `space-8` |
+| Week numbers | Column width | 32 / 2 | `space-8` |
+| Months, years | Grid of 3 columns, gap | 8 / 0.5 | `space-2` |
+| Month, year | Height | 40 / 2.5 | `size-control-md` |
+| Periods | Padding | 8 / 0.5 | `space-2` |
+| Time row | Padding | 16 / 1 | `space-4` |
+| Time row | Gap between label and field | 16 / 1 | `space-4` |
+| Dividers | Width | 1 / 0.0625 | `border-width-thin` |
+| Time slots | Min width of the list | 200 / 12.5 | `size-width-sm` |
+
+Every segment is at least 24 × 24 px, so it is large enough to hit. One month is 312 px wide: 7 × 40 px and the padding. The popover never gets wider than the window minus 16 px on each side (`space-4`).
+
+## Sizes
+
+Two sizes each. The field takes the one you set; the calendar is `md` in a popover and `lg` in a Bottom Sheet.
+
+| Size | Height | Padding | Text | Button | Icon |
+| --- | --- | --- | --- | --- | --- |
+| Field `md` | 40 · `size-control-md` | 12 · `space-3` | `body-sm` | 24 · `size-icon-lg` | 16 · `size-icon-sm` |
+| Field `lg` | 48 · `size-control-lg` | 16 · `space-4` | `body-md` | 32 · `size-control-sm` | 20 · `size-icon-md` |
+
+| Size | Day cell | Day circle | Gap | Text |
+| --- | --- | --- | --- | --- |
+| Calendar `md` | 40 · `size-control-md` | 36 | 8 · `space-2` | `label-md` |
+| Calendar `lg` | 48 · `size-control-lg` | 44 | 12 · `space-3` | `label-lg` |
+
+In a Bottom Sheet the `lg` calendar fills the width with 8 px of padding at the sides (`space-2`), and the month is centered. Months and years are as high as a day cell: 40 px and 48 px.

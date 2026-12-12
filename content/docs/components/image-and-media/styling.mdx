@@ -1,0 +1,95 @@
+---
+tab: styling
+excerpt: The tokens behind every part of Image, Figure and the embed placeholder – color, type, structure and sizes.
+---
+
+## Color
+
+The frame and the embed placeholder are `surface-subtle`. The overlay and the play button use `overlay-media` and `text-on-media`, which keep their values in Light and Dark, because the image below them does not change with the theme.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Frame | Background | `surface-subtle` |
+| Frame: bordered | Border (inside) | `border-media` |
+| Error icon | Text color | `text-secondary` |
+| Overlay | Gradient, from transparent to | `overlay-media` |
+| Overlay title, meta | Text color | `text-on-media` |
+| Play button | Background | `overlay-media` |
+| Play icon | Text color | `text-on-media` |
+| Play button: hover | Tint on the background | `state-hover-on-media` |
+| Play button: pressed | Tint on the background | `state-pressed-on-media` |
+| Play button: focus | Box shadow | `shadow-focus-ring` |
+| Caption, credit | Text color | `text-secondary` |
+| Embed placeholder | Background | `surface-subtle` |
+| Embed placeholder | Border | `border-default` |
+| Embed title | Text color | `text-primary` |
+| Embed text | Text color | `text-secondary` |
+| Embed frame: focus | Outline | `focus-ring` |
+
+Hover, pressed and focus of the play button come from the link or button around the thumbnail. The image fades in over 250 ms (`motion-duration-normal`), and over 100 ms (`motion-duration-fast`) with reduced motion.
+
+## Typography
+
+Only the overlay, the Figure and the embed placeholder hold text. The Button, the Link and the Checkbox of the placeholder keep their own styles.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Overlay title | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Overlay meta | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Caption | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Credit | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Embed title | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Embed title (compact) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Embed text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+The frame fills its container and takes its height from the ratio. The parts on top of it keep fixed distances to its edges.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Frame | Width | 100 % | – |
+| Frame | Border radius | 8 / 0.5 | `radius-md` |
+| Frame: bordered | Border width | 1 / 0.0625 | `border-width-thin` |
+| Error icon | Size | 24 / 1.5 | `size-icon-lg` |
+| Preview | Blur | 24 / 1.5 | `space-6` |
+| Overlay | Height | 55 % | – |
+| Overlay | Min height | 96 / 6 | `space-24` |
+| Overlay | Padding | 16 / 1 | `space-4` |
+| Overlay title, meta | Gap | 2 / 0.125 | `space-0-5` |
+| Badge | Distance to top, left | 12 / 0.75 | `space-3` |
+| Play button | Size | 48 / 3 | `size-control-lg` |
+| Play button | Border radius | Full | `radius-full` |
+| Play icon | Size | 20 / 1.25 | `size-icon-md` |
+| Figure | Gap, image to caption | 8 / 0.5 | `space-2` |
+| Caption, credit | Gap | 2 / 0.125 | `space-0-5` |
+| Embed placeholder | Padding | 32 / 2 | `space-8` |
+| Embed placeholder | Gap between parts | 16 / 1 | `space-4` |
+| Embed placeholder | Border width | 1 / 0.0625 | `border-width-thin` |
+| Embed placeholder | Border radius | 8 / 0.5 | `radius-md` |
+| Embed title, text | Gap | 4 / 0.25 | `space-1` |
+| Embed button, link | Gap | 8 / 0.5 | `layout-gap-inline` |
+| Embed frame: focus | Outline width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+The frame has no sizes: the container sets its width and the ratio its height. The radius, the play button and the embed placeholder come in steps.
+
+| Radius | Border radius |
+| --- | --- |
+| `none` | 0 |
+| `sm` | 4 · `radius-sm` |
+| `md` | 8 · `radius-md` |
+| `lg` | 12 · `radius-lg` |
+
+| Play | Button | Icon |
+| --- | --- | --- |
+| `md` | 48 · `size-control-lg` | 20 · `size-icon-md` |
+| `lg` | 64 · `space-16` | 28 · `size-icon-lg` plus `space-1` |
+
+The embed placeholder measures its own width: from 480 px it is the default, below it is compact.
+
+| Embed | Padding | Gap | Title | Button, link |
+| --- | --- | --- | --- | --- |
+| Default | 32 · `space-8` | 16 · `space-4` | `label-lg` | md |
+| Compact | 16 · `space-4` | 12 · `space-3` | `label-md` | sm |

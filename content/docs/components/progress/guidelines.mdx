@@ -1,0 +1,132 @@
+---
+title: Progress
+excerpt: Shows that something is happening and, when the work can be measured, how far it is.
+type: component
+component: Progress
+status: beta
+storybookId: components-feedback-progress--docs
+area: components
+order: 30
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Progress shows that the product is working and, where it can, how far the work is. It comes as three components: Progress bar, Spinner and Skeleton. Progress bar and Spinner are built on the React Aria ProgressBar, so screen readers get a `progressbar` with a name and, for the bar, its value.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><ProgressPanel><ProgressBar label="Exporting 500 invoices" value={42} description="210 of 500 invoices · about 20 s left" /></ProgressPanel></Example>
+
+- Label – says which work is running. It sits above the track at the start.
+- Value – the percentage, at the end of the same line. It is hidden while the length is unknown.
+- Track – the full length of the work.
+- Fill – the part that is done. Its color shows the status.
+- Description (optional) – what the percentage does not say: how many items, how much time, or what to do after an error.
+
+A Spinner is a ring with an arc that turns. A Skeleton is a single gray shape; several lines of text make one block.
+
+### Sizes
+
+A Progress bar is `md` by default. The size changes the track only, not the text.
+
+| Size | Track | Use for |
+| --- | --- | --- |
+| `md` | 8 px high | The default, in content: pages, cards and dialogs. |
+| `sm` | 4 px high | Dense rows, such as one bar per file in a list. |
+
+A Spinner is `md` by default. Choose the size by what it stands next to.
+
+<Example>
+  <Stack direction="horizontal" align="center" gap="content">
+    <Spinner size="sm" tone="brand" decorative />
+    <Spinner size="md" tone="brand" decorative />
+    <Spinner size="lg" tone="brand" decorative />
+    <Spinner size="xl" tone="brand" decorative />
+  </Stack>
+</Example>
+
+| Size | Measure | Use for |
+| --- | --- | --- |
+| `sm` | 16 × 16 px | Next to small text, in dense rows and lists. |
+| `md` | 20 × 20 px | The default, next to body text. |
+| `lg` | 24 × 24 px | A part of the page of its own, such as a card. |
+| `xl` | 40 × 40 px | A large empty area that loads as a whole. |
+
+A Skeleton has three shapes instead of sizes. Set `width` and `height` to the measures of the real content.
+
+| Shape | Measure | Use for |
+| --- | --- | --- |
+| `text` | 12 px high, full width | Lines of text. Of several lines, the last one is 60% wide. |
+| `circle` | 40 × 40 px | An avatar. |
+| `rect` | 96 px high, full width | An image or a card. |
+
+### Alignment and spacing
+
+A Progress bar fills the width of its container and has no margin of its own. Label, track and description are 8 px apart (`space-2`).
+
+- The label sits at the start and the value at the end, on one baseline and at least 16 px apart (`space-4`). A long label wraps; the value stays on one line.
+- Place the bar where the result appears: in the row of the file, in the dialog that started the export.
+- A Spinner sits in the line of text, centered on its height, and never shrinks. Keep 8 px (`layout-gap-inline`) to the text next to it.
+- A Skeleton is as wide as its container. Lines of text are 8 px apart (`space-2`).
+- Give skeletons the same gaps as the content they stand for, so nothing moves when it arrives.
+- Below 640 px nothing changes: the bar and the skeleton follow the narrower container.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | Sentence case, the work and its object: “Uploading 3 files”. |
+| Final label | `label-md` | The result, when the work ends: “Upload complete”, “Upload failed”. |
+| Value | `body-sm` | The percentage, written by the component: “64%”. |
+| Description | `caption` | Items and time left: “2 of 3 files · about 12 s left”. |
+| Error text | `caption` | In the description, what to do: “Connection lost. Try again.” |
+| Spinner name | Not visible | What is loading: “Loading invoices”. Without a name it is “Loading”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><ProgressPanel><ProgressBar label="Importing contacts" value={30} description="74 of 248 contacts · about 40 s left" /></ProgressPanel></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Give numbers people can follow: items done and time left.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><ProgressPanel><ProgressBar label="Importing products" value={30} description="Please wait…" /></ProgressPanel></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A description that says nothing new.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Progress bar" body="Work you can measure, such as an upload or an export. The fill and the percentage show how far it is."><ProgressPanel><ProgressBar label="Uploading Q3-Report.pdf" value={64} description="7.7 of 12 MB · about 8 s left" /></ProgressPanel></ExampleRow>
+  <ExampleRow title="Indeterminate" body="Long work of unknown length. A segment moves along the track and no value is shown. Switch to a value as soon as you have one."><ProgressPanel><ProgressBar label="Preparing export" isIndeterminate description="This can take a minute." /></ProgressPanel></ExampleRow>
+  <ExampleRow title="Success" body="The work is done. The fill turns green and the label says the result. The description is announced politely."><ProgressPanel><ProgressBar label="Backup complete" value={100} status="success" description="1,204 files saved." /></ProgressPanel></ExampleRow>
+  <ExampleRow title="Error" body="The work failed. The fill stops where it was and turns red, and the description says what to do next."><ProgressPanel><ProgressBar label="Backup failed" value={37} status="error" description="Connection lost. Check your network and try again." /></ProgressPanel></ExampleRow>
+  <ExampleRow title="Small, in a row" body="One bar per file in a list. The file name next to it is the label, so the bar gets the same name as its aria-label."><ProgressFileRow name="Offer-2041.pdf" value={48} /></ExampleRow>
+  <ExampleRow title="Spinner" body="A short wait of unknown length in a small area. It takes the text color of its parent, or brand, neutral or on-brand."><Spinner size="lg" tone="brand" aria-label="Loading invoices" /></ExampleRow>
+  <ExampleRow title="Spinner in a button" body="Set isPending on the Button instead of adding a Spinner. It replaces the icon, and the label says what happens."><Button isPending>Saving…</Button></ExampleRow>
+  <ExampleRow title="Skeleton" body="A placeholder in the shape of the content, while it loads: lines for text, a circle for an avatar, a rectangle for an image."><SkeletonProfile /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Button" subtitle="Shows its own spinner while its action runs." />
+  <RelatedComponent component="Upload" subtitle="Adds files and shows a progress bar for each." />
+  <RelatedComponent component="Toast" subtitle="Says that work is done, after the bar is gone." />
+  <RelatedComponent component="Empty State" subtitle="What an area shows when loading ends with nothing in it." />
+</Grid>

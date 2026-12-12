@@ -1,0 +1,105 @@
+---
+title: Bottom Sheet
+excerpt: A modal layer that slides up from the bottom of a small screen for one short task.
+type: component
+component: Bottom Sheet
+status: beta
+storybookId: components-overlays-bottom-sheet--docs
+area: components
+order: 22
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Bottom Sheet is a modal layer that slides up from the bottom edge of a small screen. It holds one short task – a choice, a few actions, a filter – within reach of the thumb, and the page stays visible behind it. It is built on React Aria Modal and Dialog, so the focus stays inside and returns to the trigger. Menu, Combobox and a Select with several values open one on their own below 640 px.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+Open the sheet to see its parts. It fills the width of the viewport at every size, so it is best seen on a phone or in a narrow window.
+
+<Example><SheetNotifications /></Example>
+
+- Scrim – dims the page behind the sheet. A tap on it closes the sheet.
+- Handle – a short bar at the top. It shows that the sheet can be swiped down.
+- Header – the title and the close button. Together with the handle it is the area that takes the swipe.
+- Title – names the task. It is required, because it also names the dialog.
+- Back button (optional) – before the title, in a second view.
+- Content – what the task needs: a list, a few controls, a short text. It scrolls when it is taller than the sheet.
+- Footer (optional) – stays at the bottom while the content scrolls. It holds the button that applies the changes.
+
+### Sizes
+
+The Bottom Sheet has one width and two heights. It always fills the width of the viewport, and `height` sets how high it is. `content` is the default.
+
+| Height | Measure | Use for |
+| --- | --- | --- |
+| `content` | As high as the content, at most 90 % of the viewport | A short list, a few controls, a short text. |
+| `full` | 90 % of the viewport, fixed | Content with a search. The list gets shorter while the user types, and the sheet stays where it is. |
+
+### Alignment and spacing
+
+The sheet sits at the bottom edge of the viewport and fills its width. The top corners are rounded by 16 px (`radius-xl`), and at least 10 % of the page stays visible above it.
+
+- The handle is 32 px wide and 4 px high. It is centered, 8 px (`space-2`) below the top edge and 4 px (`space-1`) above the header.
+- The title starts 16 px (`space-4`) from the edge. The close button is 48 px (`size-control-lg`) and ends 8 px (`space-2`) from the edge.
+- With a back button the header starts 4 px (`space-1`) from the edge, and the title follows 8 px (`space-2`) after the button.
+- The content area has no padding, so a list can run from edge to edge. Give text and form controls 16 px (`space-4`) at the sides, so they line up with the title.
+- The footer has 16 px (`space-4`) of padding and a line above it. Its buttons fill the width and stack 8 px (`space-2`) apart, the primary one on top.
+- On devices with a home indicator, the footer adds the safe area below its padding. Without a footer, the content does.
+- The sheet is made for viewports below 640 px, but it does not check the viewport itself. From 640 px, render a Popover, a Menu or a Dialog instead.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-sm` | The task, in 1–3 words. |
+| Button | `label-lg` | A verb for what it applies. |
+| Count | `caption` | What is selected so far. |
+
+Name the task or the object in the title: “Share project”, “Q3-Report.pdf”. For a list of options, use the label of the field. A button in the footer says what it applies: “Save”, “Show 128 files”. Select and Combobox show a count above their “Done” button: “3 selected”. The close and back buttons have no visible text. They are named “Close” and “Back”, in English and German out of the box.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><SheetSpecimen title="Share project">Everyone with the link can view the project.</SheetSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the task. The title is read out when the sheet opens.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><SheetSpecimen title="Options">Everyone with the link can view the project.</SheetSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A title that fits every sheet. It does not say what the user is about to change.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Content height" body="The default. The sheet is as high as its content, up to 90 % of the viewport. Use it for a short list or a few controls."><SheetSort /></ExampleRow>
+  <ExampleRow title="Full height" body="A fixed 90 % of the viewport. Use it when the content has a search: the list changes while the user types, and the sheet does not jump."><SheetMembers /></ExampleRow>
+  <ExampleRow title="With a footer" body="Buttons that stay in view while the content scrolls. Use a footer when changes must be applied, with the primary button on top."><SheetFilter /></ExampleRow>
+  <ExampleRow title="Second view" body="A back button before the title. Use it to go one step deeper, such as into a folder, instead of opening a second sheet."><SheetMove /></ExampleRow>
+  <ExampleRow title="Scrim does not close" body="A tap on the scrim does nothing. Use it when a stray tap would lose what the user typed. The close button, Esc and a swipe still close the sheet."><SheetRename /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Dialog" subtitle="A modal layer in the center, for desktop and for longer forms." />
+  <RelatedComponent component="Popover" subtitle="Opens next to its trigger and does not block the page. For desktop." />
+  <RelatedComponent component="Menu" subtitle="A list of actions. Below 640 px it opens in a Bottom Sheet on its own." />
+  <RelatedComponent component="Drawer" subtitle="A modal panel that slides in from the side, for details, filters and navigation." />
+</Grid>

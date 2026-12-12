@@ -1,0 +1,100 @@
+---
+title: Tooltip
+excerpt: Shows a short text label for a control on hover or keyboard focus.
+type: component
+component: Tooltip
+status: beta
+storybookId: components-overlays-tooltip--docs
+area: components
+order: 26
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Tooltip is a short text label that appears next to a control on hover or keyboard focus. It names a control that has no visible label, most often an icon-only button, and it can show the keyboard shortcut of the action. Icon Buttons and icon-only Toggle Buttons bring their own tooltip, so you add one yourself only for other triggers. It is built on React Aria, which handles the timing, the Esc key and touch.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+Hover the button or move the keyboard focus to it to see the tooltip.
+
+<Example><TooltipIcon icon="duplicate" label="Duplicate Q3-Report.pdf" tooltip="Duplicate" shortcut="Mod+D" variant="secondary" /></Example>
+
+- Trigger – the control the tooltip belongs to, here an Icon Button. It takes keyboard focus.
+- Container – a small surface in the inverse color of the page, 8 px away from the trigger. It never holds links or buttons.
+- Text – a few words that name the control or its action.
+- Shortcut (optional) – the keys that run the action, dimmed after the text.
+
+### Sizes
+
+The Tooltip has one size. Its text decides the width, and a text wider than 240 px wraps.
+
+| Text | Height | Use for |
+| --- | --- | --- |
+| One line of text | 24 px | A name, with or without a shortcut. |
+| Two or more lines | 16 px more per line | One sentence at most. |
+
+### Alignment and spacing
+
+A Tooltip sits above its trigger, centered on it and 8 px away. The 8 px are the default of `offset`.
+
+- With no room above, it flips to the opposite side. `placement` sets another side first: `bottom`, `start` or `end`.
+- The width follows the text up to 240 px (`size-width-md`). The padding is 4 px above and below (`space-1`) and 8 px left and right (`space-2`).
+- Text and shortcut are 8 px apart (`space-2`).
+- Only one tooltip is open at a time. It lies above every other layer, including dialogs and toasts (`layer-tooltip`).
+- Below 640 px it keeps its size and place. On a touch screen it does not open, so the trigger has to work without it.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Tooltip text | `caption` | Sentence case, no period, a verb first: “Copy link”. |
+| Keyboard shortcut | `caption` | The keys as people see them: “⌘ C”, “Ctrl C”. |
+| Full text of a cut label | `caption` | Word for word, as in the label. |
+
+An Icon Button writes the shortcut this way itself when you pass it as `Mod+C`.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><TooltipSpecimen>Copy link</TooltipSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the action, as the label of a button would.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><TooltipSpecimen>Click to copy the link</TooltipSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Describing the gesture. “Click to” fits every button, and it is wrong on a keyboard.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Label" body="Names an icon-only button. An Icon Button shows its name this way on its own, so you write no Tooltip for it."><TooltipIcon icon="download" label="Download invoice" /></ExampleRow>
+  <ExampleRow title="Label with shortcut" body="Adds the keys that run the action, dimmed after the text. The tooltip only shows them: your app runs the shortcut."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></ExampleRow>
+  <ExampleRow title="Long text" body="A detail for a control that has a label, one sentence at most. It wraps at 240 px. If people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></ExampleRow>
+  <ExampleRow title="Cut label" body="Shows the full text of a label that is cut off. Tag and Breadcrumbs do this themselves; a Tag cuts its label at 200 px."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></ExampleRow>
+  <ExampleRow title="Placement" body="Top is the default. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Icon Button" subtitle="Shows its name as a tooltip on its own." />
+  <RelatedComponent component="Popover" subtitle="Opens on press and holds links, buttons and fields." />
+  <RelatedComponent component="Toggle Button" subtitle="Icon-only toggles bring their tooltip too." />
+  <RelatedComponent component="Tag" subtitle="Cuts a long label and shows it in full in a tooltip." />
+</Grid>

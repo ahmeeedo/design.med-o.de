@@ -1,0 +1,75 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the tag – color, type, structure and sizes.
+---
+
+## Color
+
+A tag is a neutral pill. Only a filter tag changes on hover and press, and a selected filter takes the brand tint and a check.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `action-secondary` |
+| Label | Text color | `text-primary` |
+| Icon | Text color | `text-secondary` |
+| Filter: hover | Background | `action-secondary-hover` |
+| Filter: pressed | Background | `action-secondary-pressed` |
+| Selected | Background | `action-selected` |
+| Selected: label, check | Text color | `text-brand` |
+| Selected: hover | Background | `action-selected-hover` |
+| Selected: pressed | Background | `action-selected-pressed` |
+| Selected: pressed, label, check | Text color | `text-brand-hover` |
+| Focus ring | Box shadow | `shadow-focus-ring` |
+| Disabled | Background | `action-disabled` |
+| Disabled: label, icon | Text color | `text-disabled` |
+| Remove button | Text color | `text-secondary` |
+| Remove button: hover | Background | `state-hover` |
+| Remove button: pressed | Background | `state-pressed` |
+| Remove button: hover, pressed | Text color | `text-primary` |
+| Remove button: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Remove button: disabled | Text color | `text-disabled` |
+| Group label | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+
+## Typography
+
+Labels are sentence case and stay on one line. A label wider than 200 px ends in an ellipsis.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (md) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Label (sm) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Group label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size md. Height, padding and gap are fixed; the width follows the label up to 200 px.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Height | 32 / 2 | `space-8` |
+| Container | Padding left, right | 12 / 0.75 | `space-3` |
+| Container, removable | Padding right | 4 / 0.25 | `space-1` |
+| Container | Border radius | Full | `radius-full` |
+| Icon, label, remove | Gap | 4 / 0.25 | `space-1` |
+| Label | Max width | 200 / 12.5 | `size-width-sm` |
+| Icon | Size | 16 / 1 | `space-4` |
+| Remove button | Size | 24 / 1.5 | `space-6` |
+| Remove button | Border radius | Full | `radius-full` |
+| Remove icon | Size | 16 / 1 | `space-4` |
+| Tags | Gap, also between rows | 8 / 0.5 | `space-2` |
+| Group label, tags, description | Gap | 8 / 0.5 | `space-2` |
+| Container: forced colors | Border | 1 / 0.0625 | `border-width-thin` |
+| Selected: forced colors | Border | 2 / 0.125 | `border-width-thick` |
+
+## Sizes
+
+Two heights. sm also takes the smaller label style and smaller icons; the gaps and the radius stay the same.
+
+| Size | Height | Padding | Icon | Remove | Label |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 24 · `space-6` | 8 · `space-2` | 12 · `space-3` | 16 · `space-4` | `label-sm` |
+| `md` | 32 · `space-8` | 12 · `space-3` | 16 · `space-4` | 24 · `space-6` | `label-md` |
+
+The remove button of a sm tag is 16 px wide with a 12 px icon. Its hit area extends 4 px (`space-1`) on every side, so it stays 24 × 24 px.

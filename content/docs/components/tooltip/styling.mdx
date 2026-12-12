@@ -1,0 +1,48 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the tooltip – color, type, structure and sizes.
+---
+
+## Color
+
+The Tooltip sits on the inverse surface: dark in Light, light in Dark. That sets it apart from the page in both themes. It has no hover, pressed or disabled state.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `surface-inverse` |
+| Container | Shadow | `shadow-elevation-2` |
+| Text | Text color | `text-inverse` |
+| Shortcut | Text color | `text-inverse-secondary` |
+
+In forced colors the container gets a 1 px border (`border-width-thin`) in the system color `CanvasText`, because the background is not drawn there.
+
+## Typography
+
+Text and shortcut share one style. A text wider than the tooltip wraps, and a long word breaks instead of running out. The shortcut stays on one line.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Text, shortcut | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+
+## Structure
+
+Padding and gap are fixed; the width follows the text up to 240 px. The distance to the trigger is the `offset` prop, not a token: 8 px by default.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Max width | 240 / 15 | `size-width-md` |
+| Container | Padding top, bottom | 4 / 0.25 | `space-1` |
+| Container | Padding left, right | 8 / 0.5 | `space-2` |
+| Container | Border radius | 4 / 0.25 | `radius-sm` |
+| Text, shortcut | Gap | 8 / 0.5 | `space-2` |
+| Container | Layer | 700 | `layer-tooltip` |
+
+The Tooltip fades in over 250 ms (`motion-duration-normal`, `motion-easing-enter`) and settles from 96 % of its size with `motion-spring-snappy`. It fades out in 100 ms (`motion-duration-fast`, `motion-easing-exit`) without moving. With reduced motion it only fades, in 100 ms.
+
+## Sizes
+
+The Tooltip has one size. Its height follows the lines of text: 24 px for one line, 16 px more for each further line.
+
+| Size | Max width | Padding | Text |
+| --- | --- | --- | --- |
+| One size | 240 · `size-width-md` | 4 · `space-1`, 8 · `space-2` | `caption` |

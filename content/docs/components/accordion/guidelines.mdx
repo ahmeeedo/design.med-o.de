@@ -1,0 +1,134 @@
+---
+title: Accordion
+excerpt: Sections that open and close in place – settings groups in apps, FAQs on websites.
+type: component
+component: Accordion
+status: beta
+storybookId: components-data-display-accordion--docs
+area: components
+order: 37
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Accordion is a group of sections that open and close in place. It keeps a long page short: people scan the titles and open only what they need. Several sections can be open at once, and the user decides which. It is built on React Aria, and every header is a button inside a real heading, so it works with keyboard and screen readers without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><AccordionAnatomy /></Example>
+
+- Group – the container with a border that holds the sections. A line separates one section from the next.
+- Header – a button inside a heading. The whole header opens and closes its section.
+- Icon (optional) – before the title. Decorative.
+- Title – says what is inside the section.
+- Description (optional) – a second line below the title.
+- Badge (optional) – a Badge in size sm for a status that has to show while the section is closed.
+- Chevron – at the end of the header. It points down when the section is closed and up when it is open.
+- Panel – the content of the section: text, a form or a list. It lines up with the title.
+
+### Sizes
+
+`md` is the default. Use one size for all groups on a page. The header grows with its text, so the heights below are the smallest ones.
+
+| Size | Header | Use for |
+| --- | --- | --- |
+| `md` | 48 px high, 64 px with a description. 20 px icon. | Apps: settings groups and long forms, with icon, description and badge. |
+| `lg` | 68 px high with a one-line title. 24 px icon. | Websites: FAQs and details, with questions as titles. |
+
+### Alignment and spacing
+
+An Accordion fills the width of its container and has no margin of its own. Place it in the content column and keep 16 px (`layout-gap-content`) to the content before and after it.
+
+- The sections touch: only a 1 px line separates them. The first and the last one take the 12 px radius of the group.
+- Icon, text, badge and chevron sit 12 px apart (`space-3`). The text takes the room that is left, so the badge and the chevron always sit at the end.
+- A long title wraps. The icon stays on its first line; the badge and the chevron are centered on the height of the header.
+- The panel starts at the left edge of the title: 16 px from the edge in `md`, 24 px in `lg`, and 48 px or 60 px when the section has an icon. Give all sections of a group an icon or none, so the panels line up.
+- “Expand all” sits above the group at the right, 8 px away (`space-2`). It appears on its own when a group has more than 6 sections and several may be open.
+- Below 640 px nothing changes: the group keeps its padding and the text wraps earlier.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title (`md`) | `label-md` | Sentence case, a noun, 1–3 words: “Notifications”. |
+| Title (`lg`) | `heading-sm` | In an FAQ, the question as people ask it: “Can I cancel at any time?” |
+| Description | `body-sm`, in `lg` `body-md` | Names what is inside, without a period: “Email and push”. |
+| Badge | `label-sm` | A status in 1–2 words: “Payment failed”. |
+| Panel text | Set by the content | Two to four sentences. Link to a page for more instead of a second level. |
+| “Expand all” | `label-md` | The built-in text. It changes to “Collapse all” when every section is open. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><AccordionQuestions /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">In an FAQ, write the question as people ask it.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><AccordionKeywords /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Keywords that leave the reader guessing which question they answer.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Settings</h3>
+      <p className="medo-text-body-md medo-text-secondary">Size md, for apps. An icon and a description help to scan the groups, and a badge shows a status while the section is closed.</p>
+    </Stack>
+    <Example><AccordionSettings /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">FAQ</h3>
+      <p className="medo-text-body-md medo-text-secondary">Size lg, for websites. The titles are questions and need no icon; the answers stay short.</p>
+    </Stack>
+    <Example><AccordionFaq /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">One at a time</h3>
+      <p className="medo-text-body-md medo-text-secondary">Opening a section closes the one that was open. Only for short steps that exclude each other – never for content people want to compare.</p>
+    </Stack>
+    <Example><AccordionSteps /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Expand all</h3>
+      <p className="medo-text-body-md medo-text-secondary">A group with more than 6 sections gets a button above it that opens or closes all of them at once. It does not show when only one section may be open.</p>
+    </Stack>
+    <Example><AccordionExpandAll /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Disabled</h3>
+      <p className="medo-text-body-md medo-text-secondary">A section that can’t be opened right now shows at 50 %. Say why in its description, which stays readable.</p>
+    </Stack>
+    <Example><AccordionDisabled /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Tabs" subtitle="Switches between views. One panel is always visible, never several." />
+  <RelatedComponent component="Card" subtitle="A container for one topic whose content always shows." />
+  <RelatedComponent component="List" subtitle="Content in rows that are all visible. Nothing opens or closes." />
+  <RelatedComponent component="Stepper" subtitle="Steps in a fixed order with progress. Each step is its own view." />
+</Grid>

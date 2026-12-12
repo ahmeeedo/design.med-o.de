@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Switch does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give every switch a visible label that names the setting. The label is its name for screen readers and the larger part of the area you can press.
+- Keep the label the same in both states. A screen reader says the label and then “on” or “off”, so a label that changes says the state twice or contradicts it.
+- Let the change take effect at once. A switch is announced as a switch, and people who hear that don’t look for a save button.
+- Say why a switch is disabled in its description. The description keeps its color when the switch is disabled, so it stays readable.
+- Use `lg` in touch-first layouts. The track grows from 36 × 20 px to 44 × 24 px and the text from 14 px to 16 px, which is easier to hit.
+- Put a heading above a settings list. It names what the switches below belong to, so their labels can stay short: “Comments”, not “Email me about comments”.
+
+## Development recommendations
+
+- Use `isSelected` with `onChange`, or `defaultSelected` when you don’t hold the state. `onChange` gets the new value as a boolean, not an event.
+- Set `isLoading` while the request runs, not `isDisabled`. The switch is then read-only, so a second press can’t start a second request – and it keeps the keyboard focus, which a disabled switch would lose.
+- When you control the switch, set `isSelected` after the request has succeeded. The thumb then moves only when the setting is saved, and a failed request leaves it where it was.
+- Pass help text as `description`, not as a paragraph of your own. The component links it to the switch, so screen readers read it together with the label.
+- Keep `children` the same for on and off. The component shows the state in the thumb and announces it; the label only names the setting.
+- Don’t mirror the switch for right-to-left languages yourself. The thumb follows the direction of the page: with `dir="rtl"` it moves to the left when on.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

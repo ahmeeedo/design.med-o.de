@@ -1,0 +1,75 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the search field – color, type, structure and sizes.
+---
+
+## Color
+
+The Search field uses the colors of every med.o input: the default surface with a strong border that takes the focus color on focus. Icon, placeholder and clear button are secondary, so the term stands out. “Clear” in the table is the clear button.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Field | Background | `surface-default` |
+| Field | Border | `border-strong` |
+| Field: hover | Border | `border-strong-hover` |
+| Field: focus | Border, inner ring | `focus-ring` |
+| Term | Text color | `text-primary` |
+| Placeholder | Text color | `text-secondary` |
+| Icon | Color | `text-secondary` |
+| Clear | Icon color | `text-secondary` |
+| Clear: hover | Background | `state-hover` |
+| Clear: pressed | Background | `state-pressed` |
+| Clear: hover, pressed | Icon color | `text-primary` |
+| Label | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Field: disabled | Background | `action-disabled` |
+| Field: disabled | Border | `border-default` |
+| Term, icon: disabled | Color | `text-disabled` |
+| Label: disabled | Text color | `text-disabled` |
+
+The field has no pressed color. Border and ring change over 100 ms (`motion-duration-fast`). The description keeps its color when the field is disabled, because it often says why.
+
+## Typography
+
+The term and the placeholder are body text, the label has the label style. `lg` raises the text in the field to 16 px; label and description stay at 14 px.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Term, placeholder (`sm`, `md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Term, placeholder (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `md`. Height, padding and gaps are fixed; the field is as wide as its container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Height | 40 / 2.5 | `size-control-md` |
+| Field | Padding left, right | 12 / 0.75 | `space-3` |
+| Field | Border width | 1 / 0.0625 | `border-width-thin` |
+| Field | Border radius | 8 / 0.5 | `radius-md` |
+| Icon, input, clear button | Gap | 8 / 0.5 | `space-2` |
+| Icon | Size | 16 / 1 | `size-icon-sm` |
+| Clear button | Width, height | 24 / 1.5 | `size-icon-lg` |
+| Clear button | Border radius | 4 / 0.25 | `radius-sm` |
+| Clear button | Pulled into the padding | 4 / 0.25 | `space-1` |
+| Clear button icon | Size | 16 / 1 | `size-icon-sm` |
+| Focus ring | Width, inside the border | 1 / 0.0625 | `border-width-thin` |
+| Label, field, description | Gap | 4 / 0.25 | `space-1` |
+| Label, description | Padding at the start | 2 / 0.125 | `space-0-5` |
+
+On focus the border takes the focus color and a ring of 1 px appears inside it, so the focused edge is 2 px and the field does not grow. The clear button sits 8 px from the end edge of the field: 12 px padding minus the 4 px it is pulled in.
+
+## Sizes
+
+Three heights. The gap of 8 px is the same in all of them; `lg` also grows the padding, the icon, the clear button and the text.
+
+| Size | Height | Padding | Icon | Clear button | Text |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 32 · `size-control-sm` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` |
+| `md` | 40 · `size-control-md` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` |
+| `lg` | 48 · `size-control-lg` | 16 · `space-4` | 20 · `size-icon-md` | 32 · `size-control-sm` | `body-md` |
+
+The icon of the clear button is 16 px in `sm` and `md` and 20 px in `lg`.

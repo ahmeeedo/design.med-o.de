@@ -1,0 +1,141 @@
+---
+title: Dialog
+excerpt: A modal window for a focused task – the page behind is blocked until it closes.
+type: component
+component: Dialog
+status: beta
+storybookId: components-overlays-dialog--docs
+area: components
+order: 23
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Dialog is a modal window for one short, focused task, such as a small form or the settings of one item. It opens above the page on a scrim, and the page behind is blocked until it closes. The same module holds the Alert Dialog, a fixed shape for a decision about a consequence – it is a variant on this page. Both are built on React Aria, so the focus moves into the dialog, stays inside and returns to the trigger.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><DialogCreate /></Example>
+
+- Scrim – dims the page behind the dialog. A click on it closes the dialog, unless there is unsaved input.
+- Window – the raised surface that holds everything. Its width comes from the size.
+- Title – names the task. It is required, because screen readers announce it when the dialog opens.
+- Description (optional) – one or two sentences under the title.
+- Close button – the X in the header. It closes the dialog like Cancel does.
+- Body – the content or the form. It is the only part that scrolls.
+- Footer – Cancel and the main action. A dialog without a main action has no footer.
+
+### Sizes
+
+md is the default. The size sets the width; the height follows the content, up to the height of the viewport minus 64 px.
+
+| Size | Width | Use for |
+| --- | --- | --- |
+| `sm` | 400 px | One or two fields, or a short text. |
+| `md` | 560 px | The default: a form with a few fields. |
+| `lg` | 720 px | Tables and two-column forms. |
+
+An Alert Dialog has one size: it is always 400 px wide.
+
+### Alignment and spacing
+
+The dialog sits in the center of the viewport. It keeps at least 32 px (`space-8`) to every edge of the viewport, so the page behind stays visible around it.
+
+- Title, body and footer start 24 px (`space-6`) from the edges of the window. The close button sits 16 px (`space-4`) from the right edge.
+- Title and description are 4 px apart (`space-1`). The body starts 16 px (`space-4`) below them.
+- The footer holds a Button group: right-aligned, Cancel first, the main action last, 8 px apart (`space-2`).
+- When the content is too long, the body scrolls between header and footer. Both get a dividing line, and the body 16 px (`space-4`) of space above and below.
+- Below 640 px a dialog changes its shape by default: a form opens fullscreen, and short content with `mobile="sheet"` opens as a Bottom Sheet. Both are shown under Variants.
+- A window that stays centered below 640 px – an Alert Dialog, or a dialog with `overlay="dialog"` – keeps 16 px (`space-4`) to the viewport. Its buttons stack at full width, the main action on top.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-md` | Names the task. |
+| Description | `body-sm` | One or two sentences. |
+| Body | `body-sm` | Only what the task needs. |
+| Main action | `label-md` | A verb, never “OK”. |
+| Cancel | `label-md` | “Cancel” by default. |
+| Bar title | `label-lg` | One line, cut if longer. |
+
+The title names the task in sentence case and without a period: “Invite member”. The description adds what the title cannot say. The main action is a verb that says what happens, such as “Send invite” – never “OK”, “Yes” or “Confirm”, because those need the title to make sense. Cancel closes the dialog and changes nothing. In the fullscreen shape the title sits in the bar on one line, and a longer title is cut with an ellipsis, so keep it short.
+
+<UsageRules />
+
+### Wording of an Alert Dialog
+
+An Alert Dialog asks one question and names what the answer costs. Its texts have their own rules, because people decide on them alone.
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-sm` | A question. |
+| Text | `body-sm` | The consequence. |
+| Action | `label-md` | The verb of the title. |
+| Cancel | `label-md` | What stays as it is. |
+
+The title asks a question that names the object: “Delete Q3-Report.pdf?”. The text names the consequence in one or two sentences: “This cannot be undone.” The action takes the verb of the question: “Delete”, not “OK”. Cancel is “Cancel”, or it says what stays as it is: “Keep editing”.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Ask a question in the title and name the object in it.</ListItem>
+    <ListItem>Name the consequence in the text, so the user knows what the action costs.</ListItem>
+    <ListItem>Name the action button with the verb of the title.</ListItem>
+    <ListItem>Use the danger tone only for destructive actions.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Use it for routine confirmations. People stop reading them.</ListItem>
+    <ListItem>Add a close button. The user decides with the two buttons.</ListItem>
+  </List>
+</Grid>
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Form" body="A task with one or more fields. The main action submits the form, and Enter in a field does the same. Use sm for one or two fields."><DialogRename /></ExampleRow>
+  <ExampleRow title="Danger action" body="A destructive main action with details the user checks first. For a plain yes or no about a consequence, use an Alert Dialog."><DialogDanger /></ExampleRow>
+  <ExampleRow title="Without footer" body="Content to read, without a main action. There is no footer and no Cancel, so keep the close button. Esc and a click on the scrim close it too."><DialogDetails /></ExampleRow>
+  <ExampleRow title="Long content" body="When the content is higher than the viewport minus 64 px, only the body scrolls. Header and footer stay visible and get a dividing line."><DialogTerms /></ExampleRow>
+  <ExampleRow title="Unsaved changes" body="Mark the dialog as dirty once the user has typed something. Cancel, the close button and Esc then ask “Discard changes?” first, and a click on the scrim does nothing."><DialogUnsaved /></ExampleRow>
+  <ExampleRow title="Pending" body="When the action returns a promise, the main action shows the pending state and the dialog closes when it resolves. The user can still close the dialog – the saving goes on."><DialogPending /></ExampleRow>
+  <ExampleRow title="Blocking action" body="While the action runs, Cancel and the close button are disabled, and Esc and the scrim do nothing. Use it only when people must see the result before they go on: a payment, deleting many records."><DialogBlocking /></ExampleRow>
+  <ExampleRow title="Fullscreen" body="How a form opens below 640 px: Cancel, the title and the main action share a bar on top, so the on-screen keyboard never covers the action. Forced here at every width."><DialogFullscreen /></ExampleRow>
+  <ExampleRow title="Bottom Sheet" body="How short content opens below 640 px when you choose the sheet for mobile. The buttons are 48 px high and easy to hit. Forced here at every width."><DialogSheet /></ExampleRow>
+</Stack>
+
+### Alert Dialog
+
+An Alert Dialog is the dialog for a decision that needs an answer before the user can go on, such as confirming a deletion. It is `AlertDialog` from the same module and has a fixed shape: an icon for the tone, a question, the consequence, Cancel and one action. It has no close button and no fields, and a click on the scrim never closes it, so the user always answers with one of the two buttons.
+
+- Use it to confirm a destructive or irreversible action: delete, leave without saving.
+- Use it for a warning that needs a decision before the user can go on.
+- Don’t use it for a task with fields. That is a Dialog.
+- Don’t use it for information without a decision. Use an Alert or a Toast.
+- Don’t use it for an action that can be undone. Do it and offer Undo in a Toast.
+
+The tone sets the icon and the color of the action button. Danger is the default.
+
+<Stack gap="content">
+  <ExampleRow title="Danger" body="An irreversible or destructive action. The action is a Danger button, and the focus starts on Cancel, so an accidental Enter never deletes."><AlertDialogExample tone="danger" /></ExampleRow>
+  <ExampleRow title="Warning" body="A risk of losing data, such as leaving a form with input. The Dialog opens this one itself when it has unsaved changes. The action is a Primary button."><AlertDialogExample tone="warning" /></ExampleRow>
+  <ExampleRow title="Info" body="Something the user must answer before going on, without any damage, such as a session that is about to end."><AlertDialogExample tone="info" /></ExampleRow>
+</Stack>
+
+Below 640 px an Alert Dialog stays a centered window. The icon moves above the text, and the buttons stack at full width and 48 px height, the action on top.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Drawer" subtitle="A modal panel from the side, for longer content: settings, filters, details." />
+  <RelatedComponent component="Popover" subtitle="A small panel next to its trigger. The page stays usable." />
+  <RelatedComponent component="Bottom Sheet" subtitle="How a dialog with short content opens below 640 px." />
+  <RelatedComponent component="Toast" subtitle="Feedback that does not interrupt, with Undo instead of a question." />
+</Grid>

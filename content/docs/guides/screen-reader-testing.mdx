@@ -1,0 +1,156 @@
+---
+title: Screen reader testing
+excerpt: Test a component by ear with NVDA, VoiceOver and TalkBack, and report what you hear.
+type: guide
+area: guides
+order: 5
+related:
+  - /docs/components/button
+  - /docs/guides/languages
+  - /docs/guides/versioning-and-support
+---
+
+## Goal
+
+You hear what a component says to people who do not see it: its name, role, state and value. Automatic tests find a missing name or a wrong role, but only a person finds out whether the component makes sense by ear.
+
+A component becomes Stable only after it has passed by hand with three screen readers: NVDA on Windows, VoiceOver on an iPhone and TalkBack on Android. In version 0.23.0, 16 of the 49 components have test steps, and Button has passed with all three. A test of one component takes about 10 minutes. Run one when you have one of the three devices and a component you build on is not Stable yet.
+
+## Steps
+
+### Set up a screen reader
+
+The project tests with one screen reader each for Windows, iOS and Android, and all three are free.
+
+| Screen reader | Runs on | Turn it on | Turn it off |
+| --- | --- | --- | --- |
+| NVDA | Windows | Install it from [NV Access](https://www.nvaccess.org/download/), then press `Ctrl + Alt + N`. | Press `NVDA + Q`, then `Enter`. The NVDA key is `Insert`. |
+| VoiceOver | iPhone | Settings → Accessibility → VoiceOver. | The same switch. |
+| TalkBack | Android | Settings → Accessibility → TalkBack. | The same switch. |
+
+`Ctrl + Alt + N` works when the NVDA installer has created the desktop shortcut.
+
+Set a shortcut on the phone before you start, because every tap works differently while the screen reader is on. On the iPhone, set Settings → Accessibility → Accessibility Shortcut to VoiceOver, then triple-click the side button, or the Home button on an iPhone that has one. On Android, hold both volume buttons until TalkBack starts; the TalkBack shortcut in the same settings turns this on and off.
+
+### Open the component page
+
+Test the published page, not a local build, because the test is about what people get. The steps are on the Accessibility tab of the component page, under “How to test with a screen reader”. A component without a page on this site has the same steps in the Accessibility section of its Storybook page.
+
+The steps name the headings they start from, such as “Playground” on the Guidelines tab. On the phone, open the page in the browser of the phone.
+
+### Turn the steps into keys and gestures
+
+The steps use the same few words for every screen reader, and each screen reader has its own key or gesture for them.
+
+| In the steps | NVDA | VoiceOver | TalkBack |
+| --- | --- | --- | --- |
+| Go to the heading “…” | `H` until you hear it | Rotor to Headings, then swipe down | Reading control to Headings, then swipe down |
+| Next or previous element | `↓` or `↑` | Swipe right or left | Swipe right or left |
+| Tab | `Tab`, which moves the focus as for a keyboard user | Swipe right to the element | Swipe right to the element |
+| Activate | `Enter` or `Space` | Double-tap | Double-tap |
+| Type | Type in the field: NVDA switches to focus mode on its own. If it does not, press `NVDA + Space`. | Double-tap the field, then type | Double-tap the field, then type |
+| Arrow keys | `↑`, `↓`, `←`, `→` in focus mode | Swipe right or left | Swipe right or left |
+| Close or Esc | `Esc` | Two-finger scrub: a quick Z | Swipe down then left, or the Back button |
+| Stop speech | `Ctrl` | Two-finger tap | Two-finger tap |
+
+Set the rotor of VoiceOver by turning two fingers on the screen like a dial until you hear “Headings”. Change the reading control of TalkBack by swiping up then down, or down with three fingers, until you hear “Headings”.
+
+A step names the gesture itself where the phone works differently. The Slider, for example, goes up with `→` in NVDA, a swipe up in VoiceOver and the volume up button in TalkBack.
+
+Every other key and gesture is in the [NVDA user guide](https://download.nvaccess.org/documentation/userGuide.html), in [Use VoiceOver gestures](https://support.apple.com/guide/iphone/iph3e2e2281/ios) and in [Use TalkBack gestures](https://support.google.com/accessibility/android/answer/6151827).
+
+### Run the steps
+
+Go through the steps once per screen reader, from the first to the last.
+
+1. Turn on the screen reader and do not look at the screen while you test. What you see fills the gaps in what you hear, so listen only.
+2. Do what the “Do” column says, then compare what you hear with the “You hear” column.
+3. Note every step that does not match. Note also what is confusing, too much or missing, even when the step matches.
+
+### Decide the result
+
+The meaning decides, not the wording, because screen readers and languages use different words for the same thing.
+
+| Level | It passes when |
+| --- | --- |
+| One step | You hear the meaning of “You hear”: name, role, state and value. “Dimmed”, “unavailable” and “disabled” are the same state. |
+| One screen reader | Every step passes. One step that does not match makes the result “Issues”. |
+| The component | NVDA, VoiceOver and TalkBack have each passed. Only then can the component become Stable. |
+
+### Report the result
+
+A result is a GitHub issue in the design system repository, so you need a GitHub account.
+
+1. In the testing status table on the Accessibility tab, choose “Report a result” in the row of your screen reader. An issue opens with the component, the screen reader and the steps filled in.
+2. Fill in the versions of the screen reader, the browser and the system, such as “NVDA 2026.3 · Chrome 156 · Windows 11”. The field is required, because the page shows the versions with the result.
+3. Choose the result, “Passed – every step worked” or “Issues – see the steps”, and submit the issue.
+4. Tick the steps that worked in the issue. For a step that did not work, write in a comment what you heard instead.
+
+The result goes on the component page as “Tested with … on …”. This site reads it from `@med-o/ui`, so it shows here with the next release. After a result with issues, the component is fixed first, and then the step is tested again.
+
+## Examples
+
+### The steps of the Button
+
+The [Button](/docs/components/button/accessibility) has five steps, and each one changes one thing in the Playground.
+
+| Do | You hear |
+| --- | --- |
+| Go to the heading “Playground”, then to the button with the next element. | “Button, button”. |
+| Activate it. | Nothing new – the focus stays on the button. |
+| In the Playground, set Icon to “start”, then go back to the button. | Still “Button, button” – the icon is not read. |
+| Set Icon to “none” and turn on Disabled. Go back to the button with the next element, not with Tab. | “Button, button” with “unavailable”, “dimmed” or “disabled”. Tab skips it, and that is right. |
+| Turn off Disabled and turn on Pending. Go back to the button and activate it. | “Button, button” with “unavailable” or “dimmed”. Nothing happens and the focus stays on the button. |
+
+The fourth step passes with any of the three words, because each one says that the button cannot be used.
+
+### Three results for one component
+
+Button passed with all three screen readers on November 7, 2026, and it is the one Stable component in version 0.23.0.
+
+| Screen reader | Tested with | Result | Issue |
+| --- | --- | --- | --- |
+| NVDA | NVDA 2026.3 · Chrome 156 · Windows 11 | Passed | #17 |
+| VoiceOver | iOS 27.0.1 · Safari | Passed | #18 |
+| TalkBack | Android 13 · Chrome 156 | Passed | #19 |
+
+The page shows each result as a badge with one line, such as “Tested with NVDA 2026.3 · Chrome 156 · Windows 11 on Nov 7, 2026 · #17”. The number is the issue with the ticked steps.
+
+### What the automated check covers
+
+Checkbox and Text Field also have an automated test with a virtual screen reader, which runs on every pull request. It reads one story from top to bottom and compares the phrases with a fixed list, so a change to what the component says fails the test.
+
+```ts title="Checkbox.stories.tsx" lineNumbers
+// One phrase per element: role, name, description and state.
+const CHECKBOX_PHRASES = [
+  'checkbox, Unchecked, not checked',
+  'checkbox, Checked, checked',
+  'checkbox, Mixed, not checked',
+  'checkbox, Disabled, not checked, disabled',
+  'checkbox, Accept the terms, Accept the terms to continue., not checked, invalid, required',
+  'group, Notifications, Select all that apply.',
+  'checkbox, SMS, Costs may apply. Select all that apply., not checked',
+  'end of group, Notifications, Select all that apply.',
+];
+```
+
+The third phrase shows the limit of the check. The virtual screen reader reads attributes only, so it calls the mixed checkbox “not checked”, where a real screen reader says “mixed” or “half checked”. The check keeps a component from changing unnoticed; it does not replace the three manual tests.
+
+## Pitfalls
+
+- Looking at the screen while you test: you understand the component from what you see, so a missing name goes unnoticed. Listen only, and look again when a step does not match.
+- Comparing word for word: “dimmed” in one screen reader and “unavailable” in another look like a failure. Compare name, role, state and value.
+- Moving with `Tab` only: Tab skips text and disabled controls, so you never hear them. Move with the next element, and use Tab where a step says so.
+- The mouse pointer over the component in NVDA: NVDA reads the text under the pointer without the role, so “Button, button” becomes “Button”. Move with the keys.
+- A local build or a local Storybook: it can hold changes that are not released, so the result does not describe what people get. Test the published page.
+- “Passed” with one step that did not match: the component counts as tested and can become Stable with the problem in it. Choose “Issues” and say in a comment what you heard.
+- Versions such as “latest”: nobody can repeat the test, and a screen reader can speak differently after an update. Write the three versions as numbers.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Button" subtitle="The steps and the three results on its Accessibility tab." href="/docs/components/button/accessibility" density="compact" />
+  <Card title="Versioning & support" subtitle="The status levels and what Stable requires." href="/docs/guides/versioning-and-support" density="compact" />
+  <Card title="Accessibility" subtitle="What every component provides and how it is tested." href="https://storybook.med-o.de/?path=/docs/foundations-accessibility--docs" density="compact" />
+  <Card title="Languages" subtitle="The built-in texts a screen reader reads, in English and German." href="/docs/guides/languages" density="compact" />
+</Grid>
