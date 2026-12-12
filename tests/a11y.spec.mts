@@ -58,15 +58,19 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
           await page.evaluate((value) => {
             document.documentElement.dataset.theme = value;
           }, theme);
-          // Let every finite fade and transition end, so the scan sees final colors (see the header).
-          await page.evaluate(() =>
-            Promise.all(
-              document
-                .getAnimations()
-                .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
-                .map((animation) => animation.finished.catch(() => undefined)),
-            ).then(() => undefined),
-          );
+          // Let every finite fade and transition end, so the scan sees final colors (see the header). Until the page
+          // is still: a component that renders again after hydration (a Combobox switching to its phone layout)
+          // starts a new fade, such as a field error entering, after the first ones have ended.
+          await page.evaluate(async () => {
+            const running = () =>
+              document.getAnimations().filter((animation) => animation.playState === 'running' && animation.effect?.getComputedTiming().endTime !== Infinity);
+            const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            for (let round = 0; round < 10; round++) {
+              await Promise.all(running().map((animation) => animation.finished.catch(() => undefined)));
+              await frames();
+              if (running().length === 0) return;
+            }
+          });
 
           const { violations } = await new AxeBuilder({ page }).withTags(WCAG_22_AA).exclude(CONTRAST_EXAMPLE).analyze();
           if ((await page.locator(CONTRAST_EXAMPLE).count()) > 0) {
