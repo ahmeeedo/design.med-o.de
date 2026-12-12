@@ -1,0 +1,71 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the list – color, type, structure and sizes.
+---
+
+## Color
+
+Markers are neutral, so the text leads. Only the check of a feature list takes the brand color.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Item text | Text color | `text-primary` |
+| Dot | Background | `text-secondary` |
+| Ring (level 2) | Border | `text-secondary` |
+| Number | Text color | `text-secondary` |
+| Check | Text color | `text-brand` |
+| Cross | Text color | `text-secondary` |
+| Item: excluded | Text color | `text-secondary` |
+| Term | Text color | `text-secondary` |
+| Value | Text color | `text-primary` |
+| Line between pairs | Border | `border-default` |
+
+In forced colors the dot and the ring use the system color `CanvasText`.
+
+## Typography
+
+A List without `size` sets no type: it takes the font of the text around it. Numbers use the style of their item, with tabular figures, so “9.” and “10.” line up.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Item (`sm`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Item (`md`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Item (`lg`) | 18 px / 1.125 rem | Regular (400) | `typography-body-lg` |
+| Term | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Value | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+
+## Structure
+
+Size `md`. The marker column and the gaps are fixed; the width follows the container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| List | Gap between items | 8 / 0.5 | `space-2` |
+| Item | Padding at the start | 24 / 1.5 | `space-6` |
+| Item (number) | Padding at the start | 28 / 1.75 | `space-6` + `space-1` |
+| Level 2 | Space above | 8 / 0.5 | `space-2` |
+| Dot, ring | Width, height | 6 / 0.375 em | – |
+| Dot, ring | Border radius | Full | `radius-full` |
+| Ring | Border width | 1 / 0.0625 | `border-width-thin` |
+| Number | Width | 22 / 1.375 | – |
+| Check, cross | Width, height | 16 / 1 | `size-icon-sm` |
+| Pair | Padding above, below | 12 / 0.75 | `space-3` |
+| Pair | Gap between term and value | 16 / 1 | `space-4` |
+| Pair: stacked | Gap between term and value | 4 / 0.25 | `space-1` |
+| Pair | Line above | 1 / 0.0625 | `border-width-thin` |
+
+Every marker sits in a box as tall as the first line of its item and is centered in it. The dot is 0.375 em wide, and the number takes the padding of its item minus 0.375 em. Both follow the text size, so they have no token.
+
+A pair gives the term one third of the width and the value two thirds. The first pair has no padding above and no line. With `layout="auto"` the pairs stack when the Description list is 360 px (22.5 rem) wide or narrower.
+
+## Sizes
+
+Three sizes, one per body text style. The marker column and the gap between items stay the same; the dot scales with the text, and the icon grows at `lg` only.
+
+| Size | Text | Line | Dot | Icon |
+| --- | --- | --- | --- | --- |
+| `sm` | 14 · `body-sm` | 20 px | 5.25 px | 16 · `size-icon-sm` |
+| `md` | 16 · `body-md` | 24 px | 6 px | 16 · `size-icon-sm` |
+| `lg` | 18 · `body-lg` | 28 px | 6.75 px | 20 · `size-icon-md` |
+
+Without `size` the icon is as large as the text, and at least 16 px. A Description list has one size.

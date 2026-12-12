@@ -1,0 +1,65 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the accordion – color, type, structure and sizes.
+---
+
+## Color
+
+Both sizes use the same colors. Hover and pressed color only the header, never the panel, and a panel takes its text color from its content.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Group | Background | `surface-default` |
+| Group | Border | `border-default` |
+| Line between sections | Border | `border-default` |
+| Title | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Icon, chevron | Text color | `text-secondary` |
+| Header: hover | Background | `state-hover` |
+| Header: pressed | Background | `state-pressed` |
+| Header: focus | Box shadow (inset) | `focus-ring` |
+| Header: disabled | Opacity | 50 %, no token |
+
+## Typography
+
+The size sets the type of the header. Titles and descriptions wrap instead of being cut, and the panel sets no type: its content brings its own.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Title (`lg`) | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Description (`md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Description (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+
+## Structure
+
+Size `md`. Padding and gaps are fixed; the width follows the container and the height follows the text.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Group | Border width | 1 / 0.0625 | `border-width-thin` |
+| Group | Border radius | 12 / 0.75 | `radius-lg` |
+| Section | Line above, from the second on | 1 / 0.0625 | `border-width-thin` |
+| Header | Min height | 48 / 3 | `space-12` |
+| Header | Padding top, bottom | 12 / 0.75 | `space-3` |
+| Header | Padding left, right | 16 / 1 | `space-4` |
+| Header | Gap between its parts | 12 / 0.75 | `space-3` |
+| Icon, chevron | Size | 20 / 1.25 | `size-icon-md` |
+| Focus ring | Width (inset) | 2 / 0.125 | `focus-ring-width` |
+| Panel | Padding top | 12 / 0.75 | `space-3` |
+| Panel | Padding left, right, bottom | 16 / 1 | `space-4` |
+| Panel, with icon | Padding left | 48 / 3 | `space-4` `size-icon-md` `space-3` |
+| “Expand all” | Gap to the group | 8 / 0.5 | `space-2` |
+
+The panel’s height and the chevron move with `motion-spring-smooth` in 0.68 s, and the content fades in 0.25 s (`motion-duration-normal`). With reduced motion the height changes at once, and the chevron and the content take 0.1 s (`motion-duration-fast`).
+
+## Sizes
+
+Two sizes. `lg` has more padding, larger type and larger icons; colors, radius and gaps stay the same. A header with a one-line title is 48 px high in `md` and 68 px in `lg`, where the padding and one line of the title add up to more than the minimum.
+
+| Size | Min height | Padding | Icon | Type |
+| --- | --- | --- | --- | --- |
+| `md` | 48 · `space-12` | 12 · `space-3`, 16 · `space-4` | 20 · `size-icon-md` | `label-md`, `body-sm` |
+| `lg` | 64 · `space-16` | 20 · `space-5`, 24 · `space-6` | 24 · `size-icon-lg` | `heading-sm`, `body-md` |
+
+The panel has 12 px above and 16 px on the sides and below in `md` (`space-3`, `space-4`). In `lg` it has 16 px above and 24 px on the sides and below (`space-4`, `space-6`).

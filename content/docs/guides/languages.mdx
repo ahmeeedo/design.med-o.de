@@ -1,0 +1,243 @@
+---
+title: Languages
+excerpt: Show the built-in texts, dates and numbers of the components in the language of your app.
+type: guide
+area: guides
+order: 2
+related:
+  - /docs/overview/introduction
+  - /docs/patterns/form
+---
+
+## Goal
+
+The components speak the language of your app: their built-in texts, dates and numbers follow one locale. You set it once at the root, and every close button, screen reader name, announcement and validation message switches with it.
+
+`@med-o/ui` holds 158 built-in texts in 28 groups, in English and German. Use the built-in languages when your app is in English or German, and your own texts for any other language or a different tone.
+
+## Steps
+
+### Install React Aria Components
+
+The locale comes from the `I18nProvider` of React Aria, so your app imports `react-aria-components` itself. `@med-o/ui` already depends on it, but a package manager such as pnpm only lets you import what your own `package.json` lists.
+
+<CodeTabs label="Package manager">
+
+```bash title="npm"
+npm install react-aria-components
+```
+
+```bash title="pnpm"
+pnpm add react-aria-components
+```
+
+```bash title="yarn"
+yarn add react-aria-components
+```
+
+</CodeTabs>
+
+Keep one copy in the project: a second copy has its own locale, and the components do not see your provider. `npm ls react-aria-components` lists every copy.
+
+### Set the language
+
+Wrap the app in one `I18nProvider`, at the root.
+
+```tsx title="providers.tsx" lineNumbers
+'use client';
+
+import type { ReactNode } from 'react';
+import { I18nProvider } from 'react-aria-components';
+
+export function Providers({ children }: { children: ReactNode }) {
+  return <I18nProvider locale="de-DE">{children}</I18nProvider>;
+}
+```
+
+Pin the language even when your app has one language only, for example with `locale="en-US"`. Without a provider the locale follows the browser, so a German browser shows German texts next to your English content.
+
+The provider uses React context: in the Next.js App Router its file starts with `'use client'`. Set the same language on `<html lang>`, because the provider does not write it and screen readers choose their voice from it.
+
+### Check which language you get
+
+The part of the locale before the hyphen picks the texts, and the full locale picks the formats. `de-AT` and `de-CH` use the German texts, and every language other than English and German falls back to the English ones.
+
+| Locale | Built-in texts | Date | Amount in euros |
+| --- | --- | --- | --- |
+| `en-US` | English | `10/31/2026` | `€12,500.50` |
+| `en-GB` | English | `31/10/2026` | `€12,500.50` |
+| `de-DE` | German | `31.10.2026` | `12.500,50 €` |
+| `de-AT` | German | `31.10.2026` | `€ 12.500,50` |
+| `fr-FR` | English | `31/10/2026` | `12 500,50 €` |
+
+Dates and numbers need no texts from you: the browser formats them for every locale.
+
+### Replace a single text
+
+A prop on the component replaces one text in one place, and it wins over every other source. Use `closeLabel` for a more exact name such as `closeLabel="Close filter"`, and `texts` on Date picker, Calendar, Upload and Embed consent.
+
+```tsx title="DeliveryDate.tsx" lineNumbers
+import { DatePicker, isWeekend } from '@med-o/ui';
+
+export function DeliveryDate() {
+  return (
+    <DatePicker
+      label="Delivery"
+      isDateUnavailable={(date) => isWeekend(date, 'en-US')}
+      texts={{ unavailable: 'We do not deliver on weekends. Choose a weekday.' }}
+    />
+  );
+}
+```
+
+### Add another language
+
+Pass a complete `Messages` object to `MessagesProvider`, inside the `I18nProvider`. Start from `enMessages` and replace it group by group, so the app works while you translate.
+
+```tsx title="providers.tsx" lineNumbers
+'use client';
+
+import type { ReactNode } from 'react';
+import { I18nProvider } from 'react-aria-components';
+import { MessagesProvider, enMessages, type Messages } from '@med-o/ui';
+
+const fr: Messages = {
+  ...enMessages,
+  common: { ...enMessages.common, close: 'Fermer', cancel: 'Annuler' },
+  breadcrumbs: {
+    label: 'Fil d’Ariane',
+    more: (count) => (count === 1 ? 'Afficher 1 niveau de plus' : `Afficher ${count} niveaux de plus`),
+  },
+};
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <I18nProvider locale="fr-FR">
+      <MessagesProvider messages={fr}>{children}</MessagesProvider>
+    </I18nProvider>
+  );
+}
+```
+
+47 of the 158 texts are functions, because they contain a number or a name. Each language builds its own plural forms there, as `more` does above.
+
+Remove `...enMessages` when the translation is complete. Without the spread TypeScript reports every missing text and every wrong parameter; with it, a missing text stays English without a warning.
+
+Keep the `I18nProvider` around it: `MessagesProvider` changes the texts only. The locale still formats dates and numbers, and React Aria picks its own texts from it, such as the names of the date segments for screen readers, which it ships in 34 languages.
+
+## Examples
+
+### The same components in English and German
+
+Two providers on one page show the same components in both languages, because the nearest provider wins.
+
+```tsx title="LanguageExample.tsx" lineNumbers
+import { I18nProvider } from 'react-aria-components';
+import { Option, Pagination, Select, TextField } from '@med-o/ui';
+
+function Fields() {
+  return (
+    <>
+      <Select aria-label="Status" clearable>
+        <Option id="open">Open</Option>
+        <Option id="done">Done</Option>
+      </Select>
+      <TextField aria-label="Message" defaultValue="Short note" characterLimit={140} />
+      <Pagination totalItems={380} defaultPage={5} variant="compact" />
+    </>
+  );
+}
+
+export function LanguageExample() {
+  return (
+    <>
+      <I18nProvider locale="en-US">
+        <Fields />
+      </I18nProvider>
+      <I18nProvider locale="de-DE">
+        <Fields />
+      </I18nProvider>
+    </>
+  );
+}
+```
+
+Your own texts, here the options and the names in `aria-label`, stay as you wrote them. The components translate only what they bring themselves:
+
+| Built-in text | `en-US` | `de-DE` |
+| --- | --- | --- |
+| Placeholder of the select | `Select…` | `Auswählen…` |
+| Name of its clear button, shown once a value is chosen | `Clear selection` | `Auswahl entfernen` |
+| Announcement of the counter, 1 s after typing stops | `130 characters left` | `Noch 130 Zeichen` |
+| Text of the pagination | `Page 5 of 19` | `Seite 5 von 19` |
+| Names of its two buttons | `Previous page`, `Next page` | `Vorherige Seite`, `Nächste Seite` |
+
+### Dates, numbers and validation messages
+
+Order, separators and the built-in validation message follow the same locale.
+
+```tsx title="FormatExample.tsx" lineNumbers
+import { I18nProvider } from 'react-aria-components';
+import { DatePicker, NumberField, parseDate } from '@med-o/ui';
+
+export function FormatExample({ locale }: { locale: string }) {
+  return (
+    <I18nProvider locale={locale}>
+      <DatePicker label="Start date" defaultValue={parseDate('2026-10-31')} />
+      <NumberField label="Budget" defaultValue={12500.5} formatOptions={{ style: 'currency', currency: 'EUR' }} />
+      <DatePicker
+        label="Delivery"
+        defaultValue={parseDate('2026-01-05')}
+        minValue={parseDate('2026-10-12')}
+        validationBehavior="aria"
+      />
+    </I18nProvider>
+  );
+}
+```
+
+The delivery date lies before `minValue`, and `validationBehavior="aria"` shows the message at once instead of on submit. The message is a built-in text of `@med-o/ui`, and the date inside it uses the format of the locale.
+
+| Field | `en-US` | `de-DE` |
+| --- | --- | --- |
+| Start date | `10/31/2026` | `31.10.2026` |
+| Budget | `€12,500.50` | `12.500,50 €` |
+| Message under Delivery | `Choose a date from 10/12/2026 on.` | `Bitte ein Datum ab dem 12.10.2026 wählen.` |
+
+### Which text wins
+
+A text has three possible sources, and the most specific one wins.
+
+| Order | Source | Use it for |
+| --- | --- | --- |
+| 1 | Prop of the component, such as `closeLabel` or `texts` | One text in one place. |
+| 2 | `MessagesProvider` | Your own texts for everything below it: another language or a different tone. |
+| 3 | Built-in language | English or German, picked by the `I18nProvider` or the browser. |
+
+### How the German texts are written
+
+The German texts follow three rules; use them for your own German texts, so the app reads like one voice.
+
+| Text | Rule | Write | Not |
+| --- | --- | --- | --- |
+| Buttons | The infinitive, because it names the action without addressing anyone. | `Schließen`, `Dateien auswählen` | `Schließe`, `Klicken Sie hier` |
+| Messages | No form of address; `Ihre` only where the sentence does not work without it. | `Bitte ein Datum ab dem 12.10.2026 wählen.` | `Bitte wählen Sie ein Datum.` |
+| Quotation marks and keys | German quotation marks, and the German name of the Control key. | `„Bericht“`, `Strg` | `"Bericht"`, `Ctrl` |
+
+## Pitfalls
+
+- No `I18nProvider` in an app with one language: the texts follow the browser, so some users get German texts in an English app. Pin the locale.
+- No `I18nProvider` with server rendering: the server renders English, and the browser switches to its own language after hydration. Pin the locale, so both render the same.
+- `MessagesProvider` without a matching locale: the texts are French, but dates and numbers still follow the browser. Set `locale="fr-FR"` on the `I18nProvider` as well.
+- One `MessagesProvider` in an app with several languages: it wins over the built-in languages for every locale, so German users get your French texts. Pass the messages that belong to the current locale, and leave the provider out for English and German.
+- A text with a number as a plain string, such as `more: 'Show more levels'`: TypeScript rejects it, because the text is a function. Return the string from the function and use the number in it.
+- A different language on `<html lang>` than in the provider: a screen reader reads German texts with English pronunciation. Change both together.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Content" subtitle="The wording rules in English and German." href="https://storybook.med-o.de/?path=/docs/foundations-content--docs" density="compact" />
+  <Card title="Form" subtitle="Validation and where its messages show." href="/docs/patterns/form" density="compact" />
+  <Card title="Screen reader testing" subtitle="Check names and announcements in your language." href="/docs/guides/screen-reader-testing" density="compact" />
+  <Card title="Introduction" subtitle="Install the packages and start." href="/docs/overview/introduction" density="compact" />
+</Grid>

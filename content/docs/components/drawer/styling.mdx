@@ -1,0 +1,69 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the drawer – color, type, structure and sizes.
+---
+
+## Color
+
+The panel is a raised surface above a scrim, the same as the Dialog. It has no states of its own: the close button is a ghost Icon Button and brings its colors for hover, pressed and focus.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Scrim | Background | `overlay-scrim` |
+| Panel | Background | `surface-raised` |
+| Panel | Border, free side | `border-default` |
+| Panel | Shadow | `shadow-elevation-4` |
+| Title, body | Text color | `text-primary` |
+| Footer | Border above | `border-default` |
+
+In forced colors the panel gets a `CanvasText` border on all sides.
+
+## Typography
+
+The title is a heading and wraps when it is long. The body sets the type for plain text; components in it keep their own.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Body | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `sm`, from the right. Radius and border are on the free side only, the side that faces the page: left on a right drawer, right on a left one.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Panel | Width | 320 / 20 | `size-width-xl` |
+| Panel | Radius | 12 / 0.75 | `radius-lg` |
+| Panel | Border | 1 / 0.0625 | `border-width-thin` |
+| Header | Padding, top | 16 / 1 | `space-4` |
+| Header | Padding, bottom | 16 / 1 | `space-4` |
+| Header | Padding, start | 24 / 1.5 | `space-6` |
+| Header | Padding, end | 12 / 0.75 | `space-3` |
+| Header | Gap | 8 / 0.5 | `space-2` |
+| Close | Size | 40 / 2.5 | `size-control-md` |
+| Close icon | Size | 20 / 1.25 | `size-icon-md` |
+| Body | Padding, top | 8 / 0.5 | `space-2` |
+| Body | Padding, sides | 16 / 1 | `space-4` |
+| Body | Padding, bottom | 16 / 1 | `space-4` |
+| Footer | Padding, top | 16 / 1 | `space-4` |
+| Footer | Padding, sides | 24 / 1.5 | `space-6` |
+| Footer | Padding, bottom | 24 / 1.5 | `space-6` |
+| Footer | Border, top | 1 / 0.0625 | `border-width-thin` |
+
+- The panel is as high as the viewport. Header and footer keep their height; the body takes the rest and scrolls.
+- The gap of the header is the least distance between the title and the close button, an Icon Button of size md.
+- Without a header (`hideHeader`) the body starts 16 px (`space-4`) from the top instead of 8 px.
+- The footer adds the safe area of the device to its padding at the bottom.
+- The drawer lies on `layer-modal` (400), the same layer as the Dialog.
+- The panel slides in over 680 ms (`motion-spring-smooth`) and out over 250 ms (`motion-duration-normal`), and the scrim fades over 250 ms. With reduced motion the panel does not slide: it fades with the scrim over 100 ms (`motion-duration-fast`).
+
+## Sizes
+
+Three widths. Only the width changes: height, padding and type are the same in every size. A drawer is never wider than the viewport minus 56 px (`space-12` plus `space-2`), so each size gets narrower below the viewport width in the last column.
+
+| Size | Width | Narrower below |
+| --- | --- | --- |
+| `sm` | 320 · `size-width-xl` | 376 px |
+| `md` | 400 · `size-width-2xl` | 456 px |
+| `lg` | 560 · `size-width-4xl` | 616 px |

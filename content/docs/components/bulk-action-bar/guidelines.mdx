@@ -1,0 +1,104 @@
+---
+title: Bulk Action Bar
+excerpt: Shows the actions for the rows selected in a Table or List View, with the number of selected rows.
+type: component
+component: Bulk Action Bar
+status: beta
+storybookId: components-data-display-bulk-action-bar--docs
+area: components
+order: 39
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Bulk Action Bar holds the actions for the rows selected in a Table or List View: export, archive, delete. It appears with the first selected row and floats over the page, so selecting never shifts the layout. It is a toolbar built on React Aria: the count is announced, and Esc or the × clears the selection.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><BulkBarAnatomy /></Example>
+
+- Count – the number of selected rows: “4 selected”. Always visible.
+- Divider – a line between the count, the actions and the clear button. Floating bar only.
+- Actions – one text button per action, the most important first.
+- More menu (optional) – a “…” button with the actions that don’t fit in the bar. It opens a Menu.
+- Clear button – the ×. It clears the selection and with it closes the bar.
+
+### Sizes
+
+The bar has one size per layout. You don’t set it: with `variant="auto"` it follows the width of the viewport.
+
+| Layout | Controls | Actions | Use for |
+| --- | --- | --- | --- |
+| Floating | 32 px | 3, then “…” | Pointer and keyboard, from 640 px. |
+| Full width | 48 px | 2, or 1 and “…” | Touch, below 640 px. The larger buttons are easier to hit. |
+
+### Alignment and spacing
+
+The floating bar sits at the bottom center of the viewport, 24 px above its edge (`space-6`). It is as wide as its content and keeps at least 16 px to each side (`space-4`).
+
+- Inside the bar, the parts are 8 px apart (`space-2`). The padding is 8 px, and 16 px before the count (`space-4`).
+- The bar lies on the layer of a Toast (`layer-toast`), above the page content.
+- Below 640 px the bar spans the full width at the bottom edge. Its bottom padding is 8 px or the safe area of the device, whichever is larger. The × and the count are at the start, the actions at the end, 4 px apart (`space-1`).
+- Leave room below the last row of the list. The floating bar covers the lowest 72 px of the viewport while rows are selected: 24 px distance and 48 px bar.
+- A Toast and the full-width bar share the bottom edge and the layer. Set `--medo-toast-offset` on the toast region to the height of the bar while it is open, so the two don’t overlap.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Count | `label-md-strong` | The number and one word: “3 selected”. It is built in; change it with `countLabel`. |
+| Action | `label-md` | One verb, sentence case: “Export”, “Archive”. The count already says how many. |
+| Action (mobile) | `label-lg` | The same label. Keep it short: two actions share the row with the × and the count. |
+| Menu item | As in a Menu | The same label as in the bar, with the icon of the action before it. |
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Floating bar</h3>
+      <p className="medo-text-body-md medo-text-secondary">The bar from 640 px: dark, centered and as wide as its content. It shows up to three actions as text buttons, all in the same style.</p>
+    </Stack>
+    <Example><BulkBarFloating /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Full-width bar</h3>
+      <p className="medo-text-body-md medo-text-secondary">The bar below 640 px: at the bottom edge, with the × and the count at the start and up to two ghost buttons at the end. Set `variant="mobile"` only when the list itself is a narrow column.</p>
+    </Stack>
+    <Example><BulkBarFullWidth /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">More actions</h3>
+      <p className="medo-text-body-md medo-text-secondary">With more than three actions, the first three stay in the bar and “…” opens a Menu with the rest. Below 640 px only the first action stays as soon as there are more than two. Give the actions an icon for the menu.</p>
+    </Stack>
+    <Example><BulkBarOverflow /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Danger action</h3>
+      <p className="medo-text-body-md medo-text-secondary">A destructive action comes last. It is red in the full-width bar and in the “…” menu; in the floating bar it looks like the other actions. Confirm it in an Alert Dialog or offer Undo in a Toast.</p>
+    </Stack>
+    <Example><BulkBarDanger /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Table" subtitle="The rows the bar acts on. It brings the selection." />
+  <RelatedComponent component="List View" subtitle="Lists of objects with the same selection." />
+  <RelatedComponent component="Menu" subtitle="The actions for one row, behind its “…” button." />
+  <RelatedComponent component="Toast" subtitle="Confirms an action and offers Undo after it." />
+</Grid>

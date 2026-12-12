@@ -1,0 +1,108 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the text field – color, type, structure and sizes.
+---
+
+## Color
+
+The border of the input carries the state; the label and the texts below keep their text colors. The single-line input and the text area use the same colors.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Input | Background | `surface-default` |
+| Input | Border | `border-strong` |
+| Input text | Text color | `text-primary` |
+| Placeholder | Text color | `text-secondary` |
+| Leading icon | Color | `text-secondary` |
+| Input: hover | Border | `border-strong-hover` |
+| Input: focus | Border, inner line | `focus-ring` |
+| Input: invalid | Border | `border-danger` |
+| Input: read-only | Background | `surface-subtle` |
+| Input: read-only | Border | `border-default` |
+| Input: disabled | Background | `action-disabled` |
+| Input: disabled | Border | `border-default` |
+| Input text, icon: disabled | Text color | `text-disabled` |
+| Label | Text color | `text-primary` |
+| Required marker | Text color | `text-danger` |
+| Label: disabled | Text color | `text-disabled` |
+| Description | Text color | `text-secondary` |
+| Error text, error icon | Text color | `text-danger` |
+| Counter | Text color | `text-secondary` |
+| Counter: over the limit | Text color | `text-danger` |
+| Action | Icon color | `text-secondary` |
+| Action: hover | Background | `state-hover` |
+| Action: pressed | Background | `state-pressed` |
+| Action: hover, pressed | Icon color | `text-primary` |
+| Action: focus | Box shadow (inset) | `focus-ring` |
+| Action: disabled | Icon color | `text-disabled` |
+
+Focus wins over invalid: a focused field shows the focus color, also while its error message is visible. A read-only or disabled field has no hover color. A read-only field keeps its `border-default` border when it has the focus and shows only the inner line.
+
+Border and inner line change over 100 ms (`motion-duration-fast`). The description keeps `text-secondary` when the field is disabled, because it often says why.
+
+## Typography
+
+The label is the only part in a label style; everything else is body text. Only the text in the input changes with the size.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Input text (`sm`, `md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Input text (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Counter | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+The placeholder has the style of the input text. The counter uses tabular numbers, so it does not shift while you type. Label, description and error text wrap; the counter stays on one line.
+
+## Structure
+
+Size `md`. The height of a single-line input is fixed, and its width is the width of the container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Gap between label, input and text below | 4 / 0.25 | `space-1` |
+| Label, text below | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label, required marker | Gap | 4 / 0.25 | `space-1` |
+| Input | Height | 40 / 2.5 | `size-control-md` |
+| Input | Padding left, right | 12 / 0.75 | `space-3` |
+| Input | Border width | 1 / 0.0625 | `border-width-thin` |
+| Input | Border radius | 8 / 0.5 | `radius-md` |
+| Icon, text, action | Gap | 8 / 0.5 | `space-2` |
+| Leading icon | Size | 16 / 1 | `size-icon-sm` |
+| Action | Width, height | 24 / 1.5 | `size-icon-lg` |
+| Action | Icon size | 16 / 1 | `size-icon-sm` |
+| Action | Border radius | 4 / 0.25 | `radius-sm` |
+| Action | Margin at the end | −4 / −0.25 | `space-1` |
+| Action: focus ring | Width (inset) | 2 / 0.125 | `focus-ring-width` |
+| Input: focus | Inner line, inside the border | 1 / 0.0625 | `border-width-thin` |
+| Text area | Padding top, bottom | 8 / 0.5 | `space-2` |
+| Text area | Padding left, right | 12 / 0.75 | `space-3` |
+| Text area | Min height, 3 rows | 78 / 4.875 | 3 lines + 2 × `space-2` + 2 × `border-width-thin` |
+| Text area | Max height, 8 rows | 178 / 11.125 | 8 lines + 2 × `space-2` + 2 × `border-width-thin` |
+| Description, counter | Gap | 8 / 0.5 | `space-2` |
+| Error icon | Size | 16 / 1 | `size-icon-sm` |
+| Error icon, error text | Gap | 4 / 0.25 | `space-1` |
+
+On focus the border takes the focus color and a 1 px line appears inside it, so the ring is 2 px wide and the field does not change its size. The negative margin moves the action 4 px toward the edge, so its icon sits 12 px from the border, like the text at the start.
+
+The error message fades in over 100 ms (`motion-duration-fast`) and moves 4 px down into its place with a spring of 520 ms (`motion-spring-snappy`). With reduced motion it only fades.
+
+## Sizes
+
+Three heights for the single-line input. `lg` also grows the padding, the icon, the action and the text.
+
+| Size | Height | Padding | Icon | Action | Text |
+| --- | --- | --- | --- | --- | --- |
+| `sm` | 32 · `size-control-sm` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` |
+| `md` | 40 · `size-control-md` | 12 · `space-3` | 16 · `size-icon-sm` | 24 · `size-icon-lg` | `body-sm` |
+| `lg` | 48 · `size-control-lg` | 16 · `space-4` | 20 · `size-icon-md` | 32 · `size-control-sm` | `body-md` |
+
+The text area has `md` and `lg`. Its height follows the text between 3 and 8 rows.
+
+| Size | Padding | Text | Height |
+| --- | --- | --- | --- |
+| `md` | 8 · `space-2`, 12 · `space-3` | `body-sm` | 78 to 178 |
+| `lg` | 12 · `space-3`, 16 · `space-4` | `body-md` | 98 to 218 |
+
+Label, description, error text and counter stay at 14 px in every size.

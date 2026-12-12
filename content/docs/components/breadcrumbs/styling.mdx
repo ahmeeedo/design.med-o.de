@@ -1,0 +1,58 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the breadcrumbs – color, type, structure and sizes.
+---
+
+## Color
+
+Links are quiet and the current page is strong, so the eye lands on where you are. A text link is underlined on hover; Home and “…” get a soft background instead, so their target is visible.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Link, Home, “…” | Text color | `text-secondary` |
+| Separator | Text color | `text-secondary` |
+| Current page | Text color | `text-primary` |
+| Link: hover | Text color | `text-primary` |
+| Link: pressed | Background | `state-pressed` |
+| Link: pressed | Text color | `text-primary` |
+| Home, “…”: hover, open | Background | `state-hover` |
+| Home, “…”: hover, open | Text color | `text-primary` |
+| Home, “…”: pressed | Background | `state-pressed` |
+| Focus ring | Box shadow (inset) | `focus-ring` |
+
+## Typography
+
+The current page has the size of the links and a medium weight. Labels stay on one line and end with “…” when they are cut.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Link, back link (`md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Current page (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Link, back link (`sm`) | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Current page (`sm`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+Size `md`. The height of the parts and the gaps are fixed; the width follows the labels, and the list wraps when the path is wider than its container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Link, current page | Min height | 28 / 1.75 | `space-6` + `space-1` |
+| Link, current page | Padding | 4 / 0.25 | `space-1` |
+| Home, “…” | Width, height | 28 / 1.75 | `space-6` + `space-1` |
+| Link, Home, “…” | Border radius | 4 / 0.25 | `radius-sm` |
+| Home, “…”, back chevron | Icon size | 20 / 1.25 | `size-icon-md` |
+| Separator | Size | 16 / 1 | `space-4` |
+| Parts, separators | Gap | 4 / 0.25 | `space-1` |
+| Back chevron, label | Gap | 2 / 0.125 | `space-0-5` |
+| Label | Max width | 200 / 12.5 | `size-width-sm` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+Two sizes. Padding, radius and the 200 px limit of a label are the same in both.
+
+| Size | Height | Gap | Icon | Separator | Link | Current page |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sm` | 24 · `space-6` | 2 · `space-0-5` | 16 · `size-icon-sm` | 12 · `space-3` | `caption` | `label-sm` |
+| `md` | 28 · `space-6` + `space-1` | 4 · `space-1` | 20 · `size-icon-md` | 16 · `space-4` | `body-sm` | `label-md` |

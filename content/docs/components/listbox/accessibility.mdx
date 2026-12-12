@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Listbox does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The list is one stop in the tab order: Tab moves into it and out of it, the arrow keys move inside. Disabled options are skipped.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Name the list after what you choose in it: “Assignee”, not “Options”. Screen readers say the name when the focus enters the list, so the options need no context of their own.
+- Start every label with the word that tells it apart: “Design team”, not “Team: Design”. Typing letters jumps to the label that starts with them, and people scan the first words.
+- Don’t let the icon carry meaning. It is hidden from screen readers, so the label says everything the icon shows.
+- Don’t put information only in a disabled option. The arrow keys skip it, so keyboard and screen reader users may never reach it – remove an option that can never be chosen.
+- Use headers only with two or more groups. A header is read before its first option, so a single header adds words and no structure.
+- Use `lg` where people touch the list. An option is then 48 px high, not 36 px, which is easier to hit.
+
+## Development recommendations
+
+- Give a Listbox you use on its own a name with `aria-label` or `aria-labelledby`. Select and Combobox name their list from the field label.
+- Set `selectionMode` to `single` or `multiple`. Without it nothing can be selected: the options highlight, but no check and no checkbox appears.
+- Read the selection with `selectedKeys` and `onSelectionChange`, or set `defaultSelectedKeys` when you don’t hold the state. The keys are the `id` values of the options.
+- Pass `textValue` to an Option whose label is not plain text. The Option takes it from a string label only, and type-ahead has nothing to match without it.
+- Give a `ListBoxSection` without `title` an `aria-label`. Without one the group has no name.
+- Render empty and loading states with `renderEmptyState` and a `ListBoxMessage`. The message is announced as a status, and the Spinner of `loading` is hidden, because the text already says that the list loads.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

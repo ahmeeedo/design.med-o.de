@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Checkbox does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give every checkbox a visible label. The label is its name and the larger part of the area you can click.
+- Give every group a visible label that names the set: “Email notifications”. Screen readers say it when you enter the group, so the options need no context of their own.
+- Don’t rely on the red border to show an error. Only an unchecked box gets it, so the message below says what to do: “Accept the terms to continue.”
+- Say why an option is disabled in its description. The description keeps its color when the checkbox is disabled, so it stays readable.
+- Use `lg` in touch-first layouts. The box grows from 16 px to 20 px and the row from 20 px to 24 px, which is easier to hit.
+- Stack more than three options vertically. All boxes then sit on one edge, and nobody has to guess which box belongs to which label.
+
+## Development recommendations
+
+- Use `isSelected` with `onChange`, or `defaultSelected` when you don’t hold the state. `onChange` gets the new value as a boolean, not an event.
+- In a CheckboxGroup, give every Checkbox a `value` and read the selection from the group: `value` and `onChange` work with an array of these values.
+- Put `errorMessage` on the CheckboxGroup, not on its checkboxes. Inside a group a checkbox shows no message of its own, so the error appears once.
+- Pass `errorMessage` together with `isInvalid`. Without a message the box only turns red, and the component warns in the console during development.
+- Set `isIndeterminate` from the state of the items below and clear it yourself. It is controlled: a press does not remove it.
+- Add `aria-label` to a checkbox without a visible label, such as the one that selects a table row, and to a group without `label`. Without it the control has no name.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

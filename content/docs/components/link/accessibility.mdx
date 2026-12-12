@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What the Link does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give links with different targets different texts. A screen reader can list the links of a page without their sentences, so two “Learn more” links can’t be told apart.
+- Don’t underline text that is not a link. The underline is how people find inline links without relying on color.
+- Let the text carry the meaning, not the icon. The arrow and the external icon are hidden from screen readers.
+- Open a new tab only for another website, and show the external icon when you do. A new tab breaks the Back button, so people need to know before they follow the link.
+- Put standalone links on their own line in touch layouts. Their target is 24 px high – the minimum of WCAG 2.5.8 and smaller than a 40 px Button.
+
+## Development recommendations
+
+- Always set `href`. Without it the Link renders a `<span role="link">`, and opening in a new tab, copying the address and the context menu are gone.
+- Set `external` and `target="_blank"` together for another website. `external` only shows the icon; the hidden text and `rel="noopener noreferrer"` come from `target="_blank"`.
+- Leave `newTabLabel` empty unless your wording differs. The built-in text follows the language of the `I18nProvider` – English and German are built in.
+- Wrap your app in `RouterProvider` once. Internal paths then go through your router; without it every internal link loads the whole page again.
+- For an action, use a Button with `variant="text"` and `onPress`, not a Link with a handler. A link promises a target, and screen readers announce it as one.
+- Don’t set `aria-label` on a link with visible text. It replaces the whole name, the hidden “(opens in a new tab)” included.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

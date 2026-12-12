@@ -60,8 +60,9 @@ export function KeyboardTable({ entry }: { entry: ManifestComponent }) {
         </tr>
       </thead>
       <tbody>
-        {keys.map(([key, action]) => (
-          <tr key={key}>
+        {keys.map(([key, action], index) => (
+          // A key can stand in two rows (Enter in a field and in its results), so the row's position is its key.
+          <tr key={index}>
             <td>{key}</td>
             <td className="medo-text-secondary">
               <RichText text={action} />

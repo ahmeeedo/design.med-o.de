@@ -3,9 +3,16 @@
  * stage, and below it the controls the package manifest lists for it, each with a visible label. The control kind
  * decides the field: a choice of five or more options is a Select, a smaller choice a segmented Toggle button group,
  * an on/off value a Switch. The server (components/mdx/components.tsx) turns the manifest into these controls and
- * fails the build for a kind this file does not render yet, so phase 2 extends it on purpose.
+ * shows the choices and switches; free text, numbers and objects stay in Storybook.
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
  * imports none and a page ships only its own component. The state lives here only; nothing goes to the URL.
+ *
+ * Two ways to fill the stage:
+ *   - Without a stage component, the Playground renders the manifest's export with the control values as props and
+ *     the component's name as its children. Right for a component that is complete with a label, such as Button.
+ *   - With `stage` (the route's `playground.stage`, a client component next to the route), the Playground hands it
+ *     the control values as props, by control name, and it renders the composition: a Menu with its trigger and
+ *     items, a Table with rows. An option of a mapped or element control arrives as its name ("start", "none").
  */
 'use client';
 
@@ -16,7 +23,15 @@ import styles from './playground.module.css';
 
 /** A control as the server prepares it from the manifest. */
 export type PlaygroundControl =
-  | { name: string; kind: 'choice'; options: string[]; default: string; mapping?: Record<string, string> }
+  | {
+      name: string;
+      kind: 'choice';
+      options: string[];
+      default: string;
+      mapping?: Record<string, string>;
+      /** Every option is a number (page size 10, 25, 50): the prop gets a number, not its text. */
+      numeric?: true;
+    }
   | { name: string; kind: 'boolean'; default: boolean };
 
 /** What a mapped option passes to the prop it maps to (icon: start → startIcon). */
@@ -31,8 +46,12 @@ const labelOf = (name: string) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-/** "ghost-danger" → "Ghost danger" in a Select; segmented options keep the prop value ("sm", "md"). */
-const optionLabel = (option: string) => (option.charAt(0).toUpperCase() + option.slice(1)).replaceAll('-', ' ');
+/**
+ * "ghost-danger" → "Ghost danger" in a Select; segmented options keep the prop value ("sm", "md"). Size codes and
+ * numbers stay as they are in a Select too ("xl", "2xl", "12"): they are names, not words.
+ */
+const optionLabel = (option: string) =>
+  /^(\d+|\d?x?[sl]|\d?xl|sm|md|lg)$/.test(option) ? option : (option.charAt(0).toUpperCase() + option.slice(1)).replaceAll('-', ' ');
 
 type Values = Record<string, string | boolean>;
 
@@ -80,10 +99,14 @@ function ChoiceField({ control, value, onChange }: { control: Extract<Playground
 
 export function Playground({
   component: Component,
+  stage: Stage,
   label,
   controls,
 }: {
-  component: ComponentType<Record<string, unknown>>;
+  component?: ComponentType<Record<string, unknown>>;
+  /** Renders the composition from the control values; see the header. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each stage types the values it reads
+  stage?: ComponentType<any>;
   label: string;
   controls: PlaygroundControl[];
 }) {
@@ -93,7 +116,11 @@ export function Playground({
   const props: Record<string, unknown> = {};
   for (const control of controls) {
     const value = values[control.name];
-    if (control.kind === 'choice' && control.mapping) {
+    if (control.kind === 'choice' && control.numeric) {
+      props[control.name] = Number(value);
+    } else if (Stage) {
+      props[control.name] = value;
+    } else if (control.kind === 'choice' && control.mapping) {
       const prop = typeof value === 'string' ? control.mapping[value] : undefined;
       if (prop) props[prop] = MAPPED[prop] ?? value;
     } else {
@@ -104,7 +131,7 @@ export function Playground({
   return (
     <div className={styles.playground}>
       <div className={styles.stage}>
-        <Component {...props}>{label}</Component>
+        {Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}
       </div>
       <div className={styles.controls}>
         {controls.map((control) =>

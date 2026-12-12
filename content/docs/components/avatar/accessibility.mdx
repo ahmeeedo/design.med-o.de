@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Avatar does for accessibility, why it has no keys and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+An Avatar is not interactive, so it takes no focus: Tab moves past it to the next control. The one exception is “+N” in an AvatarGroup with `onMorePress`. It is a button there, takes focus with Tab and opens the full list with Enter or Space.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Show the name next to the Avatar wherever there is room. Initials repeat – Lea Meyer and Lena Martin are both “LM” – so only the name says for sure who it is.
+- Write a status that matters next to the name. The four dots differ by color alone, and in the high contrast mode of the operating system they all take the same color.
+- Use `md` or larger where people should recognize the photo. At `xs` and `sm` the initials are set in 9 and 10 px, which works only as an addition to a visible name.
+- Place an Avatar with a status, and every group, on a default surface. Their 2 px ring has the color of that surface and shows as a light edge on any other.
+- Keep the order of a group the same on every screen, most relevant person first. The first avatar lies on top, and everyone after the fourth is behind “+N”.
+
+## Development recommendations
+
+- Pass the full name as `name`, not the initials. The Avatar makes the initials itself, and the name is what a screen reader reads.
+- Set `decorative` when the name stands next to the Avatar, so it is not read twice. A decorative Avatar also hides its status: put the status into the visible text then.
+- Give every AvatarGroup an `aria-label` that says what the people have in common, such as “Assignees”. In a list, add the object: “Assignees of Invoice 2041”, so each group has its own name.
+- Pass `onMorePress` when people need to know who is behind “+N”, and open the full list in a Popover or a Dialog. Without it “+N” is text, read as “2 more”, and the hidden names can’t be reached.
+- An Avatar has no press event. To open a profile, put it into a link or a button; the name of the Avatar then names that control.
+- Use photos without transparent areas. The initials stay below the image, so they show through wherever the photo is transparent.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

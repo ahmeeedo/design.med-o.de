@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What Progress does for accessibility, why it has no keys and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+Progress bar, Spinner and Skeleton are not interactive, so they take no focus. Tab moves past them to the next control.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give every Progress bar a visible label. People who zoom in see the bar without the page around it, and the label is also its name for screen readers.
+- Don’t rely on the fill color for the result. Change the label to “Upload complete” or “Upload failed” and say in the description what to do next – green and red look alike to many people.
+- Place a Progress bar on `surface-default`. The track is `surface-subtle`, so on a subtle surface only the fill is left and nobody sees how much is still to do.
+- Keep the label and the description meaningful without motion. With reduced motion the Skeleton and the indeterminate segment stand still, so the text has to say that the work goes on.
+- Show a value whenever you can measure the work. A number lets people decide whether to wait; a segment that only moves does not.
+- Give a Skeleton the shape and the size of the content it stands for. Nothing jumps when the content arrives, which matters most at high zoom.
+
+## Development recommendations
+
+- Pass `label`, or `aria-label` when the name is already visible next to the bar, such as the file name in a row. A `progressbar` without a name is announced as “progress bar” only.
+- Pass `value` between `minValue` and `maxValue` (0 and 100 by default). The component works out the percentage, shows it and gives it to screen readers.
+- Use `valueLabel` for a value in words: “64%, 2 of 3 files”. It replaces the percentage next to the label and in the announcement.
+- Set `status` and a new `description` when the work ends. Only then is the description a polite live region, so “3 of 3 files” is announced once and running updates like “12 s left” are not.
+- Set `isIndeterminate` while the length is unknown. The bar then has no value, and the value next to the label is hidden.
+- Pass `decorative` to a Spinner inside a control or a status text that already says what happens. A Button with `isPending` does this for you; every other Spinner gets an `aria-label`, or the built-in name “Loading”.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

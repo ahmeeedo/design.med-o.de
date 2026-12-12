@@ -1,0 +1,59 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the toast – color, type, structure and sizes.
+---
+
+## Color
+
+A toast is inverted: dark in Light and light in Dark, so it stands out from every surface below it. It has no tones. Its two buttons, the action and the close button, use the inverse state layers. The focus ring is the same on the buttons, the container and the region.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background color | `surface-inverse` |
+| Container | Shadow | `shadow-elevation-3` |
+| Message, action | Text color | `text-inverse` |
+| Close icon | Text color | `text-inverse-secondary` |
+| Button: hover | Background color | `state-hover-inverse` |
+| Button: pressed | Background color | `state-pressed-inverse` |
+| Focus ring | Box shadow | `shadow-focus-ring` |
+
+## Typography
+
+The message wraps and is never cut. Long words break, so an address or a file name does not widen the toast.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Message or error | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Action label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+
+## Structure
+
+The toast from 640 px. Width, padding and gaps are fixed; the height follows the message. The minimum and maximum width only bound a width you set yourself. The region sits on `layer-toast` (600), above dialogs and popovers.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Region | Distance to the bottom and the end edge | 24 / 1.5 | `space-6` |
+| Region | Gap between toasts | 8 / 0.5 | `space-2` |
+| Container | Width | 400 / 25 | `size-width-2xl` |
+| Container | Min width | 280 / 17.5 | `size-width-lg` |
+| Container | Max width | 560 / 35 | `size-width-4xl` |
+| Container | Min height | 48 / 3 | `size-control-lg` |
+| Container | Padding | 8 / 0.5 | `space-2` |
+| Container | Padding at the start | 16 / 1 | `space-4` |
+| Container | Border radius | 8 / 0.5 | `radius-md` |
+| Message, action, close button | Gap | 8 / 0.5 | `space-2` |
+| Message | Padding above, below | 4 / 0.25 | `space-1` |
+| Action, close button | Height | 32 / 2 | `size-control-sm` |
+| Action, close button | Border radius | 4 / 0.25 | `radius-sm` |
+| Action | Padding left, right | 12 / 0.75 | `space-3` |
+| Close button | Width | 32 / 2 | `size-control-sm` |
+| Close icon | Size | 16 / 1 | `size-icon-sm` |
+
+## Sizes
+
+A toast has one size. Only its width and its distance to the edges follow the viewport: from 640 px to the bottom and the end edge, below 640 px to both sides and to the bottom, where the safe area of the device is added.
+
+| Viewport | Width | Distance |
+| --- | --- | --- |
+| From 640 px | 400 · `size-width-2xl` | 24 · `space-6` |
+| Below 640 px | Full width | 16 · `space-4` |

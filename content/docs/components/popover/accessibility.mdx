@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Popover does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give the trigger a label that names what opens: “Filter”, “Share invoice”. A screen reader announces it as collapsed or expanded, so the label has to say what expands.
+- Open a popover on press only. Hover does not exist on touch or on a keyboard, and a panel with controls that opens by accident covers the page.
+- Give a popover with a form a title. The header then shows a close button, a visible way out for people who do not know Esc.
+- Put the field people fill in first at the top. Focus starts in the first field when the popover opens, so they can type right away.
+- Use a Toggletip, not a Tooltip, for an explanation next to a label. It opens on press, so it works on touch, with a keyboard and with screen readers, and it can hold a link.
+- Keep text that people need to finish a task on the page. A popover closes with the next press outside, so its content is gone when they need it.
+
+## Development recommendations
+
+- Wrap the trigger and the Popover in `PopoverTrigger`. It sets `aria-expanded` on the trigger and returns focus to it when the popover closes.
+- Set `title`, or `aria-label` when the popover has no header. The popover is a dialog and needs a name, and below 640 px that name is the heading of the Bottom Sheet.
+- Pass the content as a function to get `close`: `{(close) => …}`. Call it in the `onSubmit` of your form, so the popover closes after saving.
+- Give the form an `id` and pass it as `primaryAction={{ label: 'Save', form: id }}`. The footer button then submits the form, so Enter in a field and the button run the same code.
+- Don’t set the focus yourself. In the popover it starts in the first field, or on the first button when there is no field. In the Bottom Sheet it starts on the sheet itself.
+- Set `aria-label` on a Toggletip to the topic: “About billing email”. It names the info button and the panel, and every info button on a page needs its own name.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

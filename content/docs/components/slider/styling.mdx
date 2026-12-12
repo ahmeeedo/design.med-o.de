@@ -1,0 +1,82 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the slider – color, type, structure and sizes.
+---
+
+## Color
+
+The fill and the border of the thumb carry the action color; the rest of the track is a border color. Hover and dragging add a halo around the thumb instead of changing its color.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Label | Text color | `text-primary` |
+| Value | Text color | `text-secondary` |
+| Rail | Background | `border-default` |
+| Fill | Background | `action-primary` |
+| Tick | Background | `border-strong` |
+| Thumb | Background | `surface-default` |
+| Thumb | Border | `action-primary` |
+| Thumb | Shadow | `shadow-elevation-1` |
+| Thumb: hover | Halo | `state-hover` |
+| Thumb: dragging | Halo | `state-pressed` |
+| Thumb: focus | Outline | `focus-ring` |
+| Limits | Text color | `text-secondary` |
+| Bubble | Background | `surface-inverse` |
+| Bubble | Text color | `text-inverse` |
+| Dash (SliderField) | Text color | `text-secondary` |
+
+A disabled slider has no colors of its own: the whole slider, with label and value, goes to 50 % opacity. The bubble has the look of a Tooltip. The number inputs of a SliderField are styled like a Text Field.
+
+In forced colors the fill and the thumb use the system highlight color and the rail the system gray, so the value stays visible.
+
+## Typography
+
+Value, limits and number inputs use tabular figures, so the digits don’t jump while the value changes. The value never wraps.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Value | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Limits | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Bubble | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Input (SliderField) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+The heights are fixed; the width follows the container. The track is inset by half a thumb at both ends, so the thumb never leaves the slider.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Slider | Gap between header, track and limits | 8 / 0.5 | `space-2` |
+| Header | Gap between label and value, at least | 12 / 0.75 | `space-3` |
+| Track | Height | 20 / 1.25 | `space-5` |
+| Track | Inset at both ends | 10 / 0.625 | `space-2` + `space-0-5` |
+| Rail, fill | Height | 4 / 0.25 | `space-1` |
+| Rail, fill | Border radius | Full | `radius-full` |
+| Thumb | Width, height | 20 / 1.25 | `space-5` |
+| Thumb | Border width | 2 / 0.125 | `border-width-thick` |
+| Thumb | Border radius | Full | `radius-full` |
+| Thumb | Hit area | 40 / 2.5 | Thumb inside its border + 2 × `space-3` |
+| Thumb: hover | Halo width | 8 / 0.5 | `space-2` |
+| Thumb: dragging | Halo width | 10 / 0.625 | `space-2` + `space-0-5` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+| Focus ring | Offset | 2 / 0.125 | `space-0-5` |
+| Tick | Width | 2 / 0.125 | `space-0-5` |
+| Tick | Height | 6 / 0.375 | `space-1-5` |
+| Ticks | Distance from the top of the track | 16 / 1 | `space-4` |
+| Bubble | Distance above the thumb | 8 / 0.5 | `space-2` |
+| SliderField | Gap between slider and input | 16 / 1 | `space-4` |
+| SliderField | Input width, one value | 80 / 5 | `size-width-3xs` |
+| SliderField: range | Gap between slider and inputs | 8 / 0.5 | `space-2` |
+| SliderField: range | Gap between inputs and dash | 8 / 0.5 | `space-2` |
+| Input (SliderField) | Height | 40 / 2.5 | `size-control-md` |
+
+A click on the track or a key moves thumb and fill with a spring of 520 ms (`motion-spring-snappy`). While you drag they follow the pointer without a delay. The halo fades in over 100 ms (`motion-duration-fast`). With reduced motion thumb and fill jump to the new value.
+
+## Sizes
+
+The Slider has one size. Only its width changes: it is as wide as its container.
+
+| Size | Thumb | Track | Rail | Input (SliderField) |
+| --- | --- | --- | --- | --- |
+| One size | 20 · `space-5` | 20 · `space-5` | 4 · `space-1` | 40 · `size-control-md` |

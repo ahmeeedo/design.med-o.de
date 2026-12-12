@@ -1,0 +1,109 @@
+---
+title: Badge
+excerpt: Shows the status of an object in one or two words – plus a count and a dot for unread or presence.
+type: component
+component: Badge
+status: beta
+storybookId: components-feedback-badge--docs
+area: components
+order: 28
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Badge is a short status label next to an object: Paid, Draft, Overdue. It is plain text and never clickable, so it tells people something without asking them to act. Two smaller indicators come with it: a count for numbers, such as unread messages, and a dot for unread or presence.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><Badge tone="success" dot>Paid</Badge></Example>
+
+- Container – the colored area behind the label. Its color comes from the tone.
+- Dot or icon (optional) – before the label, in the text color. It is decorative and gives the status a second cue besides its color.
+- Label – the status in one or two words, on one line.
+
+### Sizes
+
+md is the default. Use one size per list, table or card, so the statuses line up.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| sm | 20 px | Dense areas: tables, lists, navigation items, card headers. |
+| md | 24 px | The default: page headers, cards and detail views. |
+
+The count has its own two sizes, and the dot has one.
+
+| Indicator | Height | Use for |
+| --- | --- | --- |
+| Count sm | 16 px | On the corner of an Icon Button, in tabs and navigation items. |
+| Count md | 20 px | The default: after a label in a list or a card header. |
+| Dot | 8 px | The only size. It sits before the text it belongs to. |
+
+### Alignment and spacing
+
+A Badge sits on the same line as the object it describes, right after its name and 8 px away (`space-2`, the spacing rule `inline`).
+
+- The width follows the label. The label never wraps, so a long label makes the whole row wider – one more reason for one or two words.
+- In a table, give the status its own column and align it to the start. The badges then form one line you can scan.
+- In running text, a Badge centers itself on the line of text. Use sm there, because md is higher than a line of 14 px text.
+- A count on an Icon Button sits in the top end corner, 2 px (`space-0-5`) in from both edges.
+- Below 640 px nothing changes: a Badge keeps its size and stays on one line. When the row gets too narrow, let the Badge move below the name as a whole.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-sm` | Sentence case, 1–2 words, names a state: “Paid”, “Due soon”. |
+| Count | `label-sm` | A whole number. Above 99 it shows “99+”. |
+| Count (sm) | `label-xs` | Same rules – sm only changes the size. |
+| Screen reader text of a count or dot | Not visible | Says what the number or the dot means: “3 unread messages”, “Online”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><Badge tone="success" dot>Paid</Badge></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the state the object is in.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><Badge tone="success" dot>Pay now</Badge></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A verb reads like a button, but nothing happens on click.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Neutral" body="The default tone, for states without a judgment: Draft, Archived, Internal."><StatusRow name="Invoice 2041"><Badge>Draft</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Brand" body="Marks something as new. Use it for few objects at a time, so it keeps its pull."><StatusRow name="Invoice 2042"><Badge tone="brand">New</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Success" body="A good or finished state: Paid, Active, Approved."><StatusRow name="Invoice 2043"><Badge tone="success" dot>Paid</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Warning" body="A state that needs attention soon: Due soon, Pending, Expiring."><StatusRow name="Invoice 2044"><Badge tone="warning" dot>Due soon</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Danger" body="A problem or a failed state: Overdue, Failed, Blocked."><StatusRow name="Invoice 2045"><Badge tone="danger" dot>Overdue</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Info" body="A notice without a judgment that is still worth a look: In review, Beta, Scheduled."><StatusRow name="Invoice 2048"><Badge tone="info" dot>In review</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Leading dot" body="A 6 px dot before the label, in the text color. Add it to the tones with a meaning, so the status has a second cue besides its color."><StatusRow name="Invoice 2049"><Badge tone="success" dot>Active</Badge></StatusRow></ExampleRow>
+  <ExampleRow title="Leading icon" body="A 12 px icon in place of the dot, when a symbol says more: a clock for Due soon. While the dot is on, the icon is not shown."><BadgeIconExample /></ExampleRow>
+  <ExampleRow title="Count" body="A number in a pill: on the corner of an Icon Button, in a tab or after a label. From 100 it shows “99+”, at 0 it disappears. Red by default; use neutral for plain totals."><BadgeCountExample /></ExampleRow>
+  <ExampleRow title="Dot" body="An 8 px dot for unread or presence. A dot alone says nothing, so it always comes with text or a label for screen readers."><BadgeDotExample /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Tag" subtitle="A value you can remove or select. A Badge only shows a status." />
+  <RelatedComponent component="Alert" subtitle="A message with a title and text. A Badge is one or two words." />
+  <RelatedComponent component="Tabs" subtitle="A tab shows a count after its label." />
+  <RelatedComponent component="Navigation" subtitle="An item shows a Badge, a count or a dot for unread." />
+</Grid>

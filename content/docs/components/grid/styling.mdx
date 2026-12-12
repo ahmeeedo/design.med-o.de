@@ -1,0 +1,43 @@
+---
+tab: styling
+excerpt: The tokens behind the grid – columns, gaps and how both change with the layout mode.
+---
+
+## Color
+
+A Grid sets no color. It has no background, border or shadow – the items bring their own surface.
+
+## Typography
+
+A Grid sets no type.
+
+## Structure
+
+A Grid is a CSS grid with equal columns and one gap for columns and rows. The gap is the spacing rule `items`, which equals the gutter of the layout grid.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Grid | Min width of a column (default) | 240 / 15 | `size-width-md` |
+| Grid | Gap, below 640 px | 16 / 1 | `layout-gap-items` |
+| Grid | Gap, from 640 px | 24 / 1.5 | `layout-gap-items` |
+
+With `gap` you set another spacing rule. Every rule has one value per layout mode, so no rule needs a breakpoint in your code.
+
+| Rule | Below 640 px | From 640 px | From 1024 px | Token |
+| --- | --- | --- | --- | --- |
+| `inline` | 8 / 0.5 | 8 / 0.5 | 8 / 0.5 | `layout-gap-inline` |
+| `content` | 16 / 1 | 16 / 1 | 16 / 1 | `layout-gap-content` |
+| `fields` | 16 / 1 | 24 / 1.5 | 24 / 1.5 | `layout-gap-fields` |
+| `items` | 16 / 1 | 24 / 1.5 | 24 / 1.5 | `layout-gap-items` |
+| `group` | 32 / 2 | 40 / 2.5 | 48 / 3 | `layout-gap-group` |
+| `section` | 48 / 3 | 64 / 4 | 96 / 6 | `layout-gap-section` |
+
+## Sizes
+
+A Grid has one size: the full width of its parent. What changes with the layout mode is the number of columns of the layout grid and the gap.
+
+| Layout mode | Viewport | Columns of the layout grid | Gap |
+| --- | --- | --- | --- |
+| Mobile | Below 640 px | 4 · `layout-columns` | 16 · `layout-gap-items` |
+| Tablet | From 640 px | 8 · `layout-columns` | 24 · `layout-gap-items` |
+| Desktop | From 1024 px | 12 · `layout-columns` | 24 · `layout-gap-items` |

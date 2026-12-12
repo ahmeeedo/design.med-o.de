@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Upload does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give the field a visible label that says what to add: “Site photos”, not “Upload”. The label names the drop zone and the group around it, and the File trigger reads it before “Choose files”.
+- Keep the hint with types and size. It is the description of the button, so screen reader users hear the limits before the file picker opens.
+- Write every file error as a sentence that says what happened and what to do: “Upload interrupted. Check your connection and retry.” The red border and the icon only mark the row; the text carries the message.
+- Use the grid only where nothing but images is allowed. A tile shows the file name as a small caption, and on an error the caption gives way to the problem.
+- Don’t shorten file names yourself. The row cuts a long name in the middle, so its start and its extension stay visible, and the full name stays in the text for screen readers and in the names of the buttons.
+- Leave `layout` at `auto` unless the field sits in a dense form. Below 640 px it shows the File trigger, because touch devices have no drag and drop, and the actions of a row grow from 32 px to 44 px.
+
+## Development recommendations
+
+- Pass `label`, not only `aria-label`. The File trigger builds the name of its button from the label (“Attachments, Choose file”); `aria-label` only names the group around the drop zone.
+- Give every file a stable `id`, such as `crypto.randomUUID()` when it is added. The field follows each file by its id to announce “uploaded” once and to move the focus after a remove.
+- Update `loaded` from the progress events of your upload. Without it the bar is indeterminate and the meta line shows only the size.
+- Pass `typesLabel` together with `acceptedFileTypes`. The hint and the message for a rejected file use it (“Use PDF, JPG or PNG.”); without it the message can’t say what is allowed.
+- Pass `onRetry`, and set `canRetry: false` on a file that the server rejected. Retry then shows only where a second try can work.
+- Check a required field on submit and pass the result as `errorMessage`: “Add at least one file.” `isRequired` only adds the asterisk after the label, which is hidden from screen readers.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -1,0 +1,115 @@
+---
+title: Select
+excerpt: A field that opens a list of options to choose one or several values.
+type: component
+component: Select
+status: beta
+storybookId: components-forms-select--docs
+area: components
+order: 16
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Select is a field that opens a list of options and shows the chosen value. It takes little space, so it fits forms, filter bars and settings where all options at once would be too many. It has the anatomy and the sizes of a Text Field, plus a chevron. It is built on React Aria and holds a hidden native select, so forms, autofill and validation work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><SelectAnatomy /></Example>
+
+- Label – names the field, above it. A required field shows an asterisk after it.
+- Field – one button that opens the list. Its border shows the state.
+- Leading icon (optional) – before the value. Decorative, so it never replaces the label.
+- Value – the label of the chosen option in one line. A placeholder while the field is empty, tags when several values are chosen.
+- Clear button (optional) – removes the value. It shows only while there is a value.
+- Chevron – marks the field as a list. It turns while the list is open.
+- Description (optional) – helper text below the field. The error message replaces it.
+- List – the options, in a popover below the field. A check marks the chosen option; with several values every option has a checkbox.
+
+### Sizes
+
+`md` is the default. Use one size for all fields of a form, so their edges and text line up.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Dense areas: filter bars, toolbars, settings in a sidebar. |
+| `md` | 40 px | The default for forms and dialogs. |
+| `lg` | 48 px | Touch-first layouts. The text is 16 px, so mobile browsers don’t zoom into the field. |
+
+The list follows the field: `lg` opens the larger list with 16 px text and 12 px padding per option.
+
+### Alignment and spacing
+
+A Select fills the width of its container, so you set the width on the column and not on the field. A value that is too long for the field is cut with an ellipsis; the field never grows in height.
+
+- The label sits above the field and the description below it, each 4 px apart (`space-1`).
+- In a form, align the field with the start edge of the other fields and keep the field distance: 24 px (`layout-gap-fields`), 16 px below 640 px.
+- The list opens 4 px below the field. It is at least as wide as the field and at most 320 px high (`size-width-xl`); after that it scrolls.
+- `labelPosition="start"` puts the label in a 64 px column (`space-16`) next to the field, 12 px apart (`space-3`). Description and error stay below the field. Use it for compact settings in `sm` and `md`; forms keep the label above.
+- In a filter bar, place the fields next to each other, 8 px apart (`layout-gap-inline`). Without a container width each one is as wide as its value.
+- Below 640 px a single Select opens the system picker and a multiple Select a Bottom Sheet. The field itself does not change, so set `size="lg"` in touch-first layouts.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun for what you choose, 1–3 words, no colon: “Country”. |
+| Placeholder | `body-sm` | A hint, “Select…” by default. In a filter bar it names what the field filters: “Status”. |
+| Value | `body-sm` | The label of the option, as written in the list. `lg` uses `body-md`. |
+| Option | `body-sm` | Sentence case, 1–3 words, all in the same form. A long label wraps. |
+| Option text | `caption` | A second line for what the label can’t say: “Prices incl. 20 % VAT”. |
+| Group | `overline` | A noun for the group: “Europe”. Use headings only with two or more groups. |
+| Description | `body-sm` | One sentence: what the value is used for. |
+| Error | `body-sm` | Says what to do: “Choose a country.” |
+| Sheet button | `label-lg` | With `commit="onClose"`: the result of the choice, “Show 128 results”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><SelectLanguage label="Language" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name what is chosen with a noun. The placeholder already says what to do.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><SelectLanguage label="Please select your language:" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An instruction as a label. It says the same as the placeholder and is read out with every visit.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Single" body="One value. The list closes when you pick an option, and a check marks it the next time."><SelectSingle /></ExampleRow>
+  <ExampleRow title="Multiple" body="Several values as tags in one line; what does not fit becomes “+N”. The list stays open and every option has a checkbox. The clear button removes all values."><SelectMultiple /></ExampleRow>
+  <ExampleRow title="Clearable" body="A single value that is optional. The clear button appears with the value and empties the field again."><SelectClearable /></ExampleRow>
+  <ExampleRow title="Groups and icon" body="Group headings for options of different kinds, a line between the groups. An option can have a second line; the field shows only its label."><SelectGroups /></ExampleRow>
+  <ExampleRow title="Label at the start" body="For compact settings, such as the bottom of a sidebar. The label sits in a 64 px column, so keep it to one short word."><SelectLabelStart /></ExampleRow>
+  <ExampleRow title="Without visible label" body="Only in filter bars and toolbars, where the context names the field. The placeholder says what it filters and the field gets the same name for screen readers."><SelectFilters /></ExampleRow>
+  <ExampleRow title="Apply on close" body="For filters with several values: the results load once when the list closes, not after every option. Shown here in the Bottom Sheet, whose button says what the choice gives."><SelectApplyOnClose /></ExampleRow>
+  <ExampleRow title="Invalid" body="A required field that is empty when the form is sent. The message says what to do and replaces the description."><SelectInvalid /></ExampleRow>
+  <ExampleRow title="Read-only" body="The value can be read and focused but not changed, so the field has no chevron and does not open. Use it for a value that is set elsewhere."><SelectReadOnly /></ExampleRow>
+  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SelectDisabled /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Radio" subtitle="Shows 2–4 options at once. A Select hides them until it opens." />
+  <RelatedComponent component="Combobox" subtitle="A Select you can type into, for more than 10 options." />
+  <RelatedComponent component="Menu" subtitle="Runs an action. A Select sets a value." />
+  <RelatedComponent component="Text Field" subtitle="Free text with the same anatomy and sizes." />
+</Grid>

@@ -1,0 +1,140 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the navigation – color, type, structure and sizes.
+---
+
+## Color
+
+An item is quiet until it is hovered, pressed or current. The bars and panels sit on `surface-default`; only the group panel of the header and the skip link are raised.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Item | Text color | `text-secondary` |
+| Item: hover | Background | `state-hover` |
+| Item: pressed | Background | `state-pressed` |
+| Item: hover, pressed | Text color | `text-primary` |
+| Item: current | Background | `action-selected` |
+| Item: current | Text color | `text-primary` |
+| Item: current, hover | Background | `action-selected-hover` |
+| Item: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Group: open (header) | Background | `state-hover` |
+| Group panel | Background | `surface-raised` |
+| Group panel | Border | `border-default` |
+| Group panel | Shadow | `shadow-elevation-2` |
+| Section title | Text color | `text-secondary` |
+| Rail line | Border | `border-default` |
+| Headers | Background | `surface-default` |
+| Headers: scrolled | Border bottom | `border-default` |
+| Fullscreen menu | Background | `surface-default` |
+| Menu actions | Border top | `border-default` |
+| Side navigation | Background | `surface-default` |
+| Side navigation | Border at the end | `border-default` |
+| User area | Border top | `border-default` |
+| User name | Text color | `text-primary` |
+| User email | Text color | `text-secondary` |
+| Tab bar | Background | `surface-default` |
+| Tab bar | Border top | `border-default` |
+| Tab: label, icon | Text color | `text-secondary` |
+| Tab: current | Text color | `text-primary` |
+| Tab indicator: current | Background | `action-selected` |
+| Tab indicator: pressed | Background | `state-pressed` |
+| Tab: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Skip link | Background | `surface-raised` |
+| Skip link | Text color | `text-primary` |
+| Skip link | Shadow | `shadow-elevation-2` |
+| Skip link: focus | Box shadow | `shadow-focus-ring` |
+| Filter status | Text color | `text-secondary` |
+
+A translucent site header has no background at the top of the page. Once the page scrolls, it gets `surface-default` at 80 % and a blur of 24 px (`blur-media`).
+
+## Typography
+
+Labels are medium, and bold on the current page. A label in the sidebar wraps; a label in the header stays on one line.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Item | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Item: current | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Sheet item | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Sheet item: current | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Section title | 12 px / 0.75 rem | Semibold (600) | `typography-overline` |
+| Page title | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Page title, below 640 px | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| User name | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| User email | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Tab label | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Tab label: current | 12 px / 0.75 rem | Bold (700) | `typography-label-sm-strong` |
+| Skip link | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Filter status | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+The item in the sidebar form, then the bars and panels around it. Heights are minimums where a label may wrap.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Item | Min height | 36 / 2.25 | `space-8` + `space-1` |
+| Item | Padding left, right | 12 / 0.75 | `space-3` |
+| Item | Border radius | 4 / 0.25 | `radius-sm` |
+| Icon, label | Gap | 12 / 0.75 | `space-3` |
+| Icon | Size | 16 / 1 | `size-icon-sm` |
+| Label | Padding top, bottom | 8 / 0.5 | `space-2` |
+| List | Gap between items | 2 / 0.125 | `space-0-5` |
+| List (header) | Gap between items | 4 / 0.25 | `space-1` |
+| Chevron | Size | 16 / 1 | `size-icon-sm` |
+| Group list | Indent | 16 / 1 | `space-4` |
+| Sidebar group | Indent, first level | 28 / 1.75 | `size-icon-sm` + `space-3` |
+| Group panel | Width | 280 / 17.5 | `size-width-lg` |
+| Group panel | Padding | 8 / 0.5 | `space-2` |
+| Group panel | Distance to the button | 8 / 0.5 | `space-2` |
+| Group panel | Border radius | 8 / 0.5 | `radius-md` |
+| Section title | Padding left, right, top | 8 / 0.5 | `space-2` |
+| Section title | Padding bottom | 4 / 0.25 | `space-1` |
+| Headers | Height | 64 / 4 | `space-16` |
+| Site header | Padding left, right | 32 / 2 | `space-8` |
+| Site header | Gap | 32 / 2 | `space-8` |
+| App header | Padding left, right | 24 / 1.5 | `space-6` |
+| Header actions | Gap | 8 / 0.5 | `space-2` |
+| Header search | Width, at most | 280 / 17.5 | `size-width-lg` |
+| Menu links | Padding | 16 / 1 | `space-4` |
+| Menu actions | Padding | 16 / 1 | `space-4` |
+| Menu actions | Gap | 8 / 0.5 | `space-2` |
+| Side navigation | Width | 280 / 17.5 | `size-width-lg` |
+| Rail | Width | 64 / 4 | `space-16` |
+| Logo area | Height | 64 / 4 | `space-16` |
+| Sidebar list | Padding top, bottom | 8 / 0.5 | `space-2` |
+| Sidebar list | Padding left, right | 12 / 0.75 | `space-3` |
+| User area | Padding left, right, bottom | 16 / 1 | `space-4` |
+| User area | Padding top | 12 / 0.75 | `space-3` |
+| Avatar, name | Gap | 12 / 0.75 | `space-3` |
+| Tab bar | Padding top, bottom | 4 / 0.25 | `space-1` |
+| Tab bar | Padding left, right | 8 / 0.5 | `space-2` |
+| Tab | Min height | 56 / 3.5 | `size-control-lg` + `space-2` |
+| Tab | Gap of icon and label | 4 / 0.25 | `space-1` |
+| Tab indicator | Width | 56 / 3.5 | `size-control-lg` + `space-2` |
+| Tab indicator | Height | 28 / 1.75 | `space-6` + `space-1` |
+| Tab indicator | Border radius | 9999 px | `radius-full` |
+| Tab icon | Size | 20 / 1.25 | `size-icon-md` |
+| Skip link | Padding top, bottom | 8 / 0.5 | `space-2` |
+| Skip link | Padding left, right | 16 / 1 | `space-4` |
+| Skip link | Border radius | 8 / 0.5 | `radius-md` |
+| Borders | Width | 1 / 0.0625 | `border-width-thin` |
+
+## Sizes
+
+An item has one size per form, and the form follows the container. The bars shrink on small screens.
+
+| Form | Height | Icon | Label |
+| --- | --- | --- | --- |
+| `header` | 36 · `space-8` + `space-1` | None | `label-md` |
+| `sidebar` | 36 · `space-8` + `space-1` | 16 · `size-icon-sm` | `label-md` |
+| `rail` | 40 × 40 · `size-control-md` | 20 · `size-icon-md` | Hidden, shown as a tooltip |
+| `sheet` | 48 · `size-control-lg` | 20 · `size-icon-md` | `label-lg` |
+
+| Bar | Height | Small screens |
+| --- | --- | --- |
+| Site header | 64 · `space-16` | 56 below 768 px |
+| App header | 64 · `space-16` | 56 below 640 px |
+| Menu header | 56 | 56 |
+
+At 56 px (`size-control-md` + 2 × `space-2`) a bar has 16 px padding at the start (`space-4`) and 8 px at the end (`space-2`). The menu header is the top of the fullscreen menu.

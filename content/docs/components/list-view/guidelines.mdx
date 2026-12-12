@@ -1,0 +1,185 @@
+---
+title: List View
+excerpt: An interactive list of objects in an app – an inbox, people, files or settings.
+type: component
+component: List View
+status: beta
+storybookId: components-data-display-list-view--docs
+area: components
+order: 44
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A List View shows objects of one kind as rows that you can open, select or act on – the messages of an inbox, people, files, settings. Every row has the same parts in the same place, so the list is quick to scan. It is built on React Aria GridList, so the arrow keys move between the rows and Tab reaches the controls inside a row.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><ListViewAnatomy label="Notifications" /></Example>
+
+- List – the container. It holds the rows and has a name for screen readers, such as “Inbox”.
+- Row – one object. A press on the row opens it, or toggles it in selection mode.
+- Leading (optional) – an Avatar, an icon tile or a thumbnail of 40 px. It helps to recognize the object and is decorative.
+- Title – names the object in one line. It is also the accessible name of the row.
+- Description (optional) – one line below the title, or two lines in a three-line row.
+- Meta (optional) – a short fact at the end of the row, such as a time or a file size.
+- Unread dot – marks a new row, below the meta. Title and description are strong as well.
+- Trailing (optional) – one kind of control per list: a Badge, a “…” Menu, a Switch or up to two small buttons.
+- Divider – a line between two rows. It starts at the text, and the last row has none.
+
+In selection mode a checkbox sits before the leading element, and a row that goes to another page ends with a chevron. Both are shown under Variants.
+
+### Sizes
+
+The lines of text decide the height of a row; you don’t set it. A title alone makes the lowest row, a description adds a line, and `lines={3}` lets the description run over two lines.
+
+<Example><ListViewRows label="Row heights" /></Example>
+
+| Row | Height | Use for |
+| --- | --- | --- |
+| 1 line | 48 px | A title that says enough: navigation and short settings. The leading element is 24 px. |
+| 2 lines | 64 px | The default with a description: people, files, messages. The leading element is 40 px. |
+| 3 lines | 88 px | Excerpts, such as the start of a message. Leading and trailing align to the top. |
+
+The icon tile (`ListRowIcon`) takes the leading size of its row. On its own, next to a title, you choose the size.
+
+<Example><ListViewTileSizes /></Example>
+
+| Size | Tile | Use for |
+| --- | --- | --- |
+| `md` | 40 px | The default: next to a title in a compact layout. |
+| `lg` | 48 px | Feature grids and other places with room around the tile. |
+
+### Alignment and spacing
+
+A List View fills the width of its container, and every row fills the list. The title cuts off with “…” after one line, so the meta and the trailing controls always keep their place at the end.
+
+- Inside a row: 16 px before the first element (`space-4`), 8 px after the last (`space-2`), 12 px above and below (`space-3`).
+- Between the parts of a row: 12 px (`space-3`). Title and description are 2 px apart (`space-0-5`), two trailing buttons 8 px (`space-2`).
+- The divider starts at the text, not at the leading element. The leading elements then read as one column.
+- Use `plain` when the list is the page, edge to edge. Use `card` inside a page with other content: it adds a border and a 12 px radius (`radius-lg`).
+- Cards are 16 px apart, and 24 px from 640 px on (`layout-gap-items`).
+- Below 640 px a row keeps its layout and the text gets shorter. Keep the meta short, and show records from a Table as cards.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `label-md` | One line, the most important word first: a name, not “Message from …”. |
+| Description | `body-sm` | One line that says what happened or what the object holds. Two lines only with `lines={3}`. |
+| Meta | `caption` | One short fact: “09:41”, “Yesterday”, “2.4 MB”. It never wraps. |
+| Card title | `label-md` | The record as users know it: “INV-2026-0142”. |
+| Card amount | `label-md-strong` | The key number of the record. It is never cut off. |
+| Swipe label | `label-sm` | One verb: “Archive”, “Delete”. |
+| List name | Not shown | What the list holds, for screen readers: “Inbox”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><ListViewWording label="Activity, named by person" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Start the title with what tells the rows apart.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><ListViewWording label="Activity, with repeated words" wordy /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">The same words at the start of every title. The difference is cut off first.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Plain</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default, for a list that is the page: an inbox, a file browser. It has no border, so it runs from edge to edge. Here every row has a “…” Menu with its actions.</p>
+    </Stack>
+    <Example><ListViewInbox label="Inbox" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Card</h3>
+      <p className="medo-text-body-md medo-text-secondary">A list inside a settings page or a dashboard, with a border and round corners. These rows go to another page, so each one ends with a chevron and has an icon tile as its leading element.</p>
+    </Stack>
+    <Example><ListViewSettings label="Workspace settings" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Cards</h3>
+      <p className="medo-text-body-md medo-text-secondary">Records as cards, the mobile form of a Table. A List Card shows the record and its key number, the owner, a date and a status. The whole card opens the record.</p>
+    </Stack>
+    <Example><ListViewInvoices label="Invoices" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Switch</h3>
+      <p className="medo-text-body-md medo-text-secondary">A setting per row that applies at once. The row itself has no action; Tab goes from switch to switch.</p>
+    </Stack>
+    <Example><ListViewSwitches label="Notification settings" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Buttons</h3>
+      <p className="medo-text-body-md medo-text-secondary">A decision per row, with at most two small buttons. The row is not clickable, so a press next to a button does nothing.</p>
+    </Stack>
+    <Example><ListViewInvitations label="Invitations" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Selection</h3>
+      <p className="medo-text-body-md medo-text-secondary">`selectionMode="multiple"` puts a checkbox before every row, and a press toggles the row. Use it for actions on several objects at once. A row that can’t be selected is shown at 50 % opacity.</p>
+    </Stack>
+    <Example><ListViewFiles label="Files" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Loading</h3>
+      <p className="medo-text-body-md medo-text-secondary">`isLoading` shows three skeleton rows in place of the rows while the data loads, so the page keeps its shape.</p>
+    </Stack>
+    <Example><ListViewLoading label="Messages, loading" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Empty</h3>
+      <p className="medo-text-body-md medo-text-secondary">A list without rows shows an inline Empty State. It says why the list is empty and offers the next step.</p>
+    </Stack>
+    <Example><ListViewEmpty label="Messages" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Swipe actions</h3>
+      <p className="medo-text-body-md medo-text-secondary">A shortcut on touch screens: swipe toward the start for Delete, toward the end for a safe action such as Archive. From 88 px the action stays open and you tap it; a swipe over half the row runs it at once. The “…” Menu holds the same actions for mouse and keyboard.</p>
+    </Stack>
+    <Example><ListViewSwipe label="Conversations" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Icon tile on its own</h3>
+      <p className="medo-text-body-md medo-text-secondary">`ListRowIcon` also works outside a list, above or next to a title. `tone="brand"` gives it the brand surface for features; `neutral` is the default and what rows use.</p>
+    </Stack>
+    <Example><ListViewIconTiles /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="List" subtitle="Bullets and numbers in text. Its items are content, not objects to open." />
+  <RelatedComponent component="Table" subtitle="Compares records in columns. On mobile its rows become list cards." />
+  <RelatedComponent component="Listbox" subtitle="Chooses a value from options. A List View opens and manages objects." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="The actions for the rows selected in a List View." />
+</Grid>

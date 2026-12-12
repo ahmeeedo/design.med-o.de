@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Empty State does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+An Empty State takes no focus itself. Tab moves past the text to its actions, which are a Button and a Link with their own keys.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write a title that works on its own: “No projects yet”, not “Nothing here”. Screen reader users hear it as the name of the section and find it in the list of headings.
+- Put the reason and the next step into the text. The icon is decorative and hidden from screen readers, so it can’t carry the meaning.
+- Don’t rely on the red or green tile to tell an error from a success. Say “Couldn’t load projects” or “You’re all caught up” in the title.
+- Name the query in a “no results” title: “No results for ‘invoice 2025’”. The text is announced while the focus stays in the search field, so users hear what was searched without leaving it.
+- Offer a way forward that users can reach with Tab: an action, or a sentence that says who can help. Without it, an empty view is a dead end.
+- Keep an illustration decorative. If it shows something users need to know, say it in the description too.
+
+## Development recommendations
+
+- Set `headingLevel` to match the page outline. The default is `h2` for `page` and `h3` for `section`, which is wrong inside a Card whose title is already an `h3`.
+- Use `size="inline"` inside a list or table. It renders a plain block with the title as a paragraph, so it adds no landmark and no heading there.
+- Keep the focus in the search field when “no results” appears. `type="no-results"` puts the text in a polite status region, so moving the focus would interrupt typing.
+- Move the focus yourself when an action removes the empty state, for example back into the search field after “Clear filters”. The button disappears with the empty state, and the focus would be lost.
+- Pass `href` to `secondaryAction` when it goes to another page. It then renders a Link, which screen readers announce as a link; without `href` it is a text button.
+- Don’t render an Empty State while content loads. Show a Skeleton first, so “No projects yet” isn’t announced and then replaced.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

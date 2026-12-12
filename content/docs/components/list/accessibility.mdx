@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the List does for accessibility, why it takes no keys and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+A List is not interactive, so it takes no focus. Tab moves past it to the links inside its items or to the next control after it.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Introduce a list with a sentence or a heading that says what the items have in common. A list has no label of its own, so the text before it is its only context.
+- Keep a list to 2–7 items. A screen reader announces the number of items first, and a longer list is hard to keep in mind.
+- Name the feature in a feature list, not its absence: “Single sign-on (SSO)”, not “No single sign-on”. The cross and the hidden “Not included:” already say that it is missing.
+- Don’t rely on the check and the cross alone. The icons are hidden from screen readers, so the label has to make sense without them.
+- Stop at two levels. Every level is announced as a list inside a list, and the markers only tell two levels apart: dot and ring, “1.” and “a.”.
+- Keep the term of a Description list to one to three words. Term and value are read as a pair, and a long term wraps over several lines in its third of the width.
+
+## Development recommendations
+
+- Use List and ListItem instead of paragraphs that start with a dash. Only real `ul` and `ol` elements tell a screen reader how many items follow and let users jump from list to list.
+- Set `type="number"` for steps. It renders an `ol`, and `start` continues the count after a paragraph – don’t type the numbers into the text.
+- Put a second level inside a ListItem, after its text. A List directly inside a List is invalid HTML, and it gets neither the indent nor the level 2 marker.
+- Use `excluded` only in a List with `type="check"`. In the other types it changes nothing: no cross, no muted text and no hidden prefix.
+- The hidden “Not included:” comes from the messages of the MessagesProvider, in English and German. Set `excludedLabel` on the item when a list needs another wording.
+- Put only DescriptionItems into a DescriptionList. Each one renders a `div` with a `dt` and a `dd`, the only grouping a `dl` allows.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

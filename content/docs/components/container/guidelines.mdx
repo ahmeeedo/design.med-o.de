@@ -1,0 +1,87 @@
+---
+title: Container
+excerpt: Limits the width of the content and adds the page margin, in the middle of the page or at its start.
+type: component
+component: Container
+status: beta
+storybookId: components-layout-container--docs
+area: components
+order: 1
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Container is the content area of a page. It limits the width of the content and adds the page margin of the layout mode, so content starts and ends at the same place on every page. It is one element with a CSS class and no behavior of its own. You choose the element with `as`.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><ContainerAnatomy /></Example>
+
+- Page – what the container sits on: the body, or a band with its own background. The container takes its width from it.
+- Page margin – the space between the edge of the page and the content, on the left and on the right. It keeps content off the edge of the screen.
+- Content area – where the sections of the page go. Its width is limited by the size, and everything inside shares its two edges.
+
+### Sizes
+
+xl is the default: the content is at most 1280 px wide. A size is an upper limit, so on a narrower page the container fills the width.
+
+<Example><ContainerSizes /></Example>
+
+| Size | Width | Use for |
+| --- | --- | --- |
+| `prose` | 680 px | Running text: articles, help pages, legal texts. A line holds about 70 characters. |
+| `md` | 768 px | Narrow pages with one task, such as a form or a settings page. |
+| `lg` | 1024 px | Pages with one column of content, such as a detail page. |
+| `xl` | 1280 px | The default for the content area of a page: overviews, lists, tables. |
+| `full` | No limit | Bands and content that use the whole width. Only the page margin stays. |
+
+### Alignment and spacing
+
+A Container sits in the middle of the page and fills the width until the content reaches its size. The page margin is padding on both sides and comes on top of the size, so running text in prose is 680 px wide on a tablet too.
+
+<Example><ContainerAlignment /></Example>
+
+- Page margin: 16 px below 640 px, 24 px from 640 px and 32 px from 1024 px (`layout-margin`). It follows the layout mode, so you never set it.
+- Below 640 px every size fills the screen, because the smallest size, prose, is 680 px. Only the 16 px margin stays.
+- `align="start"` puts the container at the start of the page instead of the middle. Use it next to a sidebar, or when every page of a site starts at the left.
+- Above, below and between its children a Container adds no space. Put a Stack with `gap="section"` inside: it sets 48, 64 or 96 px between sections (`layout-gap-section`).
+- In a parent that is narrower than the page, such as the area next to a sidebar, the container fills that parent.
+
+## Content
+
+A Container has no text of its own; these rules say what goes inside it.
+
+| Inside | Rule |
+| --- | --- |
+| Sections of a page | Put them in one Stack with `gap="section"`. The Container sets no space between its children. |
+| Cards and tiles | Put them in a Grid. It fills the content area and wraps into as many columns as fit. |
+| Running text | Use `prose`. 680 px holds about 70 characters per line, which is easy to read. |
+| Space above and below | Set it on the Stack inside, with the same value as between sections. The Container only handles left and right. |
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Page" body="Size xl, the default. The content area of a page, at most 1280 px wide: overviews, lists and tables."><ContainerPage /></ExampleRow>
+  <ExampleRow title="Running text" body="Size prose. At most 680 px wide, about 70 characters per line: articles, help pages and legal texts."><ContainerProse /></ExampleRow>
+  <ExampleRow title="Full width" body="Size full. No width limit, only the page margin stays: content that uses the whole page, such as a hero or a wide table."><ContainerFull /></ExampleRow>
+  <ExampleRow title="Start" body="Align start. The container sits at the start of the page instead of the middle: pages next to a sidebar, and sites that keep every page left."><ContainerSidebar /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Stack" subtitle="Sets the space between elements below or next to each other. It goes inside a container." />
+  <RelatedComponent component="Grid" subtitle="Puts cards and page areas in columns. It fills the content area of a container." />
+  <RelatedComponent component="Card" subtitle="Holds one topic on its own surface, with its own padding. Not a page area." />
+  <RelatedComponent component="Dialog" subtitle="Has its own width and padding. It needs no container inside." />
+</Grid>

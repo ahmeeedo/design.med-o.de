@@ -1,0 +1,85 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the empty state – color, type, structure and sizes.
+---
+
+## Color
+
+The Empty State has no background and no border of its own; it takes the surface it sits on. Only the icon tile is tinted, and its tone comes from the type.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Title | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Icon tile | Background | `surface-subtle` |
+| Icon | Text color | `text-secondary` |
+| Icon tile: error | Background | `feedback-danger-surface` |
+| Icon: error | Text color | `feedback-danger-text` |
+| Icon tile: all done | Background | `feedback-success-surface` |
+| Icon: all done | Text color | `feedback-success-text` |
+
+The actions are a Button and a Link with their own colors. In forced colors mode the icon tile gets a 1 px outline (`border-width-thin`), so it stays visible without its background.
+
+## Typography
+
+All text is centered. Title and description wrap, and a long word breaks instead of widening the container.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title (`page`) | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Title (`section`) | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Title (`inline`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Description (`page`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description (`section`, `inline`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `page`. The Empty State fills the width of its container and stacks its parts in the center; the height follows the content.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Padding top, bottom | 48 / 3 | `space-12` |
+| Icon tile, text, actions | Gap | 16 / 1 | `space-4` |
+| Icon tile | Width, height | 64 / 4 | `space-16` |
+| Icon tile | Border radius | 9999 px | `radius-full` |
+| Icon | Size | 32 / 2 | `space-8` |
+| Title, description | Gap | 4 / 0.25 | `space-1` |
+| Actions | Space above | 8 / 0.5 | `space-2` |
+| Actions | Gap between actions | 8 / 0.5 | `space-2` |
+| Illustration | Width | 240 / 15 | `size-width-md` |
+| Illustration | Aspect ratio | 3:2 | – |
+| Illustration | Border radius | 12 / 0.75 | `radius-lg` |
+
+## Sizes
+
+Three sizes. Each one sets the padding, the gap, the icon tile, the text styles and the size of the buttons together.
+
+| Size | Padding | Gap |
+| --- | --- | --- |
+| `page` | 48 · `space-12` | 16 · `space-4` |
+| `section` | 32 · `space-8` | 12 · `space-3` |
+| `inline` | 24 · `space-6` | 8 · `space-2` |
+
+The icon tile and the icon in it get smaller with the size.
+
+| Size | Icon tile | Icon |
+| --- | --- | --- |
+| `page` | 64 · `space-16` | 32 · `space-8` |
+| `section` | 48 · `size-control-lg` | 24 · `size-icon-lg` |
+| `inline` | 40 · `size-control-md` | 20 · `size-icon-md` |
+
+The text styles and the buttons follow the size. At `inline` the actions follow the text without the extra 8 px above them.
+
+| Size | Title | Description | Button |
+| --- | --- | --- | --- |
+| `page` | `heading-md` | `body-md` | md |
+| `section` | `heading-sm` | `body-sm` | sm |
+| `inline` | `label-md` | `body-sm` | sm |
+
+The illustration replaces the icon tile and has its own width for each size.
+
+| Size | Width | Ratio | Height |
+| --- | --- | --- | --- |
+| `page` | 240 · `size-width-md` | 3:2 | 160 |
+| `section` | 160 · `size-width-xs` | 4:3 | 120 |
+| `inline` | 120 · `size-width-2xs` | 3:2 | 80 |

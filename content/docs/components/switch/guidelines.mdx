@@ -1,0 +1,101 @@
+---
+title: Switch
+excerpt: Turns one setting on or off, and the change takes effect at once.
+type: component
+component: Switch
+status: beta
+storybookId: components-forms-switch--docs
+area: components
+order: 18
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Switch turns one setting on or off, and the change takes effect at once – there is no save button. It is a track with a thumb and a label, and pressing either one toggles it. It is built on React Aria and announced as a switch with its state, so keyboard and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <Switch defaultSelected description="Keeps your recent files on this device.">Offline access</Switch>
+</Example>
+
+- Track – the pill that shows the state by its color: gray when off, the action color when on.
+- Thumb – the circle that moves to the other end of the track. It shows a cross when off, a check when on and a spinner while the change is saved.
+- Label – names the setting. Pressing it toggles the switch, like pressing the track.
+- Description (optional) – a line below the label that says what changes when the switch is on.
+
+### Sizes
+
+`md` is the default. `lg` has a larger track that is easier to hit. Use one size for all switches of a list.
+
+| Size | Track | Text | Use for |
+| --- | --- | --- | --- |
+| `md` | 36 × 20 px | 14 px | Pointer and keyboard. |
+| `lg` | 44 × 24 px | 16 px | Touch-first layouts. |
+
+### Alignment and spacing
+
+By default the track sits before the label, 8 px apart (`space-2`), and lines up with the first line of the label. A long label wraps next to the track, not under it.
+
+- Label at the end: the switch is as wide as its track and label. The space after a short label does nothing, so a press there can’t change the setting by accident.
+- Label at the start: the switch fills the width of its container, with the label on the start edge and the track on the end edge, at least 16 px apart (`space-4`). The whole row toggles it.
+- The description starts where the label starts: 44 px from the edge in `md` and 52 px in `lg` when the label is at the end, at the edge when the label is at the start.
+- In a settings list, stack the switches 16 px apart (`layout-gap-content`) and put the label at the start. All tracks then sit on one edge, and you can scan the states in one column.
+- Below 640 px nothing changes on its own. Set `size="lg"` in touch-first layouts.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `body-sm` | The name of the setting, sentence case, no period, 1–3 words: “Email notifications”. |
+| Label (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
+| Description | `body-sm` | One sentence: what changes when the switch is on, or why it is disabled. |
+
+A label reads the same on and off, because the thumb shows the state. Word it so that on means that something happens.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><Switch defaultSelected>File previews</Switch></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name what is there when the switch is on.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><Switch defaultSelected>Disable file previews</Switch></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A negated label: on turns something off, and people have to read it twice.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Label at the end" body="The default: the track first, then the label. Use it for a switch on its own, such as one setting above a list or in a panel."><Switch defaultSelected>Link sharing</Switch></ExampleRow>
+  <ExampleRow title="Label at the start" body="The label first and the track on the end edge of the row. Use it in settings lists, where all tracks line up in one column."><SwitchSettingsList /></ExampleRow>
+  <ExampleRow title="With description" body="A second line for what the label can’t say in a few words: what changes when the switch is on. Keep it to one sentence."><Switch description="Deleted files stay in the trash for 30 days.">Keep deleted files</Switch></ExampleRow>
+  <ExampleRow title="While saving" body="When the change takes a moment to save, the thumb shows a spinner and the switch can’t be toggled until the answer is there. Try it: this one takes a second to save."><SwitchSaving /></ExampleRow>
+  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SwitchDisabled /></ExampleRow>
+  <ExampleRow title="Large" body="A 44 × 24 px track and 16 px text for touch-first layouts."><Switch size="lg" defaultSelected>Camera uploads</Switch></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Checkbox" subtitle="An option that is saved with a form. A switch takes effect at once." />
+  <RelatedComponent component="Toggle Button" subtitle="A button that stays pressed – for on/off in toolbars, not for settings." />
+  <RelatedComponent component="Radio" subtitle="Exactly one of several options. A switch has only on and off." />
+  <RelatedComponent component="Button" subtitle="Runs an action once. A switch keeps a state." />
+</Grid>

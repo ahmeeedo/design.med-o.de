@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What Breadcrumbs do for accessibility, the keys they use and how they are tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Use the same words for the last item and the page title. The two confirm each other, for sighted users and for screen reader users who hear “current page”.
+- Put the breadcrumbs in the same place on every page, above the title. People who jump between landmarks then find the “Breadcrumb” region where they expect it.
+- Keep page names short. A label over 200 px is cut, and its full name shows in a Tooltip on hover and focus only – touch users don’t get it.
+- Use `md` where people use touch. Its links are 28 px high; `sm` is 24 px, the smallest target WCAG 2.2 allows.
+- Show the house icon only when the first level is the start page. For a path that starts at a section, use text: a house for “Projects” misleads everyone who sees it.
+- Don’t replace the page title with the breadcrumbs. The current page in the path is text, not a heading, so the page still needs its `h1`.
+
+## Development recommendations
+
+- Pass the whole path in `items`, the top level first and the current page last, without `href`. The last item is always rendered as the current page, with `aria-current="page"`.
+- Give every level its own `label`. The “…” menu identifies the hidden levels by their label.
+- Leave `layout="auto"` on pages. Set `full` or `back` only when the container decides, not the viewport – `back` in a narrow side panel, for example.
+- Set `aria-label` when a page has a second breadcrumb, such as “Breadcrumb, file browser”. Two navigation regions with the same name can’t be told apart.
+- Don’t set `aria-label` and `moreLabel` on every breadcrumb to translate it. The texts “Breadcrumb” and “Show 2 more levels” are built in for English and German and follow the locale; for another language, set them once in a `MessagesProvider`.
+- Pass the path on every page. With fewer than two items Breadcrumbs render nothing, so the start page needs no special case.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

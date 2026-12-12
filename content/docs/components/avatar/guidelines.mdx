@@ -1,0 +1,140 @@
+---
+title: Avatar
+excerpt: Shows a person or an organization as a photo – with initials and an icon as fallbacks.
+type: component
+component: Avatar
+status: beta
+storybookId: components-data-display-avatar--docs
+area: components
+order: 38
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Avatar shows who something belongs to: the author of a comment, the assignee of a task, the account that is signed in. It always has something to show – the photo, the initials when there is no photo or it fails to load, and an icon when the name is unknown. It is an image with the name as its text for screen readers, not a control. Several people who share something go into an AvatarGroup, which overlaps them and counts the rest.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <AvatarRow>
+    <Avatar name="Lea Meyer" colorKey="u-1040" src="/examples/landscape-day.jpg" status="online" size="xl" />
+    <Avatar name="Anna Dietrich" colorKey="u-1044" size="xl" />
+    <Avatar unknownLabel="Guest" size="xl" />
+  </AvatarRow>
+</Example>
+
+- Container – a circle for a person, a square with rounded corners for an organization. Width and height come from the size.
+- Image – the photo. It fills the container and is cropped to its shape. A 1 px inner border keeps a light photo apart from the surface.
+- Initials – one or two letters from the name, on one of six colors. They show while the photo loads, when it fails to load and when there is none.
+- Icon – a person in a circle, a building in a square. It shows when the name is unknown.
+- Status (optional) – a dot on the bottom end corner for presence: online, away, busy or offline.
+
+### Sizes
+
+md is the default. Inside an AvatarGroup or a List View row the container sets the size, so you leave `size` out there.
+
+<Example><AvatarSizes /></Example>
+
+| Size | Width | Use for |
+| --- | --- | --- |
+| `xs` | 20 px | Inside a line of 14 px text and in the second line of a list row. |
+| `sm` | 24 px | Dense areas: table cells, one-line list rows, card footers. |
+| `md` | 32 px | The default: comments, the account in a page header, groups. |
+| `lg` | 40 px | List rows with two or three lines, search results, cards. |
+| `xl` | 56 px | The header of a profile card or a detail page. |
+| `2xl` | 80 px | One person as the subject of the page: profile, account settings. |
+
+Width and height are always the same. An AvatarGroup takes `xs` to `lg` only.
+
+### Alignment and spacing
+
+An Avatar sits at the start of a row, before the name it stands for, and is centered on that row. It has no margin of its own: keep the name 8 px away (`space-2`, the spacing rule `inline`).
+
+<Example><AvatarPerson name="Jonas Bauer" colorKey="u-1045" detail="Accounting" /></Example>
+
+- The Avatar never shrinks. In a narrow row the text next to it gives way: let the name wrap or cut it with an ellipsis.
+- In running text an Avatar centers itself on the line. Use `xs` there, because 20 px is the line height of 14 px text.
+- The status dot sits on the bottom end corner, inside the width and height of the container. It has a 2 px ring (`border-width-thick`) in `surface-default`, so place an Avatar with a status on a default surface.
+- In an AvatarGroup every avatar covers 25 % of the next one – 8 px at `md` – with the same 2 px ring between them. Four avatars and “+N” are 128 px wide at `md`.
+- Below 640 px nothing changes: an Avatar keeps its size, and a group keeps its 4 avatars and “+N”. When a row gets too narrow, drop the second line of text before you drop the Avatar.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Initials | `avatar-md` | Made from `name`: the first letters of the first and the last word, or the first two letters of a single word. Always capitals. |
+| Initials, other sizes | `avatar-xs` to `avatar-2xl` | Same rules – every size has its own text style. |
+| “+N” | `label-sm` | The number of avatars the group does not show. `label-xs` in the sizes `xs` and `sm`. |
+| Name | Not visible | The text for screen readers: the full name, then the status. “Lea Meyer, online”. |
+| Unknown name | Not visible | “Unknown person” or “Unknown organization” by default. Say more with `unknownLabel`: “Guest”, “Deleted account”. |
+| Group label | Not visible | What the people have in common: “Assignees”, “Viewers”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example>
+      <AvatarRow>
+        <Avatar name="Sven Becker" colorKey="u-1042" size="lg" />
+        <Avatar name="Harbor Clinic" colorKey="org-203" shape="square" size="lg" />
+      </AvatarRow>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A circle for a person, a square for an organization.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example>
+      <AvatarRow>
+        <Avatar name="Mia Schulz" colorKey="u-1043" shape="square" size="lg" />
+        <Avatar name="Harbor Bakery" colorKey="org-202" size="lg" />
+      </AvatarRow>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Swapped shapes. The shape says what kind of account it is.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Photo" body="The picture a person chose. Use it wherever you have one, because a picture is recognized faster than two letters. When the file fails to load, the initials show instead of a broken image."><AvatarPerson name="Lea Meyer" colorKey="u-1040" src="/examples/landscape-day.jpg" detail="Product design" /></ExampleRow>
+  <ExampleRow title="Initials" body="The fallback without a photo. The color is one of six, picked from the id you pass as colorKey, so a person keeps the same color everywhere. There is no red, because red reads as an error.">
+    <AvatarRow>
+      <Avatar name="Anna Dietrich" colorKey="u-1044" size="lg" />
+      <Avatar name="Sven Becker" colorKey="u-1042" size="lg" />
+      <Avatar name="Mia Schulz" colorKey="u-1043" size="lg" />
+      <Avatar name="Tom Wagner" colorKey="u-1041" size="lg" />
+    </AvatarRow>
+  </ExampleRow>
+  <ExampleRow title="Icon" body="The fallback without a name: a guest, a deleted account, an invitation nobody accepted yet. It is neutral and has none of the six colors."><AvatarPerson title="Guest" detail="Can view" /></ExampleRow>
+  <ExampleRow title="Square" body="An organization, a team or a workspace. The corners are rounded by 4, 8 or 12 px, growing with the size. Without a name it shows a building."><AvatarPerson name="Harbor Clinic" colorKey="org-203" shape="square" detail="12 members" /></ExampleRow>
+  <ExampleRow title="Status" body="A dot for presence: online, away, busy or offline. The status is added to the name for screen readers. The dot is 8 to 14 px wide, growing with the size.">
+    <AvatarRow>
+      <Avatar name="Lea Meyer" colorKey="u-1040" src="/examples/landscape-day.jpg" status="online" size="lg" />
+      <Avatar name="Sven Becker" colorKey="u-1042" status="away" size="lg" />
+      <Avatar name="Jonas Bauer" colorKey="u-1045" status="busy" size="lg" />
+      <Avatar name="Mia Schulz" colorKey="u-1043" status="offline" size="lg" />
+    </AvatarRow>
+  </ExampleRow>
+  <ExampleRow title="Group" body="People who share something: assignees, viewers, members. It shows the first 4 and counts the rest in “+N”. Put the most relevant person first, because the first avatar lies on top."><AvatarAssignees label="Assignees of Invoice 2041" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Badge" subtitle="A status without a person. An Avatar always stands for someone." />
+  <RelatedComponent component="Image & Media" subtitle="A picture that is content. An Avatar stands for an account." />
+  <RelatedComponent component="List View" subtitle="Rows that start with an Avatar. The row sets its size." />
+</Grid>

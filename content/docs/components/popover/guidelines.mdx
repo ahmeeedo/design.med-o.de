@@ -1,0 +1,111 @@
+---
+title: Popover
+excerpt: A small floating panel with a few controls or details that opens from a trigger while the page stays usable.
+type: component
+component: Popover
+status: beta
+storybookId: components-overlays-popover--docs
+area: components
+order: 25
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Popover is a small floating panel that opens next to its trigger when you press it. It holds interactive content for one topic, such as a filter, a short form or details, and the page behind it stays usable. A Toggletip is a popover behind an info button that explains a label or a value in one or two sentences. Both are built on React Aria, so focus moves into the panel, Esc closes it and focus returns to the trigger.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+Press the button to open the popover.
+
+<Example><PopoverForm label="Share invoice" field="Email" type="email" action="Send" /></Example>
+
+- Trigger – a Button or an Icon Button. Its label names what opens, and it stays pressed while the popover is open.
+- Panel – the raised surface that holds everything. It opens next to the trigger, 8 px away.
+- Header (optional) – the title and a close button. It appears when you set `title`.
+- Body – the content: fields, checkboxes, text or links. It scrolls when the panel runs out of room.
+- Footer (optional) – Cancel and the main action, as small Buttons. It appears when you set `primaryAction`.
+
+### Sizes
+
+md is the default: 320 px wide. The size sets the width only. The height follows the content up to the room there is, then the body scrolls.
+
+| Size | Width | Use for |
+| --- | --- | --- |
+| `sm` | 240 px | A short note or a single field. |
+| `md` | 320 px | The default: a filter or a short form. |
+| `lg` | 400 px | A richer card, such as a user profile. |
+| `fit` | Content, up to 400 px | A short list of links, where `sm` leaves empty space. |
+| `auto` | Content | Content with its own padding, such as a calendar. The panel adds none. |
+
+A Toggletip has one size. It is 240 px wide.
+
+### Alignment and spacing
+
+A Popover opens below its trigger, with the start edges in line and 8 px between the two. The 8 px are set in the component and are not a token.
+
+- With no room below, it flips to the opposite side. `placement` sets another side first, such as `bottom end` for a trigger at the end of a toolbar.
+- It keeps 16 px to the edge of the window. It is never wider than the window minus 16 px on each side (`space-4`).
+- The content sits 16 px from the edge of the panel (`space-4`). Header and body are 12 px apart (`space-3`), body and footer 16 px.
+- Place the trigger next to what the popover changes: the filter button above its table, the info button after its label.
+- Below 640 px a Popover opens as a Bottom Sheet, because a sheet is easier to reach with the thumb and leaves room for the keyboard. The footer buttons are lg there.
+- A Toggletip stays a popover below 640 px. It takes the full width minus 16 px on each side.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Trigger | `label-md` | Names what opens: “Filter”, “Share invoice”. |
+| Title | `label-md` | 1–3 words, no period: “Filter”, “Add link”. |
+| Body | `body-sm` | One topic. Fields keep their own labels. |
+| Main action | `label-md` | A verb, never “OK”: “Send”, “Insert”. |
+| Cancel | `label-md` | “Cancel” is built in; `cancelLabel` changes it. |
+| Toggletip text | `body-sm` | One or two short sentences, text only. |
+| Toggletip link | `label-md` | Names where it goes: “Billing help”. |
+| Sheet title | `heading-sm` | The title, or the `aria-label` without one. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><ToggletipSpecimen>Invoices and payment reminders are sent to this address.</ToggletipSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Explain the label in one or two short sentences.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><ToggletipSpecimen>Enter a valid address. It must belong to your company domain. Invoices are not sent without it. You can change it once a month.</ToggletipSpecimen></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Rules people need to fill in the field. Hidden behind a button, they are missed – put them in the field’s description.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Body only" body="A few controls that apply right away, such as a filter. It has no header, so it closes with Esc or a press outside."><PopoverFilter label="Status" options={['Open', 'Overdue', 'Paid']} /></ExampleRow>
+  <ExampleRow title="With header" body="Content that needs a title, such as details. The header adds a close button."><PopoverDetails label="Payment details">Paid by bank transfer on March 14. The payment reference is INV-2041.</PopoverDetails></ExampleRow>
+  <ExampleRow title="With footer" body="Changes that must be confirmed, such as a short form. The main action submits it, Cancel closes without saving."><PopoverForm label="Rename invoice" field="Name" defaultValue="Invoice 2041" action="Save" /></ExampleRow>
+  <ExampleRow title="Fit" body="As wide as its content, up to 400 px. For a short list of links, where sm leaves empty space."><PopoverLinks label="Help" links={['Billing guide', 'Keyboard shortcuts', 'Contact support']} /></ExampleRow>
+  <ExampleRow title="Toggletip" body="A short explanation behind an info button, with an optional link. It opens on press, so it also works on touch and with a keyboard."><PopoverToggletip field="Billing email" link={{ label: 'Billing help', href: 'https://example.com', external: true }}>Invoices and payment reminders are sent to this address.</PopoverToggletip></ExampleRow>
+  <ExampleRow title="Bottom Sheet" body="How a Popover opens below 640 px. It does so on its own; this example forces the sheet at every width."><PopoverFilter label="Due date" title="Due date" options={['Overdue', 'This week', 'This month']} overlay="sheet" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Tooltip" subtitle="A text label on hover and focus. It holds no controls." />
+  <RelatedComponent component="Menu" subtitle="A list of actions behind a trigger." />
+  <RelatedComponent component="Dialog" subtitle="Blocks the page. For content that scrolls or has many fields." />
+  <RelatedComponent component="Bottom Sheet" subtitle="How a popover opens below 640 px." />
+</Grid>

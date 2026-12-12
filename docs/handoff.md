@@ -6,7 +6,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 
 - **Phase 0: done.** The site shell builds, deploys a preview per pull request and passes every check.
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
-- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.19.0, installed from npm.
+- **Phase 2: in progress.** Guides and all 41 Beta component pages are written. Foundations, Patterns and Getting started are left. See "Phase 2: content".
+- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.23.0, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
   - Docs site: https://github.com/ahmeeedo/design.med-o.de (public), locally `C:\Programming\design.med-o.de\design.med-o.de`. This repo.
@@ -105,6 +106,40 @@ The limit is 300 kB gzip per page (`scripts/js-budget.mjs`), raised from 270 for
 The site shell (React, Next, header, search, theme select) loads about 250 kB, and React Aria's basics for Select, Dialog and Popover are most of the library part. Turbopack merges modules into blocks that all routes share, so every component on the site adds a little to every page; turning that off (`turbopackScopeHoisting: false`) costs 28 kB on every page, and the chunking options and `optimizePackageImports` did not help. Measure every new route and every live example before you merge it.
 
 ## Phase 2: content
+
+### State on 2026-12-12
+
+| Area | Done | Left |
+|---|---|---|
+| Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing | – |
+| Components | All 41 Beta pages (Alert Dialog is a part of Dialog) and Button | The 5 Experimental components, phase 3 |
+| Foundations, Patterns, Getting started | – | All |
+
+`order` in the front matter follows the docs tree of the concept: Container 1, Grid 2, Stack 3, Button 4, Icon Button 5, Link 6, Menu 7, Toggle Button 8, Checkbox 9, Combobox 10, Date & Time 11, Form 12, Listbox 13, Radio 14, Search 15, Select 16, Slider 17, Switch 18, Text Field 19, Upload 20, Alert Dialog 21, Bottom Sheet 22, Dialog 23, Drawer 24, Popover 25, Tooltip 26, Alert 27, Badge 28, Empty State 29, Progress 30, Toast 31, Breadcrumbs 32, Navigation 33, Pagination 34, Stepper 35, Tabs 36, Accordion 37, Avatar 38, Bulk Action Bar 39, Card 40, Code block 41, Image & Media 42, List 43, List View 44, Table 45, Tag 46.
+
+How the component pages are built, different from the plan below:
+
+- **No design system pull request per group.** The Playground shows the manifest's choice and on/off controls as they are; a route narrows them with `playground.controls`. Text, number and object controls stay in Storybook.
+- **Compositions get a stage.** A component that is not complete with a label (Menu, Alert, Toast, the layout components) has `playground.tsx` next to its route: a client component that renders the composition from the control values. Examples that need state or handlers are in `examples.tsx`. The header of `components/component-route.tsx` has the forms; Menu is the page to copy.
+- **No spec images yet.** Anatomy shows a live example with a list of its parts. An export from Figma can replace it later (`node scripts/spec-svg.mjs <file>`).
+- **Budget: why every page grew.** Turbopack removes unused exports per module across the whole app. While StaticTable and Table shared one module, the first page with an interactive Table (Empty State, then Table) put the React Aria grid into every page that shows a StaticTable – guides, foundations, the Accessibility tab of every component: +20 kB each (measured by adding the component groups one at a time). Design system 0.24 moves StaticTable into its own module (`@med-o/ui/static-table`); measured with that build: guides 268, Button 271, the largest page Date & Time 309.5 kB.
+- **Rule from that:** a library module that the site shell or the MDX maps use must not export a heavy component next to a light one. The same pattern, smaller, sits in Navigation (SiteHeader with AppHeader, SideNav, TabBar) and Dialog (with Alert Dialog): about 3 kB together today.
+- **Date & Time loads its Playground and examples after the page** (`app/docs/components/date-and-time/[[...tab]]/lazy.tsx`), as Home does: its fields, pickers and calendars are about 40 kB of their own code. Measured with 0.24: 273.5 kB instead of 309.5 (decided 2026-12-12). Loading only the range examples later made it larger (313.5), because the pickers share their modules. A later page over the limit takes the same way.
+- **Tried, did not help:** webpack (`next build --webpack`, every page about 372 kB), `turbopackChunking` with a lower request cost or smaller chunks (same or up to 12 kB more, from the extra requests), `turbopackScopeHoisting: false` (+10 kB), `turbopackModuleFragments` (the build fails), subpath imports instead of `@med-o/ui` in the shared files (no change: the package is side-effect free).
+
+Open, found while writing the pages:
+
+- The sidebar lists the 42 components flat in the concept's group order, without group labels; group labels need a design step.
+- Content tables break words mid-word at 390 px ("Tables do not stack below 640 px" in the open issues).
+- `<KeyboardTable />` prints "… has no keys of its own beyond Tab." also for components that take no focus (Badge, Container).
+- The example frame is `surface-subtle`: a neutral Badge and a disabled, selected Toggle Button are invisible on it. The pages put those on a `surface-default` panel.
+- The Playground cannot hide a control that has no effect (Badge: icon while dot is on) and cannot show a controlled prop (`isSelected`).
+- Screen reader steps in the manifest name headings of the Storybook page; on the site they need the wording of the Playground.
+- Design system: `toast.css` declares `--medo-toast-offset: 0` without a unit, so the toast sits at the end of the document, not of the viewport. The Toast page sets `0px` on its region until the package is fixed. A fourth toast while three are open throws "Transition was skipped". An invalid Checkbox and Radio lose their red border on hover. `@med-o/ui/tooltip` does not export `formatShortcut`. Switch passes `aria-busy` while loading, but it does not reach the DOM. A multiple Combobox has no disabled and no focus style, and crashes in its Bottom Sheet with static children. A multiple Select or Combobox with two or more values fails axe `label-content-name-mismatch` (the pages start them with one value). The Drawer is `100vw − 56px` at every width, not only below 640 px as its notes say. Upload's `isRequired` sets no `aria-required`. In en-US, a 12-hour time renders differently on the server (narrow no-break space) and in the browser, so hydration fails; the Date & Time page uses 24 hours.
+- Manifest: several screen reader steps name Storybook headings; a few notes describe the code wrongly (Slider hit area 44 px, measured 40; Drawer width; Popover focus in the sheet). The manifest of 0.23.0 still has British spellings, fixed in 0.24.
+
+
+### The plan from phase 1
 
 Starts when the phase 1 templates are approved.
 

@@ -1,0 +1,70 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the switch – color, type, structure and sizes.
+---
+
+## Color
+
+The track carries the state: gray when off, the action color when on. The check, the cross and the spinner in the thumb take the color of the track, so they change with it.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Track: off | Background | `action-toggle-off` |
+| Track: off, hover | Background | `action-toggle-off-hover` |
+| Track: on | Background | `action-primary` |
+| Track: on, hover | Background | `action-primary-hover` |
+| Thumb | Background | `text-on-action` |
+| Check, cross, spinner | Color | The token of the track |
+| Label | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Track: focus | Box shadow | `shadow-focus-ring` |
+| Track: disabled | Background | `border-default` |
+| Thumb: disabled | Background | `surface-default` |
+| Check, cross: disabled | Color | `text-disabled` |
+| Label: disabled | Text color | `text-disabled` |
+
+The track has no pressed color, and a loading switch keeps the colors of its state. The description keeps `text-secondary` when the switch is disabled. The track changes its color over 100 ms (`motion-duration-fast`).
+
+## Typography
+
+Label and description are body text. A long label wraps, and the track stays on its first line.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (`md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Label (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `md`. The track and the thumb are fixed; the width follows the label, or the container when the label is at the start.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Track | Width | 36 / 2.25 | `space-8` + `space-1` |
+| Track | Height | 20 / 1.25 | `space-5` |
+| Track | Padding | 2 / 0.125 | `space-0-5` |
+| Track | Border radius | Full | `radius-full` |
+| Thumb | Width, height | 16 / 1 | `space-4` |
+| Thumb | Border radius | Full | `radius-full` |
+| Thumb | Way from off to on | 16 / 1 | Track width − thumb − 2 × `space-0-5` |
+| Check, cross, spinner | Size | 11.2 / 0.7 | 70% of the thumb |
+| Track, label | Gap | 8 / 0.5 | `space-2` |
+| Label at the start | Gap, at least | 16 / 1 | `space-4` |
+| Description | Indent, label at the end | 44 / 2.75 | Track width + `space-2` |
+| Focus ring | Width, 2 px outside the track | 2 / 0.125 | `shadow-focus-ring` |
+
+The track is as high as one line of the label, 20 px, so both sit on one line without an offset. With the label at the start, the description has no indent: it starts at the same edge as the label.
+
+The thumb moves with a spring of 520 ms (`motion-spring-snappy`). With reduced motion it moves in 100 ms (`motion-duration-fast`) without the spring, so the change stays visible. The spinner turns once in 0.8 s, and once in 3 s with reduced motion.
+
+## Sizes
+
+Two sizes. `lg` is for touch-first layouts: track, thumb and label grow, the gap stays at 8 px.
+
+| Size | Track | Thumb | Label | Indent |
+| --- | --- | --- | --- | --- |
+| `md` | 36 × 20 · `space-5` high | 16 · `space-4` | `body-sm` | 44 |
+| `lg` | 44 × 24 · `space-6` high | 20 · `space-5` | `body-md` | 52 |
+
+The `lg` track is `space-10` + `space-1` wide. The description stays at 14 px in both sizes, and the track stays as high as one line of the label: 24 px in `lg`.

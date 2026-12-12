@@ -1,0 +1,82 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the checkbox – color, type, structure and sizes.
+---
+
+## Color
+
+The box carries the state; label and description keep their text colors. A checked or partly checked box is filled with the action color, so it reads as on.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Box | Background | `surface-default` |
+| Box | Border | `border-strong` |
+| Box: hover | Border | `border-strong-hover` |
+| Box: checked, partly checked | Background, border | `action-primary` |
+| Box: checked, hover | Background, border | `action-primary-hover` |
+| Check, dash | Color | `text-on-action` |
+| Label | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Box: focus | Box shadow | `shadow-focus-ring` |
+| Box: invalid, unchecked | Border | `border-danger` |
+| Error text, error icon | Text color | `text-danger` |
+| Box: disabled | Background | `action-disabled` |
+| Box: disabled | Border | `border-default` |
+| Check, dash: disabled | Color | `text-disabled` |
+| Label: disabled | Text color | `text-disabled` |
+| Group label | Text color | `text-primary` |
+| Group label: required marker | Text color | `text-danger` |
+| Group label: disabled | Text color | `text-disabled` |
+| Group text | Text color | `text-secondary` |
+
+The box has no pressed color: it changes when you release it, like a native checkbox. Background and border change over 100 ms (`motion-duration-fast`).
+
+## Typography
+
+Label and description are body text; only the group label has a label style. A long label wraps, and the box stays on its first line.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label (`md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Label (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Group label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Group text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `md`. The box and its gap are fixed; the width follows the label and the height follows the text.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Box | Width, height | 16 / 1 | `size-icon-sm` |
+| Box | Border width | 1 / 0.0625 | `border-width-thin` |
+| Box | Border radius | 4 / 0.25 | `radius-sm` |
+| Box | Margin above | 2 / 0.125 | `space-0-5` |
+| Check, dash | Size | 12 / 0.75 | Box minus 2 × `space-0-5` |
+| Box, label | Gap | 8 / 0.5 | `space-2` |
+| Description | Indent | 24 / 1.5 | `size-icon-sm` + `space-2` |
+| Error text | Indent | 24 / 1.5 | `size-icon-sm` + `space-2` |
+| Error icon | Size | 16 / 1 | `size-icon-sm` |
+| Error icon, text | Gap | 4 / 0.25 | `space-1` |
+| Focus ring | Width, 2 px outside the box | 2 / 0.125 | `shadow-focus-ring` |
+| Group | Gap between label, options and text | 8 / 0.5 | `space-2` |
+| Options | Gap | 8 / 0.5 | `space-2` |
+| Options: horizontal | Gap between columns | 24 / 1.5 | `space-6` |
+| Group label, group text | Padding at the start | 2 / 0.125 | `space-0-5` |
+
+The margin above the box centers it on the first line of the label: 16 px in a 20 px line.
+
+The check and the dash pop in with a spring of 520 ms (`motion-spring-snappy`) and fade in over 100 ms (`motion-duration-fast`). With reduced motion they only fade.
+
+## Sizes
+
+Two sizes. `lg` is for touch-first layouts: the box and the label grow, the gap stays.
+
+| Size | Box | Check | Label | Indent |
+| --- | --- | --- | --- | --- |
+| `md` | 16 · `size-icon-sm` | 12 | `body-sm` | 24 |
+| `lg` | 20 · `size-icon-md` | 16 | `body-md` | 28 |
+
+Description, error text and the texts of the group stay at 14 px in both sizes. Group text is the description of a group or, when the group is invalid, its error.

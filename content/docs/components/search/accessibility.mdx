@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Search does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The field is one tab stop. The clear button is not: Esc does its job from the keyboard.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Give the field a visible label wherever there is room: “Search invoices”. A placeholder is gone with the first letter, so it can’t be the name of the field.
+- Drop the visible label only where the surroundings name what is searched, such as the toolbar of a table or the header of a site. The field then still needs a name for screen readers.
+- Say in the label or the placeholder what the field searches: “Search invoices”, not only “Search”. On a page with a site search and a list search, both then have a name of their own.
+- Use `lg` in touch-first layouts and on phones. Its 16 px text keeps mobile browsers from zooming into the field, and the clear button grows from 24 px to 32 px.
+- Keep the term in the field after the search. People see what the results belong to and can correct a typo without typing it all again.
+- Take the funnel icon for a field that narrows a list on the page. The icons are decorative, so the name of the field has to say it too: “Filter projects”.
+
+## Development recommendations
+
+- Put the field and the controls that belong to it in a `<search>` element. It is the search landmark, which screen reader users jump to directly; name it with `aria-label` when a page has more than one.
+- Set `aria-label` on every Search field without `label`. The placeholder is not a name, and the search icon is hidden from screen readers.
+- Start the search in `onSubmit`, which gets the term on Enter. Use `onChange` for results that update while you type, and `onClear` to reset them: it runs for Esc and for the clear button.
+- Don’t make the clear button a tab stop of your own. It stays out of the tab order on purpose, because Esc clears the field from the keyboard; pointer and touch use the button.
+- Pass `clearLabel` when the page has more than one search with a term, such as “Clear invoice search”. The default name is “Clear search” for every field, in the language of the i18n provider.
+- Announce the result after a search: put the count in an element with `role="status"`, such as “7 results for ‘invoice’”. The field itself announces nothing when the list below it changes.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

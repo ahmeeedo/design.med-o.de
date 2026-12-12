@@ -1,0 +1,118 @@
+---
+title: Search
+excerpt: A field for a search term, with an icon and a button that clears it.
+type: component
+component: Search
+status: beta
+storybookId: components-forms-search--docs
+area: components
+order: 15
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Search field takes the term people look for: a text field with a search icon and, once it holds a term, a button that clears it. Enter submits the term, and Esc empties the field. It is built on the React Aria SearchField, so both keys and screen readers work without extra code. Search also covers the Search result for one hit and Quick search, the dialog behind Cmd / Ctrl + K; this page is about the field.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <SearchExample label="Search customers" defaultValue="Miller" description="Searches names, customer numbers and email addresses." clearLabel="Clear customer search" />
+</Example>
+
+- Label – names what the field searches. You can leave it out where the surroundings name it, such as a table toolbar.
+- Icon – a magnifying glass before the input, or a funnel when the field filters a list on the page. Decorative.
+- Input – holds the term. While it is empty it shows the placeholder.
+- Clear button – an × at the end of the field. It only shows when the field holds a term, and it empties the field.
+- Description (optional) – one line of help below the field, such as what is searched.
+
+### Sizes
+
+`md` is the default. All three sizes have the height of the Button and the Text Field of the same size, so they line up in one row.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Toolbars |
+| `md` | 40 px | Pages and forms |
+| `lg` | 48 px | Search page, touch |
+
+Use `sm` in a toolbar, such as the one above a table. Use `lg` on the search page, in Quick search and in touch-first layouts: its text is 16 px, not 14 px.
+
+### Alignment and spacing
+
+The field is as wide as its container, so the container sets the width. Give it room for a typical term: the examples on this page are 320 px wide (`size-width-xl`).
+
+- The label sits above the field and the description below it, each 4 px away (`space-1`).
+- The icon sits 12 px from the start edge (`space-3`) and 8 px before the term (`space-2`). In `lg` the padding is 16 px (`space-4`).
+- The clear button takes 24 px at the end of the field, 32 px in `lg`. A long term ends before it and scrolls inside the input.
+- In the toolbar of a table use `sm` and a fixed width, such as 240 px (`size-width-md`). Keep 8 px to the controls next to it (`layout-gap-inline`).
+- On a search page the field sits above the results, in `lg` and as wide as the content.
+- In a form keep the field distance of 24 px (`layout-gap-fields`), 16 px below 640 px.
+- Below 640 px nothing changes on its own. Set `size="lg"` there and let the field take the full width: text of 16 px keeps mobile browsers from zooming into the field.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | What is searched. |
+| Placeholder | `body-sm` | A hint, never the label. |
+| Term | `body-sm` | Stays after the search. |
+| Term (`lg`) | `body-md` | Larger text only. |
+| Description | `body-sm` | One sentence of help. |
+
+The label is sentence case without a period and says what the field searches: “Search invoices”. The placeholder is a hint on what to type, such as “Number or customer”; it is gone with the first letter, so it is never the only label. Keep the term in the field after the search, so people see what the results belong to.
+
+The clear button has no visible text. Its name for screen readers is “Clear search”; change it with `clearLabel` when a page has several searches.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><SearchExample label="Search payments" placeholder="Reference or amount" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the field with a label, and use the placeholder for a hint on what to type.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><SearchExample aria-label="Payment search" placeholder="Search payments" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A placeholder as the only name on a page. It is gone with the first letter, and nothing else says what the field searches.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="With label" body="The default: a visible label above the field. Use it on pages and in forms, wherever there is room for it."><SearchExample label="Search products" placeholder="Name or item number" /></ExampleRow>
+  <ExampleRow title="Without visible label" body="For a toolbar or a header, where the surroundings say what is searched. The placeholder carries the hint, and the field gets its name from aria-label."><SearchExample aria-label="Search orders" placeholder="Search orders" /></ExampleRow>
+  <ExampleRow title="With description" body="One line of help below the field. Use it when it is not obvious what the search covers."><SearchExample label="Search reports" description="Searches titles and the text inside PDFs." /></ExampleRow>
+  <ExampleRow title="With a term" body="The clear button appears with the first letter. The button and Esc empty the field; the term stays in the field after a search."><SearchExample label="Search contracts" defaultValue="Maintenance 2026" clearLabel="Clear contract search" /></ExampleRow>
+  <ExampleRow title="Filter" body="A funnel in place of the magnifying glass, for a field that narrows a list on the page while you type, such as the filter above a long navigation. It opens no results page."><SearchExample filter aria-label="Filter projects" placeholder="Filter projects" /></ExampleRow>
+  <ExampleRow title="Small" body="32 px high, for toolbars. It lines up with small buttons and selects."><SearchExample size="sm" aria-label="Search receipts" placeholder="Search receipts" /></ExampleRow>
+  <ExampleRow title="Large" body="48 px high with 16 px text, for the search page, Quick search and touch-first layouts."><SearchExample size="lg" aria-label="Search all content" placeholder="Search files and people" /></ExampleRow>
+  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SearchExample panel isDisabled label="Search archive" description="Your plan has no archive." /></ExampleRow>
+</Stack>
+
+<Stack gap="inline">
+  <h3 className="medo-text-heading-sm">Quick search</h3>
+  <p className="medo-text-body-md medo-text-secondary">Quick search is a dialog around a large Search field that finds and opens pages, files and people from anywhere. Cmd / Ctrl + K opens it, the arrow keys move through the hits while the focus stays in the field, and Enter opens one. Its trigger is a button in the look of the field, with the shortcut as a hint; on narrow screens an Icon Button takes its place. The search in the header of this site is a Quick search. Its props and examples are in Storybook.</p>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Text Field" subtitle="Any other text, and the filter of a short visible list. It has no clear button, and Esc does not empty it." />
+  <RelatedComponent component="Combobox" subtitle="Picks one value from a long list by typing. A search finds content and opens it." />
+  <RelatedComponent component="Empty State" subtitle="What a search shows when it finds nothing, with a way forward." />
+  <RelatedComponent component="Pagination" subtitle="Splits a long list of results into pages." />
+</Grid>

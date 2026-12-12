@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write a title that names the task: “Share project”, not “Options”. The title is the name of the dialog, so it is the first thing a screen reader says when the sheet opens.
+- Use the lg size (48 px) for buttons, checkboxes and list items in a sheet. A sheet is used with the thumb, and lg is the size for touch.
+- Put the button that applies the changes into the footer, not at the end of the content. The footer stays in view while the content scrolls, so nobody has to scroll to find it.
+- Keep the content short enough to fit without scrolling where you can. The sheet takes at most 90 % of the viewport height, and in landscape or with large text little of that is left between header and footer.
+- Show a second step as a second view with a back button, not as a second sheet. Two modal layers have to be closed one after the other, and the focus has to find its way back twice.
+- Don’t put a second scrolling area into the content. The content area already scrolls, and a scrolling list inside it is hard to move with a finger and with the gestures of a screen reader.
+
+## Development recommendations
+
+- Wrap the trigger and the sheet in a `DialogTrigger`, or control it with `isOpen` and `onOpenChange`. Inside a `DialogTrigger` the trigger says whether the sheet is open, and the focus returns to it without code.
+- Always pass `title`, and don’t add an `aria-label`. The title is the heading of the sheet and names the dialog.
+- Pass `footer` as a function when a button closes the sheet: `footer={(close) => <Button onPress={close}>Save</Button>}`. The sheet then closes the same way as with Esc, and the focus returns to the trigger.
+- Don’t move the focus from code when the sheet opens. Set `autoFocus` on a field only when the sheet is for typing, such as a search.
+- Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view the next time, and the title matches what the user expects.
+- Save or discard in `onOpenChange`, not only in your footer buttons. With `isDismissable={false}` and `isKeyboardDismissDisabled`, the close button and the swipe still close the sheet.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

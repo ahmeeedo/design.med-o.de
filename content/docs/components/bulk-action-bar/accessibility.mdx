@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Bulk Action Bar does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+The bar is one tab stop. Inside it, ← and → move between the buttons, as in every React Aria toolbar.
+
+## Design recommendations
+
+- Keep the count visible in every state of the bar. It is the only place that says how many rows an action changes.
+- Write each action as a verb that works without its neighbors: “Export”, “Archive”, “Delete”. A screen reader reads one button at a time.
+- Don’t rely on color for a destructive action. On desktop it looks like the other actions in the bar, so its label has to say what it destroys.
+- Put the most used action first and the destructive one last. Keyboard users then reach the safe actions before the one that removes data.
+- Plan the list so its last rows can scroll clear of the bar. The bar floats over the content and would hide a focused row behind it.
+
+## Development recommendations
+
+- Render the bar right after the Table or List View in the DOM. It is fixed to the viewport, so only the DOM order decides that Tab reaches it next.
+- Keep the component mounted and pass `count={0}` without a selection. Its live region then stays in the page, and the next count is announced reliably.
+- Clear the selection in `onClear`. The × and Esc both call it, and focus goes back to the row the user came from.
+- Open an Alert Dialog from a `danger` action, or run it and offer Undo in a Toast. The bar itself doesn’t ask before it runs an action.
+- Leave the texts to the library where it has your language (English and German). For another language, pass `countLabel`, `clearLabel`, `moreLabel` and `aria-label`; `countLabel` gets the count, so it can handle plural forms.
+- Give each bar its own `aria-label` when a page has more than one. Screen readers list toolbars by name.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

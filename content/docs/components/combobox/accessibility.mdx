@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Combobox does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Always show the label. The placeholder is not a name: it disappears with the first letter, and in a multiple Combobox as soon as one value is chosen.
+- Write in the description what you can type. Screen readers read it after the label, so people know how to search before they start.
+- Don’t rely on the red border to show an error. The message below says what to do, and it replaces the description, so it has to make sense on its own.
+- Put what tells similar options apart in the description of the option. It is read together with the label; the bold match and the icon of an option are not announced.
+- Keep option labels short. A tag is cut with an ellipsis at 200 px, and values that don’t fit in the field are shown only as “+N”.
+- Use `lg` in touch-first layouts. The field is 48 px high and its text 16 px, which keeps mobile browsers from zooming in on focus.
+
+## Development recommendations
+
+- Pass `label` as a string where you can. A multiple Combobox names its list of tags after it (“Reviewers: selected”); with any other label the list is only called “Selected”.
+- Give an Option a `textValue` when its children are not plain text. Filtering, the value in the field and the tags use it, and the bold match only works on plain text.
+- Pass `defaultItems` for a list you hold in the browser; the Combobox filters it. For a server search pass `items`, `inputValue`, `onInputChange` and `isLoading`, and filter on the server.
+- Pass `errorMessage` together with `isInvalid`. Without a message the field only turns red, and the component warns in the console during development.
+- Return the key of the new item from `onCreate` and add the item to your list in the same handler. The Combobox then selects it and shows it as a tag.
+- Listen to `onChange` also when you use `commit="onClose"`. `onApply` only runs in the Bottom Sheet; in the popover every choice arrives through `onChange`.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

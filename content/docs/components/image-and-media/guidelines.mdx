@@ -1,0 +1,136 @@
+---
+title: Image & Media
+excerpt: Shows images, figures and embeds from other providers – with reserved space, calm loading and consent before anything loads.
+type: component
+component: Image & Media
+status: beta
+storybookId: components-data-display-image-media--docs
+area: components
+order: 42
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Image & Media shows pictures and embedded content in three parts: `Image` for one image, `Figure` for an image with a caption and a credit, and `EmbedConsent` for videos and maps from other providers. An Image reserves its space before the file arrives, so the page does not jump while it loads. An embed requests nothing from its provider until the user agrees with a click.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><MediaAnatomy /></Example>
+
+- Frame – reserves the space in the chosen ratio and clips the image to its radius. While the file loads, it holds a Skeleton or a blurred preview.
+- Image – the file. It fills the frame or fits into it.
+- Badge (optional) – one Badge at the top left.
+- Overlay (optional) – a title and a meta line on a gradient, at the bottom or at the top.
+- Play button (optional) – marks a video thumbnail, in the center of the image.
+- Caption (optional) – the text of a Figure below the image. It says what matters in the image.
+- Credit (optional) – the source of the image, below the caption.
+
+### Sizes
+
+An Image has no size of its own: it fills the width of its container, and the ratio sets the height. `original` is the default and keeps the ratio of the file.
+
+| Ratio | Use for |
+| --- | --- |
+| `1:1` | Square tiles, such as covers and product shots. |
+| `3:4` | Portrait tiles. |
+| `4:3` | Cards and galleries. |
+| `3:2` | Photos in content. |
+| `16:9` | Video thumbnails and hero images. It is also the default of an embed. |
+| `21:9` | Wide banners at the top of a page. |
+| `original` | Images whose ratio you do not know. Pass `width` and `height`, or the frame holds 3:2 while the file loads. |
+
+The play button comes in two sizes.
+
+| Size | Measure | Use for |
+| --- | --- | --- |
+| `md` | 48 px | Thumbnails in cards and lists. |
+| `lg` | 64 px | A hero or a player. |
+
+An embed placeholder picks its size itself. From 480 px of its own width it is the default, below it is compact.
+
+### Alignment and spacing
+
+An Image fills the width of its container, so the column, card or grid cell decides how large it is.
+
+- The Badge sits 12 px from the top and the left edge (`space-3`).
+- The overlay covers 55 % of the image height and at least 96 px (`space-24`), with 16 px padding (`space-4`). Title and meta sit 2 px apart (`space-0-5`).
+- The play button sits in the center of the image.
+- In a Figure, the caption sits 8 px below the image (`space-2`) and the credit 2 px below the caption (`space-0-5`).
+- In a card, set the radius to `none`. The card clips the image with its own radius.
+- An embed placeholder centers its parts, 16 px apart (`space-4`), with 32 px padding (`space-8`). It grows beyond its ratio when the text needs more room, so nothing is cut.
+- Below 640 px nothing changes for an Image: it keeps its ratio and gets narrower with its container. An embed placeholder turns compact below 480 px of its own width: 16 px padding (`space-4`), 12 px between the parts (`space-3`), a shorter text and a small button, without the icon and the checkbox.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Alt text | – | Says what the image is for. Empty for a decorative image. |
+| Overlay title | `heading-sm` | Sentence case, no period: “Ridge trail at sunrise”. |
+| Overlay meta | `caption` | Type and length: “Tour · 4 h 30 min”. |
+| Badge | Badge `sm` | One or two words: “New”. One Badge per image. |
+| Caption | `body-sm` | What matters in the image. Never repeats the alt text. |
+| Credit | `caption` | Names the source: “© Photographer”. |
+| Embed title | `label-lg` | Set by the type: “Load external video”, “Load map”. |
+| Embed text | `body-sm` | Names the provider and what loading sends to it. |
+| Frame title | – | Names the embed for screen readers: “Video: Trail preview”. |
+
+The alt text and the frame title are not visible; screen readers read them. The title and the text of an embed come with its type: you name the provider, and the company when another one gets the data. A compact embed sets its title in `label-md`.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><ImageExample image="card" alt="The med.o logo, shown whole" ratio="3:4" fit="contain" width="tile" panel /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Show logos, screenshots and charts whole. Contain fits them into the frame.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><ImageExample image="card" alt="The med.o logo, cut off at both sides" ratio="3:4" width="tile" panel /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Cover crops them, and the part users need to read is gone.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <ExampleRow title="Cover" body="The default for photos. The image fills the frame, and what does not fit is cropped at the edges."><ImageExample image="day" alt="Sun above green hills on a clear morning" ratio="3:2" /></ExampleRow>
+    <ExampleRow title="Contain" body="Shows the whole image and fills the free space with the subtle surface. For logos, screenshots, product shots and charts."><ImageExample image="card" alt="The med.o logo on a green card" ratio="4:3" fit="contain" panel /></ExampleRow>
+    <ExampleRow title="Bordered" body="A 1 px line inside the frame. Use it when the image and the background behind it are close in color, so the edge of the image stays visible."><ImageExample image="card" alt="The med.o logo in a frame with a border" ratio="4:3" fit="contain" bordered /></ExampleRow>
+    <ExampleRow title="Overlay" body="A title and a meta line on a gradient, at the bottom or at the top. The text stays real text: it can be translated, searched and read aloud."><ImageExample image="night" alt="" ratio="4:3" title="Night hike to the summit hut" meta="Tour · 3 h 10 min" /></ExampleRow>
+    <ExampleRow title="Badge" body="One Badge at the top left for a status or a category, such as New. A second one would compete with it and cover the image."><ImageExample image="day" alt="Green hills below a low sun" ratio="4:3" badge="New" /></ExampleRow>
+    <ExampleRow title="Play" body="Marks a video thumbnail, in md (48 px) or lg (64 px). The whole thumbnail is the link; the play button shows its hover, pressed and focus states."><VideoThumbnail label="Play video: Ridge trail preview, 2:14" /></ExampleRow>
+    <ExampleRow title="Loading" body="A Skeleton or a blurred preview holds the space, then the image fades in. If the file fails, the frame stays and shows an image-off icon in its place."><ImageExample alt="Trail map of the eastern ridge" ratio="4:3" panel /></ExampleRow>
+    <ExampleRow title="Figure" body="An image with a caption and a credit, as a real figure with a figcaption. For images in running text that need an explanation or a source."><FigureExample /></ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Embed consent</h3>
+      <p className="medo-text-body-md medo-text-secondary">A placeholder for a video, a map or other content from another provider. Nothing is requested from the provider before the user presses the button; then the iframe takes the place of the placeholder. The checkbox lets users agree for every embed of this provider.</p>
+    </Stack>
+    <Example><EmbedExample type="video" /></Example>
+  </Stack>
+  <ExampleRow title="Embed consent, compact" body="Below 480 px of its own width the placeholder is compact: a shorter text and a small button, without the icon and the checkbox."><EmbedExample type="map" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Avatar" subtitle="A picture of a person or an organization, with initials as the fallback." />
+  <RelatedComponent component="Card" subtitle="Holds an image together with a title, text and actions." />
+  <RelatedComponent component="Carousel" subtitle="Shows several images or cards in one row to browse." />
+  <RelatedComponent component="Progress" subtitle="The Skeleton an Image shows while its file loads." />
+</Grid>

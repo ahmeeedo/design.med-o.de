@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What Image & Media does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+An Image takes no focus. Tab moves to the link or button around a thumbnail and to the controls of an embed placeholder.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write the alt text for what the image is for: what would a reader miss without it? A photo that only decorates gets an empty alt text, so screen readers skip it.
+- Put text on an image only as an overlay. Its gradient keeps the white text at 4.5 : 1 or more, also on a white image, and the text stays readable for screen readers and translation.
+- Don’t repeat the alt text in the caption. The alt text replaces the image and the caption adds to it, so a screen reader would read the same sentence twice.
+- Use `contain` for everything users have to read – screenshots, charts and logos. Cover crops the edges, and the part that matters may be there.
+- Show the play button only on a thumbnail that opens a video. It is the one sign that tells a video from a photo before the click.
+- Name the provider in an embed placeholder. Users decide before the click who gets their data, and “a third party” tells them nothing.
+
+## Development recommendations
+
+- Pass `alt` on every Image. When an overlay or the link around the image already names it, pass `alt=""`, so the name is not read twice.
+- Wrap a thumbnail with `play` in a link or a button and label it: `aria-label="Play video: Ridge trail preview, 2:14"`. The play button is hidden from screen readers and takes no focus; it only shows hover, pressed and focus of the element around it.
+- Set `ratio`, or `width` and `height` with `ratio="original"`. Without them the frame holds 3:2 while the file loads and jumps to the ratio of the file after it.
+- Give every `EmbedConsent` a `title` that names the content: “Video: Ridge trail preview”. It labels the placeholder as a region and later the iframe.
+- Store the choice from `onConsent(remember)` per provider in your consent manager and pass it back as `isConsented`. The embed then loads at once for users who agreed, without a second click.
+- Keep the alt text when a file can fail. The error state hides the broken image and announces the alt text in its place.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -1,0 +1,111 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the dialog – color, type, structure and sizes.
+---
+
+## Color
+
+The window is a raised surface on a scrim. The buttons in it bring their own colors: Cancel is a Secondary button, the main action a Primary or Danger button, the close button a Ghost Icon Button. The divider is the line that header and footer get when the content scrolls.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Scrim | Background | `overlay-scrim` |
+| Window | Background | `surface-raised` |
+| Window | Border | `border-default` |
+| Window | Shadow | `shadow-elevation-4` |
+| Title, body | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Divider | Border | `border-default` |
+| Bar | Border bottom | `border-default` |
+
+A body that scrolls takes the keyboard focus and then shows the inset focus ring, `shadow-focus-ring-inset`.
+
+An Alert Dialog uses the same window. Its tone colors only the icon and the circle around it.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Danger | Background | `feedback-danger-surface` |
+| Danger | Icon color | `feedback-danger-text` |
+| Warning | Background | `feedback-warning-surface` |
+| Warning | Icon color | `feedback-warning-text` |
+| Info | Background | `feedback-info-surface` |
+| Info | Icon color | `feedback-info-text` |
+| Title | Text color | `text-primary` |
+| Text | Text color | `text-secondary` |
+
+## Typography
+
+Titles are sentence case. Description and body share one style, and the title of a fullscreen dialog sits in the bar in a smaller one.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Body text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Bar title | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+
+The title of an Alert Dialog is one step smaller than the title of a Dialog.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size md. The width is fixed; the height follows the content until the window reaches the padding of the scrim. From there the body scrolls, and the rows marked “scrolls” apply. The gap of the header is the space between the title and the close button. The border of the window and the dividers are 1 px wide (`border-width-thin`).
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Scrim | Padding | 32 / 2 | `space-8` |
+| Scrim | Padding below 640 px | 16 / 1 | `space-4` |
+| Scrim | Layer | 400 | `layer-modal` |
+| Window | Width | 560 / 35 | `size-width-4xl` |
+| Window | Border radius | 12 / 0.75 | `radius-lg` |
+| Header | Padding top, left | 24 / 1.5 | `space-6` |
+| Header | Padding right, bottom | 16 / 1 | `space-4` |
+| Header | Gap | 16 / 1 | `space-4` |
+| Title | Gap below | 4 / 0.25 | `space-1` |
+| Body | Padding left, right | 24 / 1.5 | `space-6` |
+| Body, no footer | Padding bottom | 24 / 1.5 | `space-6` |
+| Body, scrolls | Padding top, bottom | 16 / 1 | `space-4` |
+| Footer | Padding | 24 / 1.5 | `space-6` |
+| Footer, scrolls | Padding top | 16 / 1 | `space-4` |
+| Footer buttons | Gap | 8 / 0.5 | `layout-gap-inline` |
+
+The two shapes below 640 px. Bar and body belong to the fullscreen dialog, which has no border, no radius and no shadow. The bar is at least 56 px high: a md button (`size-control-md`) with 8 px (`space-2`) above and below. The sheet body is the content of the Bottom Sheet.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Bar | Padding left, right | 8 / 0.5 | `space-2` |
+| Bar | Gap | 8 / 0.5 | `space-2` |
+| Body | Padding | 16 / 1 | `space-4` |
+| Body | Gap of its blocks | 16 / 1 | `space-4` |
+| Sheet body | Padding top | 8 / 0.5 | `space-2` |
+| Sheet body | Padding, other sides | 16 / 1 | `space-4` |
+| Sheet body | Gap of its blocks | 16 / 1 | `space-4` |
+
+Alert Dialog. It has no header and no footer: one padding around the icon, the text and the buttons.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Window | Padding | 24 / 1.5 | `space-6` |
+| Text, buttons | Gap | 24 / 1.5 | `space-6` |
+| Icon circle | Size | 40 / 2.5 | `space-10` |
+| Icon circle | Border radius | Full | `radius-full` |
+| Icon circle, text | Gap | 16 / 1 | `space-4` |
+| Icon | Size | 20 / 1.25 | `size-icon-md` |
+| Title, text | Gap | 8 / 0.5 | `space-2` |
+
+The scrim fades in 250 ms (`motion-duration-normal`), and the window settles from 96 % of its size with `motion-spring-smooth`. A fullscreen dialog slides up instead. With reduced motion only the fade stays, in 100 ms (`motion-duration-fast`).
+
+## Sizes
+
+Three widths. A window is never wider than the viewport minus the padding of the scrim.
+
+| Size | Width | Token |
+| --- | --- | --- |
+| `sm` | 400 px / 25 rem | `size-width-2xl` |
+| `md` | 560 px / 35 rem | `size-width-4xl` |
+| `lg` | 720 px / 45 rem | `size-width-6xl` |
+| Alert Dialog | 400 px / 25 rem | `size-width-2xl` |
+| Fullscreen | The whole viewport | None |

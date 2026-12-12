@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Radio does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Name the group with what is chosen: “Payment method”. Screen readers say this label when you enter the group, so the options can stay as short as “Invoice” and “Credit card”.
+- Let the choice take effect when the form is saved, not when an option is selected. The arrow keys select every option they pass, so a keyboard user would trigger each one on the way to theirs.
+- Don’t rely on the red circles to show an error. They are thin lines that turn back to the action color once an option is selected, so the message below says what to do: “Choose a payment term.”
+- Say why an option is disabled in its description. The description keeps its color when the radio is disabled, so it stays readable.
+- Use `lg` in touch-first layouts. The circle grows from 16 px to 20 px and the row from 20 px to 24 px, which is easier to hit.
+- Stack options that have a description or a long label. In a row that wraps it is hard to see which circle belongs to which label.
+
+## Development recommendations
+
+- Use `defaultValue` when you don’t hold the state, or `value` with `onChange`. `onChange` gets the `value` of the selected Radio as a string, not an event.
+- Give every Radio its own `value` and set `name` on the RadioGroup. The group sends the selected value with the form under this name.
+- Put `isDisabled`, `isInvalid` and `isRequired` on the RadioGroup. The group passes the state to its options and to screen readers; `isRequired` also shows the asterisk after the label.
+- Pass `errorMessage` together with `isInvalid`. Without a message the circles only turn red, and the component warns in the console during development.
+- Set `isDisabled` on a single Radio when only this option is not available. The arrow keys then skip it and the other options keep working.
+- Add `aria-label` to a group without `label`, and only where the context already names the group, such as the title of an Accordion. Without one of the two the group has no name.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

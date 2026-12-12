@@ -1,0 +1,83 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the table – color, type, structure and sizes.
+---
+
+## Color
+
+Table and `StaticTable` share these tokens. Row states only exist in the interactive Table.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Frame | Background | `surface-default` |
+| Frame | Border | `border-default` |
+| Header | Background | `surface-subtle` |
+| Header | Text color | `text-secondary` |
+| Header: hover, sorted | Text color | `text-primary` |
+| Header: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Cell | Text color | `text-primary` |
+| Row, header | Border below | `border-default` |
+| Row: hover | Background | `state-hover` |
+| Row: pressed | Background | `state-pressed` |
+| Row: selected | Background | `action-selected` |
+| Row: selected, hover | Background | `action-selected-hover` |
+| Row: focus | Outline | `focus-ring` |
+| Cell: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Row: disabled | Text color | `text-disabled` |
+| Striped: even rows | Background | `surface-subtle` |
+| Footer | Border above | `border-default` |
+| Frame: focus, when it scrolls | Box shadow | `shadow-focus-ring` |
+
+A content table has no frame and no header fill: only the line below each row stays, in `border-default`. A plain table drops the border and the background of the frame.
+
+## Typography
+
+Cells are regular, headers medium and one step smaller. The sorted column turns bold, so the order doesn’t rely on the arrow alone.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Cell | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Row header (static) | 14 px / 0.875 rem | Medium (500) | `font-weight-medium` |
+| Header | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Header: sorted | 12 px / 0.75 rem | Bold (700) | `typography-label-sm-strong` |
+| Caption | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Code cell | 12 px / 0.75 rem | Regular (400) | `typography-code-sm` |
+| Header (content) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+
+Numbers use tabular figures, so digits line up down a column.
+
+## Structure
+
+Standard density. Heights are minimums: a row grows when a cell wraps. The width follows the container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Frame | Border radius | 12 / 0.75 | `radius-lg` |
+| Frame | Border width | 1 / 0.0625 | `border-width-thin` |
+| Header | Height | 40 / 2.5 | `space-10` |
+| Row | Height | 48 / 3 | `space-12` |
+| Header, cell | Padding left, right | 16 / 1 | `space-4` |
+| Cell | Padding top, bottom | 8 / 0.5 | `space-2` |
+| Row, header | Border below | 1 / 0.0625 | `border-width-thin` |
+| Header label, sort icon | Gap | 4 / 0.25 | `space-1` |
+| Sort icon | Size | 14 / 0.875 | `space-3` + `space-0-5` |
+| Checkbox column | Width | 48 / 3 | `space-12` |
+| Checkbox column | Padding left | 16 / 1 | `space-4` |
+| Caption | Padding top, bottom | 12 / 0.75 | `space-3` |
+| Toolbar, footer | Padding top, bottom | 12 / 0.75 | `space-3` |
+| Toolbar, footer | Padding left, right | 16 / 1 | `space-4` |
+| Toolbar | Gap between items | 8 / 0.5 | `space-2` |
+| Cell (content) | Padding top, bottom | 12 / 0.75 | `space-3` |
+| Cell (content) | Padding right | 16 / 1 | `space-4` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+Two densities. They change the heights and the padding; the type stays the same.
+
+| Density | Row | Header | Padding |
+| --- | --- | --- | --- |
+| `standard` | 48 · `space-12` | 40 · `space-10` | 16 · `space-4` |
+| `compact` | 40 · `space-10` | 36 · `space-8` + `space-1` | 12 · `space-3` |
+
+A content table ignores the density: its rows are as high as their content.

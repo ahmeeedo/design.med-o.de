@@ -1,0 +1,121 @@
+---
+title: Empty State
+excerpt: Says why a list, table or view has nothing to show – and what users can do next.
+type: component
+component: Empty State
+status: beta
+storybookId: components-feedback-empty-state--docs
+area: components
+order: 29
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Empty State takes the place of content that is not there: a list before its first entry, a search without results, a view that failed to load. It says what the situation is and offers the next step, so the empty area is never a dead end. The component ships no text – title, description and actions always come from your app.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><EmptyStateAnatomy /></Example>
+
+- Icon – a decorative icon on a round tile. The type sets the icon and the color of the tile.
+- Title – the situation in plain words. The only part every Empty State needs.
+- Description (optional) – why it is empty or what comes next, in one or two sentences.
+- Main action (optional) – a Button that solves the situation. It is primary for first use and secondary for every other type.
+- Second action (optional) – a Link when it goes to another page, a text button when it runs an action.
+- Illustration (optional) – replaces the icon. Only from the shared illustration style; the Playground shows a placeholder.
+
+### Sizes
+
+`page` is the default. Choose the size by the place the Empty State fills, not by how important it is.
+
+| Size | Icon tile | Use for |
+| --- | --- | --- |
+| `page` | 64 px | A whole view: the main area of a page with nothing in it. |
+| `section` | 48 px | A part of a page: a card or a panel. |
+| `inline` | 40 px | Inside a list or table. The header or the search field above stays. |
+
+The size also sets the text styles and the buttons: `page` uses Buttons in md (40 px), `section` and `inline` in sm (32 px).
+
+### Alignment and spacing
+
+An Empty State fills the width of its container and centers its parts in it, one below the other. It sets no width, no side padding and no background of its own, so the container decides all three.
+
+- Place it where the content would be, in the same card, panel or table. The title of the card and the header of the table stay visible, so users still see what is empty.
+- Padding above and below: 48 px (`space-12`) for `page`, 32 px (`space-8`) for `section`, 24 px (`space-6`) for `inline`.
+- Icon, text and actions sit 16 px apart (`space-4`) at `page`, 12 px (`space-3`) at `section` and 8 px (`space-2`) at `inline`.
+- Title and description sit 4 px apart (`space-1`). The actions sit side by side, 8 px apart (`space-2`), the main action first.
+- Keep the container narrow enough for the text to stay readable. In a wide view, put the Empty State in a Container or a column, because a centered line that runs across the whole page is hard to read.
+- Below 640 px nothing changes: the text wraps, long words break, and the second action moves below the first when the two no longer fit side by side.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-md` | Sentence case, no period. Names the situation: “No projects yet”. |
+| Description | `body-md` | One or two sentences: why it is empty or what comes next. |
+| Main action | `label-md` | 1–3 words, starts with a verb: “Create project”. |
+| Second action | `label-md` | Names the target or the action: “Learn more”. |
+
+These are the styles of `page`. The smaller sizes use `heading-sm` or `label-md` for the title and `body-sm` for the description.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><EmptyStateExample size="section" title="No invoices yet" description="Invoices you send to customers show up here." action="Create invoice" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Say what is missing and offer the next step.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><EmptyStateExample size="section" title="No data" description="There is nothing to show." action="OK" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Text that names neither what is missing nor a real next step.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <ExampleRow title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry – the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></ExampleRow>
+    <ExampleRow title="No results" body="A search or filter finds nothing. Name the query and offer a way back to the full list. The text is announced while the focus stays in the search field."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></ExampleRow>
+    <ExampleRow title="Error" body="The content could not be loaded. Say what happened and whether the data is safe, and let users try again. The tile turns red."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></ExampleRow>
+    <ExampleRow title="No access" body="The content exists, but this user may not see it. Say who can grant access, or offer to request it."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></ExampleRow>
+    <ExampleRow title="All done" body="Everything is dealt with, such as an inbox with no open items. It needs no main action; a link to the archive is enough. The tile turns green."><EmptyStateExample type="all-done" size="inline" title="No open reviews" description="Files that need your review show up here." link="View reviewed files" /></ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">In a card</h3>
+      <p className="medo-text-body-md medo-text-secondary">Size `section` fills the body of a card or panel. The card keeps its title, and `headingLevel` puts the title of the Empty State one level below it.</p>
+    </Stack>
+    <Example><EmptyStateInCard /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">In a table</h3>
+      <p className="medo-text-body-md medo-text-secondary">Size `inline` takes the place of the rows. The header stays, so users see which columns the filter emptied.</p>
+    </Stack>
+    <Example><EmptyStateInTable /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Progress" subtitle="Skeleton and spinner for content that is still loading." />
+  <RelatedComponent component="Alert" subtitle="A message above content that is there. An Empty State replaces the content." />
+  <RelatedComponent component="Table" subtitle="Shows an inline Empty State in place of its rows." />
+  <RelatedComponent component="List View" subtitle="Takes an Empty State for a list without entries." />
+</Grid>

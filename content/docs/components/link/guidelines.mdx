@@ -1,0 +1,103 @@
+---
+title: Link
+excerpt: Goes to another page, a place on the page or a file.
+type: component
+component: Link
+status: beta
+storybookId: components-actions-link--docs
+area: components
+order: 6
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Link takes you to another page, a place on the page or a file. Its text names the target. It is a real `<a href>` built on React Aria, so opening in a new tab, copying the address and your app’s router all work.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <Stack gap="content" align="start">
+    <p className="medo-text-body-md">Invoices are sent on the first day of each month. Read the <Link href="#">billing terms</Link>.</p>
+    <Link variant="standalone" href="#" arrow>View all invoices</Link>
+  </Stack>
+</Example>
+
+- Text – names the target. It takes the brand text color.
+- Underline – always there on an inline link. On a standalone link it shows on hover and while pressed.
+- Icon (optional) – after the text: an arrow on a standalone link that moves forward, the external icon on a link to another website. Decorative.
+- New tab text – hidden text, “(opens in a new tab)”, that screen readers read when the link opens a new tab.
+
+### Sizes
+
+md is the default for standalone links. An inline link has no size of its own: it takes the size of the text around it.
+
+| Size | Text and icon | Use for |
+| --- | --- | --- |
+| sm | 12 px text, 12 px icon | Dense areas: card footers, table cells, next to captions. |
+| md | 14 px text, 16 px icon | The default for a link on its own line. |
+
+Both standalone sizes are at least 24 px high (`space-6`), so the target meets WCAG 2.5.8.
+
+### Alignment and spacing
+
+An inline link flows and wraps with its sentence. A standalone link sits on its own line, left-aligned with the content it belongs to – below a list or at the end of a card.
+
+- Icon: 4 px after the text (`space-1`).
+- Distance to neighbors: the link has no margin of its own, so the layout sets it. In a Stack that is 16 px (`layout-gap-content`) to the content above.
+- Width: as wide as its text and icon. A link never stretches to the width of its container.
+- Focus ring: 2 px wide, 2 px away from the text (`space-0-5`). Leave that room free around the link.
+- Below 640 px: nothing changes. An inline link wraps with its text, a standalone link keeps its size and its 24 px height.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Text (inline) | As the text around it | The words of the sentence that name the target: “billing terms”. Never the whole sentence. |
+| Text (md) | `label-md` | Standalone links. Sentence case, 1–4 words, names the target: “View all projects”. |
+| Text (sm) | `label-sm` | Same rules – sm only changes the size. |
+| New tab text | Hidden | “(opens in a new tab)”, built in. Set `newTabLabel` only for a different wording. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><p className="medo-text-body-md">Download the <Link href="#">invoice for March</Link>.</p></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Link the words that name the target.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><p className="medo-text-body-md"><Link href="#">Download the invoice for March from the billing page.</Link></p></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A whole sentence as a link. The target is hard to find in it.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Inline" body="A link inside running text. It is always underlined, so it stands out from the text without relying on color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></ExampleRow>
+  <ExampleRow title="Standalone" body="A link on its own line, such as “Back to overview” or a link in a list. The underline shows on hover."><Link variant="standalone" href="#">Back to overview</Link></ExampleRow>
+  <ExampleRow title="Standalone with arrow" body="A link that moves forward: to the full list, the next step, the details. Standalone links only."><Link variant="standalone" href="#" arrow>View all team members</Link></ExampleRow>
+  <ExampleRow title="External" body="A link to another website. The icon shows that you leave the product; together with a new tab, screen readers also hear “opens in a new tab”."><Link variant="standalone" href="https://example.com" target="_blank" external>Help center</Link></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Button" subtitle="Starts an action on the page. A link goes somewhere." />
+  <RelatedComponent component="Breadcrumbs" subtitle="Links to the levels above the current page." />
+  <RelatedComponent component="Navigation" subtitle="The links between the main pages: header, side navigation, tab bar." />
+  <RelatedComponent component="Pagination" subtitle="Moves through a long list page by page." />
+</Grid>

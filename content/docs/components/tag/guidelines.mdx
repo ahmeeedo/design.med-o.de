@@ -1,0 +1,102 @@
+---
+title: Tag
+excerpt: A compact pill for one value – removable in a multiple selection, selectable as a filter.
+type: component
+component: Tag
+status: beta
+storybookId: components-data-display-tag--docs
+area: components
+order: 46
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Tag is a compact pill that holds one value. Tags come in a group with one of two roles: values that people remove with the x, or filters that people turn on and off. The group is built on the React Aria TagGroup, so arrow keys, removal with the keyboard and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><TagAnatomy /></Example>
+
+- Group label – says what the tags are: “Shared with”. Without a visible label the group needs an `aria-label`.
+- Container – the pill. It holds one value and is as wide as its content.
+- Icon (optional) – before the label and decorative. A selected filter shows a check in its place.
+- Label – the value, on one line. Over 200 px it is cut and shows in full in a tooltip.
+- Remove button – the x of a removable tag. A filter tag has none: the whole tag toggles.
+- Description (optional) – helper text below the tags.
+
+### Sizes
+
+md is the default. You set the size on the group, and every tag follows it.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 24 px | Dense areas such as table toolbars. A Combobox of size sm or md shows its values in it. |
+| `md` | 32 px | The default, and the size for touch: filters above a list, values of a Combobox of size lg. |
+
+### Alignment and spacing
+
+A group sits left-aligned below its label, next to the content it belongs to: filters above the list they filter, values in or below the field that adds them.
+
+- Tags sit 8 px apart (`space-2`). When they don’t fit in one row they wrap, and the rows are also 8 px apart.
+- The label, the tags and the description are 8 px apart (`space-2`).
+- A tag is as wide as its label. The label ends at 200 px (`size-width-sm`) with an ellipsis, so one long value can’t push the others out of the row.
+- Inside a tag, the icon, the label and the remove button are 4 px apart (`space-1`).
+- Below 640 px nothing changes on its own: the group takes the width of its container and wraps into more rows. Use md there, so every tag is 32 px high.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | Sentence case, 1–3 words, names the value: “Invoices”, “Anna Weber”. No verb and no period. |
+| Label (sm) | `label-sm` | Same rules – sm only changes the size. |
+| Group label | `label-md` | Says what the tags are, without a colon: “Shared with”, “Filter by status”. |
+| Description | `body-sm` | One sentence that explains the group: “These people can open the file.” |
+| Empty state | `body-sm` | Two or three words that say nothing is there: “No labels”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><TagNamesValue /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the value.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><TagNamesAction /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A verb makes a tag read like a button.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Removable" body="Values that people chose, such as the labels of a file or the options picked in a multiple Combobox. The x removes one, and so do Backspace and Delete."><TagRemovable /></ExampleRow>
+  <ExampleRow title="Filter, multiple" body="Filters that combine. The whole tag toggles; a selected tag shows a check and the brand tint. With more than one filter on, offer “Clear filters” next to the group."><TagFilterMultiple /></ExampleRow>
+  <ExampleRow title="Filter, single" body="Filters that exclude each other: selecting one turns the other off. Pressing the selected tag again turns it off, so the list can also be unfiltered."><TagFilterSingle /></ExampleRow>
+  <ExampleRow title="With icon" body="A leading icon says what kind of value the tags hold, such as people. Use the same icon for the whole group or none at all."><TagIcons /></ExampleRow>
+  <ExampleRow title="Long label" body="A label over 200 px is cut. The whole label shows in a tooltip after 500 ms of hover and at once on keyboard focus or a tap; Esc hides it."><TagLongLabel /></ExampleRow>
+  <ExampleRow title="Disabled" body="A tag that can’t be removed or toggled right now, such as an owner that a file must keep. It turns gray and the arrow keys skip it."><TagDisabled /></ExampleRow>
+  <ExampleRow title="Empty" body="When the last tag is removed, the group shows a short text instead of nothing, so the list reads as empty and not as broken. Remove the tag to see it."><TagEmpty /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Badge" subtitle="Shows a status or a count. It takes no focus and can’t be removed or selected." />
+  <RelatedComponent component="Combobox" subtitle="Chooses the values from a list. With multiple selection it shows them as removable tags." />
+  <RelatedComponent component="Toggle Button" subtitle="Switches a view or a format in a toolbar, not a filter on a list." />
+  <RelatedComponent component="Checkbox" subtitle="Several choices in a form that are sent together, each with a full label." />
+</Grid>

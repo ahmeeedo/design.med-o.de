@@ -1,0 +1,163 @@
+---
+title: Radio
+excerpt: Picks exactly one of a few options that are all visible at once.
+type: component
+component: Radio
+status: beta
+storybookId: components-forms-radio--docs
+area: components
+order: 14
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A RadioGroup asks one question and takes exactly one answer: selecting an option clears the one before. Each option is a Radio – a circle with a label, and pressing either one selects it. The choice is part of a form and takes effect when the form is saved. The group is built on React Aria and holds real radio inputs, so forms, validation and screen readers work without extra code.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <RadioGroup label="Payment method" description="Applies to this order only." defaultValue="invoice">
+    <Radio value="invoice" description="Pay within 14 days of delivery.">Invoice</Radio>
+    <Radio value="debit" description="Collected 3 days after delivery.">Direct debit</Radio>
+    <Radio value="card">Credit card</Radio>
+  </RadioGroup>
+</Example>
+
+- Group label – names what is chosen, like a legend. A required group shows an asterisk after it.
+- Circle – shows the state: empty, or with a dot when the option is selected.
+- Label – names the option. Pressing it selects the radio, like pressing the circle.
+- Description (optional) – a second line below the label that says what sets this option apart.
+- Group description (optional) – help for the whole group, below the options. The error message replaces it when the group is invalid.
+
+### Sizes
+
+`md` is the default. You set the size on the group, and every radio follows it.
+
+| Size | Circle and text | Use for |
+| --- | --- | --- |
+| `md` | 16 px circle, 14 px text | The default, for pointer and keyboard. |
+| `lg` | 20 px circle, 16 px text | Touch-first layouts. A row is 24 px high, not 20 px. |
+
+### Alignment and spacing
+
+The circle sits before the label, 8 px apart (`space-2`), and lines up with the first line of the label. A long label wraps next to the circle, not under it.
+
+- The description starts where the label starts: 24 px from the edge in `md`, 28 px in `lg`.
+- The options sit 8 px apart (`space-2`), with 8 px to the group label above and to the group description below.
+- A horizontal group puts 24 px between the options (`space-6`) and wraps to the next row when they don’t fit. Rows are 8 px apart.
+- The area you can press is as wide as the circle and the label. The space after a short label does nothing, so a press there can’t change the answer by accident.
+- In a form the group is one field: align the circles with the start edge of the other fields and keep the field distance, 24 px (`layout-gap-fields`).
+- Below 640 px nothing changes on its own. Set `size="lg"` in touch-first layouts; the field distance drops to 16 px.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Group label | `label-md` | A noun for what is chosen, 1–3 words: “Payment method”. |
+| Label | `body-sm` | Sentence case, no period, a few words: “Direct debit”. |
+| Label (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
+| Description | `body-sm` | One phrase or sentence on what sets the option apart: “Next working day”. |
+| Group text | `body-sm` | Help for the whole question: “Applies to this order only.” |
+| Error | `body-sm` | Says what to do: “Choose a payment term.” |
+
+Write all options of a group in the same form – all nouns or all short phrases – so people compare the options and not the wording. Options exclude each other: when two of them could both be true, the question needs checkboxes.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example>
+      <RadioGroup label="Payment reminder" defaultValue="none">
+        <Radio value="none">No reminder</Radio>
+        <Radio value="before">3 days before the due date</Radio>
+        <Radio value="due">On the due date</Radio>
+      </RadioGroup>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Offer “No reminder” as an option of its own. A selected radio can’t be cleared, so this is the way back.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example>
+      <RadioGroup label="Second reminder">
+        <Radio value="7">After 7 days</Radio>
+        <Radio value="14">After 14 days</Radio>
+      </RadioGroup>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An optional question without a way back: after the first press one reminder is always set.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Vertical" body="The default. All circles sit on one edge, so the options are easy to scan and to compare.">
+    <RadioGroup label="Billing interval" defaultValue="monthly">
+      <Radio value="monthly">Monthly</Radio>
+      <Radio value="quarterly">Quarterly</Radio>
+      <Radio value="yearly">Yearly</Radio>
+    </RadioGroup>
+  </ExampleRow>
+  <ExampleRow title="With descriptions" body="A second line for what the label can’t say in a few words. Not every option needs one.">
+    <RadioGroup label="Invoice format" defaultValue="pdf">
+      <Radio value="pdf" description="By email on the day of delivery.">PDF</Radio>
+      <Radio value="paper" description="By post, 2–3 working days later.">Paper</Radio>
+    </RadioGroup>
+  </ExampleRow>
+  <ExampleRow title="Horizontal" body="Options in one row, 24 px apart. It saves height in a dense form, but long labels and descriptions make the row hard to read.">
+    <RadioGroup label="Show prices" orientation="horizontal" defaultValue="net">
+      <Radio value="net">Net</Radio>
+      <Radio value="gross">Gross</Radio>
+    </RadioGroup>
+  </ExampleRow>
+  <ExampleRow title="Invalid" body="A required group without a choice when the form is sent. The circles get a red border, and the message says what to do in place of the group description.">
+    <RadioGroup label="Payment term" isRequired isInvalid errorMessage="Choose a payment term.">
+      <Radio value="14">14 days</Radio>
+      <Radio value="30">30 days</Radio>
+    </RadioGroup>
+  </ExampleRow>
+  <ExampleRow title="Disabled group" body="The whole question is not available right now. Keyboard focus skips the group, so say why in its description – it stays readable.">
+    <div style={{ padding: 'var(--medo-space-4)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}>
+      <RadioGroup label="Invoice language" description="Set by your account admin." isDisabled defaultValue="de">
+        <Radio value="de">German</Radio>
+        <Radio value="en">English</Radio>
+      </RadioGroup>
+    </div>
+  </ExampleRow>
+  <ExampleRow title="Disabled option" body="One option is not available, the others are. The arrow keys skip it. Give the reason in its description.">
+    <div style={{ padding: 'var(--medo-space-4)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}>
+      <RadioGroup label="Delivery time" defaultValue="morning">
+        <Radio value="morning">Morning</Radio>
+        <Radio value="afternoon">Afternoon</Radio>
+        <Radio value="evening" isDisabled description="Not available in your area.">Evening</Radio>
+      </RadioGroup>
+    </div>
+  </ExampleRow>
+  <ExampleRow title="Large" body="A 20 px circle and 16 px text for touch-first layouts. Set it on the group.">
+    <RadioGroup label="Receipt" size="lg" defaultValue="email">
+      <Radio value="email">By email</Radio>
+      <Radio value="print">Printed</Radio>
+    </RadioGroup>
+  </ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Checkbox" subtitle="Independent options: any number of them can be on, also none." />
+  <RelatedComponent component="Select" subtitle="One of 5 or more options, in the space of one field." />
+  <RelatedComponent component="Switch" subtitle="Turns one setting on or off at once, without saving a form." />
+  <RelatedComponent component="Toggle Button" subtitle="Switches a view or a tool, not a value of a form." />
+</Grid>

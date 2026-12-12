@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Grid does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+A Grid is not interactive, so it takes no focus. The Tab key moves through the controls inside the items in the order of the code – row by row, from the start of each row.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Order the items by importance, not by how they fill a row. Screen readers and the Tab key follow the order of the code, and on a phone that order is the only one left.
+- Don’t refer to an item by its place, such as “the card on the right”. The number of columns changes with the width and with zoom.
+- Put a heading above a grid of cards. A grid has no role and no name, so the heading is how screen reader users find it.
+- Check the grid at 320 px width, which is 1280 px at 400% zoom. The default falls back to one column there; a fixed number of columns doesn’t, so its items must stay readable.
+- Keep the default gap between cards. The grid draws no lines, so the gap is all that separates one item from the next.
+
+## Development recommendations
+
+- For a list of cards, set `as="ul"` and wrap every card in an `li`. Remove the bullets and the list padding yourself – the Grid doesn’t reset them.
+- For page areas, choose elements that say what an area is: `as="main"` for the content and `as="aside"` for the sidebar on the Grid items. Screen reader users jump between these landmarks.
+- Name a grid that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. The Grid passes HTML attributes on to its element.
+- Don’t move items with CSS `order` or grid placement. A Grid item only spans columns, so what users see keeps the order of the code – and the focus order with it.
+- Set `minItemSize` with a `size-width-*` token, not with a px value. The tokens are in rem, so with a larger browser font size the grid shows fewer columns and the text in the items keeps its room.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -1,0 +1,81 @@
+---
+title: Toast
+excerpt: Short, temporary feedback after an action that floats above the page and disappears on its own.
+type: component
+component: Toast
+status: beta
+storybookId: components-feedback-toast--docs
+area: components
+order: 31
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Toast is short, temporary feedback after an action: it floats above the page, says what just happened and disappears on its own. You don’t place it in a page. You render `ToastRegion` once at the root of your app and call `toast()` from anywhere. It is built on React Aria, so new toasts are announced and the timers pause while a user reads or reaches one.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><ToastExample label="Archive Budget 2027" message="Budget 2027 archived" action="Undo" /></Example>
+
+- Container – an inverted surface with a shadow. It has no icon and no tone.
+- Message – one sentence that says what happened.
+- Action (optional) – one text button, such as “Undo”. Pressing it runs the action and closes the toast.
+- Close button – always there. It closes the toast before its time is up.
+- Region – the place where toasts appear. It holds up to 3 toasts, the newest closest to the edge.
+
+### Sizes
+
+A toast has one size. You don’t set it: the viewport decides the width, the message the height. A toast is 48 px high and grows when the message wraps.
+
+| Viewport | Width | Height |
+| --- | --- | --- |
+| From 640 px | 400 px | From 48 px |
+| Below 640 px | Full width | From 48 px |
+
+### Alignment and spacing
+
+Toasts appear in the bottom right corner of the viewport, 24 px (`space-6`) from both edges and above every other layer except tooltips.
+
+- Several toasts stack 8 px apart (`space-2`). The newest sits closest to the edge and the older ones move up.
+- At most 3 toasts are visible. A fourth one closes the oldest.
+- The message starts 16 px (`space-4`) from the edge of the toast. The action and the close button sit at the end, 8 px apart (`space-2`), and stay centered when the message wraps.
+- Below 640 px a toast fills the width, with 16 px (`space-4`) to each side and to the bottom, above the safe area of the device.
+- If your app has a bottom navigation, set `--medo-toast-offset` on `.medo-toast-region` to its height. Toasts then sit above it instead of covering it.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Message | `body-sm` | The result, in one line. |
+| Error | `body-sm` | Names what failed. |
+| Action | `label-md` | One word, such as “Undo”. |
+
+Write the result, not the process: “Q3-Report.pdf deleted”, not “Deleting your file”. An error names what failed: “Could not save changes”. The action is “Undo”, “View” or “Retry”. Keep the message to about 50 characters, because a toast leaves after 5 seconds and every word has to be read in that time.
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Message" body="A short confirmation: saved, sent, copied. It stays 5 seconds."><ToastExample label="Save changes" message="Changes saved" /></ExampleRow>
+  <ExampleRow title="With Undo" body="The result of an action that was done right away, and a way to take it back. With an action a toast stays 8 seconds. Prefer it to asking first."><ToastExample label="Delete Invoice 2041" message="Invoice 2041 deleted" action="Undo" /></ExampleRow>
+  <ExampleRow title="With View" body="A way to the result, when the action made something that is not on the screen."><ToastExample label="Invite members" message="3 members invited" action="View" /></ExampleRow>
+  <ExampleRow title="Errors" body="An error stays until the user closes it and offers “Retry”. If the user must read it to go on, use an Alert or an Alert Dialog."><ToastExample label="Save (fails)" message="Could not save changes" action="Retry" persistent /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Alert" subtitle="A message in the page that stays, with a title, an icon and a tone." />
+  <RelatedComponent component="Alert Dialog" subtitle="Asks for a decision before the user goes on." />
+  <RelatedComponent component="Text Field" subtitle="Shows the error of one field at the field." />
+  <RelatedComponent component="Progress" subtitle="Shows that something is still running. A toast reports the result." />
+</Grid>

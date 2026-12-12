@@ -1,0 +1,53 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the link – color, type, structure and sizes.
+---
+
+## Color
+
+Both variants use the same colors. The underline and the icon take the color of the text, and a color change takes 100 ms (`motion-duration-fast`).
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Text, underline, icon | Text color | `text-brand` |
+| Text: hover | Text color | `text-brand-hover` |
+| Text: pressed | Text color | `text-brand-pressed` |
+| Focus ring | Outline | `focus-ring` |
+| Text: disabled | Text color | `text-disabled` |
+
+## Typography
+
+An inline link inherits the font of the text around it. A standalone link sets its own label style.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Inline link | As the text around it | As the text around it | – |
+| Standalone link (md) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Standalone link (sm) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+A link has no padding and no fixed width. The underline of an inline link gets thicker on hover; on a standalone link it only appears.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Underline | Thickness | 1 / 0.0625 | `border-width-thin` |
+| Underline (inline): hover, pressed | Thickness | 2 / 0.125 | `border-width-thick` |
+| Underline | Offset | 0.2 em | – |
+| Link | Border radius | 4 / 0.25 | `radius-sm` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+| Focus ring | Offset | 2 / 0.125 | `space-0-5` |
+| Icon (inline) | Size | 1 em | – |
+| Icon (inline) | Margin before | 4 / 0.25 | `space-1` |
+| Standalone link | Min height | 24 / 1.5 | `space-6` |
+| Text, icon (standalone) | Gap | 4 / 0.25 | `space-1` |
+| Icon (standalone, md) | Size | 16 / 1 | `space-4` |
+
+## Sizes
+
+Two sizes, for standalone links only. Both keep the 24 px minimum height.
+
+| Size | Label | Icon | Icon stroke | Min height |
+| --- | --- | --- | --- | --- |
+| sm | `label-sm` | 12 · `space-3` | 3 | 24 · `space-6` |
+| md | `label-md` | 16 · `space-4` | 2.5 | 24 · `space-6` |

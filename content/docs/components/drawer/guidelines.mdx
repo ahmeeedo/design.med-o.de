@@ -1,0 +1,90 @@
+---
+title: Drawer
+excerpt: A modal panel that slides in from the side – for account settings, filters, details or navigation.
+type: component
+component: Drawer
+status: beta
+storybookId: components-overlays-drawer--docs
+area: components
+order: 24
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Drawer is a modal panel that slides in from the side and covers part of the page. It holds what belongs to the page but does not fit into it: the account links, the filters of a list, the details of one record, or the navigation on a tablet. The page behind stays visible under a scrim and is blocked until the drawer closes. It is built on React Aria with the same building blocks as the Dialog, so focus, Esc and screen readers behave the same in both.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+Press the button to open the drawer.
+
+<Example><DrawerFilter label="Filter invoices" /></Example>
+
+- Scrim – dims the page behind the drawer and blocks it. A click on it closes the drawer.
+- Panel – the raised surface, as high as the viewport. It has a border and rounded corners on the side that faces the page.
+- Header – the title and the close button. It stays in place when the body scrolls.
+- Title – says what the drawer holds: “Filter”. It is the name of the dialog.
+- Close button – an Icon Button with an X at the end of the header.
+- Body – the content: links, settings, fields or details. It is the only part that scrolls.
+- Footer (optional) – a Button group for a decision, such as “Reset” and “Apply”. It stays visible below the body.
+
+### Sizes
+
+`sm` is the default. The content decides the size: pick the smallest one that shows it without wrapping every line. A drawer of links, such as the account or the navigation, is `sm`.
+
+| Size | Width | Use for |
+| --- | --- | --- |
+| `sm` | 320 px | Links and switches. |
+| `md` | 400 px | Filters, short forms. |
+| `lg` | 560 px | Details, longer forms. |
+
+### Alignment and spacing
+
+A Drawer sits at the right edge of the viewport and fills its height. Set `side="left"` only for navigation, because that is where the navigation sits on a larger screen.
+
+- The width is the size, but never more than the viewport minus 56 px (`space-12` + `space-2`). The strip of scrim that stays visible shows that a tap outside closes the drawer.
+- The title starts 24 px (`space-6`) from the edge of the panel. The close button sits 12 px (`space-3`) from the other edge, at least 8 px (`space-2`) after the title.
+- The body has 16 px (`space-4`) of padding at the sides and below, and 8 px (`space-2`) under the header. List items with 8 px of padding of their own then line up with the title.
+- Give other content, such as a form or a text, 8 px (`space-2`) of padding of its own, so it lines up with the title too.
+- The footer has 24 px (`space-6`) of padding at the sides and below and 16 px (`space-4`) above, under a line. On a phone it adds the safe area of the device, and its Button group stacks with the main action on top.
+- Below 640 px the drawer keeps its side and does not turn into a Bottom Sheet. At 390 px `md` and `lg` are 334 px wide and `sm` keeps its 320 px. A swipe toward the edge closes it.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-md` | A noun, 1–3 words, sentence case: “Filter”, “Account”. |
+| Title, one record | `heading-md` | The name of the record: “Invoice #1042”. |
+| Body text | `body-sm` | Short. A drawer is for links, settings and facts. |
+| Footer buttons | `label-md` | Verbs, one main action: “Reset”, “Apply”. |
+| Close button | Not visible | “Close” by default. Set `closeLabel` for another text. |
+
+Use the label of the trigger as the title, so people see that they landed where they wanted to go: a “Filter” button opens a drawer named “Filter”. The question before unsaved input is lost reads “Discard changes?” with “Discard” and “Keep editing”. Change it with `discardText` only if your product has its own words for it.
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="Links and settings" body="Size sm from the right, no footer. Links and switches act right away, so there is nothing to apply."><DrawerAccount label="Account" /></ExampleRow>
+  <ExampleRow title="With a footer" body="Size md with a footer for the decision. “Apply” closes the drawer, “Reset” clears the choices and leaves it open."><DrawerFilter label="Filter by status" /></ExampleRow>
+  <ExampleRow title="Details" body="Size lg for one record of a list. The list stays visible behind the scrim, so people keep their place."><DrawerDetails label="Invoice #1042" /></ExampleRow>
+  <ExampleRow title="Navigation" body="From the left with hideHeader, so the tree starts at the top. There is no close button: Esc, the scrim and a swipe close it."><DrawerNavigation label="Open navigation" /></ExampleRow>
+  <ExampleRow title="Unsaved changes" body="With isDirty the scrim no longer closes the drawer, and the close button, Esc and “Cancel” ask “Discard changes?” first. Change the name to try it."><DrawerUnsaved label="Edit customer" /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Dialog" subtitle="Opens in the center for a short, focused task." />
+  <RelatedComponent component="Alert Dialog" subtitle="Asks for a decision before the user goes on." />
+  <RelatedComponent component="Bottom Sheet" subtitle="Slides up from the bottom, for short tasks on phones." />
+  <RelatedComponent component="Popover" subtitle="A small panel at its trigger. The page stays usable." />
+</Grid>

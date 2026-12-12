@@ -1,0 +1,156 @@
+---
+title: Table
+excerpt: Shows records in rows and columns to compare, sort and act on them.
+type: component
+component: Table
+status: beta
+storybookId: components-data-display-table--docs
+area: components
+order: 45
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Table shows records in rows and columns, so you can compare them, sort them and act on them. It comes as two components with one look. Table is the interactive data table, built on React Aria: arrow keys move between cells, headers sort and rows can be selected. `StaticTable` is a native table for content and simple data. Sorting, filtering and paging stay in your code – the Table shows the order and the rows you give it.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><TableAnatomy /></Example>
+
+- Toolbar (optional) – the bar above the header. It holds the search, filters and the main action, such as “New invoice”.
+- Header – one cell per column with a short noun. A sortable header shows an arrow for the order.
+- Row – one record. Its first cell identifies the record and is the row header.
+- Cell – one value. A status is a Badge, a number sits on the right.
+- Row actions (optional) – a Menu at the end of the row with what you can do with the record.
+- Footer (optional) – the bar below the rows, usually with Pagination.
+
+### Sizes
+
+Standard is the default density. The density sets the height of rows and header; a row grows when a cell wraps.
+
+| Density | Row | Header | Use for |
+| --- | --- | --- | --- |
+| `standard` | 48 px | 40 px | The default. Rows are easy to read and to hit. |
+| `compact` | 40 px | 36 px | Dense data, when people need many rows on screen at once. |
+
+A content table has no density: its rows are as high as their content, with 12 px above and below (`space-3`).
+
+### Alignment and spacing
+
+A table fills the width of its container. When the columns need more room, it scrolls inside its own frame, so the page never scrolls sideways.
+
+- Cells have 16 px padding on the left and right (`space-4`), 12 px in compact (`space-3`). Don’t add your own.
+- Set `align="end"` on the Column and on its Cells for numbers, amounts and counts. They get tabular figures and stay on one line.
+- Keep IDs, dates and codes on one line with `wrap={false}`. Other text wraps, and the row grows with it.
+- The checkbox column comes first and is 48 px wide (`space-12`). Row actions come last.
+- The toolbar and the footer have 12 px padding above and below and 16 px on the sides (`space-3`, `space-4`). Items in the toolbar are 8 px apart (`space-2`) and wrap when the bar gets narrow.
+- The header sticks to the top when the container has a fixed height and the rows scroll.
+- Below 640 px the Table keeps its columns and scrolls sideways. That suits comparison data such as prices; show records as List View cards instead.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Header | `label-sm` | Sentence case, one or two words, a noun: “Customer”, “Due date”. It never wraps. |
+| Cell | `body-sm` | One value per cell, in the same format down the column. |
+| Number | `body-sm` | The same number of decimals in a column. The unit goes into the header. |
+| Row header | `body-sm` | The value that identifies the record: an invoice number, a name. Medium weight in a `StaticTable`. |
+| Code cell | `code-sm` | Token names, IDs and keys, on one line. |
+| Caption | `label-md` | Names the table in one to three words: “Plans and prices”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><TableUnits /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the unit once, in the header.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><TableUnits repeated /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A unit in every cell hides the numbers.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Sortable</h3>
+      <p className="medo-text-body-md medo-text-secondary">A click on a header sorts by its column: ascending first, then descending. The sorted header is bold and keeps its arrow; the others show theirs on hover and focus. Make a column sortable when people look for the latest, the highest or a name.</p>
+    </Stack>
+    <Example><TableInvoices label="Invoices, sortable" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Selectable</h3>
+      <p className="medo-text-body-md medo-text-secondary">A checkbox column comes first, and the checkbox in the header selects all rows. Use it when people act on several records at once, and show those actions in a Bulk Action Bar.</p>
+    </Stack>
+    <Example><TableInvoices label="Invoices, selectable" selectable /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Compact</h3>
+      <p className="medo-text-body-md medo-text-secondary">Rows are 40 px and the header 36 px high. For dense data that people work in for a long time; keep standard everywhere else.</p>
+    </Stack>
+    <Example><TableInvoices label="Invoices, compact" density="compact" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Striped</h3>
+      <p className="medo-text-body-md medo-text-secondary">Every second row is tinted. It helps the eye to stay in a row that runs across many columns.</p>
+    </Stack>
+    <Example><TableInvoices label="Invoices, striped" striped /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Loading</h3>
+      <p className="medo-text-body-md medo-text-secondary">Skeleton rows in the shape of the data while it loads. The header stays, so nothing jumps when the rows arrive.</p>
+    </Stack>
+    <Example><TableLoading /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Empty</h3>
+      <p className="medo-text-body-md medo-text-secondary">The header stays and an inline Empty State takes the place of the rows. It says why the table is empty and offers the way back.</p>
+    </Stack>
+    <Example><TableEmpty /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Static</h3>
+      <p className="medo-text-body-md medo-text-secondary">`StaticTable` is a native table for reading: no sorting, no selection, no moving from cell to cell. Use it for simple data in content, such as plans and prices.</p>
+    </Stack>
+    <Example><TablePlans /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Content</h3>
+      <p className="medo-text-body-md medo-text-secondary">`StaticTable` with `variant="content"` is for documentation and running text. It has no frame and no header fill, only a line below each row, and sits flush with the text around it.</p>
+    </Stack>
+    <Example><TableContent /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="List View" subtitle="Records with one main line, and the cards a table becomes below 640 px." />
+  <RelatedComponent component="Pagination" subtitle="Splits many rows into pages. It sits in the footer." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="The actions for the rows that are selected." />
+  <RelatedComponent component="Empty State" subtitle="Takes the place of the rows when there is nothing to show." />
+</Grid>

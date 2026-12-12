@@ -1,0 +1,62 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the card – color, type, structure and sizes.
+---
+
+## Color
+
+Outlined is the default. The other variants change the background, the border or the shadow of the container; text colors stay the same. A link card lays its hover and pressed color over the whole card.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `surface-default` |
+| Container | Border | `border-default` |
+| Title | Text color | `text-primary` |
+| Subtitle, body | Text color | `text-secondary` |
+| Media | Background while loading | `surface-subtle` |
+| Elevated | Shadow | `shadow-elevation-1` |
+| Filled | Background | `surface-subtle` |
+| Filled | Border | None (transparent) |
+| Brand | Background | `surface-brand-subtle` |
+| Brand | Border | `border-brand` |
+| Plain | Background, border | None (transparent) |
+| Link card: hover | Overlay | `state-hover` |
+| Link card: pressed | Overlay | `state-pressed` |
+| Link card: focus | Box shadow | `shadow-focus-ring` |
+
+## Typography
+
+The title is a real heading. Its level comes from `headingLevel`; its look stays the same at every level.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Subtitle | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Body | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Standard density. The width follows the column and the height follows the content; padding, gaps and radius are fixed. The focus ring is a 2 px halo and a 2 px ring around the card.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Border width | 1 / 0.0625 | `border-width-thin` |
+| Container | Border radius | 12 / 0.75 | `radius-lg` |
+| Content | Padding | 24 / 1.5 | `space-6` |
+| Header, body, footer | Gap | 16 / 1 | `space-4` |
+| Title, header actions | Gap | 16 / 1 | `space-4` |
+| Title, subtitle | Gap | 4 / 0.25 | `space-1` |
+| Media (vertical) | Aspect ratio | 16:9 | – |
+| Media (horizontal) | Width | 200 / 12.5 | `size-width-sm` |
+| Media (plain) | Border radius | 12 / 0.75 | `radius-lg` |
+| Media (plain) | Space below | 16 / 1 | `space-4` |
+| Focus ring | Width, outside the card | 4 / 0.25 | `shadow-focus-ring` |
+
+## Sizes
+
+The Card has one size. Density changes the padding of the content, nothing else. Plain has no padding at either density.
+
+| Density | Padding | Gap | Text |
+| --- | --- | --- | --- |
+| `standard` | 24 · `space-6` | 16 · `space-4` | `heading-sm`, `body-sm` |
+| `compact` | 16 · `space-4` | 16 · `space-4` | `heading-sm`, `body-sm` |

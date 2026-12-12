@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Table does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The keys apply to the interactive Table. A `StaticTable` takes no focus, unless it is wider than its container: then its frame takes the focus and the arrow keys scroll it.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Put the value that identifies the record in the first column, such as the invoice number. It is the row header, so a screen reader reads it with every cell of the row.
+- Give every column a header, also the column of row actions. A header without visible text still names its cells for screen readers.
+- Show a status as a Badge with text and a dot. Color alone doesn’t reach everyone.
+- Name the object in the trigger of a row menu: “More actions for INV-2042”. In a table every row has such a trigger, and each one needs its own name.
+- Use standard density where people work with touch. Its rows are 48 px high, compact rows only 40 px.
+- Below 640 px, show records as List View cards instead of hiding columns. A hidden column takes information away from everyone who zooms or uses a phone.
+
+## Development recommendations
+
+- Name the table: `aria-label` or `aria-labelledby` on Table, `caption` on `StaticTable`. With `captionHidden` the caption stays for screen readers when a heading above already names the table.
+- Set `isRowHeader` on the Column that identifies the record. In a `StaticTable`, write `<th scope="col">` in the header and `<th scope="row">` for the first cell of a row.
+- Pass `sortDescriptor` and `onSortChange`, and sort the rows in your code. The header sets `aria-sort` from the descriptor, so the announced order is the one you render.
+- Give a cell without text a `textValue` – a skeleton, an avatar, a menu. Set `aria-busy="true"` on the Table while its rows load.
+- Use `StaticTable` when nothing in the table is sorted, selected or opened. A grid adds arrow-key navigation that a table for reading doesn’t need.
+- Keep the label of a header that shows no text in a `medo-visually-hidden` span, as for row actions. Don’t leave the Column empty.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

@@ -1,0 +1,39 @@
+---
+tab: styling
+excerpt: The tokens behind the stack – the gap of every spacing rule in each layout mode.
+---
+
+## Color
+
+A Stack sets no color: it has no background, no border and no shadow. Every color you see comes from its items.
+
+## Typography
+
+A Stack sets no type: its items keep their own text styles.
+
+## Structure
+
+A Stack is a flex container whose only measure is the gap. It has no padding, no margin and no fixed width or height.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Vertical Stack | Gap | 16 / 1 | `layout-gap-content` |
+| Horizontal Stack | Gap | 8 / 0.5 | `layout-gap-inline` |
+| Every Stack | Min width | 0 | – |
+
+With `wrap`, the lines are as far apart as the items. The min width of 0 lets a Stack get narrower than its content inside another flex or grid layout, so a long item wraps instead of pushing the layout wider.
+
+## Sizes
+
+One row per spacing rule, in px / rem. The token is `layout-gap-` plus the rule you pass to `gap`, and its value follows the layout mode.
+
+| Token | Below 640 px | From 640 px | From 1024 px |
+| --- | --- | --- | --- |
+| `layout-gap-inline` | 8 / 0.5 | 8 / 0.5 | 8 / 0.5 |
+| `layout-gap-content` | 16 / 1 | 16 / 1 | 16 / 1 |
+| `layout-gap-fields` | 16 / 1 | 24 / 1.5 | 24 / 1.5 |
+| `layout-gap-items` | 16 / 1 | 24 / 1.5 | 24 / 1.5 |
+| `layout-gap-group` | 32 / 2 | 40 / 2.5 | 48 / 3 |
+| `layout-gap-section` | 48 / 3 | 64 / 4 | 96 / 6 |
+
+`layout-gap-items` takes its value from `layout-gutter` and `layout-gap-section` from `layout-section`, so both change together with the layout grid.

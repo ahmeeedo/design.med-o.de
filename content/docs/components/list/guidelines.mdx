@@ -1,0 +1,157 @@
+---
+title: List
+excerpt: Sets off related points in running text – bullets, numbered steps, features of a plan or term–value pairs.
+type: component
+component: List
+status: beta
+storybookId: components-data-display-list--docs
+area: components
+order: 43
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A List sets off a few related points in running text: bullets for points without an order, numbers for steps, check and cross for the features of a plan. A Description list, from the same module, shows term–value pairs such as the details of an invoice. All of them are plain `ul`, `ol` and `dl` elements with no library behind them, so they read as lists to browsers and screen readers.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example>
+  <List size="md" style={{ flexBasis: 'var(--medo-size-width-2xl)' }}>
+    <ListItem>Invoices<List><ListItem>Sent and paid invoices of the selected year</ListItem><ListItem>Open reminders</ListItem></List></ListItem>
+    <ListItem>Customers with their billing address, tax number and the contact person for questions about an invoice</ListItem>
+    <ListItem>Payment methods</ListItem>
+  </List>
+</Example>
+
+- List – the `ul` or `ol` that holds the items. Its type sets the marker of every item.
+- Item – one point, step or feature. Its text wraps flush with its first line.
+- Marker – a dot, a number or an icon in its own column in front of the text, on the first line of the item.
+- Level 2 (optional) – a List inside an item. It starts at the text of its item and switches the marker: a ring for the dot, “a.” for “1.”.
+
+### Sizes
+
+Without `size` a List takes the text size of its surroundings, such as the body of a Card. Set a size when the list stands on its own.
+
+| Size | Text | Use for |
+| --- | --- | --- |
+| `sm` | 14 px, 20 px line | Dense UI: cards, side panels, table cells. |
+| `md` | 16 px, 24 px line | Content: pages, articles, dialogs. |
+| `lg` | 18 px, 28 px line | Marketing pages. The icons of a feature list grow from 16 to 20 px. |
+
+The dot and the number scale with the text. A Description list has one size: the term is 14 px, the value 16 px.
+
+### Alignment and spacing
+
+A List fills the width of its container and starts flush with the text around it. It has no margin of its own, so the layout around it sets the distance to the paragraphs before and after – 16 px (`layout-gap-content`) in a `medo-prose` text container.
+
+- The marker stands at the start edge. The text begins 24 px further in (`space-6`), in a number list 28 px (`space-6` + `space-1`), so two-digit numbers fit.
+- Items sit 8 px apart (`space-2`).
+- Level 2 starts 8 px (`space-2`) below the text of its item and one marker column further in.
+- A Description list gives the term one third of the width and the value two thirds, 16 px apart (`space-4`). Each pair has 12 px (`space-3`) above and below and a line between it and the next.
+- Below 640 px a List does not change: long items wrap. A Description list puts the term above the value, 4 px apart (`space-1`), when it is itself 360 px wide or narrower – on a phone as well as in a Drawer or a narrow column.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Item | `body-md` | Sentence case, one point per item. A period only when the item is a full sentence. |
+| Step | `body-md` | Starts with a verb and names one action: “Select the invoices.” |
+| Feature | `body-md` | A noun phrase that names the feature: “Daily backups”. No period. |
+| Term | `label-md` | One to three words, no colon: “Due date”. |
+| Value | `body-md` | The value alone, without repeating the term: “30 Nov 2026”. |
+
+Items take `body-sm` or `body-lg` with the sizes `sm` and `lg`.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example>
+      <List type="check" size="md">
+        <ListItem>Daily backups</ListItem>
+        <ListItem excluded>Single sign-on (SSO)</ListItem>
+      </List>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the feature. The cross says that it is not included.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example>
+      <List type="check" size="md">
+        <ListItem>Daily backups</ListItem>
+        <ListItem excluded>No single sign-on (SSO)</ListItem>
+      </List>
+    </Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A “No” after the cross. A screen reader reads “Not included: No single sign-on”.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <ExampleRow title="Bullet" body="Points without an order: what an export holds, what a setting changes. The default type.">
+      <List size="md">
+        <ListItem>All invoices of the year</ListItem>
+        <ListItem>Payment status and due date</ListItem>
+        <ListItem>Billing address</ListItem>
+      </List>
+    </ExampleRow>
+    <ExampleRow title="Number" body="Steps and rankings, where the order matters. A first number continues a list after a paragraph – this one starts at 4.">
+      <List type="number" size="md" start={4}>
+        <ListItem>Open Billing.</ListItem>
+        <ListItem>Select the invoices.</ListItem>
+        <ListItem>Choose “Export as CSV”.</ListItem>
+      </List>
+    </ExampleRow>
+    <ExampleRow title="Feature list" body="What a plan or product includes. Keep all features in one list, the included ones first; an excluded item gets a cross and muted text.">
+      <List type="check" size="md">
+        <ListItem>Unlimited projects</ListItem>
+        <ListItem>Up to 50 members</ListItem>
+        <ListItem excluded>Audit log</ListItem>
+      </List>
+    </ExampleRow>
+    <ExampleRow title="Two levels" body="Details of one item. The second level takes a ring in a bullet list and letters in a number list. There is no third level.">
+      <List size="md">
+        <ListItem>Team plan<List><ListItem>Up to 50 members</ListItem><ListItem>Billed per month</ListItem></List></ListItem>
+        <ListItem>Enterprise plan</ListItem>
+      </List>
+    </ExampleRow>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Description list</h3>
+      <p className="medo-text-body-md medo-text-secondary">Term–value pairs for the details of one record: an invoice, an order, a profile. `layout="auto"` is the default and stacks the pairs in a narrow container; `horizontal` and `stacked` fix one of the two.</p>
+    </Stack>
+    <Example>
+      <DescriptionList style={{ flexBasis: 'var(--medo-size-width-3xl)' }}>
+        <DescriptionItem term="Invoice">2041</DescriptionItem>
+        <DescriptionItem term="Customer">Alpine Logistics GmbH</DescriptionItem>
+        <DescriptionItem term="Due date">30 Nov 2026</DescriptionItem>
+        <DescriptionItem term="Amount">€ 1,240.00</DescriptionItem>
+      </DescriptionList>
+    </Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="List View" subtitle="Interactive rows of objects that users open, select or act on. A List is text only." />
+  <RelatedComponent component="Table" subtitle="Records in rows and columns to compare and sort. A Description list shows one record." />
+  <RelatedComponent component="Stepper" subtitle="Shows where someone is in a task of several steps. A number list only names the steps." />
+  <RelatedComponent component="Stack" subtitle="Puts elements below or next to each other. Use it for layout – a List is for content." />
+</Grid>

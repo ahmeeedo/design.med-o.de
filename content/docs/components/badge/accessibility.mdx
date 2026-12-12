@@ -1,0 +1,38 @@
+---
+tab: accessibility
+excerpt: What the Badge does for accessibility, why it has no keys and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+A Badge is not interactive, so it takes no focus. The same is true for the count and the dot.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write a label that says the status on its own: “Overdue”, not “!” or “14 d”. Screen readers read the label, not the tone.
+- Keep one meaning per tone in the whole product: danger is always a problem, success always a good state. A color that changes its meaning can’t be learned.
+- Place the Badge right after the name of its object. It is then read together with it: “Invoice 2045, Overdue”.
+- Don’t use a Badge for something people have to notice at once. It is not announced when it appears – use an Alert or a Toast.
+- Check the screen in the high contrast mode of the operating system. The tone colors go away there, and only the label, a border and the dot remain.
+- Above 99 a count shows “99+”. Give the exact number in the text for screen readers or on the page the count leads to.
+
+## Development recommendations
+
+- A Badge renders a `span` and takes its attributes. For a status that changes while the page is open, pass `role="status"`, so screen readers announce the new label.
+- Pass an icon as `icon`, not as a child. The Badge hides `icon` from screen readers and sizes it to 12 px; `dot` wins when both are set.
+- Give `BadgeCount` a `label` (“3 unread messages”) when nothing else says the number. Without `label` the number is hidden from screen readers.
+- A count on an Icon Button needs no `label`: put the number into the button’s name instead, `aria-label="Notifications, 3 unread"`. The name is then read once, not twice.
+- `BadgeCount` renders nothing at 0, so you don’t need a condition around it. Update the name of its parent in the same step.
+- Give `BadgeDot` a `label` (“Unread”, “Online”) when no text next to it says the same. With a `label` it is an image with that name; without one it is hidden.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

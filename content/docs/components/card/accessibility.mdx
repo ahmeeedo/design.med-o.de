@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Card does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+Only a card with `href` takes focus: its title link is one tab stop. A card without it is not interactive, so Tab moves past it to the buttons inside.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Write a title that names the topic on its own: “Soil report”, not “Details”. The title is the name of the link and the entry in the list of headings.
+- Don’t build a card that only shows on hover what it opens. The hover fill is a hint; the title and the summary say where the link goes.
+- Keep the buttons of a link card to actions the detail page offers too. A button above the link is easy to miss with a pointer, because the rest of the card opens the page.
+- Don’t use the variant as the only sign of a status. Elevated and Brand differ in shadow and color; say “Due March 28” in the subtitle.
+- Leave the focus ring room: it is drawn 4 px outside the card. A container that clips its content cuts the ring off.
+
+## Development recommendations
+
+- Set `headingLevel` to match the page outline: 3 under a section with an `h2` (the default), 2 for cards that are sections of the page themselves. A skipped level breaks navigation by headings.
+- Pass `href` instead of wrapping the Card in a link. The card then has one link named by the title, and the screen reader reads it once – not the whole card as link text.
+- Give a decorative image `alt=""`. The title already names the topic, so an alt text would say it twice.
+- Name the object in the label of a header action: `aria-label="More actions for Soil report"`. Several cards on a page then have buttons with different names.
+- Don’t put a link card inside a link card, and keep links in the body rare: every control inside is one more tab stop above the stretched link.
+- Pass `target` or router options through `linkProps`, not through a click handler on the card. The link then keeps “Open in new tab” and the keyboard.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

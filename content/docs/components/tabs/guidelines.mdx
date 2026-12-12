@@ -1,0 +1,136 @@
+---
+title: Tabs
+excerpt: Switches between views of the same context – one panel visible at a time.
+type: component
+component: Tabs
+status: beta
+storybookId: components-navigation-tabs--docs
+area: components
+order: 36
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Tabs switch between views of the same context, such as the overview, the activity and the settings of one project, and show one panel at a time. The tabs sit in a track, and the selected tab is a raised thumb that slides to the tab you select. Tabs are built on React Aria, so arrow keys and screen readers work without extra code. Panels stay mounted while they are hidden, so what someone typed in one tab is still there when they come back.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><TabsAnatomy /></Example>
+
+- Track – the tab list. It holds 2 to 6 tabs in one row and never wraps.
+- Tab – one view. Its label is a noun of one or two words.
+- Thumb – the raised surface behind the selected tab. It slides to the tab you select.
+- Icon (optional) – before the label. It is decorative, so the label carries the meaning.
+- Count (optional) – the number of items that wait in the tab, as a neutral Badge count. It hides at 0.
+- Panel – the content of the selected tab, directly below the track.
+
+### Sizes
+
+`md` is the default. Below 640 px tabs are always `lg`, whatever you set, because the larger tabs are easier to hit.
+
+| Size | Tab | Track | Use for |
+| --- | --- | --- | --- |
+| `md` | 32 px | 40 px | Pointer and keyboard, from 640 px: pages, cards and dialogs. |
+| `lg` | 40 px | 48 px | Touch-first layouts. Automatic below 640 px. |
+
+### Alignment and spacing
+
+The track sits directly above its panel, 16 px apart (`space-4`), and starts at the left edge of the content it switches. Place it below the title of the object the views belong to, so it is clear what the tabs change.
+
+- Width: the track is as wide as its tabs and never wider than its container. With `fullWidth` it fills the container and the tabs share the width equally – use it in narrow containers, such as a card or a dialog.
+- Inside the track: the tabs are 4 px apart and the track has 4 px padding (`space-1`). Icon, label and count are 8 px apart (`space-2`).
+- Not enough room: the track scrolls sideways and fades over 32 px (`space-8`) at an edge that still has tabs. Tabs never wrap, and the selected tab scrolls into view.
+- Below 640 px: up to 3 tabs fill the width. From 4 tabs on they keep their width and the track scrolls.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | Sentence case, 1–2 words, a noun: “Activity”. It stays on one line. |
+| Label (`lg`) | `label-lg` | Same rules – `lg` only changes the size. |
+| Count | `label-xs` | A number. Above 99 it shows “99+”. |
+| Count label | Not visible | What the number counts, for screen readers: “3 new”. |
+| List label | Not visible | Names the tab list when no visible heading does: “Project”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><TabsNouns /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name what the panel holds, in one word where you can.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><TabsSentences /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A label that reads like an action. A tab shows a view, it runs nothing – and long labels push tabs out of sight.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Labels</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default: a label on every tab. Use it when the nouns are clear on their own, which is most of the time.</p>
+    </Stack>
+    <Example><TabsLabels /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Icons</h3>
+      <p className="medo-text-body-md medo-text-secondary">An icon before each label helps when people scan the same tabs many times a day. Give every tab an icon or none, so the labels stay in line.</p>
+    </Stack>
+    <Example><TabsIcons /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Counts</h3>
+      <p className="medo-text-body-md medo-text-secondary">A count shows how many items wait in a tab, such as new comments. A tab with nothing waiting shows no count, so set `count` only where the number tells people to look.</p>
+    </Stack>
+    <Example><TabsCounts /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Full width</h3>
+      <p className="medo-text-body-md medo-text-secondary">With `fullWidth` the tabs share the width of their container. Use it in a card, a dialog or a side panel, where a short track would leave a gap next to it.</p>
+    </Stack>
+    <Example><TabsFullWidth /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Disabled</h3>
+      <p className="medo-text-body-md medo-text-secondary">A disabled tab stays visible, but it cannot be selected and the arrow keys skip it. Use it when the view exists and is closed for now; hide a tab that someone can never use.</p>
+    </Stack>
+    <Example><TabsDisabled /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Not enough space</h3>
+      <p className="medo-text-body-md medo-text-secondary">When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own – shorten the labels or drop a tab before you rely on it.</p>
+    </Stack>
+    <Example><TabsOverflow /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Toggle Button" subtitle="A segmented group switches the view mode of the same content, such as list or grid." />
+  <RelatedComponent component="Navigation" subtitle="Goes to other pages. Tabs stay in one context." />
+  <RelatedComponent component="Stepper" subtitle="Steps in a fixed order. Tabs can be opened in any order." />
+  <RelatedComponent component="Accordion" subtitle="Sections stacked on the page, several open at once." />
+</Grid>

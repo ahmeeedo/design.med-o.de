@@ -1,0 +1,134 @@
+---
+title: Breadcrumbs
+excerpt: Shows where a page sits in the hierarchy and links to the levels above.
+type: component
+component: Breadcrumbs
+status: beta
+storybookId: components-navigation-breadcrumbs--docs
+area: components
+order: 32
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Breadcrumbs show the path from the start page to the current page, one link per level. They tell people where they are and take them up a level in one step. They are built on React Aria Breadcrumbs, so screen readers get a navigation region with an ordered list and the current page marked as such.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><BreadcrumbsExample path="six" label="Breadcrumb, anatomy" /></Example>
+
+- Home – the first level, shown as a house icon. Its label, “Home”, stays its accessible name.
+- More (from 5 levels) – a “…” button that opens a Menu with the hidden levels in between.
+- Link – one per level above the current page. It holds the name of that page.
+- Separator – a chevron between two levels. It is decorative.
+- Current page – the last item. It is text in a medium weight, not a link.
+
+### Sizes
+
+`md` is the default, with 14 px text; `sm` has 12 px text. Use one size for all pages of a product.
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 24 px | Dense apps: tools and file browsers. |
+| `md` | 28 px | Websites and content pages. |
+
+### Alignment and spacing
+
+Breadcrumbs sit below the main navigation and directly above the page title, on the left edge of the content. They have no margin of their own: set 16 px (`layout-gap-content`) to the title.
+
+<Example><BreadcrumbsHeader label="Breadcrumb, page header" /></Example>
+
+- Edge: the first part starts at the content edge. Its icon or text sits 4 px (`space-1`) further in, because every part has a padded target around it.
+- Gaps: parts and separators are 4 px apart in `md` (`space-1`) and 2 px in `sm` (`space-0-5`).
+- Width: the path is as wide as its labels and takes one line. When it is wider than its container, it wraps onto a second line.
+- Long labels: a label is at most 200 px wide (`size-width-sm`), then it ends with “…”.
+- From 5 levels: the middle collapses. Home, “…”, the last two levels above and the current page stay visible.
+- Below 640 px: with `layout="auto"` the path becomes one link to the parent page. A full path takes too much room on a phone and is rarely used there.
+
+## Content
+
+The text styles are those of `md`. In `sm`, links are `caption` and the current page is `label-sm`.
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Link | `body-sm` | The page name as in the navigation: “Projects”. |
+| Current page | `label-md` | The same words as the page title. |
+| Home | Icon | Labeled “Home”, or your word for the start page. |
+| Back link | `body-sm` | The name of the parent page alone, without “Back to”. |
+| Menu item | `body-sm` | The full name of a hidden level. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><BreadcrumbsExample path="project" label="Breadcrumb, do" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Show where the page sits in the hierarchy.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><BreadcrumbsExample path="history" label="Breadcrumb, don’t" /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A list of the pages someone visited. The browser’s Back button covers that.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Full path</h3>
+      <p className="medo-text-body-md medo-text-secondary">Every level as a link, for paths of up to 4 levels. This is what `layout="auto"` shows from 640 px.</p>
+    </Stack>
+    <Example><BreadcrumbsExample label="Breadcrumb, full path" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Collapsed</h3>
+      <p className="medo-text-body-md medo-text-secondary">From 5 levels the middle moves into a “…” menu, so the path stays short. You don’t set it: it follows the number of items.</p>
+    </Stack>
+    <Example><BreadcrumbsExample path="six" label="Breadcrumb, collapsed" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Long label</h3>
+      <p className="medo-text-body-md medo-text-secondary">A link over 200 px ends with “…” and shows its full name in a Tooltip on hover and focus. The full name stays its accessible name.</p>
+    </Stack>
+    <Example><BreadcrumbsExample path="long" label="Breadcrumb, long label" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Back link</h3>
+      <p className="medo-text-body-md medo-text-secondary">One link to the parent page with a left chevron. `layout="auto"` shows it below 640 px; set `layout="back"` for a narrow container on a wide screen, such as a side panel.</p>
+    </Stack>
+    <Example><BreadcrumbsExample layout="back" label="Breadcrumb, back link" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Text as first level</h3>
+      <p className="medo-text-body-md medo-text-secondary">With `homeIcon={false}` the first level is text. Use it when the path starts at a section and not at the start page: a house icon promises the start page.</p>
+    </Stack>
+    <Example><BreadcrumbsExample path="section" homeIcon={false} label="Breadcrumb, text as first level" /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Navigation" subtitle="The main way through a product. Breadcrumbs only add the way up." />
+  <RelatedComponent component="Tabs" subtitle="Switches between views of one page, on the same level." />
+  <RelatedComponent component="Stepper" subtitle="Shows the steps of a process, not the place in a hierarchy." />
+  <RelatedComponent component="Link" subtitle="One link in text or on its own line." />
+</Grid>
