@@ -31,3 +31,11 @@ Northwind
 Oakwood
 Stonebridge
 Westpark
+Maximiliane
+Sigmaringen
+Wartenberg
+Krankenversicherungsbeitragsrückerstattungsantrag
+Versichertennummer
+Krankenversicherungsnummer
+Hauptversicherten
+verwaltungsgemeinschaft

@@ -1,0 +1,110 @@
+---
+tab: code
+excerpt: The elevation, layer and motion tokens as CSS variables, Tailwind classes and JavaScript values.
+---
+
+## CSS
+
+Every token is a CSS variable: `--medo-` plus the token name with dashes, such as `--medo-shadow-elevation-2` or `--medo-motion-spring-snappy`. Shadows switch with the theme; motion, layers, opacity and blur are the same in both.
+
+This panel floats like the library’s Popover: it grows from its trigger with a spring, leaves faster with the exit easing and only cross-fades with reduced motion.
+
+```css title="styles/panel.css" lineNumbers
+.panel {
+  z-index: var(--medo-layer-dropdown);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  background: var(--medo-color-surface-raised);
+  box-shadow: var(--medo-shadow-elevation-2);
+  transform-origin: var(--trigger-anchor-point, top);
+  transition:
+    opacity var(--medo-motion-duration-normal) var(--medo-motion-easing-enter),
+    scale var(--medo-motion-spring-snappy-duration) var(--medo-motion-spring-snappy);
+}
+
+/* React Aria sets data-entering and data-exiting while the panel opens and closes. */
+.panel[data-entering] {
+  opacity: 0;
+  scale: 0.96;
+}
+
+.panel[data-exiting] {
+  opacity: 0;
+  scale: 0.98;
+  transition:
+    opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-exit),
+    scale var(--medo-motion-duration-fast) var(--medo-motion-easing-exit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: opacity var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+  }
+
+  .panel:is([data-entering], [data-exiting]) {
+    scale: none;
+  }
+}
+```
+
+A focused element that floats keeps its shadow: list the focus ring first, then the elevation.
+
+```css title="styles/toast.css"
+.my-toast:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring), var(--medo-shadow-elevation-3);
+}
+```
+
+## Tailwind
+
+The theme maps elevation, the focus ring, easings, springs and blur to classes. Durations, layers and opacity have no classes of their own: use their variable with Tailwind’s custom property syntax.
+
+| Tokens | Classes |
+| --- | --- |
+| Elevation | `shadow-elevation-1` … `shadow-elevation-4` |
+| Focus ring | `shadow-focus-ring`, `shadow-focus-ring-inset` |
+| Easings | `ease-standard`, `ease-enter`, `ease-exit` |
+| Springs | `ease-spring-smooth`, `ease-spring-snappy` |
+| Blur | `backdrop-blur-media`, `blur-image` |
+| Durations | `duration-(--medo-motion-duration-fast)` |
+| Layers | `z-(--medo-layer-sticky)` |
+| Opacity | `opacity-(--medo-opacity-40)` |
+| Reduced motion | `motion-reduce:` before any class |
+
+The theme removes Tailwind’s own shadows, easings and blur steps, so `shadow-lg`, `ease-in-out` and `blur-sm` create no CSS.
+
+```html title="sticky-bar.html"
+<div class="sticky top-0 z-(--medo-layer-sticky)
+            bg-surface-raised shadow-elevation-1">…</div>
+
+<span class="transition-[translate] ease-spring-snappy
+             duration-(--medo-motion-spring-snappy-duration)
+             motion-reduce:transition-none">…</span>
+```
+
+## JavaScript
+
+For the Web Animations API, canvas and charts – places where CSS transitions do not reach. Durations are CSS times such as `"0.25s"`, so convert them to milliseconds; easings and springs work as they are.
+
+```ts title="reveal.ts" lineNumbers
+import { tokens } from '@med-o/design-tokens/js';
+
+/** A duration token ("0.68s") in milliseconds. */
+const ms = (name: string) => parseFloat(String(tokens[name])) * 1000;
+
+export function reveal(element: HTMLElement): Animation {
+  // Reduced motion: a short cross-fade instead of scaling, as the components do.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return element.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: ms('motion-duration-fast'),
+      easing: String(tokens['motion-easing-standard']),
+    });
+  }
+  return element.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], {
+    duration: ms('motion-spring-smooth-duration'),
+    easing: String(tokens['motion-spring-smooth']),
+  });
+}
+```
+
+`tokens` holds the Light values, shadows included. The Dark shadow colors are in `darkColors` (`color-shadow-ambient`, `color-shadow-key`, `color-shadow-key-strong`).

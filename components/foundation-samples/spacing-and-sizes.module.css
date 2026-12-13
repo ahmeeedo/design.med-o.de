@@ -1,0 +1,136 @@
+/*
+ * Spacing & sizes samples: bars, shapes, the layout grid and the mock page whose gaps show as brand stripes. Every
+ * length is a token variable, so a sample shows the value of the current layout mode. Only tokens; the media
+ * queries repeat the layout mode widths (breakpoint/sm 640, breakpoint/lg 1024), because a media query cannot read a
+ * variable.
+ */
+
+/* A bar as wide as its token, in a table row. */
+.bar {
+  display: block;
+  block-size: var(--medo-space-3);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-action-primary);
+}
+
+/* A row of shapes with their names, aligned at the bottom so the sizes compare. */
+.shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--medo-layout-gap-items);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shape {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--medo-space-1);
+  min-inline-size: var(--medo-size-width-3xs);
+}
+
+.square {
+  display: block;
+  box-sizing: border-box;
+  margin-block-end: var(--medo-space-1);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-brand);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-brand-muted);
+}
+
+.tile {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--medo-size-width-3xs);
+  block-size: var(--medo-size-width-3xs);
+  margin-block-end: var(--medo-space-1);
+  border: var(--medo-border-width-thick) solid var(--medo-color-border-brand);
+  background: var(--medo-color-surface-brand-muted);
+}
+
+/* ---------- Layout grid ---------- */
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-layout-gap-content);
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-subtle);
+}
+
+.column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  block-size: var(--medo-space-24);
+  padding-block-end: var(--medo-space-2);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-brand-muted);
+  color: var(--medo-color-text-primary);
+  font: var(--medo-typography-label-sm);
+}
+
+/* One row: only as many columns as the mode has. The line below names the mode that applies. */
+.tablet,
+.desktop {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .column:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .column:nth-child(n + 9) {
+    display: none;
+  }
+  .mobile {
+    display: none;
+  }
+  .tablet {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile {
+    display: none;
+  }
+  .desktop {
+    display: block;
+  }
+}
+
+/* ---------- Gaps on a brand background ---------- */
+
+/* Blocks cover their own area; what stays visible between them is the gap. */
+.nest,
+.row {
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-brand-muted);
+}
+
+.row {
+  display: flex;
+}
+
+.block {
+  display: block;
+  min-inline-size: 0;
+  padding: var(--medo-space-2) var(--medo-space-3);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-default);
+  color: var(--medo-color-text-secondary);
+  font: var(--medo-typography-label-sm);
+}
+
+.grow {
+  flex: 1;
+}

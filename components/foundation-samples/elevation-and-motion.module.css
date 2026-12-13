@@ -1,0 +1,192 @@
+/*
+ * Samples of the Elevation & motion foundation: elevation stages in Light and Dark, a floating panel for do and don't,
+ * and the motion replay. Shadows and curves arrive as token variables through custom properties (--shadow, --surface,
+ * --timing); everything else is a --medo-* token, so the samples follow the theme and a custom brand.
+ */
+
+/* ---------- Elevation levels ---------- */
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--medo-size-width-xl)), 1fr));
+  gap: var(--medo-layout-gap-items);
+}
+
+/* A Light or Dark scope on the page background, so the shadows show as they do on a real page. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-layout-gap-content);
+  padding: var(--medo-space-6);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-canvas);
+  color: var(--medo-color-text-primary);
+  /* The level 4 shadow reaches 60 px below its tile; the stage ends it at its own edge, as a page section would. */
+  overflow: hidden;
+}
+
+/* A list of samples, not running text: no bullets and no list indent. */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--medo-size-width-2xs), 1fr));
+  gap: var(--medo-layout-gap-items);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--medo-space-1);
+  min-block-size: var(--medo-size-width-3xs);
+  padding: var(--medo-space-3);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-raised);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+/* One shadow layer per line in the shadow token table. */
+.layer {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---------- Do and don't panel ---------- */
+
+.example {
+  display: grid;
+  place-items: center;
+  padding: var(--medo-space-10) var(--medo-space-6);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-canvas);
+  color: var(--medo-color-text-primary);
+}
+
+.panel {
+  inline-size: min(100%, var(--medo-size-width-md));
+  padding: var(--medo-space-4);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* ---------- Motion replay ---------- */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-layout-gap-content);
+  padding: var(--medo-space-6);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-default);
+}
+
+.demoBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--medo-layout-gap-content);
+}
+
+.curves {
+  display: grid;
+  gap: var(--medo-layout-gap-content);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curve {
+  display: grid;
+  grid-template-columns: var(--medo-size-width-sm) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--medo-layout-gap-content);
+}
+
+.curveLabel {
+  display: flex;
+  flex-direction: column;
+}
+
+.track {
+  position: relative;
+  display: block;
+  block-size: var(--medo-space-6);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-surface-subtle);
+}
+
+/*
+ * The rail spans the track minus one dot, so translating it by its own width (100 %) takes the dot from the start
+ * to the end of the track, at any width.
+ */
+.rail {
+  position: absolute;
+  inset-block: var(--medo-space-0-5);
+  inset-inline-start: var(--medo-space-0-5);
+  inline-size: calc(100% - var(--medo-space-5) - 2 * var(--medo-space-0-5));
+  transition: translate var(--timing);
+}
+
+.rail[data-end] {
+  translate: 100% 0;
+}
+
+.dot {
+  display: block;
+  inline-size: var(--medo-space-5);
+  block-size: 100%;
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-action-primary);
+}
+
+.reducedNote {
+  display: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: no sliding – the dot cross-fades into its new place, as components do with motion/duration/fast. */
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    transition: none;
+  }
+
+  .dot[data-played] {
+    animation: fade-in var(--medo-motion-duration-fast) var(--medo-motion-easing-standard);
+  }
+
+  .reducedNote {
+    display: block;
+  }
+}
+
+/* Below 640 px the name sits above its track, so the track keeps a useful length. */
+@media (max-width: 639.98px) {
+  .curve {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--medo-space-2);
+  }
+}
+
+@media (forced-colors: active) {
+  .tile,
+  .panel {
+    border: var(--medo-border-width-thin) solid CanvasText;
+  }
+
+  .dot {
+    background: CanvasText;
+  }
+}

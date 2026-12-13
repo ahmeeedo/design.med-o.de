@@ -1,9 +1,14 @@
 /**
  * Token tables for foundation pages (Figma Foundation · Colors · Tokens 134:4781): one StaticTable variant="content"
- * per section, server-rendered from @med-o/design-tokens, with the columns Light · Dark · Token · Light → Dark · Usage.
- * The swatches show the token itself in a data-theme scope, so they are never a copied color. Usage is the first
- * sentence of the token's own description; Light → Dark names the palette steps behind the token, or the value
- * for palette tokens, which do not change with the theme. Nothing here reaches the browser.
+ * per section, server-rendered from @med-o/design-tokens. Usage is the first sentence of the token's own
+ * description. Nothing here reaches the browser.
+ *
+ * Color groups: Light · Dark · Token · Light → Dark · Usage. The swatches show the token itself in a data-theme
+ * scope, so they are never a copied color; Light → Dark names the palette steps behind the token, or the value for
+ * palette tokens, which do not change with the theme.
+ * Every other group (space, size, radius, typography, motion, layer …): Token · Value · Usage. A dimension in rem
+ * also shows its px at the 16 px root; a value that changes with the theme shows "Light → Dark". The same layout as
+ * the color tables, without swatches: the value is the fact to look up, and the foundation page shows it in use.
  */
 import { StaticTable } from '@med-o/ui';
 import { Swatch } from './color-samples';
@@ -20,16 +25,36 @@ function lightToDark(token: DocToken) {
 /** The first sentence of a description: the rest explains details the token table does not need. */
 const usage = (description = '') => /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?? description;
 
+/** "1.5rem" → "1.5rem · 24 px"; other values as they are. */
+function displayValue(value: string | number) {
+  const text = String(value);
+  const rem = /^(-?\d*\.?\d+)rem$/.exec(text);
+  return rem ? `${text} · ${Number(rem[1]) * 16} px` : text;
+}
+
+const valueOf = (token: DocToken) =>
+  token.dark === token.light ? displayValue(token.light) : `${displayValue(token.light)} → ${displayValue(token.dark)}`;
+
 export interface TokenTableProps {
-  /** Token groups as in the token docs: "surface", "text", "slate" … Only their color tokens are listed. */
+  /**
+   * Token groups as in the token docs: "surface", "text", "slate" … for colors; "space", "size", "radius",
+   * "typography", "motion", "layer" … for the rest. A table lists one kind: color groups their color tokens, other
+   * groups their other tokens.
+   */
   groups: string[];
   /** Names the table for screen readers, e.g. "Surface tokens". */
   label: string;
+  /** Only tokens whose name starts with one of these, e.g. ['size/icon'] from the size group. */
+  only?: string[];
 }
 
-export async function TokenTable({ groups, label }: TokenTableProps) {
-  const tokens = (await Promise.all(groups.map(getTokenGroup))).flatMap((group) => group.tokens).filter((t) => t.type === 'color');
-  if (!tokens.length) throw new Error(`Token table "${label}": the groups ${groups.join(', ')} hold no color tokens`);
+export async function TokenTable({ groups, label, only }: TokenTableProps) {
+  const all = (await Promise.all(groups.map(getTokenGroup)))
+    .flatMap((group) => group.tokens)
+    .filter((t) => !only || only.some((prefix) => t.name === prefix || t.name.startsWith(`${prefix}/`)));
+  const colors = all.filter((t) => t.type === 'color');
+  if (!colors.length) return <ValueTable tokens={all} label={label} groups={groups} />;
+  const tokens = colors;
 
   return (
     <StaticTable variant="content" caption={label} captionHidden>
@@ -53,6 +78,31 @@ export async function TokenTable({ groups, label }: TokenTableProps) {
             </td>
             <td className="medo-table__cell--code">{token.name}</td>
             <td className="medo-table__cell--code medo-text-secondary">{lightToDark(token)}</td>
+            <td className="medo-text-secondary">{usage(token.description)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </StaticTable>
+  );
+}
+
+/** Tokens without a color: Token · Value · Usage. */
+function ValueTable({ tokens, label, groups }: { tokens: DocToken[]; label: string; groups: string[] }) {
+  if (!tokens.length) throw new Error(`Token table "${label}": the groups ${groups.join(', ')} hold no tokens for this filter`);
+  return (
+    <StaticTable variant="content" caption={label} captionHidden>
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Value</th>
+          <th scope="col">Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map((token) => (
+          <tr key={token.name}>
+            <td className="medo-table__cell--code">{token.name}</td>
+            <td className="medo-table__cell--code medo-text-secondary">{valueOf(token)}</td>
             <td className="medo-text-secondary">{usage(token.description)}</td>
           </tr>
         ))}

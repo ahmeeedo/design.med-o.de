@@ -1,0 +1,224 @@
+---
+title: Multi-step form
+excerpt: Split a long form into steps – check each step, show all answers before the binding submit, then confirm.
+type: pattern
+area: patterns
+order: 3
+related:
+  - /docs/patterns/form
+  - /docs/patterns/account
+  - /docs/components/card
+  - /docs/components/list
+---
+
+## Overview
+
+Split a long form into 2 to 5 steps of one topic each, so people see how much is left and fix errors while the step is still in front of them.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    ### When to use
+
+    <List type="check" size="md">
+      <ListItem>A form with more than about 8 fields, or with parts that build on each other: sign-up, an application, a checkout.</ListItem>
+      <ListItem>People need to see how much is left.</ListItem>
+    </List>
+  </div>
+  <div>
+    ### When not to use
+
+    - A short form: one page, the [Form](/docs/patterns/form) pattern.
+    - Independent settings: one page with sections, each saved on its own.
+    - More than about 5 steps: shorten the task or split it into two.
+  </div>
+</Grid>
+
+### Which pattern
+
+| Situation | Use |
+| --- | --- |
+| Up to about 8 fields on one topic | Form |
+| More than about 8 fields, or parts that build on each other | Multi-step form |
+| Two steps | Multi-step form without a Stepper: the heading says “Step 1 of 2” |
+| Independent settings | One page with sections, each saved on its own |
+| Independent pages or views | Tabs, no steps |
+
+## Anatomy
+
+A multi-step form is one Stepper above one step at a time; the last step shows every answer before the binding submit.
+
+1. Stepper – the steps in order. Done steps are links back, the current step is marked, upcoming steps are plain text.
+2. Step heading – the name of the step, the same words as in the Stepper. It takes the focus after every step change.
+3. Step form – one Form per step with that step’s fields, so Continue checks only them.
+4. Buttons – Continue first, then Back, in a Button group with the context `content`.
+5. Check your answers – one Card per step with its answers in a Description list and a Change button.
+6. Confirmation – a heading and a success Alert that say what happened and what happens next.
+
+## Building it
+
+### Stepper
+
+Use the Stepper with 3 to 5 steps, `current` set to the index of the step on screen (from 0), and an `aria-label` that names the task (“Sign-up”). Give every Step an `onPress` (steps on one page) or an `href` (one URL per step); only the done steps use it, because people may go back but never skip ahead. From 640 px the Stepper shows every step; below, it shows “Step 2 of 3”, the name of the current step and one bar segment per step, because three or more labels side by side do not fit on a phone.
+
+### Step heading
+
+Put an `h2` with `tabIndex={-1}` below the Stepper and name it like the step. Add the position as visually hidden text (`medo-visually-hidden`): “Address, step 2 of 3”. After Continue, Back, a Stepper link or Change, move the focus to this heading, so screen readers start reading at the new step.
+
+```tsx title="sign-up.tsx"
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { Button, ButtonGroup, Form, Step, Stepper, TextField } from '@med-o/ui';
+
+const STEPS = ['Your details', 'Address', 'Check your answers'];
+
+export function SignUp() {
+  const [step, setStep] = useState(0);
+  const [name, setName] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+
+  // After a step change the focus goes to the heading of the new step.
+  useEffect(() => {
+    if (moved.current) heading.current?.focus();
+    moved.current = false;
+  }, [step]);
+
+  const go = (next: number) => {
+    moved.current = true;
+    setStep(next);
+  };
+
+  return (
+    <div className="medo-stack medo-gap-group">
+      <Stepper aria-label="Sign-up" current={step}>
+        {STEPS.map((label, i) => (
+          <Step key={label} onPress={() => go(i)}>
+            {label}
+          </Step>
+        ))}
+      </Stepper>
+      <h2 ref={heading} tabIndex={-1} className="medo-text-heading-md">
+        {STEPS[step]}
+        <span className="medo-visually-hidden">{`, step ${step + 1} of ${STEPS.length}`}</span>
+      </h2>
+      {step === 0 && (
+        <Form key="details" className="medo-stack medo-gap-fields" onSave={() => go(1)}>
+          <TextField
+            label="Name"
+            name="name"
+            isRequired
+            autoComplete="name"
+            errorMessage="Enter your name."
+            value={name}
+            onChange={setName}
+          />
+          <ButtonGroup context="content">
+            <Button type="submit">Continue</Button>
+          </ButtonGroup>
+        </Form>
+      )}
+    </div>
+  );
+}
+```
+
+### Step form
+
+Render a new Form for each step (a `key` per step) and keep the answers of all steps in state above it, so a step can unmount without losing what people typed. Continue is the submit button of the step’s Form: Form checks the fields, and `onSave` moves on only when all of them are valid. Space the fields with `medo-gap-fields` (16 px, 24 px from 640 px) and the Stepper, heading and form with `medo-gap-group` (32 px, 40 px from 640 px, 48 px from 1024 px). The fields follow the [Form](/docs/patterns/form) pattern: a visible label, `autoComplete`, an error text that says how to fix it.
+
+### Buttons
+
+Put Continue and Back in a Button group with the context `content`: left-aligned, primary first. Back is a secondary Button and appears from the second step on. On the last step the primary Button names the result (“Create account”) and gets `isPending` from the Form while it saves.
+
+### Check your answers
+
+Show one Card with `density="compact"` per step, titled like the step, with that step’s answers in a Description list. Put a ghost Button “Change” of size `sm` in the card’s `headerActions`, with an `aria-label` that names the step (“Change address”). Change opens that step; its Continue then leads straight back to the check, not to the next step.
+
+### Confirmation
+
+After the save, replace the form with a heading that takes the focus (“Account created”) and a success Alert. Its title says what happened, its text what the person does next and by when: “We sent a confirmation link to anna@example.com. Open it within 24 hours to activate your account.”
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Continue with errors | The step stays. The errors appear at their fields, the focus moves to the first invalid one, and screen readers hear the count: “2 fields need attention”. |
+| Continue on a valid step | The next step opens, the Stepper marks the step before as done, and the focus moves to the new heading. |
+| Back or a done step in the Stepper | That step opens with every answer people gave. Upcoming steps cannot be reached from the Stepper. |
+| Change on the check | The step opens; Continue leads back to the check with the changed answer. |
+| Saving | The final Button is pending until the server answers; the answers stay visible. |
+| The server refuses an answer | The form goes to the step of that field, shows the message there and moves the focus to the field. After the fix, Continue leads straight back to the check. |
+| Saved | The confirmation takes the place of the form, and its heading takes the focus. |
+| Below 640 px | The Stepper shows “Step 2 of 3”, the current step and one bar segment per step; the buttons stack, Continue on top. |
+
+## Content
+
+- Name each step in one or two words, the same in the Stepper and in its heading: “Your details”, “Address”.
+- Name the Stepper after the task (`aria-label="Sign-up"`); without it, screen readers hear the default “Progress”.
+- Label the primary Button “Continue” on every step but the last, and the last one with the result: “Create account”.
+- Call the last step “Check your answers”, and label each of its buttons “Change” with the step in the accessible name: “Change your details”.
+- End with what happens next and when: “Open it within 24 hours to activate your account.”
+- Write error messages that say how to fix the answer: “Enter a postcode with 5 digits, e.g. 12345.”
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| Tab / Shift + Tab | Moves through the done steps in the Stepper, then the fields and buttons of the step. |
+| Enter | In a single-line field: Continue (submits the step). On a done step in the Stepper: goes back to it. |
+
+<List type="check" size="md">
+  <ListItem>The Stepper is a navigation region with an ordered list: the current step has `aria-current="step"`, done steps say “completed”.</ListItem>
+  <ListItem>After every step change the focus is on the heading, which names the step and its position, so screen readers start there.</ListItem>
+  <ListItem>Errors are at the field, the focus is on the first one, and the count is announced (Form).</ListItem>
+  <ListItem>Each Change button names its step, so a list of buttons read on its own is clear.</ListItem>
+  <ListItem>The confirmation heading takes the focus, so the result is read at once.</ListItem>
+</List>
+
+## Rules
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    <Badge tone="success" size="sm">Do</Badge>
+
+    <List type="check" size="md">
+      <ListItem>One topic per step, 2 to 5 steps, each named like its heading.</ListItem>
+      <ListItem>Check the step on Continue and keep people there with the errors at the fields.</ListItem>
+      <ListItem>Keep every answer when people go back, forward or change something.</ListItem>
+      <ListItem>End with “Check your answers”: the answers per step, each with Change.</ListItem>
+      <ListItem>If the server refuses an answer, go to its step and show the message at the field.</ListItem>
+    </List>
+  </div>
+  <div>
+    <Badge tone="danger" size="sm">Don’t</Badge>
+
+    - Disable Continue until the step is valid – people then cannot tell what is missing.
+    - Collect the errors for the end – the step with the problem is no longer in front of people.
+    - Put all fields on one page with an error summary on top – split the form into steps instead.
+    - Lose the answers of a step when people use the Stepper or Back – they would have to type them again.
+    - Use the Stepper as the only way forward – every step needs its Continue and Back buttons.
+  </div>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Form pattern" subtitle="One page of fields and its error rules." href="/docs/patterns/form" density="compact" />
+  <Card title="Account" subtitle="Account and settings screens from the components." href="/docs/patterns/account" density="compact" />
+  <RelatedComponent component="Stepper" subtitle="Where people are and the way back to done steps." />
+  <RelatedComponent component="Form" subtitle="Checks a step and shows errors at the fields." />
+  <RelatedComponent component="Card" title="Card" subtitle="One step’s answers on the check, with Change." />
+  <RelatedComponent component="List" title="Description list" subtitle="The answers as term and value." />
+  <RelatedComponent component="Alert" subtitle="The confirmation after the save." />
+</Grid>
+
+## References
+
+<Stack gap="inline">
+  <Link href="https://www.w3.org/WAI/tutorials/forms/multi-page/" variant="standalone" size="md" external target="_blank">W3C WAI · Multi-page forms</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.4 Error prevention (legal, financial, data)</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.7 Redundant entry</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.3 Focus order</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.1 Error identification</Link>
+  <Link href="https://design-system.service.gov.uk/patterns/check-answers/" variant="standalone" size="md" external target="_blank">GOV.UK Design System · Check answers</Link>
+</Stack>

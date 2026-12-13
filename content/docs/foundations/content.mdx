@@ -1,0 +1,190 @@
+---
+title: Content
+excerpt: Short, clear, helpful – texts that say what happens and what to do, in one voice across the app.
+type: overview
+area: foundations
+order: 7
+related:
+  - /docs/guides/languages
+  - /docs/patterns/form
+  - /docs/components/toast
+  - /docs/components/empty-state
+---
+
+Every text in a med.o app says what happens and what to do next, in short sentences and common words. The built-in texts of the components follow the rules on this page; use them for your own labels, messages and empty states, so the components and your screens read like one voice.
+
+## Voice
+
+med.o speaks plainly and calmly, like a colleague who knows the app. Each rule below makes a text faster to read and harder to misread.
+
+| Principle | Write | Not |
+| --- | --- | --- |
+| Short sentences, common words | “The end date must be after the start date.” | “The selected date range is not permissible.” |
+| Sentence case | “Rows per page” | “Rows Per Page” |
+| No uppercase | “Save changes” | “SAVE CHANGES” |
+| Say what happened, not how it works | “Q3-Report.pdf deleted” | “The delete request was successful.” |
+| “You” for the reader, present tense | “Your input is kept – try again.” | “The user’s input has been retained.” |
+| No blame, no jokes in errors | “Could not save. Your input is kept – try again.” | “Oops! Something broke.” |
+
+- Write in sentence case everywhere: headings, labels, buttons, menu items and tabs. It reads faster than title case, and a proper name such as “med.o” stays recognizable inside it.
+- Never set text in capitals, not even with CSS. Capitals are harder to read and look like shouting. Keep them only where the content has them: names (“WCAG”), abbreviations (“PDF”) and initials, which Avatar sets in capitals on its own.
+- Leave out “please”, “successfully” and “simply”. They make a text longer without saying more.
+
+## Buttons and links
+
+A button names the result of pressing it, and a link names where it goes. People scan for these words, so they must make sense without the text around them.
+
+| Rule | Write | Not |
+| --- | --- | --- |
+| A verb that names the result | “Save changes”, “Send invite” | “OK”, “Yes”, “Submit” |
+| Name the object when it helps | “Delete project”, “Remove Design” | “Delete”, “Remove” |
+| A link names its target | “View all invoices” | “Click here”, “More” |
+| An icon-only button names the action | “Close dialog”, “Copy link” | “X”, “Icon” |
+
+- Start a button with the verb and keep it to two or three words. A longer action belongs in the text above it.
+- Write the same verb on the button that the title or message uses: a dialog titled “Discard changes?” has the button “Discard”, not “OK”.
+- Give every icon-only action its name in `aria-label`. [Icon Button](/docs/components/icon-button) requires it and shows it as the tooltip, so sighted users read the same name that a screen reader speaks.
+- Write the link text for the link alone, because screen readers list links out of context. A link that opens a new tab gets “(opens in a new tab)” from the components; don’t write it again.
+
+## Same thing, same word
+
+One action has one word in the whole app. When “Remove” and “Delete” both appear, people wonder whether they do different things. The built-in texts use these words; use them the same way.
+
+| Word | What it does | Built-in examples |
+| --- | --- | --- |
+| Close | Closes a dialog, sheet or panel; nothing is lost. | “Close” |
+| Cancel | Stops a task or an upload without saving it. | “Cancel”, “Cancel upload of Q3-Report.pdf” |
+| Discard | Throws away changes that are not saved. | “Discard changes?”, “Discard” |
+| Remove | Takes an item out of a list or field; the item itself stays. | “Remove Q3-Report.pdf”, “Clear all” on a multiple Select |
+| Clear | Empties an input or a selection. | “Clear search”, “Clear selection” |
+| Delete | Destroys data for good. | Your own texts only, see [Delete](/docs/patterns/delete) |
+| Dismiss | Hides a message; it may come back later. | “Dismiss” on Alert |
+
+## Labels and help text
+
+Every field has a visible label that names what goes in it, as a noun: “Email address”, “Start date”. A placeholder is not a label, because it disappears as soon as someone types.
+
+- Keep labels to one to three words, without a colon at the end.
+- Put the expected format or range in the help text under the field (`description`), never only in the placeholder: “Up to 10 files, PDF or PNG.”
+- Write a placeholder only as an example of a value, and keep it short. The built-in placeholders are “Select…” and “Search…”.
+- Mark the few optional fields, or all required ones – not both. The [Form](/docs/patterns/form) pattern has the full rules.
+
+## Messages
+
+A message says what happened and what to do next, at the place where it happened. A message that only states a problem leaves people stuck.
+
+### Errors
+
+An error names the rule and the way out. The built-in validation messages show the form.
+
+| Situation | Write | Not |
+| --- | --- | --- |
+| A date before the minimum | “Choose a date from 10/12/2026 on.” | “Invalid date.” |
+| Too many files | “You can add up to 10 files. Remove one to add another.” | “Upload limit exceeded.” |
+| The save failed | “Could not save. Your input is kept – try again.” | “Error 500.” |
+| A form with errors | “2 fields need attention” | “The form contains errors.” |
+
+- Show the error at the field or the file it belongs to, not only at the top of the page. The person fixes it where they read it.
+- Say once what is lost or kept. “Your input is kept” takes the fear out of a failed save.
+- Pass your own reason where only you know it: a date picker with blocked days takes `texts.unavailable`, such as “We don’t deliver on weekends. Choose a weekday.”
+
+### Toasts
+
+A toast states the result of an action in one line of about 50 characters: “Link copied”, “Q3-Report.pdf deleted”. It closes on its own, so it never holds the only way to do something.
+
+| Toast | Stays |
+| --- | --- |
+| A message only | 5 s |
+| With an action such as “Undo” | 8 s |
+| An error that needs action, with `persistent` | Until closed |
+
+Write the result, not the process: “Invite sent”, not “Sending the invite was successful.” The [Toast](/docs/components/toast) page has the timing and the action rules.
+
+### Empty states
+
+An empty state says what is missing and what to do next – never just “No data”. [Empty State](/docs/components/empty-state) requires a title for this reason.
+
+| Type | Title | Description |
+| --- | --- | --- |
+| First use | “No projects yet” | “Create a project to collect your files in one place.” |
+| No results | “No results for ‘Berlin’” | “Check the spelling or try other words.” |
+| All done | “All caught up” | “New requests show here as soon as they come in.” |
+
+## Numbers, dates and units
+
+Dates, times, numbers and units are formatted by the locale, never assembled by hand. The order, the separators and the spaces differ per language, and the browser knows them all.
+
+| Value | `en-US` | `de-DE` |
+| --- | --- | --- |
+| Date | 10/31/2026 | 31.10.2026 |
+| Number | 12,500.5 | 12.500,5 |
+| File size | 2.4 MB | 2,4 MB |
+| Percent | 64% | 64 % |
+| Date range | Oct 1 – 14 | 1.–14. Okt. |
+
+- Use `Intl.NumberFormat` and `Intl.DateTimeFormat` with the locale of the app, or the components that take it from React Aria: [Date & Time](/docs/components/date-and-time), `NumberField`, [Slider](/docs/components/slider). The [Languages](/docs/guides/languages) guide shows how to set the locale.
+- Write day, month and hour with two digits: 05/01/2026, 09:30. The built-in validation messages write dates that way, so your dates match theirs.
+- Show file sizes in decimal units, as the file dialogs of the operating systems do: `formatBytes` from `@med-o/ui` returns “2.4 MB” or “860 kB”.
+- Write numbers as digits, also below ten: “3 files”, not “three files”. Digits stand out when people scan.
+
+```tsx title="FileSize.tsx" lineNumbers
+'use client';
+
+import { useLocale } from 'react-aria-components';
+import { formatBytes } from '@med-o/ui';
+
+export function FileSize({ bytes }: { bytes: number }) {
+  const { locale } = useLocale();
+  return <span>{formatBytes(bytes, locale)}</span>;
+}
+```
+
+## Punctuation
+
+Use the typographic characters, not their typewriter stand-ins. The built-in texts use them, so your texts and theirs look the same.
+
+| Mark | Rule | Write | Not |
+| --- | --- | --- | --- |
+| Quotation marks | English “…”, German „…“. | “Berlin” | "Berlin" |
+| Apostrophe | The curly one. | don’t | don't |
+| Range of numbers | En dash without spaces. | 81–100, 1–25 of 380 | 81-100 |
+| Range of words or dates | En dash with spaces. | Monday – Friday | Monday-Friday |
+| Ellipsis | One character, for “continues” and for a process that runs. | “Saving…” | “Saving...” |
+| End of a sentence | A period after a sentence; none after a label, button or title. | “Choose another day.” | “Save changes.” |
+
+## German texts
+
+The German built-in texts follow their own short rules. Use them for your own German texts too, so the components and your screens match.
+
+- Buttons use the infinitive, because it names the action without addressing anyone: `Speichern`, `Dateien auswählen` – not `Speichere` or `Klicken Sie hier`.
+- Messages leave out the form of address: `Bitte ein Datum ab dem 12.10.2026 wählen.` – not `Bitte wählen Sie ein Datum.`
+- `Ihre` appears only where the sentence does not work without it, as in `Daten wie Ihre IP-Adresse`.
+- Quotation marks are German, `„Bericht“`, and the Control key is `Strg`.
+
+For another tone, such as “du”, pass your own texts with `MessagesProvider`; the [Languages](/docs/guides/languages) guide shows how.
+
+## Do and don't
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Name the result on a button: “Save changes”.</ListItem>
+    <ListItem>Say how to fix an error, at the field.</ListItem>
+    <ListItem>Use one word for one action across the app.</ListItem>
+    <ListItem>Let the locale format dates and numbers.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Write “OK” or “Yes” – people must read the question to know what it does.</ListItem>
+    <ListItem>Write “Something went wrong” – it leaves people without a way out.</ListItem>
+    <ListItem>Write “Remove” here and “Delete” there for the same action – people expect two results.</ListItem>
+    <ListItem>Build “10/12/2026” from parts – the order is wrong in most languages.</ListItem>
+  </List>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Languages" subtitle="Built-in texts, dates and numbers per locale." href="/docs/guides/languages" density="compact" />
+  <Card title="Form" subtitle="Labels, help text and error messages in context." href="/docs/patterns/form" density="compact" />
+  <Card title="Long content" subtitle="Long names, translations and truncation." href="/docs/foundations/long-content" density="compact" />
+  <Card title="Accessibility" subtitle="Names, announcements and readable text." href="/docs/foundations/accessibility" density="compact" />
+</Grid>

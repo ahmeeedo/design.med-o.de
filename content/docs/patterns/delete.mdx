@@ -1,0 +1,269 @@
+---
+title: Delete
+excerpt: Undo when you can, confirm when you must – delete at once with Undo, and ask only when the result cannot be taken back.
+type: pattern
+area: patterns
+order: 5
+related:
+  - /docs/components/dialog
+  - /docs/components/toast
+  - /docs/components/bulk-action-bar
+  - /docs/components/menu
+  - /docs/patterns/account
+---
+
+## Overview
+
+Delete what can be restored at once and offer Undo; ask first only when the result cannot be taken back or affects other people. A question before every deletion trains people to press “Delete” without reading, so the one question that matters gets the same click.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    ### When to use
+
+    <List type="check" size="md">
+      <ListItem>Remove one object or several: a file, a message, a project, an account.</ListItem>
+      <ListItem>Take a row out of a list for good, from its “…” menu, the Bulk Action Bar or a swipe.</ListItem>
+    </List>
+  </div>
+  <div>
+    ### When not to use
+
+    - Hide an object that stays: archive it, with the same Undo.
+    - Take an object out of a group it still exists in: “Remove” a member from a project, not “Delete”.
+    - Throw away unsaved input: the Dialog asks “Discard changes?” itself.
+  </div>
+</Grid>
+
+### Which pattern
+
+| Situation | Use |
+| --- | --- |
+| The object can be restored: trash, archive, soft delete | Delete at once, then a Toast “… deleted” with Undo (8 s) |
+| The object cannot be restored, or the deletion affects others: a shared project, an account | Alert Dialog first: a question as title, the consequence, a Danger button with the verb |
+| Several objects at once | Bulk Action Bar; Undo when they can be restored, an Alert Dialog when they cannot |
+| A row of a List View on a touch screen | Swipe toward the start reveals Delete; the “…” menu holds the same action |
+
+## Anatomy
+
+1. Delete action – where the user starts: a Menu item “Delete…” behind the row’s “…” Icon Button, a `danger` action in the Bulk Action Bar, a swipe action of a List View row, or a Danger Button in a settings section (“Delete account”).
+2. Selection and count – for several objects: the checkboxes of a Table or List View and the count of the Bulk Action Bar, “4 selected”.
+3. Confirmation – only when the deletion cannot be undone: an Alert Dialog with the `danger` tone – question, consequence, Cancel and Delete.
+4. Result – a Toast that names what was deleted, with “Undo” when it can be restored.
+5. Empty list – an Empty State in place of the list once its last row is gone.
+
+## Building it
+
+### Delete action
+
+Put Delete last in a Menu, in its own group, with `variant="danger"` and the trash icon. End the label with “…” when an Alert Dialog follows (“Delete…”), and leave it off when the item goes at once (“Delete”), so the label says whether a question comes. In the Bulk Action Bar, Delete is the last action with `variant: 'danger'`; it is red in the full-width bar and in the “…” menu, and looks like the other actions in the floating bar.
+
+### Undo with a Toast
+
+Remove the object from the view at once and call `toast()` with an Undo action. With an action the toast stays 8 s instead of 5 s. Move the object to a trash or mark it as deleted on the server right away, rather than waiting for the toast to close: a closed tab would otherwise keep a file the user deleted.
+
+```ts title="delete-file.ts" lineNumbers
+import { toast } from '@med-o/ui/toast';
+
+interface StoredFile {
+  id: string;
+  name: string;
+}
+
+interface FileList {
+  remove(id: string): void;
+  restore(file: StoredFile): void;
+}
+
+declare function moveToTrash(id: string): Promise<void>;
+declare function restoreFromTrash(id: string): Promise<void>;
+
+export async function deleteFile(file: StoredFile, list: FileList) {
+  list.remove(file.id);
+  try {
+    await moveToTrash(file.id);
+  } catch {
+    list.restore(file);
+    toast(`Could not delete ${file.name}`, {
+      persistent: true,
+      action: { label: 'Retry', onAction: () => void deleteFile(file, list) },
+    });
+    return;
+  }
+  toast(`${file.name} deleted`, {
+    action: {
+      label: 'Undo',
+      onAction: () => {
+        list.restore(file);
+        void restoreFromTrash(file.id);
+      },
+    },
+  });
+}
+```
+
+Offer the same way back outside the toast, such as “Restore” in the trash. The toast leaves after 8 s, which can be over before a keyboard or screen reader user reaches it.
+
+### Confirm with an Alert Dialog
+
+Use an `AlertDialog` with the default `danger` tone: a question that names the object, the consequence as its text and the verb as `actionLabel`. Return the request’s promise from `onAction`: the Delete button shows the pending state, a second press is ignored, and the dialog closes when the promise resolves. When it rejects, the dialog stays open, so say what failed in its text.
+
+```tsx title="DeleteProjectDialog.tsx" lineNumbers
+import { useState } from 'react';
+import { AlertDialog } from '@med-o/ui/dialog';
+import { toast } from '@med-o/ui/toast';
+
+declare function deleteProject(id: string): Promise<void>;
+
+interface DeleteProjectDialogProps {
+  project: { id: string; name: string };
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+}
+
+export function DeleteProjectDialog({ project, isOpen, onOpenChange }: DeleteProjectDialogProps) {
+  const [failed, setFailed] = useState(false);
+
+  const remove = async () => {
+    try {
+      await deleteProject(project.id);
+      toast(`${project.name} deleted`);
+    } catch (error) {
+      setFailed(true);
+      throw error;
+    }
+  };
+
+  return (
+    <AlertDialog
+      isOpen={isOpen}
+      onOpenChange={(open) => {
+        setFailed(false);
+        onOpenChange(open);
+      }}
+      title={`Delete ${project.name}?`}
+      actionLabel="Delete"
+      onAction={remove}
+    >
+      {failed ? (
+        <span role="alert">
+          {project.name} could not be deleted. Check your connection and press Delete again.
+        </span>
+      ) : (
+        'All files, members and settings are removed for everyone. This cannot be undone.'
+      )}
+    </AlertDialog>
+  );
+}
+```
+
+The focus starts on Cancel, so an accidental Enter never deletes. Open the dialog with `isOpen` from the Menu item’s action; a `DialogTrigger` fits when a Button on the page opens it, as on the Account pattern’s “Delete account”.
+
+### Several items
+
+Render the Bulk Action Bar right after the Table or List View, with `count` from the selection and Delete as the last action. For objects that can be restored, delete them at once and send one Toast for all of them, “4 files deleted”, whose Undo restores all four. For objects that cannot be restored, open an Alert Dialog that names the count, “Delete 4 files?”. The bar itself never asks before it runs an action.
+
+When only some deletions succeed, remove those from the list with one Toast and Undo, and keep the failed ones selected with the reason, so Retry acts on exactly those.
+
+### Swipe on touch
+
+Give a List View row a swipe action with `swipeActions.end`: swiping toward the start reveals Delete in `danger` tone. It reacts to touch and pen only; mouse and keyboard use the row’s “…” Menu, which holds the same action. Use a swipe only for objects that can be restored, and answer it with a Toast and Undo – never with a dialog.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Delete, can be restored | The object leaves the list at once. A Toast “Q3-Report.pdf deleted” with Undo stays 8 s; hover, focus and a hidden window pause it. |
+| Undo | The object returns to its old place. The toast closes, and the focus goes back to where it was. |
+| Toast gone | The object stays in the trash and can be restored there. |
+| Delete, cannot be restored | The Alert Dialog opens with the focus on Cancel. A click on the scrim does nothing. |
+| Deleting | The Delete button is pending; a second press is ignored. The dialog closes when the request is done. |
+| Deleted | A Toast without Undo confirms it for 5 s: “Website relaunch deleted”. |
+| Error | In the dialog: it stays open and its text says what failed. Deleted at once: the object comes back, and a Toast “Could not delete Q3-Report.pdf” stays until it is closed, with Retry. |
+| Several, some fail | What worked leaves the list with one Toast and Undo; what failed stays selected, with the reason. |
+| Last row deleted | An Empty State takes the place of the list. |
+| Swipe | From 88 px the action stays open for a tap; past half the row it runs at once. The row slides out in 250 ms, then it is removed and the Toast appears. |
+| Mobile, below 640 px | The Bulk Action Bar spans the bottom edge with 48 px buttons; set `--medo-toast-offset` to its height while it is open. Alert Dialog buttons stack at full width, Delete on top. |
+
+## Content
+
+| Element | Rule | Example |
+| --- | --- | --- |
+| Menu item | “…” only when a dialog follows. | “Delete…”, “Delete” |
+| Alert Dialog title | A question that names the object. | “Delete Q3-Report.pdf?” |
+| Alert Dialog text | The consequence, once. | “The file will be deleted for everyone in this workspace. This cannot be undone.” |
+| Action | The verb of the title. | “Delete”, “Delete account” |
+| Toast | The result, with the object. | “Q3-Report.pdf deleted” |
+| Several objects | The count in the question and the result. | “Delete 4 files?”, “4 files deleted” |
+| Error | Names what failed. | “Could not delete Q3-Report.pdf” |
+
+- Name the object everywhere: in the question, the button where it fits and the toast. A toast is announced on its own, away from the row it belongs to.
+- Say the consequence once, in the text: “This cannot be undone.” – not in the title as well.
+- Never write “Are you sure?”, “OK” or “Yes”: each needs the title to make sense.
+- Use “Delete” when the object is gone, and “Remove” when it still exists elsewhere, such as a member taken out of a project.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| Enter / Space | On “Delete…” in a Menu: opens the Alert Dialog. In the dialog: runs the focused button. |
+| Tab / Shift + Tab | In the Alert Dialog: moves between Cancel and Delete. The focus stays inside. |
+| Esc | In the Alert Dialog: cancels, nothing is deleted. In the Bulk Action Bar: clears the selection. |
+| ← / → | Moves between the actions of the Bulk Action Bar. |
+| F6 | Moves the focus into the toast region, to reach “Undo”. |
+
+<List type="check" size="md">
+  <ListItem>The Alert Dialog has the role `alertdialog`, so its title and text are read when it opens.</ListItem>
+  <ListItem>A new Toast is announced without taking the focus, and the count of the Bulk Action Bar is announced as it changes.</ListItem>
+  <ListItem>Swipe is never the only way: the “…” Menu holds every swipe action for mouse, keyboard and screen readers.</ListItem>
+  <ListItem>Labels say what is deleted, so the danger color is never the only sign.</ListItem>
+</List>
+
+After a row is gone, move the focus to the next row, to the previous one when it was the last, or to the Empty State. The Alert Dialog and the Bulk Action Bar return the focus to where it came from, and when that row was just deleted, the focus would fall back to the start of the page.
+
+## Rules
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    <Badge tone="success" size="sm">Do</Badge>
+
+    <List type="check" size="md">
+      <ListItem>Delete what can be restored at once and offer Undo in a Toast.</ListItem>
+      <ListItem>Confirm only what cannot be restored or affects other people.</ListItem>
+      <ListItem>Name the object in the question, the button and the toast.</ListItem>
+      <ListItem>Answer a swipe with Undo.</ListItem>
+      <ListItem>Keep a second way back, such as “Restore” in the trash.</ListItem>
+      <ListItem>Delete on the server at once and restore it on Undo.</ListItem>
+    </List>
+  </div>
+  <div>
+    <Badge tone="danger" size="sm">Don’t</Badge>
+
+    - Ask before every deletion – people learn to confirm without reading.
+    - Ask for an object that can be restored – Undo stops only those who need it.
+    - Label the buttons “OK” or “Yes” – they need the title to make sense.
+    - Confirm a swipe with a dialog – it interrupts every time, and Undo works with a keyboard too.
+    - Rely on the toast alone – it leaves after 8 s.
+    - Delete in the toast’s `onClose` – it runs for Undo as well.
+  </div>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Dialog" title="Alert Dialog" subtitle="Asks before a deletion that cannot be undone." />
+  <RelatedComponent component="Toast" subtitle="Reports the deletion and offers Undo." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="Deletes the selected rows of a Table or List View." />
+  <RelatedComponent component="Menu" subtitle="Holds Delete for one object, behind its “…” button." />
+  <RelatedComponent component="List View" subtitle="Rows with swipe actions on touch screens." />
+  <Card title="Account" subtitle="Deleting an account, and archiving invoices with Undo." href="/docs/patterns/account" density="compact" />
+</Grid>
+
+## References
+
+<Stack gap="inline">
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.4 Error prevention (legal, financial, data)</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 4.1.3 Status messages</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.2.1 Timing adjustable</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.5.1 Pointer gestures</Link>
+  <Link href="https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/" variant="standalone" size="md" external target="_blank">ARIA Authoring Practices · Alert and message dialogs</Link>
+</Stack>

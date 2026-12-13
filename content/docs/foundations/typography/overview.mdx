@@ -1,0 +1,97 @@
+---
+title: Typography
+excerpt: DM Sans for every text, DM Mono for code, and one set of text styles that bundles size, weight, line height and letter spacing.
+type: foundation
+area: foundations
+order: 2
+figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
+related:
+  - /docs/foundations/colors
+  - /docs/foundations/content
+  - /docs/guides/styling
+---
+
+## Typography in med.o
+
+Type is calm and built for reading. One family carries every text, a fixed set of text styles keeps the hierarchy the same on every screen, and every size follows the text size people set in their browser.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="One family for text" density="compact" variant="filled" headingLevel={3}>DM Sans sets headings, body, labels and metadata. DM Mono is only for code.</Card>
+  <Card title="Styles, not values" density="compact" variant="filled" headingLevel={3}>A text style bundles family, size, weight, line height and letter spacing. You pick a style, never a single value.</Card>
+  <Card title="Sizes in rem" density="compact" variant="filled" headingLevel={3}>Sizes are designed in px and shipped in rem (16 px = 1 rem), so text grows with the browser’s text size.</Card>
+  <Card title="Line heights on the 4 px grid" density="compact" variant="filled" headingLevel={3}>Every style pairs its size with a line height that is a multiple of 4 px: 14 / 20, 16 / 24, 24 / 32.</Card>
+</Grid>
+
+## Typefaces
+
+DM Sans is the typeface for all text, and DM Mono is only for code: code samples, token and class names, prop types. Both are under the SIL Open Font License, and you host them yourself (Code › CSS).
+
+<TypefaceSpecimen family="sans" label="DM Sans" weights={['regular', 'medium', 'semibold', 'bold']} />
+
+<TypefaceSpecimen family="mono" label="DM Mono" weights={['regular']} />
+
+- DM Sans comes in four weights: regular 400 for reading, medium 500 for labels, semibold 600 for headings, bold 700 for strong labels.
+- DM Mono comes in regular only, because both code styles use 400 – a page loads one mono file.
+- Until a font has loaded, or where it fails, text falls back to the system font (`system-ui`, `ui-monospace`).
+
+## Text styles
+
+Every text in med.o uses one of these styles. Each is a class, `medo-text-<style>`, and a token, `--medo-typography-<style>`; the numbers are size / line height in px at the default text size.
+
+### Display
+
+Display styles are for the hero of a landing or overview page: one per screen. Tight tracking (−0.02 em) keeps the large sizes compact.
+
+<TypeScale only={['display']} />
+
+### Headings
+
+Headings name pages, sections, dialogs and cards. heading/xl and heading/lg use snug tracking (−0.01 em); the smaller ones use none.
+
+<TypeScale only={['heading']} />
+
+### Body
+
+Body styles are for text people read. body/md is the default: `body` and `medo-prose` start with it, and running text never goes below body/sm.
+
+<TypeScale only={['body']} />
+
+### Labels
+
+Labels sit on and next to controls: buttons, field labels, tabs, badges, navigation. Medium is the label weight; the strong variants, in bold, mark table headers and the current item.
+
+<TypeScale only={['label']} />
+
+### Caption and overline
+
+Caption is for short metadata: a tooltip, a timestamp, a shortcut in a menu. Overline names a group of options in Listbox and Navigation – in sentence case like every other text.
+
+<TypeScale only={['caption', 'overline']} />
+
+### Code
+
+Code styles set DM Mono. Code block and code cells in tables use code/sm; inline Code takes 0.875 em of the text around it, so it matches body/md and body/sm.
+
+<TypeScale only={['code']} />
+
+## Sizes and line heights
+
+Every size is in rem and every line height is a ratio, so text and its spacing scale together. A person who sets 20 px as the browser’s text size gets body/md at 20 / 30 px – the layout follows, nothing is cut.
+
+| Part | How it is built |
+| --- | --- |
+| Size | One of 11 `font/size` tokens, from `2xs` (11 px) to `6xl` (64 px). |
+| Line height | A unitless ratio, for example 1.5 for body/md. It lands on a multiple of 4 px at the default text size. |
+| Weight | One of 4 `font/weight` tokens: regular, medium, semibold, bold. |
+| Letter spacing | `font/tracking`: tight for display, snug for heading/xl and heading/lg, normal for everything else. |
+| Family | `font/family/sans` or, for code only, `font/family/mono`. |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>Text follows the browser’s text size, because every size is in rem. Leave heights to the content, so text at 200 % (WCAG 1.4.4) is never cut.</ListItem>
+  <ListItem>Text people read to act is at least 14 px (body/sm). The 11 and 12 px styles are for short metadata only.</ListItem>
+  <ListItem>Every text color reaches 4.5 : 1 on the surfaces it is made for – see Colors › Text on backgrounds.</ListItem>
+  <ListItem>The heading element follows the page outline, and the style follows the visual rank. One h1 per page, levels in order.</ListItem>
+  <ListItem>No text is set in capitals: they are harder to read and look like shouting.</ListItem>
+</List>

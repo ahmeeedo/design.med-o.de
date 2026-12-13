@@ -1,0 +1,119 @@
+---
+tab: guidelines
+---
+
+## Choosing a style
+
+Pick the style by the role of the text, not by the size you want. The components already use these styles, so your own text next to them matches.
+
+| Role | Style | In the library |
+| --- | --- | --- |
+| Hero title of a landing page | `display/xl` … `display/md` | – |
+| Page title | `heading/xl` | Carousel title (aesthetic) |
+| Section heading | `heading/lg` | h2 in `medo-prose` |
+| Title of a dialog, drawer or empty state | `heading/md` | Dialog, Drawer, Empty State, app header |
+| Title of a card or a sub-section | `heading/sm` | Card, Accordion, Alert Dialog, h3 in `medo-prose` |
+| Running text | `body/md` | `medo-prose`, List md, large inputs |
+| Supporting text, table cells, help texts | `body/sm` | Card body, field descriptions, Table, inputs |
+| Button and field labels | `label/md` | Button, field labels, Link (standalone) |
+| Badges, small links, column headers | `label/sm` | Badge, Link sm, Table column headers |
+| Tooltips, timestamps, shortcuts, option descriptions | `caption` | Tooltip, Breadcrumbs, Menu shortcuts, Listbox descriptions |
+| Group label of options | `overline` | Listbox sections, Navigation sections |
+| Code samples and code values | `code/sm` | Code block, code cells in Table |
+
+## Headings
+
+The element follows the page outline, and the style follows the visual rank. A dialog title is `heading/md` whatever its level; a card in a section is an h3 in `heading/sm`.
+
+- Use one h1 per page and keep the levels in order: a screen reader user moves through the page by its headings.
+- Set the level where the component asks for it, such as `headingLevel` on Card, and keep the component’s style.
+- Keep headings short – one line on a phone where you can. A heading that wraps keeps its line height; never tighten it by hand.
+
+## Running text
+
+Running text is `body/md` on `text/primary`, in a column of at most 680 px (`Container size="prose"`, `--medo-container-prose`). Longer lines are harder to follow back to the next one.
+
+- Wrap long text in `medo-prose`: it sets h2, h3, h4, paragraphs, lists, links and inline code, with the content gap between them.
+- Emphasize with weight – `<strong>` or `body/sm-strong` – never with a color or capitals.
+- Keep one style per paragraph. A second size in the middle of a text breaks its line grid.
+
+## Small text
+
+The 11 px (`label/xs`) and 12 px styles (`label/sm`, `caption`, `overline`, `code/sm`) are for short metadata only: counters, timestamps, badges, table meta. Never use them for running text, descriptions or anything people must read to act; use `body/sm` (14 px) or larger there.
+
+## Text colors
+
+Text outside components – a caption, a category line, secondary text – takes its color from a class: one per `text/*` token, such as `medo-text-secondary`. Combine it with a text style; both follow Light and Dark.
+
+| Class | For |
+| --- | --- |
+| `medo-text-primary` | Text people read to act: body, headings, labels. |
+| `medo-text-secondary` | Supporting information: captions, dates, descriptions. |
+| `medo-text-brand`, `medo-text-danger` | Text that carries the brand or an error, always with words that say it. |
+| `medo-text-disabled` | Disabled elements only; it is exempt from contrast. |
+| `medo-text-on-brand`, `medo-text-on-brand-secondary` | Text on `surface/brand-bold`. |
+| `medo-text-inverse`, `medo-text-inverse-secondary` | Text on `surface/inverse`. |
+| `medo-text-on-action`, `medo-text-on-danger`, `medo-text-on-media` | Text on filled actions, danger and media. |
+
+- What people must read to act stays `text/primary`; `text/secondary` is for what they may skip.
+- Hover and pressed tones have no class: they belong to the components that react.
+- Use only the pairs under Colors › Text on backgrounds; each reaches 4.5 : 1 in Light and Dark.
+
+## Numbers
+
+Numbers that change or stand in columns use tabular figures, so they do not jump while they count and their digits line up. Table, Pagination, Progress, Slider, Upload and the counts in Badge set them already.
+
+- In your own layouts set `font-variant-numeric: tabular-nums` (Tailwind: `tabular-nums`).
+- In tables, numbers align to the end: `align="end"` or the class `medo-table__cell--number`.
+
+## Light and Dark
+
+Text styles do not change with the theme; only the text colors do. Size, weight and line height stay the same in Light and Dark, so a screen keeps its layout when the theme switches.
+
+- Check text in both themes before handoff, especially secondary text on brand surfaces.
+- Don’t make text bolder or larger in Dark to make up for contrast – change a color token instead (Guides › Theming).
+
+## Do and don't
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <TypeSample textStyle="body/sm" text="Use at least 8 characters, with one number." />
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A help text in body/sm: 14 px, comfortable to read before you act.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <TypeSample textStyle="caption" text="Use at least 8 characters, with one number." />
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">The same help text in caption: 12 px is for metadata, not for what people must read to act.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Use a text style class or token for every text.</ListItem>
+    <ListItem>Choose the heading level by the outline and the style by the rank.</ListItem>
+    <ListItem>Use body/sm or larger for anything people must read to act.</ListItem>
+    <ListItem>Write labels and headings in sentence case.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Set font size, weight or line height by hand.</ListItem>
+    <ListItem>Pick a heading level for its size.</ListItem>
+    <ListItem>Use the 11 and 12 px styles for running text.</ListItem>
+    <ListItem>Set labels or headings in capitals.</ListItem>
+  </List>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Colors" subtitle="Text colors and the pairs that reach 4.5 : 1." href="/docs/foundations/colors" density="compact" />
+  <Card title="Content" subtitle="Voice, sentence case and wording." href="/docs/foundations/content" density="compact" />
+  <Card title="Long content" subtitle="Wrapping, cutting and long text in prose." href="/docs/foundations/long-content" density="compact" />
+  <Card title="Accessibility" subtitle="Text size, contrast and headings." href="/docs/foundations/accessibility" density="compact" />
+  <Card title="Spacing & sizes" subtitle="The 4 px scale and the spacing rules." href="/docs/foundations/spacing-and-sizes" density="compact" />
+  <Card title="Styling" subtitle="Classes, tokens and the Tailwind theme." href="/docs/guides/styling" density="compact" />
+</Grid>

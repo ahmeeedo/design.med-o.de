@@ -1,0 +1,98 @@
+---
+tab: code
+excerpt: Icons from lucide-react in the components, and the icon size tokens as CSS variables and Tailwind classes.
+---
+
+## CSS
+
+Every icon size is a CSS variable: `--medo-size-icon-sm`, `-md` and `-lg`. Use them for an icon in your own markup; inside a component the slot sets the size.
+
+```css title="styles/hint.css" lineNumbers
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--medo-space-2);
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
+}
+
+.hint__icon {
+  flex-shrink: 0;
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+  /* Centered on the first line of the text. */
+  margin-block-start: calc((1lh - var(--medo-size-icon-sm)) / 2);
+}
+```
+
+Without React, take the same icons as SVG files from the `lucide-static` package. Put the SVG into the page inline, not as `<img>`, so its `currentColor` takes the text color.
+
+## Tailwind
+
+The theme has no icon size classes. Use the token variable in a size class, so a change of the token reaches your icons.
+
+| Need | Classes |
+| --- | --- |
+| Size | `size-(--medo-size-icon-sm)`, `size-(--medo-size-icon-md)`, `size-(--medo-size-icon-lg)` |
+| Color | `text-text-*` on the icon or its parent |
+| Next to text | `shrink-0` |
+
+```tsx title="hint.tsx" lineNumbers
+import type { ReactNode } from 'react';
+import { Info } from 'lucide-react';
+
+export function Hint({ children }: { children: ReactNode }) {
+  return (
+    <p className="flex items-start gap-inline text-body-sm text-text-secondary">
+      <Info className="size-(--medo-size-icon-sm) shrink-0" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+```
+
+## JavaScript
+
+The components take icons from `lucide-react`. `@med-o/ui` depends on it already, but your app imports the icons, so add it to your own `package.json` – a package manager such as pnpm only lets you import what is listed there.
+
+<CodeTabs label="Package manager">
+
+```bash title="npm"
+npm install lucide-react
+```
+
+```bash title="pnpm"
+pnpm add lucide-react
+```
+
+</CodeTabs>
+
+Pass the icon as an element, without props. The component sizes it, colors it and hides it from screen readers.
+
+```tsx title="report-toolbar.tsx" lineNumbers
+import { Download, Mail, X } from 'lucide-react';
+import { Button, IconButton, TextField } from '@med-o/ui';
+
+export function ReportToolbar({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <TextField label="Send to" type="email" leadingIcon={<Mail />} />
+      <Button variant="secondary" startIcon={<Download />}>
+        Export
+      </Button>
+      <IconButton icon={<X />} aria-label="Close report" onPress={onClose} />
+    </>
+  );
+}
+```
+
+| Prop | Components |
+| --- | --- |
+| `startIcon`, `endIcon` | Button |
+| `icon` | Icon Button, Toggle Button, Badge, Tag, Search, the items of Tabs, Menu, Listbox, Accordion and Navigation, Empty State |
+| `icon` in an action object | Bulk Action Bar actions, List View swipe actions |
+| `leadingIcon` | Text Field, Select, Combobox |
+
+Icon Button and Menu items require an icon; everywhere else it is optional.
+
+The size values are also in JavaScript, for code without CSS variables: `tokens['size-icon-md']` from `@med-o/design-tokens/js` holds the rem value.

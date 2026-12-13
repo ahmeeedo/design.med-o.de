@@ -1,0 +1,116 @@
+---
+title: Spacing & sizes
+excerpt: Six spacing rules for the space between elements, one 4 px scale for the space inside them, and fixed steps for sizes, radii and the layout.
+type: foundation
+area: foundations
+order: 3
+figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
+related:
+  - /docs/components/stack
+  - /docs/components/grid
+  - /docs/components/container
+  - /docs/guides/styling
+---
+
+## Spacing in med.o
+
+Space shows how things belong together. The closer two elements are related, the smaller the gap between them, so a page shows its structure without lines or boxes – and the same kind of thing is the same distance apart on every screen.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Rules between elements" density="compact" headingLevel={3}>The gap between two elements comes from one of six rules, never from a free number.</Card>
+  <Card title="A scale inside components" density="compact" headingLevel={3}>Padding inside a button, a card or a field uses the 4 px scale: step × 4 px.</Card>
+  <Card title="Grows with the screen" density="compact" headingLevel={3}>The rules take larger values from 640 px and from 1024 px, so spacing needs no breakpoints of its own.</Card>
+  <Card title="Fixed steps for sizes" density="compact" headingLevel={3}>Controls, icons, widths and radii come in a few steps. A component never invents its own.</Card>
+</Grid>
+
+## Spacing rules
+
+The space between elements always comes from one of six rules. Pick the rule by meaning – how closely do the elements belong together – not by the number you would like to see.
+
+<SpacingRules />
+
+The values grow with the layout mode: Mobile, Tablet from 640 px, Desktop from 1024 px. The bars show the value at the width of your window. Stack and Grid use the rules as defaults: a vertical Stack gets `content`, a horizontal one `inline`, a Grid `items`.
+
+## Nesting the rules
+
+Rules nest from the page inwards: a page holds sections, a section holds groups, a group holds blocks. Each level has a larger gap than the level inside it, so the outline of a page is clear at a glance.
+
+<Figure caption="The blocks sit on a brand surface, so every gap shows as a stripe of its own width – at the values of your window.">
+  <SpacingNesting label="A mock page in two sections. The second section holds two groups: two fields and three cards. The gaps grow from the buttons to the sections." />
+</Figure>
+
+- `inline` – between the two buttons.
+- `content` – between heading, text and buttons, and below each heading.
+- `fields` – between the two fields.
+- `items` – between the three cards.
+- `group` – between the two groups of the second section.
+- `section` – between the two sections.
+
+## The 4 px scale
+
+One scale holds the padding inside components and the steps behind the rules. The step number times 4 px is the value: `space/4` is 16 px, `space/0-5` is 2 px. In Tailwind one step is exactly `space/1`, so `p-4` is `space/4`.
+
+<SpaceScale />
+
+## Sizes
+
+Controls and icons come in three sizes each. Buttons, fields and selects of one size share one height, so they line up in a row.
+
+<SizeScale prefix="size/control" label="Control heights" />
+
+<SizeScale prefix="size/icon" label="Icon sizes" />
+
+A Button with a label takes the small icon in sizes sm and md and the medium icon in lg. An Icon Button takes the icon of its own size: sm with sm, md with md, lg with lg.
+
+## Widths
+
+Components in the page take the width of their container: the layout decides, not the component. Only three kinds have a width of their own, from the `size/width` steps:
+
+- Floating layers: Dialog, Drawer, Popover, Menu, Tooltip, Toast, Listbox and the quick search.
+- Limits that cut long text: Tag and Breadcrumbs.
+- App regions: the side navigation.
+
+The twelve steps run from `size/width/3xs` to `size/width/6xl`; Tokens lists each with the components that use it.
+
+## Radius
+
+The larger the element, the larger its radius: small parts inside a component take `radius/sm`, controls `radius/md`, containers `radius/lg`. Guidelines › Radius by element has the whole list.
+
+<RadiusScale />
+
+## Layout grid
+
+A page sits on a grid of 4, 8 or 12 columns. The gutter between the columns is the rule `items`, and the page margin keeps content off the edge of the screen.
+
+<LayoutGrid />
+
+Place page areas on the grid with `Grid columns="layout"` and `GridItem span`. A span never takes more columns than there are: `span={6}` is the full width on a phone.
+
+## Breakpoints and layout modes
+
+Five breakpoints, three layout modes. The layout tokens switch at `breakpoint/sm` and `breakpoint/lg`; the other breakpoints are for your own media queries.
+
+<LayoutModes only={['layout/columns', 'layout/gutter', 'layout/margin', 'layout/section']} label="Layout values per mode" />
+
+Below 640 px several components change their form – Dialog, Popover, Select and Pagination among them – with the same query as the mobile layout mode, `MOBILE_QUERY` in `@med-o/ui`.
+
+## Containers
+
+A Container centers the content, limits its width and adds the page margin on both sides, outside that width.
+
+| Size | Token | For |
+| --- | --- | --- |
+| prose | `container/prose` | Running text: articles, docs, legal pages. |
+| md | `container/md` | Narrow pages: a single form, settings. |
+| lg | `container/lg` | Pages with a sidebar or a two-column layout. |
+| xl | `container/xl` | The default: dashboards, lists, landing pages. |
+| full | – | The whole width, for maps, boards and wide tables. |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>The smallest control, `size/control/sm`, is 32 px high – above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
+  <ListItem>Space, sizes and the layout values are in rem, so they grow with the text size people set in their browser. Radius, border widths, breakpoints and containers stay in px.</ListItem>
+  <ListItem>At 400 % zoom a 1280 px window is 320 px wide: the mobile mode applies and content reflows into one column without sideways scrolling (WCAG 1.4.10).</ListItem>
+  <ListItem>Space groups content only for the eye. Give the groups real structure too – headings, lists and fieldsets, with the `as` prop of Stack and Grid.</ListItem>
+</List>

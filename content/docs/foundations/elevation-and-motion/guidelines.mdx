@@ -1,0 +1,108 @@
+---
+tab: guidelines
+---
+
+## Choosing an elevation
+
+Pick the level by what the surface is, not by how much it should stand out. A shadow tells the reader that a surface lies above the page and will go away again.
+
+| The surface | Level | Example |
+| --- | --- | --- |
+| Lies in the page flow | None | Cards, panels, tables, fields: a border and surface/default. |
+| Lies on its neighbors | `shadow/elevation/1` | A card that can be dragged or needs attention, a thumb on its track. |
+| Opens from a trigger | `shadow/elevation/2` | Menu, Popover, Tooltip, the list of a Select. |
+| Floats above the content without blocking it | `shadow/elevation/3` | Toast, Bulk Action Bar. |
+| Blocks the page until it closes | `shadow/elevation/4` | Dialog, Drawer, Bottom Sheet, always on the scrim overlay/scrim. |
+
+- A component keeps its level inside another layer: a Menu in a Dialog stays at elevation/2, because the level names the kind of surface.
+- Give every floating surface surface/raised and a border/default border. The border keeps its edge visible where the shadow is weak, and in forced colors.
+
+## Stacking your own layers
+
+Give every element of your own that overlaps others a layer token, never a number. Then it falls into the same order as the components.
+
+```css title="toolbar.css"
+.toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--medo-layer-sticky);
+}
+```
+
+- A sticky bar takes layer/sticky, so dialogs, toasts and tooltips still cover it.
+- Don’t add to a layer (`calc(var(--medo-layer-modal) + 1)`): your element then sits between two components the system keeps apart.
+- Keep the order inside a component local. Set `isolation: isolate` on its container and use small values inside, as Card does, so its parts never compete with the page’s layers.
+
+## Timing an animation
+
+Choose the duration by what changes and the curve by where the element goes. Feedback is the fastest, things that leave are faster than things that arrive.
+
+- Hover, pressed and focus: `motion/duration/fast` with `motion/easing/standard`. A longer fade makes a tap feel slow.
+- Show the pressed state at once with `transition-duration: 0s` on the pressed state, so only the release fades.
+- Something appears: `motion/easing/enter`, or a spring when it moves. Something leaves: `motion/easing/exit`, shorter than its entry – an anchored overlay fades in for 250 ms and out in 100 ms.
+- Overlays grow from their trigger: `transform-origin: var(--trigger-anchor-point)`, which React Aria sets on its popovers.
+- Use transitions, not keyframes, to open and close. An interrupted open then reverses from where it is instead of jumping. With React Aria, style `[data-entering]` and `[data-exiting]`; without it, `@starting-style`.
+- Animate `scale`, `translate` and `opacity` where you can: they do not move the layout around the element.
+
+## Opacity and blur
+
+Opacity and blur are for layers and media, not for states. A state needs a color with a known contrast.
+
+- Show a disabled element with text/disabled and action/disabled. Opacity mixes the element with whatever lies below it, so its contrast changes with the background.
+- Use the opacity tokens for a part that recedes on purpose, such as the divider of the Bulk Action Bar at `opacity/40`.
+- `blur/media` is for `backdrop-filter` behind a translucent bar. The Site Header, once the page scrolls, is surface/default at 80 % with blur/media, so text on it keeps its contrast.
+- `blur/image` softens an image itself with `filter: blur()`, for example a small preview while the full image loads.
+
+## Light and Dark
+
+Elevation and motion switch with the theme without a change in your code. The shadow, surface and scrim tokens carry the difference.
+
+- Shadows use the shadow colors, slate in Light and black in Dark: never write a shadow with a fixed color.
+- surface/raised is white in Light and neutral-800 in Dark, the lighter step that shows height on a dark page.
+- The scrim behind modal layers, overlay/scrim, is black at 40 % in Light and 60 % in Dark.
+- Motion is the same in both themes.
+
+## Do and don't
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <ElevationExample shadow="shadow/elevation/2" label="A menu: surface/raised, a border and shadow/elevation/2" />
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A floating surface with its level: it reads as a layer that closes again.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <ElevationExample shadow="shadow/elevation/4" surface="surface/default" label="A content card with shadow/elevation/4" />
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A card in the page with the level of a dialog: it looks like a layer that blocks the page.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Use the elevation tokens for every shadow.</ListItem>
+    <ListItem>Use a layer token for every z-index.</ListItem>
+    <ListItem>Cross-fade instead of sliding when reduced motion is on.</ListItem>
+    <ListItem>Show a disabled state with the disabled colors.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Write your own box-shadow – it does not switch with the theme.</ListItem>
+    <ListItem>Use numbers such as 9999 – they land above dialogs and toasts.</ListItem>
+    <ListItem>Slide or scale without a reduced-motion rule.</ListItem>
+    <ListItem>Use opacity for disabled – its contrast depends on the background.</ListItem>
+  </List>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Colors" subtitle="Surfaces, scrims and the shadow colors." href="/docs/foundations/colors" density="compact" />
+  <Card title="Accessibility" subtitle="Reduced motion, focus and forced colors." href="/docs/foundations/accessibility" density="compact" />
+  <Card title="Dialog" subtitle="A modal layer at elevation 4." href="/docs/components/dialog" density="compact" />
+  <Card title="Popover" subtitle="An anchored overlay at elevation 2." href="/docs/components/popover" density="compact" />
+  <Card title="Styling" subtitle="The shadow and easing classes in Tailwind." href="/docs/guides/styling" density="compact" />
+  <Card title="Theming" subtitle="Light, Dark and your brand on the same tokens." href="/docs/guides/theming" density="compact" />
+</Grid>

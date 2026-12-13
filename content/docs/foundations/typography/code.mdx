@@ -1,0 +1,81 @@
+---
+tab: code
+excerpt: The fonts, the text style classes and tokens in CSS, the Tailwind classes and the values in JavaScript.
+---
+
+## CSS
+
+Host the fonts yourself, then import the tokens and the text styles once, at the root of the app. DM Sans needs four weights; DM Mono only regular, the weight of the code styles.
+
+```bash title="Terminal"
+npm install @fontsource/dm-sans @fontsource/dm-mono
+```
+
+```css title="main.css" lineNumbers
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/design-tokens/css/typography.css";
+@import "@med-o/design-tokens/css/base.css";
+```
+
+`typography.css` holds the classes: one per text style, `medo-text-` plus the style name with dashes, and one per text color. Combine a style and a color. `base.css` sets body/md and text/primary on `body`.
+
+```html title="index.html" lineNumbers
+<h2 class="medo-text-heading-lg">Billing</h2>
+<p class="medo-text-body-sm medo-text-secondary">Updated Nov 9, 2026</p>
+```
+
+In your own CSS, the composite token sets weight, size, line height and family in one `font` shorthand. The shorthand has no letter spacing, so add it where the style has one – or use the class.
+
+```css title="styles/summary.css" lineNumbers
+.summary-title {
+  font: var(--medo-typography-heading-lg);
+  letter-spacing: var(--medo-font-tracking-snug);
+}
+
+.summary-total {
+  font: var(--medo-typography-body-md);
+  font-variant-numeric: tabular-nums;
+}
+```
+
+## Tailwind
+
+The theme maps every text style to one class, which sets size, line height, weight and letter spacing. It does not set the family: the page is DM Sans already, and code takes `font-mono` with its style.
+
+| Tokens | Classes |
+| --- | --- |
+| Text styles | `text-display-xl` … `text-code-sm` |
+| Code | `font-mono text-code-sm`, `font-mono text-code-md` |
+| Text colors | `text-text-primary`, `text-text-secondary` … |
+| Families | `font-sans`, `font-mono` |
+| Weights | `font-regular`, `font-medium`, `font-semibold`, `font-bold` |
+| Letter spacing | `tracking-tight`, `tracking-snug`, `tracking-normal`, `tracking-wide` |
+
+```html title="index.html" lineNumbers
+<h2 class="text-heading-lg text-text-primary">Billing</h2>
+<p class="text-body-sm text-text-secondary">Updated Nov 9, 2026</p>
+<code class="font-mono text-code-sm">--medo-typography-code-sm</code>
+```
+
+The theme removes Tailwind’s own sizes: `text-sm` or `text-lg` create no CSS. Use the text style of the role instead, such as `text-label-md` for `text-sm font-medium`.
+
+## JavaScript
+
+For canvas and charts – places without CSS classes. Each text style is a `font` shorthand in rem, which `ctx.font` accepts; canvas ignores the line height, so space the lines yourself.
+
+```ts title="chart-label.ts" lineNumbers
+import { tokens } from '@med-o/design-tokens/js';
+
+// For canvas and charts. In CSS and HTML, use the classes.
+export async function drawLabel(ctx: CanvasRenderingContext2D, text: string, x: number, y: number) {
+  const font = String(tokens['typography-caption']);
+  await document.fonts.load(font);
+  ctx.font = font;
+  ctx.fillText(text, x, y);
+}
+```
