@@ -1,0 +1,46 @@
+---
+tab: tokens
+excerpt: Every text style and font token with its value – families, sizes, line heights, weights and letter spacing.
+---
+
+## Text styles
+
+One composite token per style: weight, size, line height and family in the order of the CSS `font` shorthand. The letter spacing is not part of the shorthand – the `medo-text-*` classes add it.
+
+<TokenTable groups={['typography']} only={['typography/display', 'typography/heading', 'typography/body', 'typography/label', 'typography/caption', 'typography/overline', 'typography/code']} label="Text style tokens" />
+
+## Font families
+
+DM Sans for all text, DM Mono for code. The system font follows each one as the fallback.
+
+<TokenTable groups={['font']} only={['font/family']} label="Font family tokens" />
+
+## Font sizes
+
+Eleven sizes from 11 to 64 px, in rem, so they follow the browser’s text size.
+
+<TokenTable groups={['font']} only={['font/size']} label="Font size tokens" />
+
+## Line heights
+
+One line height per font size, on the 4 px grid. The text styles use the same values as ratios, so they scale with the size.
+
+<TokenTable groups={['font']} only={['font/line-height']} label="Line height tokens" />
+
+## Font weights
+
+Regular for reading, medium for labels, semibold for headings, bold for strong labels.
+
+<TokenTable groups={['font']} only={['font/weight']} label="Font weight tokens" />
+
+## Letter spacing
+
+Tight for display, snug for heading/xl and heading/lg, normal for every other style. No text style uses wide.
+
+<TokenTable groups={['font']} only={['font/tracking']} label="Letter spacing tokens" />
+
+## Avatar initials
+
+Only for the initials in Avatar, one per size. Never use them for other text.
+
+<TokenTable groups={['typography']} only={['typography/avatar']} label="Avatar initials tokens" />

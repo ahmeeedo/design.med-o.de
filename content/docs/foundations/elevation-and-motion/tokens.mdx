@@ -1,0 +1,58 @@
+---
+tab: tokens
+excerpt: Every shadow, layer, motion, opacity and blur token with its value and what it is for.
+---
+
+## Elevation
+
+Four levels for surfaces above the page, each two layers. The colors are the shadow color tokens below, so the same offsets turn darker in Dark.
+
+<ShadowTokens prefix="shadow/elevation" label="Elevation tokens" />
+
+## Focus ring
+
+The focus ring as a shadow, outside the element or inside its edge. Combine it with the element’s elevation, ring first.
+
+<ShadowTokens prefix="shadow/focus" label="Focus ring tokens" />
+
+## Shadow colors
+
+The colors inside the elevation tokens. Products use the elevation tokens, not these.
+
+<TokenTable groups={['shadow']} label="Shadow color tokens" />
+
+## Layers
+
+The `z-index` of each layer, bottom to top.
+
+<TokenTable groups={['layer']} label="Layer tokens" />
+
+## Durations
+
+For transitions with an easing. The two perceptual durations belong to the springs.
+
+<TokenTable groups={['motion']} only={['motion/duration']} label="Duration tokens" />
+
+## Easings
+
+Enter for what appears, exit for what leaves, standard for changes in place.
+
+<TokenTable groups={['motion']} only={['motion/easing']} label="Easing tokens" />
+
+## Springs
+
+Each spring is a `linear()` curve with its own settle time. Use the two together; the CSS variable holds the full curve.
+
+<SpringTokens label="Spring tokens" />
+
+## Opacity
+
+For parts that recede on purpose, never for a disabled state.
+
+<TokenTable groups={['opacity']} label="Opacity tokens" />
+
+## Blur
+
+blur/media behind a translucent bar, blur/image on an image itself.
+
+<TokenTable groups={['blur']} label="Blur tokens" />

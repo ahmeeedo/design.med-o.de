@@ -1,0 +1,183 @@
+---
+title: Long content
+excerpt: Real names are long, German words are longer – the layout makes room, and nothing people need is cut.
+type: overview
+area: foundations
+order: 8
+related:
+  - /docs/foundations/content
+  - /docs/foundations/typography
+  - /docs/foundations/accessibility
+  - /docs/components/table
+  - /docs/patterns/form
+---
+
+Long text takes another line in med.o, and the page never scrolls sideways. This page shows where the components wrap, where they cut, and what to do in your own layouts. Every rule holds down to 320 px – the width of a small phone, and of a desktop window at 400 % zoom (WCAG 1.4.10 Reflow).
+
+## Principles
+
+Wrap by default and cut only where a second line would break the layout. Each rule below keeps a long name, a German compound or an email address readable.
+
+| Rule | Why |
+| --- | --- |
+| Wrap by default | Text in content, forms, alerts, dialogs and tables takes another line. The line grows, the page keeps its width. |
+| Never cut what people must read to act | Errors and warnings, field labels and help texts, amounts and numbers, consent and legal texts, the answers on a check page. A cut word here leads to a wrong decision. |
+| Cut only in one-line places | Breadcrumbs, tags, list titles, the value of a Select, file names, the app header title. A second line there would push the layout apart. |
+| Keep the whole text reachable | Where text is cut, people reach the rest with the mouse, the keyboard and touch: a Tooltip on hover and focus, or the next view (a list row opens the record). A `title` attribute alone does not count, because it needs a mouse. |
+| Give screen readers all of it | Cutting is visual only. The accessible name is always the full text. |
+
+## Where components cut
+
+Only a few component parts cut their text, each at a fixed place. Everything else wraps.
+
+| Component · part | What is cut | Where the full text is |
+| --- | --- | --- |
+| Breadcrumbs · label | One line, cut at 200 px (`size/width/sm`) | A Tooltip on hover and focus |
+| Tag · label | One line, cut at 200 px (`size/width/sm`) | A Tooltip on hover and focus; a tap focuses the tag |
+| Navigation · side navigation as a rail | The labels are hidden | A Tooltip on hover and focus |
+| List View · row | The title on one line, the description on one line, or two with `lines={3}` | The record the row opens. Keep the key value (amount, count) in its own part – it is never cut. |
+| Select · chosen value | One line | The list when it opens; its options wrap |
+| Upload · file name | Cut in the middle: the last 12 characters with the extension stay visible (“Quarterly-rep…-2026-Q3.pdf”) | Screen readers get the full name |
+| Navigation · app header title | One line on narrow screens | Screen readers get the full title. Keep it to one or two words – the page content names the rest. |
+
+These never cut, they wrap: field labels, descriptions and errors, Alert, Toast, Menu items, Listbox options, the labels of the side navigation, Stepper, the values of a description list (`DescriptionItem`) and Empty State. Keep them short anyway – a label that wraps to three lines is harder to scan.
+
+## Long words
+
+Components break a word that is wider than its place – a German compound, an email address, a URL – instead of widening the page. They do it with `overflow-wrap: anywhere`; use the same rule on your own text containers.
+
+```css title="your-layout.css"
+.record-summary {
+  overflow-wrap: anywhere;
+}
+```
+
+- Set `lang` on the `html` element (`de`, `en`), and on a passage in another language. Screen readers then pronounce the words right, and browsers can hyphenate where you opt in with `hyphens: auto`.
+- Headings in `medo-prose` keep their words whole (`overflow-wrap: normal`), so a broken heading never reads as two words. Put soft hyphens into long compounds in fixed texts – headings, labels, buttons – so they break at the right place.
+- Better still, choose a shorter word: “Versichertennummer”, not “Krankenversicherungsnummer des Hauptversicherten”. A short word needs no break at all.
+
+<CodeTabs label="Soft hyphen">
+
+```html title="HTML"
+<h2>Versicherten&shy;nummer</h2>
+```
+
+```tsx title="React"
+export const title = <h2>{'Versicherten­nummer'}</h2>;
+```
+
+</CodeTabs>
+
+## Tables
+
+A table keeps every value readable: text wraps in its cell, values that must stay whole stay on one line. When the table is wider than its place, it scrolls in its own frame, never the page. That frame then takes the keyboard focus, so arrow keys scroll it, and screen readers announce it as a region named by the caption.
+
+<LongContentTable />
+
+| Content | Rule |
+| --- | --- |
+| Long text | Wraps in its cell, and the row grows with it. |
+| Numbers and amounts | Right-aligned with tabular figures, on one line, never cut. Use `align="end"` on the Column and its Cells, or the class `medo-table__cell--number` in a StaticTable. |
+| IDs, dates and codes | On one line, like numbers – “INV-2026-0980” broken over three lines cannot be read. Use `wrap={false}` on the Cell, or the class `medo-table__cell--nowrap`. |
+| Big numbers | Formatted for the locale with `Intl.NumberFormat`, with the unit: 1.234.567,89 € in German. Shorten them only where the exact value is one step away: “1,2 Mio. €” in the list, the full value in the record. |
+| Missing values | An en dash for the eye and words for screen readers. Never leave a cell empty, and never write “0” or “N/A” for a value nobody knows. |
+
+```tsx title="invoice-table.tsx"
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@med-o/ui';
+
+const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+
+/** A missing value: an en dash for the eye, words for screen readers. */
+function NoValue() {
+  return (
+    <>
+      <span aria-hidden="true">–</span>
+      <span className="medo-visually-hidden">No value</span>
+    </>
+  );
+}
+
+export function InvoiceTable() {
+  return (
+    <Table aria-label="Invoices">
+      <TableHeader>
+        <Column isRowHeader>Name</Column>
+        <Column>Invoice</Column>
+        <Column>Request</Column>
+        <Column align="end">Amount</Column>
+      </TableHeader>
+      <TableBody>
+        <Row id="0980">
+          <Cell>Maximiliane Alexandra von Hohenzollern-Sigmaringen-Wartenberg</Cell>
+          <Cell wrap={false}>INV-2026-0980</Cell>
+          <Cell>Krankenversicherungsbeitragsrückerstattungsantrag</Cell>
+          <Cell align="end">{euro.format(1234567.89)}</Cell>
+        </Row>
+        <Row id="0981">
+          <Cell>Anna Müller</Cell>
+          <Cell wrap={false}>INV-2026-0981</Cell>
+          <Cell>
+            <NoValue />
+          </Cell>
+          <Cell align="end">
+            <NoValue />
+          </Cell>
+        </Row>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Long forms
+
+Split a form into steps when it has more than about 8 fields, or parts that build on each other. One long page with an error summary on top makes people scroll between the summary and the fields.
+
+- Give each step one topic, in 2 to 5 steps, and name the step like its heading.
+- Check each step on Continue. The errors appear at the fields and the focus moves to the first one – never collect errors for the end.
+- End with “Check your answers”: the answers per step, each with Change. Long answers wrap there too, because people check them before the binding submit.
+
+The [Form](/docs/patterns/form) pattern covers a form on one page; the [Multi-step form](/docs/patterns/multi-step-form) pattern shows the steps.
+
+## Long text
+
+Docs pages, legal texts and help articles get one class on their container, `medo-prose`; the elements inside need none. This page is set in it.
+
+```html title="article.html"
+<article class="medo-prose">
+  <h2>Delete your account</h2>
+  <p>Deleting your account removes your projects after <strong>30 days</strong>.</p>
+  <ul>
+    <li>Download the files you want to keep.</li>
+  </ul>
+  <p>Until then you can restore it in <a href="/settings">Settings</a>.</p>
+</article>
+```
+
+| Element | Look |
+| --- | --- |
+| `h2` · `h3` · `h4` | `heading/lg` · `heading/sm` · `label/lg-strong` |
+| Paragraphs and lists | `body/md` in `text/primary` |
+| `ul` · `ol` | Like List: bullets and numbers |
+| `a` | Like an inline Link |
+| `code` | Like Inline code |
+| Spacing | The rule `content` between elements; a new section (`h2`) starts one `group` further down |
+
+- Long words and URLs in prose break instead of widening the page; headings keep their words whole.
+- Elements with a class keep their own look, so components such as Code block, Table and Alert sit in prose as they are.
+- Wide children such as code blocks and tables scroll in their own frame, not the column.
+- Headings leave 80 px (`space/20`) for a sticky header when a link jumps to them.
+
+## Testing
+
+Test every screen that shows user data with the same difficult set. Short sample names hide the problems that real names bring.
+
+| Case | Example |
+| --- | --- |
+| Long name | Maximiliane Alexandra von Hohenzollern-Sigmaringen-Wartenberg |
+| German compound | Krankenversicherungsbeitragsrückerstattungsantrag |
+| Long email address | maximiliane.von-hohenzollern-sigmaringen@verwaltungsgemeinschaft-oberland.example.com |
+| Big number | 1.234.567,89 € |
+| Missing value | – (read as “No value”) |
+
+The design system tests this set in the components at 320 px and 1280 px: Breadcrumbs, Stepper, Alert, Text Field, Card with a Description list, a StaticTable and a Toast. The test fails when the page scrolls sideways or an error is cut. Check the same two things in your screens: the page width at 320 px, and every error and warning in full.

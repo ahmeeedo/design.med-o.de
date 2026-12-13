@@ -1,0 +1,65 @@
+---
+title: Icons
+excerpt: One icon set, three sizes, one meaning per icon. Icons take the color of their text and leave the name to it.
+type: foundation
+area: foundations
+order: 5
+figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
+related:
+  - /docs/components/icon-button
+  - /docs/components/button
+  - /docs/foundations/spacing-and-sizes
+  - /docs/foundations/accessibility
+---
+
+## Icons in med.o
+
+med.o uses one icon set, [Lucide](https://lucide.dev) (ISC license): outlined icons with a 2 px stroke on a 24 px grid. One set keeps every screen in one line weight, and people learn each icon once.
+
+- **The component sets size and color.** You pass an icon into a slot such as `startIcon` or `icon`; the slot sizes it with the icon size tokens and colors it with its own text color.
+- **The icon takes the color of its text.** Lucide draws with `currentColor`, so an icon follows Light, Dark and your brand without its own color.
+- **The text carries the meaning.** Icons are decorative: a label, an `aria-label` or a hidden text names what they show.
+
+## Sizes
+
+Three sizes, and the size follows the text or the control, not the content. An icon next to 14 px text is 16 px, next to 16 px text it is 20 px; an icon alone is one step larger than with a label, so it fills its square.
+
+<IconSizes />
+
+Badge is the one exception: its icon is 12 px (`space/3`) with a thicker stroke, set by the component.
+
+## Grid and stroke
+
+Every Lucide icon is drawn on a 24 px grid with a 2 px stroke, and the stroke scales with the size. At 20 px it is 1.67 px, at 16 px 1.33 px – thin enough to sit next to text of the same weight.
+
+- Where a glyph gets very small, such as the check mark in Checkbox, Switch or Badge, the component sets a thicker stroke, so it stays visible.
+- Keep the stroke and the grid as they are. A heavier or filled icon looks like a different state.
+
+## Color
+
+An icon has the color of its text, because the component sets the text color and Lucide draws with `currentColor`. Each slot picks a text token for its place:
+
+| Where | Token |
+| --- | --- |
+| Labels in buttons, menus and lists | The label's color, for example `text/on-action` on a primary Button |
+| Leading icons in fields | `text/secondary` |
+| Alert | The tone's text color, for example `feedback/danger/text` |
+| Field errors | `text/danger` |
+| Disabled controls | `text/disabled` |
+
+## Icons with a fixed meaning
+
+These icons mean the same everywhere in med.o, and the components use them so. Use another icon for another meaning; for every other icon, see the full set on [lucide.dev](https://lucide.dev/icons).
+
+<IconMeanings />
+
+The names are the `lucide-react` imports. On lucide.dev the same icons are written in lowercase with dashes: `Trash2` is `trash-2`.
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>Next to a label, an icon is hidden from screen readers (`aria-hidden="true"`). The components do this for every icon slot.</ListItem>
+  <ListItem>An action shown only as an icon is an Icon Button with an `aria-label` (“Close dialog”). The label also shows as its tooltip.</ListItem>
+  <ListItem>A status is never shown by an icon alone: a visible or hidden text says what it means (“Error:”, “Unread”).</ListItem>
+  <ListItem>An icon that carries meaning needs 3 : 1 against its background (WCAG 1.4.11). The text tokens reach 4.5 : 1, so an icon in its text color passes.</ListItem>
+</List>

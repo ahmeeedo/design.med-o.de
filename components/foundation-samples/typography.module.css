@@ -1,0 +1,113 @@
+/*
+ * Typography samples on the Typography foundation: the type scale as rows of name and sample, the typeface
+ * specimens and the panel of a do or don't sample. Text is set by the medo-text-* classes, except in the specimens,
+ * which show one family (--family, a token variable) in several weights. Only tokens; no raw values.
+ */
+
+/* A list of styles, not running text: no bullets and no list indent. */
+.scale {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+/* Name and numbers beside the sample from 640 px, above it below. */
+.row {
+  display: grid;
+  grid-template-columns: var(--medo-size-width-sm) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--medo-layout-gap-content);
+  padding-block: var(--medo-space-4);
+  border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-0-5);
+  min-inline-size: 0;
+}
+
+.sample {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--medo-color-text-primary);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639.98px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--medo-space-2);
+  }
+}
+
+.specimen {
+  display: grid;
+  gap: var(--medo-layout-gap-content);
+  margin: 0;
+  padding: var(--medo-space-6);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-subtle);
+  color: var(--medo-color-text-primary);
+}
+
+.specimenHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--medo-layout-gap-content);
+}
+
+.glyphs {
+  font: var(--medo-typography-display-md);
+  font-family: var(--family);
+}
+
+.specimenName {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-0-5);
+}
+
+.name {
+  font: var(--medo-typography-heading-sm);
+  font-family: var(--family);
+}
+
+.weights {
+  display: grid;
+  gap: var(--medo-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-space-0-5);
+  min-inline-size: 0;
+}
+
+.line {
+  font: var(--medo-typography-body-lg);
+  font-family: var(--family);
+  overflow-wrap: break-word;
+}
+
+.panel {
+  display: grid;
+  place-items: center;
+  padding: var(--medo-space-10) var(--medo-space-6);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-subtle);
+  color: var(--medo-color-text-primary);
+  text-align: center;
+}
+
+.panel > p {
+  margin: 0;
+}

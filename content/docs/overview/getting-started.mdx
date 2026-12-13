@@ -1,0 +1,169 @@
+---
+title: Getting started
+excerpt: From an empty React project to a first screen – install the packages, import styles and fonts, set the language and build a form.
+type: overview
+area: overview
+order: 2
+related:
+  - /docs/overview/introduction
+  - /docs/guides/styling
+  - /docs/guides/theming
+  - /docs/guides/languages
+  - /docs/guides/versioning-and-support
+---
+
+This page takes you from an empty React project to a first screen with med.o components in a few short steps. What the system is and who it serves is on the [Introduction](/docs/overview/introduction).
+
+## Before you start
+
+You need React 19 and a build tool that imports CSS from packages, such as Vite or Next.js.
+
+- React and React DOM 19: both are peer dependencies of `@med-o/ui` (`^19.0.0`), so npm reports a conflict with an older React.
+- Node.js: the packages set no version of their own, your build tool does. Next.js 16 needs Node.js 20.9 or later, Vite 8 needs 20.19 or 22.12 and later; the design system builds and tests its packages on Node.js 24.
+- Vite and Next.js are both tested: on every pull request of the design system, a fresh app of each builds with the packed packages, exactly as npm ships them.
+- Browsers: Chrome and Edge 117, Safari 17.5, Firefox 129 and Samsung Internet 24 are the minimum. [Versioning & support](/docs/guides/versioning-and-support) has the details.
+
+## Install the packages
+
+One command installs the components, the tokens, React Aria Components and the two fonts.
+
+```bash
+npm install @med-o/ui @med-o/design-tokens react-aria-components @fontsource/dm-sans @fontsource/dm-mono
+```
+
+- `@med-o/ui` depends on exactly its own version of `@med-o/design-tokens`, so install and update the two together.
+- `react-aria-components` is already a dependency of `@med-o/ui`. List it yourself, because you import `I18nProvider` from it, and pnpm only lets you import what your own `package.json` lists.
+- The packages contain no font files. The tokens name DM Sans for text and DM Mono for code; the Fontsource packages serve both from your own app, so no request goes to a font service.
+
+## Import the styles and fonts
+
+Import the styles once, at the root of the app, in this order: fonts, tokens, text styles, page base, components.
+
+```css title="app/globals.css" lineNumbers
+/* DM Sans in the four weights of the text styles, DM Mono for code */
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/design-tokens/css/typography.css";
+@import "@med-o/design-tokens/css/base.css";
+@import "@med-o/ui/styles.css";
+```
+
+Then import the file once: `import './globals.css';` at the top of `app/layout.tsx` in Next.js, or of `src/main.tsx` in Vite. You can also import the same files from JavaScript, such as `import '@med-o/ui/styles.css';`, as long as the order stays.
+
+- `tokens.css` holds every `--medo-*` variable, in Light and Dark. The components read only these, so it comes first.
+- `typography.css` adds the `medo-text-*` classes for your own text, such as `medo-text-heading-lg`.
+- `base.css` removes the browser margins, sets `border-box` and gives `body` the page background, text color and font.
+- `styles.css` holds every component style, in the cascade layer `components`. Your own CSS without a layer always wins over it, whatever the specificity, so you never need `!important`.
+
+DM Mono loads in 400 only, because the code text styles use the regular weight.
+
+## Set the language
+
+Wrap the app in one `I18nProvider` and pin the locale, even when your app has one language. Without it, the built-in texts of the components – close buttons, screen reader names, validation messages – follow the browser, so a German browser shows German texts next to your English content.
+
+```tsx title="app/providers.tsx" lineNumbers
+'use client';
+
+import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import { I18nProvider, RouterProvider } from 'react-aria-components';
+
+export function Providers({ children }: { children: ReactNode }) {
+  const router = useRouter();
+
+  return (
+    <I18nProvider locale="en-US">
+      <RouterProvider navigate={router.push}>{children}</RouterProvider>
+    </I18nProvider>
+  );
+}
+```
+
+- In Next.js, wrap `{children}` in `app/layout.tsx` with `<Providers>`. The file starts with `'use client'`, because React context needs a client component.
+- `RouterProvider` lets links and menus of `@med-o/ui` navigate with the Next.js router instead of loading the whole page. In Vite, leave it out or pass the `navigate` function of your router, and wrap `<App />` in `src/main.tsx`.
+- Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it.
+
+`@med-o/ui` ships its built-in texts in English and German. [Languages](/docs/guides/languages) shows how to switch to German, add another language or replace a single text.
+
+## Build a first screen
+
+A first screen is a form with one Text Field and one Button, laid out by Container and Stack.
+
+```tsx title="app/sign-up/page.tsx" lineNumbers
+'use client';
+
+import { Button, Container, Form, Stack, TextField } from '@med-o/ui';
+
+export default function SignUpPage() {
+  return (
+    <Container as="main" size="prose">
+      <Stack>
+        <h1 className="medo-text-heading-lg">Sign up</h1>
+        <Form onSave={(data) => fetch('/api/sign-up', { method: 'POST', body: data })}>
+          <Stack gap="fields">
+            <TextField name="email" label="Email" type="email" isRequired />
+            <Button type="submit">Create account</Button>
+          </Stack>
+        </Form>
+      </Stack>
+    </Container>
+  );
+}
+```
+
+- `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule – `content` by default, `fields` between form fields – so you choose no pixel value.
+- `Form` checks the fields on submit, shows each error at its field and moves the focus to the first one. `onSave` runs only when every field is valid, and the form stays pending while its promise runs.
+- The props follow React Aria: `onPress` instead of `onClick`, `isRequired` and `isDisabled` instead of `required` and `disabled`.
+- `'use client'` is needed in the Next.js App Router, because the page passes a function to `Form`. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript. In Vite, leave the line out and use the component as your `App`.
+
+Every component has its own page with its rules and examples: start with [Button](/docs/components/button), [Text Field](/docs/components/text-field), [Container](/docs/components/container) and [Stack](/docs/components/stack). The [Form](/docs/patterns/form) pattern shows validation, loading and errors in detail.
+
+## Light and Dark
+
+Light and Dark need no setup: the tokens follow the system setting as soon as you import them. `data-theme` on `<html>` forces one theme for the whole page.
+
+```html title="index.html"
+<!-- "light", "dark", or no attribute to follow the system -->
+<html lang="en" data-theme="dark">
+```
+
+Each theme also sets `color-scheme`, so scrollbars and native form controls switch with it. [Theming](/docs/guides/theming) has a theme switch that remembers the choice, the script that avoids a flash on load, and how to set your own brand color.
+
+## With Tailwind CSS
+
+The Tailwind theme turns every token into a utility class, and the components work next to it. Set up Tailwind CSS v4 for your build tool first: the theme uses `@theme`, which v3 does not know.
+
+```css title="app/globals.css" lineNumbers
+@import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/design-tokens/tailwind/theme.css";
+@import "@med-o/ui/styles.css";
+```
+
+- Leave out `typography.css` and `base.css`. The text styles are utilities, `text-heading-lg` instead of `medo-text-heading-lg`, and Tailwind’s preflight resets the page.
+- Give `<body>` the page colors yourself, `className="bg-surface-canvas text-text-primary"`, because the preflight sets no background or text color.
+- The theme replaces Tailwind’s own colors, text sizes, shadows, radii and widths, so `bg-white` creates no CSS. Use the token names, such as `bg-surface-default`.
+- Utilities win over the component styles, because `@med-o/ui` orders its cascade layers as Tailwind v4 does. Use them for the layout around a component, not to restyle it.
+
+[Styling](/docs/guides/styling) lists the classes and what replaces each Tailwind default.
+
+## Next steps
+
+These pages go deeper, in the order you are likely to need them.
+
+- [Styling](/docs/guides/styling): your own screens with the tokens, in plain CSS or Tailwind.
+- [Theming](/docs/guides/theming): a theme switch and your brand on top of the tokens.
+- [Languages](/docs/guides/languages): German, other languages and your own texts.
+- [Typography](/docs/foundations/typography): the text styles and when to use each.
+- [Account](/docs/patterns/account) and [Search](/docs/patterns/search): account, settings and search screens built from the components.
+- [Versioning & support](/docs/guides/versioning-and-support): what an update may change, the browsers and the status of each component.

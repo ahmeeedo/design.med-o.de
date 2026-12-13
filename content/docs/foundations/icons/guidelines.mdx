@@ -1,0 +1,84 @@
+---
+tab: guidelines
+---
+
+## Icons with a label
+
+An icon next to a label helps people find an action faster; the label still says what it does. Add one only where it helps, so the icons that are there stand out.
+
+- Put the icon before the label for what the action does: `startIcon={<Download />}` on Export.
+- Put it after the label for where the action leads: `ChevronDown` opens a list, `ArrowRight` leads on, `ExternalLink` leaves the site.
+- Use one icon per control. Two icons compete for the same glance.
+- In a row of buttons, give all of them an icon or none, so the labels line up.
+
+## Icons alone
+
+An icon without a label is an Icon Button, and only for actions that people know from other products: close, edit, copy, delete, more. Anything else needs a Button with a label.
+
+- The `aria-label` names the action (“Delete Invoice 2041”) and shows as the tooltip, so every user gets the same words.
+- On touch there is no tooltip: the icon carries the meaning alone. If people would have to guess, use a label.
+- Size the Icon Button like the controls next to it: sm 32, md 40, lg 48 px, with 16, 20 and 24 px icons.
+
+## Status icons
+
+Info, CircleCheck, TriangleAlert and CircleAlert show a tone, and the components set them for you: Alert, Alert Dialog, Empty State and field errors. Each one always comes with a text that says what happened.
+
+- Use these four only for status. Next to a heading or as a decoration, they read as a warning.
+- Don't color an icon in a status color to show a status. Color alone does not reach people who do not see it.
+
+## Choosing an icon
+
+Look in the list of icons with a fixed meaning first (Overview › Icons with a fixed meaning). If no icon there fits, choose one from [lucide.dev](https://lucide.dev/icons).
+
+- Choose by meaning, not by look: search lucide.dev for the action (“share”, “filter”), not the shape.
+- Keep one meaning per icon. `Trash2` only deletes; clearing a filter is `X`.
+- Take icons only from Lucide, as they are. Another set or a filled icon breaks the line weight.
+
+## Light and Dark
+
+Icons switch with the theme by themselves, because they take the color of their text. Design them once in Light.
+
+- Check icons on brand and tone surfaces in both themes, like the text next to them.
+- Don't give an icon a fixed color (`stroke="#0b5cad"`): it stays in its Light color in Dark.
+- An icon never needs its own Dark version; illustrations and images may.
+
+## Do and don't
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <IconExample icon="circle-alert" text="The file is larger than 10 MB." tone="danger" label="A danger icon with the text: The file is larger than 10 MB." />
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A status icon with a text that says what happened.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <IconExample icon="circle-alert" tone="danger" label="A danger icon without text." />
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">An icon alone: people have to guess what is wrong, and screen readers hear nothing.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Use the icon from the fixed list for its meaning.</ListItem>
+    <ListItem>Pass the icon without props and let the component set size and color.</ListItem>
+    <ListItem>Give an icon-only action an Icon Button with an `aria-label`.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Use a listed icon for another meaning – it no longer says one thing.</ListItem>
+    <ListItem>Set `size`, `color` or `strokeWidth` on an icon in a slot – the slot already sets them.</ListItem>
+    <ListItem>Show a status by an icon or its color alone.</ListItem>
+  </List>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Icon Button" subtitle="An action shown as an icon alone, with a tooltip." href="/docs/components/icon-button" density="compact" />
+  <Card title="Button" subtitle="Actions with a label and an optional icon." href="/docs/components/button" density="compact" />
+  <Card title="Spacing & sizes" subtitle="Control heights and the space around icons." href="/docs/foundations/spacing-and-sizes" density="compact" />
+  <Card title="Accessibility" subtitle="Names, contrast and status not by color alone." href="/docs/foundations/accessibility" density="compact" />
+</Grid>

@@ -1,0 +1,90 @@
+---
+tab: code
+excerpt: The spacing, size and layout tokens as CSS variables and classes, Tailwind classes and JavaScript values.
+---
+
+## CSS
+
+Every token is a CSS variable: `--medo-` plus the token name with dashes. `space/4` is `--medo-space-4`, `space/0-5` is `--medo-space-0-5`, `layout/gap/items` is `--medo-layout-gap-items`. The layout variables change their value at 640 and 1024 px by themselves.
+
+```css title="styles/panel.css" lineNumbers
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--medo-layout-gap-content);
+  padding: var(--medo-space-6);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+}
+
+/* Media queries cannot read variables: write the value of breakpoint/sm. */
+@media (min-width: 640px) {
+  .panel {
+    flex-direction: row;
+  }
+}
+```
+
+Without React, the layout components are classes in `@med-o/ui/styles.css`:
+
+| Class | Does |
+| --- | --- |
+| `medo-stack` | A vertical stack with the gap `content`. Add `medo-stack--horizontal` for a row with `inline`. |
+| `medo-grid` | As many columns as fit, each at least `size/width/md` wide, with the gap `items`. |
+| `medo-grid--layout` | The layout grid of 4, 8 or 12 columns. Children take `medo-grid__item` and `--medo-grid-span`. |
+| `medo-container` | Centered, `container/xl` wide, with the page margin. Sizes: `medo-container--prose`, `--md`, `--lg`, `--full`. |
+| `medo-gap-*` | Any spacing rule on any flex or grid container: `medo-gap-inline` to `medo-gap-section`. |
+
+```html title="settings.html" lineNumbers
+<main class="medo-container medo-container--md">
+  <div class="medo-stack medo-gap-section">
+    <section class="medo-stack medo-gap-group">…</section>
+    <section class="medo-stack medo-gap-group">…</section>
+  </div>
+</main>
+```
+
+## Tailwind
+
+The theme maps the tokens to classes. One spacing step is `space/1`, so the number in a class is the step of the scale.
+
+| Tokens | Classes |
+| --- | --- |
+| Space | `p-4`, `px-3`, `mt-6`, `gap-2` |
+| Spacing rules | `gap-inline`, `gap-content`, `space-y-fields`, `gap-items`, `gap-group`, `py-section` |
+| Radius | `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
+| Containers | `max-w-prose`, `max-w-md`, `max-w-lg`, `max-w-xl` |
+| Breakpoints | `sm:`, `md:`, `lg:`, `xl:`, `2xl:` |
+| Border widths | `border` (thin), `border-2` (thick) |
+| Sizes and widths | `h-(--medo-size-control-md)`, `size-(--medo-size-icon-md)`, `w-(--medo-size-width-xl)` |
+
+- Tailwind accepts any step, but only the steps of the scale are tokens: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 and 24. `p-7` is 28 px and not part of the system.
+- Tailwind’s own radii and max widths are removed: `rounded-2xl` or `max-w-2xl` create no CSS.
+
+## JavaScript
+
+For layout code that runs in the browser: media queries in JavaScript and measurements. Values are resolved; the layout tokens hold the mobile values.
+
+```ts title="layout.ts" lineNumbers
+import { tokens } from '@med-o/design-tokens/js';
+
+// matchMedia cannot read CSS variables: use the breakpoint value.
+const tablet = window.matchMedia(`(min-width: ${tokens['breakpoint-sm']})`);
+
+// tokens holds the mobile value of each layout token. Read the current one from CSS.
+const gutter = getComputedStyle(document.documentElement).getPropertyValue('--medo-layout-gutter');
+
+tablet.addEventListener('change', () => console.log(tablet.matches, gutter));
+```
+
+In React, `useMediaQuery` with `MOBILE_QUERY` is true below 640 px – the query the library components use for their mobile form.
+
+```tsx title="filters.tsx" lineNumbers
+'use client';
+import { Button, MOBILE_QUERY, useMediaQuery } from '@med-o/ui';
+
+export function FilterButton() {
+  const mobile = useMediaQuery(MOBILE_QUERY);
+  return <Button size={mobile ? 'lg' : 'md'}>Filters</Button>;
+}
+```

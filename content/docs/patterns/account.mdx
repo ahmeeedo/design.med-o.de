@@ -1,0 +1,202 @@
+---
+title: Account
+excerpt: Account and settings screens from the components – side navigation, app header, settings, and records to search, filter and open.
+type: pattern
+area: patterns
+order: 1
+related:
+  - /docs/patterns/form
+  - /docs/patterns/search
+  - /docs/patterns/delete
+  - /docs/components/navigation
+  - /docs/components/table
+---
+
+## Overview
+
+An account area is a set of related app pages – settings, orders, invoices – in one frame of side navigation and app header. Each task gets its own page, so it can be linked and the back button works.
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    ### When to use
+
+    <List type="check" size="md">
+      <ListItem>An area of an app with several related pages: account, administration, a customer portal.</ListItem>
+      <ListItem>Records people look up again – orders, invoices, tickets – with search, filters and details.</ListItem>
+    </List>
+  </div>
+  <div>
+    ### When not to use
+
+    - A one-off flow such as checkout or sign-up: a focused page without side navigation.
+    - Marketing and content pages: the site header of [Navigation](/docs/components/navigation).
+  </div>
+</Grid>
+
+### Which pattern
+
+| Situation | Use |
+| --- | --- |
+| Several related pages of an app, each with its own task | Account |
+| One form that is sent once: contact, profile | [Form](/docs/patterns/form) |
+| A long flow with separate topics: sign-up, checkout | [Multi-step form](/docs/patterns/multi-step-form) |
+| Finding something across the whole app | [Search](/docs/patterns/search) |
+| Removing a record or the account itself | [Delete](/docs/patterns/delete) |
+
+## Anatomy
+
+The page has a frame that stays and a content area that changes with each page.
+
+1. Skip link – `SkipLink`, the first focusable element. It jumps over the navigation to the content.
+2. Side navigation – `SideNav` with one `NavItem` per page; the account pages sit in a `NavGroup`. An item that needs attention shows a count (“2 open”). Below 640 px the `BottomTabBar` takes its place.
+3. App header – `AppHeader` with the page title, which is the h1 and the same name as the current item, and the page actions: notifications as an Icon Button and the user’s Avatar.
+4. Content – a `Container` with the page’s sections, `section` apart.
+5. Records – a Table with search and filters in its toolbar, the result count and active filters above it, and Pagination in its footer. A record opens in a Drawer.
+
+## Building it
+
+### Frame
+
+Build the frame once and render every page inside it, so the navigation keeps its state when the page changes.
+
+| Part | Built with |
+| --- | --- |
+| Skip link | `SkipLink` from Navigation. Its `href` is the id of the content element. |
+| Side navigation | `SideNav`, `NavGroup` and `NavItem` from Navigation: 280 px wide, a 64 px rail from 640 to 1023 px. Set `isCurrent` on the open page. |
+| Tab bar | `BottomTabBar`, `TabBarItem` and `TabBarMore`, below 640 px only: at most 4 destinations and “More” for the rest. |
+| Header | `AppHeader`: `title` repeats the navigation item; on phones `logo` shows the logo mark. |
+| Content | A Container in one element with an id and `tabIndex={-1}`, so the skip link and a page change can focus it. |
+
+The links are React Aria links: wrap the frame in React Aria’s `RouterProvider` and pass your router’s `navigate`, and Next.js or React Router take over the page changes.
+
+### Settings
+
+Settings is one page with sections 48 to 96 px apart (`section`); each section has an h2 heading, one line on what it affects, and its content.
+
+| Section | Built with |
+| --- | --- |
+| Profile | A [Form](/docs/patterns/form) of Text Fields and a Select, `fields` apart and at most 400 px wide (`size-width-2xl`), with one “Save changes” Button. Saving shows a Toast. |
+| Notifications | Switches that act at once, so this section has no save button. Put the label first (`labelPosition="start"`) and a description below. |
+| Delete account | A danger Button that opens an Alert Dialog, which repeats the action in its button: “Delete account”. See [Delete](/docs/patterns/delete). |
+
+### Records
+
+A page of records – orders, invoices – is a Table with everything that narrows it right above it.
+
+| Part | Built with |
+| --- | --- |
+| Toolbar | A `SearchField` and up to 4 filters as clearable Selects in the Table’s `toolbar`, all in size `sm`. |
+| Count | A line with `role="status"` above the Table: “28 orders”. It is announced after every change. |
+| Filters | A `TagGroup` with one removable Tag per active filter, and a text Button “Clear all”. |
+| Table | Sortable columns, the record number as row header, numbers aligned to the end, the status as a Badge with a dot. |
+| Footer | Pagination, only when there are more records than one page holds. |
+| Details | `onRowAction` opens the record in a Drawer (`size="lg"`) with a Description List, so the list keeps its place, sort and filters. |
+| Selection | `selectionMode="multiple"` on the Table; the Bulk Action Bar shows the count and the actions, destructive last. |
+
+Put a page-wide note, such as overdue invoices, in a warning Alert above the count, with one action that sets the matching filter: “Show overdue”.
+
+### On mobile
+
+Below 640 px the same page swaps its frame and its list, and keeps its state.
+
+| Part | Below 640 px |
+| --- | --- |
+| Frame | The `BottomTabBar` replaces the `SideNav`, and the header shows the logo mark. |
+| Search | Full width above the list, size `lg`. |
+| Filters | A “Filters” Button with the number of active filters opens a Bottom Sheet; its button says what it shows: “Show 12 orders”. |
+| Records | A List View with `variant="cards"`, one List Card per record, instead of the Table. |
+| Selection | A “Select” Button turns on the checkboxes, and the Bulk Action Bar spans the bottom. |
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Page change | The title follows the navigation item, and the focus moves to the content. |
+| Typing a search | The list narrows with every change and goes back to page 1; the count is announced. |
+| Choosing a filter | A Tag for it appears above the list; removing it or “Clear all” brings the records back. |
+| No matches | An inline Empty State of type `no-results` takes the place of the rows, with “Clear filters”. Header, toolbar and count stay. |
+| First load | Skeleton rows in the shape of the data, shown after about 300 ms, so a fast answer never flickers. Header and toolbar stay, the Table sets `aria-busy`. |
+| No data yet | A page Empty State of type `first-use` says what will appear and offers the next step: “Browse products”. |
+| Page cannot load | A page Empty State of type `error` says what happened and that nothing is lost, with “Try again”. A failed part of a page is an Alert instead. |
+| Opening a record | A Drawer opens over the list. Esc or “Done” closes it, and the focus returns to the row. |
+| Saving the profile | A Toast confirms the result for 5 s: “Profile saved”. |
+| Some of several fail | The ones that worked leave the list with a Toast and “Undo” for 8 s. The failed ones stay selected, and a danger Alert names them and the reason, with “Try again”. |
+| The window crosses 640 px | Only the frame and the list change; search, filters and selection are kept. |
+
+## Content
+
+- Give the page the name of its navigation item, so people see where they are: “Orders” in both.
+- Give every section one line on what it affects: “Changes apply at once.”
+- Write the count with its noun, singular for one: “1 order”, “28 orders”.
+- Name the filter and its value in each Tag: “Status: Shipped”, “Last 3 months”.
+- Say what is missing and how to get out of it: “No orders match your filters” · “Clear filters”.
+- In an error, say what happened and that nothing is lost: “The connection to the server was lost. Your invoices are safe.”
+- Write the result in a Toast, not the process: “3 invoices archived”.
+- Before deleting the account, say what goes and what stays: “Removes your profile and saved addresses. Invoices are kept for 10 years, as required by law.”
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| Tab / Shift + Tab | Skip link, navigation, header, then the content, in reading order. |
+| Enter | Opens a page from the navigation or a record from the Table. |
+| Esc | Closes the Drawer or the filter sheet; the focus returns to where it was. |
+
+<List type="check" size="md">
+  <ListItem>Landmarks: one header, one navigation and one `main` per page; the skip link jumps to `main`.</ListItem>
+  <ListItem>After a page change the focus moves to the content, so keyboard and screen reader users start there.</ListItem>
+  <ListItem>Exactly one h1, the page title in the AppHeader; sections use h2.</ListItem>
+  <ListItem>The result count is a polite live region, and removing a filter Tag is announced.</ListItem>
+  <ListItem>A loading Table sets `aria-busy` and keeps its header; its skeleton cells have a hidden “Loading”.</ListItem>
+  <ListItem>The current navigation item has `aria-current="page"`.</ListItem>
+</List>
+
+## Rules
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <div>
+    <Badge tone="success" size="sm">Do</Badge>
+
+    <List type="check" size="md">
+      <ListItem>Give every task its own page in the navigation – Orders and Invoices, not tabs on one page.</ListItem>
+      <ListItem>Keep search, filters, sort and page in the URL, so a view can be shared and the back button restores it.</ListItem>
+      <ListItem>Put the filters of a list right above that list.</ListItem>
+      <ListItem>Show active filters as Tags with “Clear all”, and the number of results.</ListItem>
+      <ListItem>Open a record in a Drawer, so the list stays in place.</ListItem>
+      <ListItem>Space sections with `section`, fields with `fields` and cards with `items`.</ListItem>
+    </List>
+  </div>
+  <div>
+    <Badge tone="danger" size="sm">Don’t</Badge>
+
+    - Put tasks into tabs of one page – they cannot be linked, and the back button leaves the area.
+    - Put the filters of a list anywhere but above it – people do not connect them.
+    - Hide the result count or reset filters silently – people think records are missing.
+    - Show an empty Table without saying why and what to do.
+    - Add a save button to settings that act at once – people do not know whether they still need to press it.
+  </div>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Navigation" title="Side navigation" subtitle="The pages of the area, and the tab bar on phones." />
+  <RelatedComponent component="Table" subtitle="Records with search and filters in its toolbar." />
+  <RelatedComponent component="List View" subtitle="The records as cards below 640 px." />
+  <RelatedComponent component="Drawer" subtitle="The details of one record over the list." />
+  <RelatedComponent component="Empty State" subtitle="First use, no results and a page that cannot load." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="Actions for several selected records." />
+  <Card title="Form" subtitle="The profile section: fields, help and errors." href="/docs/patterns/form" density="compact" />
+  <Card title="Search" subtitle="Search fields, filters and results." href="/docs/patterns/search" density="compact" />
+  <Card title="Delete" subtitle="Undo, confirm and delete several items." href="/docs/patterns/delete" density="compact" />
+</Grid>
+
+## References
+
+<Stack gap="inline">
+  <Link href="https://storybook.med-o.de/?path=/docs/patterns-account--docs" variant="standalone" size="md" external target="_blank">Account in Storybook · the complete app page</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.1 Bypass blocks</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.3 Focus order</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 4.1.3 Status messages</Link>
+  <Link href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/" variant="standalone" size="md" external target="_blank">WAI-ARIA Authoring Practices · Landmark regions</Link>
+</Stack>

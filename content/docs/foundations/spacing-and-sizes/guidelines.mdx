@@ -1,0 +1,125 @@
+---
+tab: guidelines
+---
+
+## Choosing a rule
+
+Choose the rule by how the elements belong together. Two elements of one group take a smaller gap than two groups, so the reader sees what belongs together before reading it.
+
+| When the elements are … | Rule | For example |
+| --- | --- | --- |
+| Side by side in one group | `inline` | Buttons of a Button group, tags, filters, an icon and its label. |
+| The parts of one block | `content` | Heading, text and actions; the paragraphs of a card. |
+| Form fields below each other | `fields` | Text fields, selects and checkbox groups in a form. |
+| Cards or tiles in a grid or list | `items` | A grid of cards. The same as the gutter of the layout grid. |
+| Groups inside a section | `group` | Subsections, fieldsets, a block of cards under its heading. |
+| Sections of a page | `section` | Hero, features, FAQ. The same as `layout/section`. |
+
+- A heading belongs to what follows it: below it is `content`, above it the gap of its level, `group` or `section`.
+- Set the gap on the parent – Stack, Grid or a `medo-gap-*` class. A margin on one child breaks the rule for every other child.
+- Use one rule for one kind of thing on every page: cards are always `items` apart, fields always `fields`.
+- A form sets no layout of its own: space its fields with `fields` and its fieldsets with `group`.
+
+## Padding inside components
+
+Components bring their padding, so you add none around them. Your own blocks take their padding from the 4 px scale, in the steps the library uses.
+
+| Element | Padding | Token |
+| --- | --- | --- |
+| Card, standard | 24 px | `space/6` |
+| Card, compact | 16 px | `space/4` |
+| Dialog body, at the sides | 24 px | `space/6` |
+| Button sm · md · lg, at the sides | 12 · 16 · 20 px | `space/3`, `space/4`, `space/5` |
+| Menu, around its items | 4 px | `space/1` |
+
+Padding belongs to a component, gaps to a layout. Never use a spacing rule as padding: it grows with the screen, and the component would change its size at 640 px.
+
+## Control sizes
+
+Use md for controls unless the area asks for another size. All controls of one row take the same size, so their edges and text line up.
+
+| Size | Height | Use it for |
+| --- | --- | --- |
+| sm | `size/control/sm` | Dense areas: toolbars, table rows, filters. |
+| md | `size/control/md` | The default in forms, dialogs and pages. |
+| lg | `size/control/lg` | Phones and touch screens, and a page’s main call to action. |
+
+- On phones, fields take lg: their 16 px text stops mobile browsers from zooming in on focus.
+- Icons follow the control: `size/icon/sm` in sm and md buttons with a label, `size/icon/md` in lg. An Icon Button takes the icon of its own size.
+
+## Radius by element
+
+The larger the element, the larger its radius. A nested element takes the outer radius minus the padding between them, so both curves run in parallel.
+
+| Element | Token | Examples |
+| --- | --- | --- |
+| Small parts inside a component | `radius/sm` | Menu items, Checkbox, Badge, Tooltip, the focus ring of a Link. |
+| Controls and small floating layers | `radius/md` | Button, Text Field, Select, Popover, Menu. |
+| Containers | `radius/lg` | Card, Dialog, Drawer, Table, Code block. |
+| Sheets from the edge of the screen | `radius/xl` | The top corners of a Bottom Sheet, Carousel. |
+| Pills and circles | `radius/full` | Tag, Switch, Avatar, the thumb of a Slider. |
+| Edges that meet the screen | `radius/none` | A full-screen Dialog on a phone. |
+
+Menu shows the nesting rule: the menu has `radius/md` (8 px) and 4 px padding, so its items take `radius/sm` (4 px).
+
+## Page width
+
+Choose the narrowest container that holds the content. Long lines are hard to read, and a short form on a wide page puts its labels far from its buttons.
+
+- Running text takes `prose`: its 680 px keep a line of body text to a readable length.
+- A single form or a settings page takes `md`; dashboards, tables and lists take the default `xl`.
+- Next to a sidebar, set `align="start"`: the content starts at the page margin instead of the middle.
+- The page margin comes on top of the width, so text keeps its measure on every screen.
+
+## Light and Dark
+
+Spacing and sizes are the same in Light and Dark: no space, size, radius or layout token changes with the theme.
+
+- Design the spacing once; it holds in both themes and with “Increase contrast”.
+- Separate areas with a divider, a surface or a border, not with extra space in one theme.
+- In forced colors mode, borders stay and shadows disappear; keep the gaps, because they carry the grouping there too.
+
+## Do and don't
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <GapRow gaps={['items', 'items']} label="Three cards in a row, the same gap between each." />
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">One rule for one kind of thing: the cards are `items` apart.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <GapRow gaps={['inline', 'group']} label="Three cards in a row with two different gaps." />
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don’t</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Two gaps for the same cards: the row looks broken, and the closer pair seems to belong together.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <List type="check" size="md">
+    <ListItem>Take every gap between elements from a spacing rule.</ListItem>
+    <ListItem>Set the gap on the parent with Stack, Grid or `medo-gap-*`.</ListItem>
+    <ListItem>Take padding inside your own components from the 4 px scale.</ListItem>
+    <ListItem>Take widths of floating layers from `size/width`.</ListItem>
+  </List>
+  <List type="bullet" size="md">
+    <ListItem>Pick a value from the scale or a free number for a gap.</ListItem>
+    <ListItem>Add a margin to a child to fix a gap.</ListItem>
+    <ListItem>Use Tailwind steps outside the scale, such as `p-7`.</ListItem>
+    <ListItem>Give a component in the page a fixed width.</ListItem>
+  </List>
+</Grid>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Stack" subtitle="Elements below or next to each other." href="/docs/components/stack" density="compact" />
+  <Card title="Grid" subtitle="Cards, tiles and the layout grid." href="/docs/components/grid" density="compact" />
+  <Card title="Container" subtitle="Page width and margin." href="/docs/components/container" density="compact" />
+  <Card title="Typography" subtitle="Text styles and their line heights." href="/docs/foundations/typography" density="compact" />
+  <Card title="Accessibility" subtitle="Target sizes, zoom and reflow." href="/docs/foundations/accessibility" density="compact" />
+  <Card title="Styling" subtitle="The tokens in CSS and Tailwind." href="/docs/guides/styling" density="compact" />
+</Grid>
