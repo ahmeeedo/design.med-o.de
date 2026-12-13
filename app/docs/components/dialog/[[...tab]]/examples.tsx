@@ -10,7 +10,8 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import { Button } from '@med-o/ui/button';
-import { AlertDialog, Dialog, DialogTrigger, type AlertDialogTone } from '@med-o/ui/dialog';
+import { AlertDialog, type AlertDialogTone } from '@med-o/ui/alert-dialog';
+import { Dialog, DialogTrigger } from '@med-o/ui/dialog';
 import { DescriptionItem, DescriptionList, List, ListItem } from '@med-o/ui/list';
 import { TextField } from '@med-o/ui/text-field';
 

@@ -8,7 +8,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Button } from '@med-o/ui/button';
-import { ToastRegion, toast, type ToastOptions, type ToastRegionProps } from '@med-o/ui/toast';
+import { ToastRegion, toast, type ToastOptions } from '@med-o/ui/toast';
 
 type ActionLabel = 'Undo' | 'View' | 'Retry';
 
@@ -27,13 +27,6 @@ function show(message: string, action: ActionLabel | undefined, persistent: bool
   return key;
 }
 
-/**
- * @med-o/ui 0.23.0 declares `--medo-toast-offset: 0` without a unit. Its `calc()` for the distance to the bottom is
- * then invalid, and the region lands at the end of the document instead of the viewport. The same offset with a unit
- * puts it back; the region passes the style on. Remove this when the package declares the offset as a length.
- */
-const OFFSET_AS_LENGTH = { style: { '--medo-toast-offset': '0px' } } as ToastRegionProps;
-
 /** The region for this page. Leaving the page closes its toasts, so an error does not come back on the next visit. */
 function PageToastRegion() {
   useEffect(
@@ -44,7 +37,7 @@ function PageToastRegion() {
     },
     [],
   );
-  return <ToastRegion {...OFFSET_AS_LENGTH} />;
+  return <ToastRegion />;
 }
 
 /** One message, with the action and the timing from the controls. */

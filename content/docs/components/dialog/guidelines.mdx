@@ -15,7 +15,7 @@ order: 23
 
 ## Overview
 
-A Dialog is a modal window for one short, focused task, such as a small form or the settings of one item. It opens above the page on a scrim, and the page behind is blocked until it closes. The same module holds the Alert Dialog, a fixed shape for a decision about a consequence – it is a variant on this page. Both are built on React Aria, so the focus moves into the dialog, stays inside and returns to the trigger.
+A Dialog is a modal window for one short, focused task, such as a small form or the settings of one item. It opens above the page on a scrim, and the page behind is blocked until it closes. The Alert Dialog, a fixed shape for a decision about a consequence, is a variant on this page; it has its own module, `@med-o/ui/alert-dialog`. Both are built on React Aria, so the focus moves into the dialog, stays inside and returns to the trigger.
 
 <UsageWhen />
 
@@ -113,7 +113,7 @@ The title asks a question that names the object: “Delete Q3-Report.pdf?”. Th
 
 ### Alert Dialog
 
-An Alert Dialog is the dialog for a decision that needs an answer before the user can go on, such as confirming a deletion. It is `AlertDialog` from the same module and has a fixed shape: an icon for the tone, a question, the consequence, Cancel and one action. It has no close button and no fields, and a click on the scrim never closes it, so the user always answers with one of the two buttons.
+An Alert Dialog is the dialog for a decision that needs an answer before the user can go on, such as confirming a deletion. It is `AlertDialog` from `@med-o/ui/alert-dialog` and has a fixed shape: an icon for the tone, a question, the consequence, Cancel and one action. It has no close button and no fields, and a click on the scrim never closes it, so the user always answers with one of the two buttons.
 
 - Use it to confirm a destructive or irreversible action: delete, leave without saving.
 - Use it for a warning that needs a decision before the user can go on.

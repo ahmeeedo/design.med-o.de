@@ -48,7 +48,7 @@ The floating bar sits at the bottom center of the viewport, 24 px above its edge
 - The bar lies on the layer of a Toast (`layer-toast`), above the page content.
 - Below 640 px the bar spans the full width at the bottom edge. Its bottom padding is 8 px or the safe area of the device, whichever is larger. The × and the count are at the start, the actions at the end, 4 px apart (`space-1`).
 - Leave room below the last row of the list. The floating bar covers the lowest 72 px of the viewport while rows are selected: 24 px distance and 48 px bar.
-- A Toast and the full-width bar share the bottom edge and the layer. Set `--medo-toast-offset` on the toast region to the height of the bar while it is open, so the two don’t overlap.
+- A Toast and the full-width bar share the bottom edge and the layer. Set `--medo-toast-offset` (on `:root` or the toast region) to the height of the bar while it is open, so the two don’t overlap.
 
 ## Content
 

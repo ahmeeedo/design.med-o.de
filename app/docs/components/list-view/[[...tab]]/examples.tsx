@@ -14,7 +14,7 @@ import { Button } from '@med-o/ui/button';
 import { EmptyState } from '@med-o/ui/empty-state';
 import { ListCard, ListRow, ListRowIcon, ListView } from '@med-o/ui/list-view';
 import { Switch } from '@med-o/ui/switch';
-import { ToastRegion, toast, type ToastRegionProps } from '@med-o/ui/toast';
+import { ToastRegion, toast } from '@med-o/ui/toast';
 import { LIST_WIDTH, RowMenu } from './playground';
 
 interface ExampleProps {
@@ -341,13 +341,6 @@ export function ListViewInvoices({ label }: ExampleProps) {
 }
 
 /**
- * @med-o/ui 0.23.0 declares `--medo-toast-offset: 0` without a unit, which makes the region's distance to the bottom
- * invalid; the same offset with a unit puts the region back at the viewport (as on the Toast page). Remove this when
- * the package declares the offset as a length.
- */
-const OFFSET_AS_LENGTH = { style: { '--medo-toast-offset': '0px' } } as ToastRegionProps;
-
-/**
  * Swipe actions on touch, the same actions in the menu: archive and delete remove the row at once and a toast offers
  * “Undo”. The last row leaves an empty state behind.
  */
@@ -388,7 +381,7 @@ export function ListViewSwipe({ label }: ExampleProps) {
           />
         )}
       </ListView>
-      <ToastRegion {...OFFSET_AS_LENGTH} />
+      <ToastRegion />
     </Panel>
   );
 }

@@ -6,8 +6,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 
 - **Phase 0: done.** The site shell builds, deploys a preview per pull request and passes every check.
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
-- **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site. Left: the follow-ups below, which wait for design system 0.25. See "Phase 2: content".
-- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.23.0, installed from npm.
+- **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site, on design system 0.25. See "Phase 2: content".
+- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.25.0, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
   - Docs site: https://github.com/ahmeeedo/design.med-o.de (public), locally `C:\Programming\design.med-o.de\design.med-o.de`. This repo.
@@ -133,12 +133,7 @@ How the component pages are built, different from the plan below:
 - **TokenTable lists every token group:** color groups with swatches, the others as Token · Value · Usage (`components/token-tables.tsx`); `only` narrows a group. Shadows and springs have their own tables on Elevation & motion (`ShadowTokens`, `SpringTokens`), because their values are long lists and curves.
 - **Foundation samples are server components** in `components/foundation-samples/<page>.tsx`, registered in the foundations map; the only client sample is the motion demo (`elevation-and-motion-demo.tsx`), which plays when pressed. Measured: every foundation page 270.3 kB.
 
-Waits for design system 0.25 (released from `.changeset/component-fixes.md` and `manifest-texts-and-modules.md`):
-
-- Imports that move: `AlertDialog` to `@med-o/ui/alert-dialog` (Dialog examples, the sample in the Delete pattern); `AppHeader`, `SideNav`, `BottomTabBar`, `TabBarItem`, `TabBarMore` to their own import paths (Navigation examples).
-- Toast: remove the `--medo-toast-offset: 0px` workaround (Toast playground, List View examples); the offset can be set on `:root`; the width now follows the longest message, 400 to 560 px (Toast styling). Bulk Action Bar guidelines name the offset too.
-- Texts that 0.25 makes untrue: Text Field styling (a focused read-only field), Slider (hit area 44 px, not 40), Upload accessibility (`aria-label` in the compact layout, `isRequired` announced), Dialog (Alert Dialog is its own module), Combobox and Select accessibility (the field's name reads “Design, Code, 2 more: Research, Sales”).
-- Measure the budget again: the Navigation and Dialog splits should take a few kB off every page.
+Design system 0.25 is in: the imports of Alert Dialog and the app navigation use their own paths, the toast offset workaround is gone, and the texts follow the fixes (Toast width, Text Field read-only focus, Slider hit area, Upload, the names of multiple Select and Combobox fields). A multiple Select and Combobox start with several values again. Measured with 0.25: imprint 255.8 kB (was 260.1), guides 266, the largest page Table 293.5.
 
 Open, found while writing the pages:
 
@@ -148,7 +143,7 @@ Open, found while writing the pages:
 - The example frame is `surface-subtle`: a neutral Badge and a disabled, selected Toggle Button are invisible on it. The pages put those on a `surface-default` panel.
 - The Playground cannot hide a control that has no effect (Badge: icon while dot is on) and cannot show a controlled prop (`isSelected`).
 - Screen reader steps in the manifest name headings of the Storybook page; on the site they need the wording of the Playground.
-- Design system, fixed in 0.25: the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Still open: `@med-o/ui/tooltip` does not export `formatShortcut`; the Combobox list has no `aria-busy` while loading; the Dialog description is not linked in its sheet form; in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); several components show disabled with a typed `opacity: 0.5` instead of the disabled colors; React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply; the `font`, `typography` and `size` tokens have no descriptions, so the Usage column of their token tables is empty.
+- Design system, fixed in 0.25 (the pages follow it): the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Still open: `@med-o/ui/tooltip` does not export `formatShortcut`; the Combobox list has no `aria-busy` while loading; the Dialog description is not linked in its sheet form; in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); several components show disabled with a typed `opacity: 0.5` instead of the disabled colors; React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply; the `font`, `typography` and `size` tokens have no descriptions, so the Usage column of their token tables is empty.
 - Manifest, fixed in 0.25: the screen reader steps lead through the Playground only, and the notes that described the code wrongly match it now.
 - Pages for the Experimental Stepper and Code block do not exist yet (phase 3); Multi-step form and the guides link to Storybook for them.
 

@@ -48,7 +48,7 @@ Toasts appear in the bottom right corner of the viewport, 24 px (`space-6`) from
 - At most 3 toasts are visible. A fourth one closes the oldest.
 - The message starts 16 px (`space-4`) from the edge of the toast. The action and the close button sit at the end, 8 px apart (`space-2`), and stay centered when the message wraps.
 - Below 640 px a toast fills the width, with 16 px (`space-4`) to each side and to the bottom, above the safe area of the device.
-- If your app has a bottom navigation, set `--medo-toast-offset` on `.medo-toast-region` to its height. Toasts then sit above it instead of covering it.
+- If your app has a bottom navigation, set `--medo-toast-offset` to its height, on `:root` or on `.medo-toast-region`. Toasts then sit above it instead of covering it.
 
 ## Content
 

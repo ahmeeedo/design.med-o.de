@@ -72,7 +72,7 @@ A field is as wide as its container, so the layout decides the width: a form col
 | Input text (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
 | Placeholder | `body-sm` | An example of the input, never an instruction: “+49 151 23456789”. |
 | Description | `body-sm` | One sentence: what to enter, or what you use it for. |
-| Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits, e.g. 68159.” |
+| Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits, for example 68159.” |
 | Counter | `body-sm` | Written by the component: “42 / 200”, above the limit “3 too many”. |
 | Action name | Not visible | Verb and object, for screen readers: “Show password”. |
 
@@ -121,13 +121,13 @@ Put everything a person needs while typing in the description. A placeholder is 
     <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
   </ExampleRow>
   <ExampleRow title="Multi-line" body="A text area for longer text. It starts at 3 rows, grows with the text up to 8 rows and scrolls after that. Enter adds a line.">
-    <FieldWidth><TextField multiline label="Message to the customer" placeholder="e.g. Thank you for your order." description="Appears on the invoice above the total." /></FieldWidth>
+    <FieldWidth><TextField multiline label="Message to the customer" placeholder="For example: Thank you for your order." description="Appears on the invoice above the total." /></FieldWidth>
   </ExampleRow>
   <ExampleRow title="Character limit" body="A counter below the input shows the length and the limit. The limit is soft: you can type past it, the counter turns red and says how many characters are too many.">
     <FieldWidth><TextField label="Invoice title" defaultValue="Consulting, October 2026" characterLimit={60} /></FieldWidth>
   </ExampleRow>
   <ExampleRow title="Invalid" body="The border turns red and the message takes the place of the description. It says what is wrong and how to fix it, and it goes away as soon as the input is valid.">
-    <FieldWidth><TextField type="email" label="Reply-to email" defaultValue="anna@" isInvalid errorMessage="Enter a valid email address, e.g. name@example.com." /></FieldWidth>
+    <FieldWidth><TextField type="email" label="Reply-to email" defaultValue="anna@" isInvalid errorMessage="Enter a valid email address, for example name@example.com." /></FieldWidth>
   </ExampleRow>
   <ExampleRow title="Read-only" body="Shows a value that can’t be changed here, on a subtle background. It stays focusable, so people can select and copy the value.">
     <FieldWidth surface><TextField label="Customer number" defaultValue="K-1042" isReadOnly /></FieldWidth>
