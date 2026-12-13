@@ -28,14 +28,13 @@ The message wraps and is never cut. Long words break, so an address or a file na
 
 ## Structure
 
-The toast from 640 px. Width, padding and gaps are fixed; the height follows the message. The minimum and maximum width only bound a width you set yourself. The region sits on `layer-toast` (600), above dialogs and popovers.
+The toast from 640 px. Padding and gaps are fixed; the height follows the message. The width follows the longest visible message, from 400 to 560 px, and every visible toast takes that width. The region sits on `layer-toast` (600), above dialogs and popovers.
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Region | Distance to the bottom and the end edge | 24 / 1.5 | `space-6` |
 | Region | Gap between toasts | 8 / 0.5 | `space-2` |
-| Container | Width | 400 / 25 | `size-width-2xl` |
-| Container | Min width | 280 / 17.5 | `size-width-lg` |
+| Container | Min width | 400 / 25 | `size-width-2xl` |
 | Container | Max width | 560 / 35 | `size-width-4xl` |
 | Container | Min height | 48 / 3 | `size-control-lg` |
 | Container | Padding | 8 / 0.5 | `space-2` |

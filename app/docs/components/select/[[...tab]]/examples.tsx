@@ -85,14 +85,11 @@ export function SelectSingle() {
   );
 }
 
-/**
- * Several values as tags. It starts with one: from two tags on, the field's name lists the values with commas
- * (“Card, Invoice”) while the tags show them without, and axe reports the difference (label-content-name-mismatch).
- */
+/** Several values as tags. The field's name reads them in the order the tags show them. */
 export function SelectMultiple() {
   return (
     <Frame>
-      <Select label="Payment methods" selectionMode="multiple" defaultValue={['card']}>
+      <Select label="Payment methods" selectionMode="multiple" defaultValue={['card', 'invoice']}>
         <Option id="card">Card</Option>
         <Option id="transfer">Bank transfer</Option>
         <Option id="debit">Direct debit</Option>
@@ -126,7 +123,7 @@ export function SelectGroups() {
       <Select label="Shipping region" leadingIcon={<Globe />} defaultValue="de">
         <ListBoxSection title="Europe">
           <Option id="de">Germany</Option>
-          <Option id="at" description="Prices incl. 20 % VAT">
+          <Option id="at" description="Prices including 20 % VAT">
             Austria
           </Option>
           <Option id="ch" description="Customs fees apply">

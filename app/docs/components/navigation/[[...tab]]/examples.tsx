@@ -33,22 +33,10 @@ import { Avatar } from '@med-o/ui/avatar';
 import { Badge } from '@med-o/ui/badge';
 import { Button } from '@med-o/ui/button';
 import { IconButton } from '@med-o/ui/icon-button';
-import {
-  AppHeader,
-  BottomTabBar,
-  NavGroup,
-  NavItem,
-  NavList,
-  NavSection,
-  SideNav,
-  SiteHeader,
-  SkipLink,
-  TabBarItem,
-  TabBarMore,
-  type NavAction,
-  type NavVariant,
-  type SiteHeaderProps,
-} from '@med-o/ui/navigation';
+import { AppHeader } from '@med-o/ui/app-header';
+import { BottomTabBar, TabBarItem, TabBarMore } from '@med-o/ui/bottom-tab-bar';
+import { NavGroup, NavItem, NavList, NavSection, SiteHeader, SkipLink, type NavAction, type NavVariant, type SiteHeaderProps } from '@med-o/ui/navigation';
+import { SideNav } from '@med-o/ui/side-nav';
 
 /* ---------- Preview, logo and page content ---------- */
 

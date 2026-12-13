@@ -36,7 +36,7 @@ The border of the input carries the state; the label and the texts below keep th
 | Action: focus | Box shadow (inset) | `focus-ring` |
 | Action: disabled | Icon color | `text-disabled` |
 
-Focus wins over invalid: a focused field shows the focus color, also while its error message is visible. A read-only or disabled field has no hover color. A read-only field keeps its `border-default` border when it has the focus and shows only the inner line.
+Focus wins over invalid: a focused field shows the focus color, also while its error message is visible. A read-only or disabled field has no hover color. A focused read-only field shows the focus border, so the focus stays visible.
 
 Border and inner line change over 100 ms (`motion-duration-fast`). The description keeps `text-secondary` when the field is disabled, because it often says why.
 

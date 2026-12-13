@@ -64,7 +64,7 @@ The field is as wide as its container, so the column of the form sets its width.
 | --- | --- | --- |
 | Label | `label-md` | A noun for the value, 1–3 words, sentence case, no colon: “Assignee”. |
 | Placeholder | `body-sm` | A short hint: “Search…”. It disappears with the first letter, so it never carries an instruction. |
-| Description | `body-sm` | One sentence on what you can type: “Type a name, e.g. ‘mul’.” |
+| Description | `body-sm` | One sentence on what you can type: “Type a name, for example ‘mul’.” |
 | Error | `body-sm` | Says what to do: “Choose a person.” |
 | Option | `body-sm` | The name people type, first: “Anna Müller”, not “Ms. Müller, Anna”. |
 | Option detail | `caption` | One detail that tells similar options apart: the team, the city, a number. |
@@ -102,7 +102,7 @@ In `lg` the field and the options use `body-md`, the option detail `body-sm` and
       <h3 className="medo-text-heading-sm">Multiple</h3>
       <p className="medo-text-body-md medo-text-secondary">Several values. Each one becomes a tag before the input, and the list stays open while you pick. Backspace in the empty input removes the last tag.</p>
     </Stack>
-    <Example><ComboboxPeople label="Reviewers" selectionMode="multiple" overlay="popover" defaultValue={['mueller', 'kaya', 'jensen']} /></Example>
+    <Example><ComboboxPeople label="Reviewers" selectionMode="multiple" defaultValue={['mueller', 'kaya', 'jensen']} /></Example>
   </Stack>
   <ExampleRow title="Create new values" body="Multiple only. Text that matches no option exactly shows an “Add …” row at the end of the list. Use it where new values make sense, such as tags."><ComboboxTags label="Tags" /></ExampleRow>
   <ExampleRow title="Groups" body="Options under group titles, with a line between the groups. Typing keeps the groups that still have a match."><ComboboxCountry label="Country" /></ExampleRow>

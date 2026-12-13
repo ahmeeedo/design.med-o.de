@@ -31,7 +31,7 @@ export function ComboboxPlayground({
   return (
     <ComboboxPeople
       label={multiple ? 'Assignees' : 'Assignee'}
-      description="Type a name, e.g. “mul”."
+      description="Type a name, for example “mul”."
       errorMessage={multiple ? 'Choose at least one person.' : 'Choose a person.'}
       selectionMode={selectionMode}
       defaultValue={multiple ? ['mueller', 'lorenz', 'cetin', 'mulder'] : 'mueller'}
