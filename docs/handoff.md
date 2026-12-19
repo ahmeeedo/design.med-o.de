@@ -8,7 +8,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
 - **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site. See "Phase 2: content".
 - **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. On design system 0.26 ("Design system 0.26").
-- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.26.0, installed from npm.
+- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.26.1, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
   - Docs site: https://github.com/ahmeeedo/design.med-o.de (public), locally `C:\Programming\design.med-o.de\design.med-o.de`. This repo.
