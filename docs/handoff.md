@@ -157,7 +157,7 @@ The design system has fixes ready for 0.26. Once it is installed, change these t
 - `dialog/accessibility.mdx`: the sheet form links the description.
 - `upload/guidelines.mdx`: the percent follows the language ("67%" in English).
 - `patterns/search.mdx` (two places): no space before the ellipsis in English placeholders.
-- `guides/languages.mdx`: the German Select placeholder is "Auswählen …".
+- `guides/languages.mdx`: the German Select placeholder has a space before the ellipsis, as German writes it.
 - `table/guidelines.mdx`: content tables stack below 640 px; data tables keep their columns. Remove "Tables do not stack" from the open issues.
 - Disabled colors instead of opacity: `list-view` (guidelines, styling), `slider` (accessibility, styling), `upload/styling.mdx`.
 - `accordion/styling.mdx`: inset focus ring. `image-and-media/styling.mdx`: the image shows before hydration, with a blur while it loads.
