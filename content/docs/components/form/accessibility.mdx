@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Form does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+The Form adds one key: Enter in a single-line field submits it. Tab moves through the fields and the submit button in reading order, as the fields define.
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Put the way out in every message: “Sign in instead”, “Ask for a new one”. People fix the problem without guessing.
+- Keep the submit button enabled while the form is incomplete. A disabled button takes no focus and cannot say what is missing.
+- Use the error of the whole form only for problems that belong to no field. A field problem above the form makes people search for the field.
+- Don’t add a visible list of errors above the form. The focus already goes to the first invalid field and screen readers hear the count; split a long form into steps instead.
+- Mark required fields with `isRequired`. The label shows it and screen readers announce “required”.
+
+## Development recommendations
+
+- Save in `onSave`, not in `onSubmit`. It runs only when every field is valid, and its promise keeps the form pending.
+- Give every field a `name` that matches the keys of `FieldErrors`. The Form finds the field for the message and the focus by that name.
+- Reject with `new FieldErrors({ email: '…' })` for problems of a field. Any other rejection shows the “could not save” Alert, so don’t throw a plain `Error` for a field.
+- Use the children function `({ isPending }) => …` to set `isPending` on the submit Button and change its label. React Aria then announces the pending state.
+- Pass the result of a server action as `validationErrors`. The Form compares it by content, so a new object with the same messages does not move the focus again.
+- Don’t reset the form after an error. The Form keeps the input on purpose, so people only correct what is wrong.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

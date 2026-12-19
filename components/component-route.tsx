@@ -26,7 +26,10 @@
  *   const route = componentRoute('menu', { Menu, MenuItem, MenuExample }, { playground: { stage: MenuPlayground } });
  *
  * `playground.controls` names the manifest controls to show, in order; without it the Playground shows every choice
- * and on/off control (components/mdx/components.tsx).
+ * and on/off control (components/mdx/components.tsx). `playground.when` shows a control only while it has an effect,
+ * in the form of the story's argTypes `if`, which the manifest does not carry (Badge, Link):
+ *
+ *   { playground: { stage: BadgePlayground, when: { icon: { arg: 'dot', truthy: false } } } }
  *
  * The Playground fails the build when the route passes neither the manifest's export nor a stage; MDX fails on a
  * component it does not know. scripts/check-component-routes.mjs fails when a content folder has no route or a route no content.

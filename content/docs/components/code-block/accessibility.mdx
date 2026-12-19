@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What the Code block does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Introduce every block in the text before it. A screen reader reaches the code after the sentence that says what it does.
+- Give a block a title when the file matters, or a name with `aria-label` when it has none. The name also labels the scroll area of a long line.
+- Break long lines where the language allows it. A line that scrolls hides its end from people who zoom in.
+- Don’t carry meaning in syntax color alone. The code reads the same without color, and the text names the line it explains.
+- Mark at most one or two lines. A marked line is a background only, so say in the text which line you mean.
+- Label tabs with the variant they show (“npm”, “pnpm”), because the tab list has no visible heading.
+
+## Development recommendations
+
+- Call `highlight()` at build time or in a server component and pass the result as `tokens`. Shiki is large, and the page shows the code before any script runs.
+- Pass the code once, as `code`. The copy button copies exactly this string, so it must be the complete, working code.
+- Set `aria-label` on a Code block without a title, where it names the code, and always on `CodeBlockTabs`, where it names the tab list.
+- Don’t set `tabIndex` or a role on the block. When a line is wider than the block, the code area becomes a focusable, named region by itself.
+- Don’t add line numbers or prompts (`$`) to the code string. Use `lineNumbers`: CSS numbers are not copied and not read.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

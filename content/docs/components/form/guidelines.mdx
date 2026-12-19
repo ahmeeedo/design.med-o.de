@@ -1,0 +1,106 @@
+---
+title: Form
+excerpt: Sends the input of its fields once – with errors at the field, problems of the whole form above it and the input always kept.
+type: component
+component: Form
+status: experimental
+storybookId: components-forms-form--docs
+area: components
+order: 12
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Form wraps the fields of one submission and applies the error rules of med.o: errors appear at their field, also the ones the server finds, and a problem of the whole form appears above the fields. What people typed always stays. It is built on React Aria Form, so the browser checks, focus and announcements work without extra code. This page covers the component; the [Form pattern](/docs/patterns/form) covers the layout, the fields and the wording of a whole form.
+
+Form is Experimental: its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) before you use it on many screens.
+
+Try the Playground: the email `taken@example.com` is already registered, the invite code `OLD` has expired and the name `Offline` loses the connection.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><FormAnatomy /></Example>
+
+- Form – the element around the fields. It sets no layout of its own and holds the pending state while it saves.
+- Form error (only after a failed save) – a danger Alert above the first field for a problem that belongs to no field. It takes the focus.
+- Fields – Text Fields and other fields, each with a `name`. Their own error text appears below them.
+- Submit button – a Button with `type="submit"`. It shows the pending state while the form saves.
+- Error count (not visible) – a polite announcement for screen readers after a submit with errors: “2 fields need attention”.
+
+### Sizes
+
+The Form has one size: it is as wide as its container and adds no height of its own. The fields and the Button set their own sizes.
+
+| Part | Size | Set by |
+| --- | --- | --- |
+| Form | The container’s width | Your layout. |
+| Field | 40 px (`md`) | The `size` of each field. |
+| Submit | 40 px (`md`) | The `size` of the Button. |
+
+### Alignment and spacing
+
+Put the fields in one column with the rule `fields` between them: 16 px below 640 px and 24 px from 640 px (`layout-gap-fields`). The Form sets no gap itself, so add `className="medo-stack medo-gap-fields"`.
+
+- Form error: the first item in the form, above the first field, with the same gap.
+- Submit: after the last field, at the start of the line in a page form. Footer layouts with a Cancel button follow the [Form pattern](/docs/patterns/form).
+- Width: the Form fills its container. Keep a single-column form to about 400 px (`size-width-2xl`), as in the examples, so lines stay short.
+- Below 640 px: the gap shrinks to 16 px and the Form error wraps; nothing else changes.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Field error | `body-sm` | How to fix it: “Enter a valid email address.” |
+| Server error | `body-sm` | The problem and the way out: “Already registered. Sign in instead.” |
+| Form error | `label-md` | One sentence with what to do: “This invite has expired. Ask for a new one.” |
+| Save failed | `label-md` | Built in. Set your own with `saveErrorMessage`. |
+| Error count | – | Built in, read by screen readers only: “2 fields need attention”. |
+| Label | `label-md` | Of the submit button, the result: “Create account”. Pending: “Creating account…”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><FormMessageClear /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><FormMessageVague /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Pass on the server’s error code.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+The Form has no visual variants. What you choose is how a problem reaches the reader – press the button in each example to see it.
+
+<Stack gap="content">
+  <ExampleRow title="Errors at the fields" body="The browser checks: required, type, pattern. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></ExampleRow>
+  <ExampleRow title="Server error at a field" body="Reject onSave with FieldErrors and the field name. The message appears at the field and goes away once the field is changed and left."><FormServerError /></ExampleRow>
+  <ExampleRow title="Error of the whole form" body="A problem that belongs to no field, such as an expired invitation: FieldErrors with a second argument, or the formError prop."><FormWholeError /></ExampleRow>
+  <ExampleRow title="Save failed" body="Any other rejection, such as a lost connection, shows the built-in message above the fields. The input stays."><FormSaveFailed /></ExampleRow>
+  <ExampleRow title="Pending" body="While onSave runs, the form is pending: the submit button shows it and says what happens. A second submit is ignored."><FormPending /></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Form pattern" subtitle="Layout, fields, buttons and wording of a whole form." href="/docs/patterns/form" density="compact" />
+  <RelatedComponent component="Text Field" subtitle="The field that shows its own error text." />
+  <RelatedComponent component="Alert" subtitle="Shows the error of the whole form above the fields." />
+  <RelatedComponent component="Dialog" subtitle="A short form in an overlay; its onAction takes FieldErrors too." />
+</Grid>

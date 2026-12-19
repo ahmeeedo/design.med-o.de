@@ -1,0 +1,123 @@
+/**
+ * The Carousel on its docs page: the examples of the MDX, all from one music app. The covers are the files in
+ * public/examples/covers/, one per album. Every carousel on the page has its own title or label, so no two regions
+ * are called the same. Autoplay never starts with the page: its example has a button that turns it on.
+ */
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@med-o/ui/button';
+import { Card } from '@med-o/ui/card';
+import { Carousel, type CarouselProps } from '@med-o/ui/carousel';
+import { Image } from '@med-o/ui/image';
+import { Stack } from '@med-o/ui/layout';
+
+/** Albums as released, named artist-album like their cover files. */
+export const ALBUMS = [
+  { title: 'Blonde', artist: 'Frank Ocean', cover: 'frank-ocean-blonde' },
+  { title: 'Astroworld', artist: 'Travis Scott', cover: 'travis-scott-astroworld' },
+  { title: 'After Hours', artist: 'The Weeknd', cover: 'theweeknd-after-hours' },
+  { title: 'Currents', artist: 'Tame Impala', cover: 'tame-impala-currents' },
+  { title: 'Her Loss', artist: 'Drake & 21 Savage', cover: 'drake-her-loss' },
+  { title: 'Honestly, Nevermind', artist: 'Drake', cover: 'drake-honestly-nevermind' },
+  { title: 'Dangerous Summer', artist: 'Yeat', cover: 'yeat-dangerous-summer' },
+  { title: 'Octane', artist: 'Don Toliver', cover: 'don-toliver-octane' },
+  { title: 'Habibti', artist: 'Drake', cover: 'drake-habibti' },
+] as const;
+
+const PLAYLISTS = [
+  ['Focus at work', '42 songs · 2 h 31 min', 'Calm instrumentals for long sessions.'],
+  ['Morning run', '28 songs · 1 h 36 min', 'Fast tracks that keep your pace.'],
+  ['Late-night drive', '35 songs · 2 h 8 min', 'Slow R&B for the way home.'],
+  ['Weekend mix', '30 songs · 1 h 52 min', 'New songs from the artists you play most.'],
+  ['Throwbacks', '50 songs · 3 h 12 min', 'Your favorites from five years ago.'],
+] as const;
+
+const cover = (name: string) => `/examples/covers/${name}.jpg`;
+
+/** A row fills its frame; a single slide gets the width of a large card, so a square cover stays in view. */
+export const ROW = { flex: 'auto', minInlineSize: 0 } as const;
+export const SINGLE = { flex: '0 1 var(--medo-size-width-xl)', minInlineSize: 0 } as const;
+/** A white area: the indicator of the aesthetic style has the color of the example frame. */
+const PANEL = {
+  inlineSize: 'var(--medo-size-width-2xl)',
+  maxInlineSize: '100%',
+  padding: 'var(--medo-space-4)',
+  borderRadius: 'var(--medo-radius-lg)',
+  background: 'var(--medo-color-surface-default)',
+} as const;
+
+/** One album: the cover and, below it, title and artist. The title names the album, so the cover is decorative. */
+function AlbumTile({ title, artist, name }: { title: string; artist: string; name: string }) {
+  return (
+    <Stack gap="inline">
+      <Image src={cover(name)} alt="" ratio="1:1" loading="eager" />
+      <div>
+        <p className="medo-text-label-md">{title}</p>
+        <p className="medo-text-body-sm medo-text-secondary">{artist}</p>
+      </div>
+    </Stack>
+  );
+}
+
+/** The albums as tiles, for a row. */
+export const albumTiles = () => ALBUMS.map((album) => <AlbumTile key={album.cover} title={album.title} artist={album.artist} name={album.cover} />);
+
+/** The covers alone, for single slides. Each one says which album it is. */
+export const albumCovers = (count: number = ALBUMS.length) =>
+  ALBUMS.slice(0, count).map((album) => (
+    <Image key={album.cover} src={cover(album.cover)} alt={`Cover of ${album.title} by ${album.artist}`} ratio="1:1" loading="eager" />
+  ));
+
+type Shared = Pick<CarouselProps, 'variant' | 'itemSize' | 'headingLevel'>;
+
+/** A row of album tiles with a title and, if given, a View all link. */
+export function CarouselAlbums({ title, viewAll, ...props }: Shared & { title: string; viewAll?: string }) {
+  return (
+    <Carousel title={title} viewAll={viewAll ? { href: '#', label: viewAll } : undefined} style={ROW} {...props}>
+      {albumTiles()}
+    </Carousel>
+  );
+}
+
+/** A row of Cards: playlists with their length and one line of text. */
+export function CarouselPlaylists({ title, ...props }: Shared & { title: string }) {
+  return (
+    <Carousel title={title} style={ROW} {...props}>
+      {PLAYLISTS.map(([name, length, text]) => (
+        <Card key={name} title={name} subtitle={length} headingLevel={5} density="compact">
+          {text}
+        </Card>
+      ))}
+    </Carousel>
+  );
+}
+
+/** Single slides of covers, named by `label`: dots up to 7 slides, a counter above. */
+export function CarouselCovers({ label, count, variant }: { label: string; count?: number; variant?: CarouselProps['variant'] }) {
+  return (
+    <Carousel aria-label={label} layout="single" variant={variant} style={SINGLE}>
+      {albumCovers(count)}
+    </Carousel>
+  );
+}
+
+/**
+ * A hero that moves on by itself – after the button turns it on, never with the page. A new key starts it from the
+ * first slide each time. With reduced motion the carousel keeps it off.
+ */
+export function CarouselAutoplay() {
+  const [on, setOn] = useState(false);
+  return (
+    <Stack gap="content" align="center" style={{ flex: 'auto', minInlineSize: 0 }}>
+      <div style={PANEL}>
+        <Carousel key={String(on)} aria-label="Albums of the week" layout="single" variant="aesthetic" autoplay={on}>
+          {albumCovers(4)}
+        </Carousel>
+      </div>
+      <Button variant="secondary" size="sm" onPress={() => setOn(!on)}>
+        {on ? 'Stop autoplay' : 'Start autoplay'}
+      </Button>
+    </Stack>
+  );
+}

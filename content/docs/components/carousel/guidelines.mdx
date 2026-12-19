@@ -1,0 +1,140 @@
+---
+title: Carousel
+excerpt: Shows a set of slides or cards in one row – browse by swipe, arrows or dots.
+type: component
+component: Carousel
+status: experimental
+storybookId: components-data-display-carousel--docs
+area: components
+order: 42
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Carousel shows a few equal items in one row and lets people browse them by swipe, arrows, dots or a mouse drag. Use it where space is short and the items are a sample, not the whole set. It is built on native scroll snapping, so touch screens and trackpads scroll as usual, and it follows the W3C carousel pattern for screen readers.
+
+The Carousel is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><CarouselAlbums title="Recently played" viewAll="View all recently played" headingLevel={4} /></Example>
+
+- Header – the title, an optional View all link and, for a base row, Previous and Next. It names the carousel for screen readers.
+- Viewport – the scrolling row. It snaps to the start of an item and cuts the next one, so people see there is more.
+- Item – one slide or card. Items that are not fully in view are skipped by Tab.
+- Footer – the indicator and the arrows below the items, for single slides and the aesthetic style. It hides when everything fits.
+- Indicator (single slides) – dots up to 7 slides, a counter “3 / 12” above.
+
+### Sizes
+
+In a row, md is the default item width, lg for the aesthetic style. Single slides always fill the carousel, so `itemSize` changes only rows.
+
+| Size | Item width | Below 640 px | Use for |
+| --- | --- | --- | --- |
+| `sm` | 280 px | 240 px | Narrow tiles, such as album covers or portraits. |
+| `md` | 320 px | 280 px | The default for cards with an image and text. |
+| `lg` | 400 px | 300 px | Large features and the aesthetic style. |
+
+### Alignment and spacing
+
+The Carousel fills the width of its container and takes the height of its tallest item. Items are 16 px apart (`space-4`) in the base style and 20 px (`space-5`) in the aesthetic style.
+
+- Header, items and footer are 16 px apart (`space-4`); in the aesthetic style 24 px (`space-6`).
+- The arrows are 8 px apart (`space-2`) and sit at the end of the header or footer; in the aesthetic style 12 px (`space-3`).
+- Align the title with the content above and below it. The row starts at the same edge, and the next item peeks in at the end.
+- In a full-width area, `bleed` lets the row run to the edge of the screen while the header keeps the page width.
+- Below 640 px the items get narrower and move closer: 12 px (`space-3`), 16 px (`space-4`) for aesthetic. A single slide leaves 32 px (`space-8`) for the next one to peek in.
+- Touch screens get no arrows: people swipe. Dots and Pause stay.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `heading-md` | Sentence case, names the set: “New releases”. |
+| Title (aesthetic) | `heading-xl` | Same rules – only larger. |
+| View all | `label-md` | Says where it leads when it stands alone: “View all new releases”. |
+| Label | – | Without a visible title, `aria-label` names the set the same way. |
+| Counter | `label-sm` | Numbers only, set by the carousel: “3 / 12”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><CarouselAlbums title="Your top albums" itemSize="sm" headingLevel={3} /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name the set the items belong to.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><CarouselAlbums title="Swipe to see more" itemSize="sm" headingLevel={3} /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A title that explains the gesture instead of the content.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Row</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default: items side by side, the next one peeking in. Use it for tiles of the same kind, such as albums, photos or products. The arrows sit next to the title.</p>
+    </Stack>
+    <Example><CarouselAlbums title="Popular this month" headingLevel={4} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Row of cards</h3>
+      <p className="medo-text-body-md medo-text-secondary">Cards with a title and a line of text. Use it for features, highlights or collections that each need a few words.</p>
+    </Stack>
+    <Example><CarouselPlaylists title="Made for you" headingLevel={4} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Single</h3>
+      <p className="medo-text-body-md medo-text-secondary">One slide at a time, full width, with dots and the arrows below. Use it for media, such as photos of one subject. Each image needs alt text that says what it shows.</p>
+    </Stack>
+    <Example><CarouselCovers label="Featured albums" count={5} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Many slides</h3>
+      <p className="medo-text-body-md medo-text-secondary">From 8 slides on, a counter replaces the dots, because a long row of dots is hard to count. If people need to find a slide again, use a grid instead.</p>
+    </Stack>
+    <Example><CarouselCovers label="Top albums this week" /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Aesthetic</h3>
+      <p className="medo-text-body-md medo-text-secondary">A larger title, larger radius and md arrows below the items. Use it on marketing and landing pages, and keep one style per page.</p>
+    </Stack>
+    <Example><CarouselAlbums title="Albums to know" variant="aesthetic" headingLevel={4} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Autoplay</h3>
+      <p className="medo-text-body-md medo-text-secondary">Moves on by itself, every 6 s or at an interval of at least 5 s, and adds a Pause button. Use it only for a marketing hero. It pauses on hover and focus, stops on the last slide and stays off with reduced motion.</p>
+    </Stack>
+    <Example><CarouselAutoplay /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Card" subtitle="The item of a row of cards. Use a grid of cards to show the whole set." />
+  <RelatedComponent component="Image & Media" subtitle="Images for slides and tiles, with ratio and alt text." />
+  <RelatedComponent component="Tabs" subtitle="Switches between views of one topic, not between items." />
+  <RelatedComponent component="Pagination" subtitle="Pages through a long list that people search and compare." />
+</Grid>

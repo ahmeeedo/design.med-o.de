@@ -9,7 +9,7 @@
 #            Checks out the full history: the page dates come from git (scripts/page-dates.mjs).
 #   a11y     axe on every page in Light and Dark at 1440 and 390 px (WCAG 2.2 AA), and every page hydrates without a
 #            mismatch (tests/hydration.spec.mts). Red = an accessibility violation (the log names the rule and the
-#            elements) or a hydration error (the log names the page); the Playwright report is under Summary → Artifacts.
+#            elements) or a hydration error (the log names the page); the red shard has the report under Summary → Artifacts.
 #   keyboard the keyboard path at 1440 and 390 px: skip link, header, search, mobile menu. Red = a control is not
 #            reached, does not open or close, or focus does not return: the log names the step.
 #   budget   the JavaScript every page loads (gzip), as a table in the summary. Red = a page is over the limit in
@@ -109,11 +109,18 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  a11y:
+  # The a11y tests run in three shards side by side: in one job they need more than 15 minutes since the Experimental
+  # pages. The job "a11y" below collects the shards, so the name of the required check stays the same.
+  a11y-shard:
+    name: a11y (${{ matrix.shard }}/3)
     needs: build
     # Fixed OS: Chromium relies on the libraries of this image. Raise this together with a Playwright update.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -130,14 +137,23 @@ jobs:
         with:
           name: site
           path: out
-      - run: npm run test:a11y
+      - run: npm run test:a11y -- --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-a11y-${{ matrix.shard }}
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 14
+
+  a11y:
+    needs: a11y-shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: All shards passed
+        run: test "${{ needs.a11y-shard.result }}" = success
 
   keyboard:
     needs: build

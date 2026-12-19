@@ -1,0 +1,63 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the code block – color, type, structure and sizes.
+---
+
+## Color
+
+Each piece of highlighted code has a role, and each role has its own `code-*` token. So Light, Dark and your brand apply without highlighting again. Plain code without a role is `text-primary`.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `surface-subtle` |
+| Container, header | Border | `border-default` |
+| Title, line numbers | Text color | `text-secondary` |
+| Plain code | Text color | `text-primary` |
+| Keyword | Text color | `code-keyword` |
+| String | Text color | `code-string` |
+| Function | Text color | `code-function` |
+| Constant | Text color | `code-constant` |
+| Comment | Text color | `code-comment` |
+| Punctuation | Text color | `code-punctuation` |
+| Marked line | Background | `surface-brand-muted` |
+| Code area: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+
+The copy button and the tabs keep their own colors: see Button (ghost) and Tabs.
+
+## Typography
+
+Code is set in the mono font and never wraps. Line numbers use the same style as the code, so they line up with it.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Code, line numbers | 12 px / 0.75 rem | Regular (400) | `typography-code-sm` |
+| Title | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Copy label, tab label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+
+## Structure
+
+With a title. The header and the lines share the 16 px inset; the width follows the container.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Border | 1 / 0.0625 | `border-width-thin` |
+| Container | Border radius | 12 / 0.75 | `radius-lg` |
+| Header | Padding top, bottom | 4 / 0.25 | `space-1` |
+| Header | Padding left | 16 / 1 | `space-4` |
+| Header | Padding right | 4 / 0.25 | `space-1` |
+| Header | Gap | 8 / 0.5 | `space-2` |
+| Copy button | Height | 32 / 2 | `size-control-sm` |
+| Code area | Padding top, bottom | 16 / 1 | `space-4` |
+| Line | Padding left, right | 16 / 1 | `space-4` |
+| Line number | Space to the code | 16 / 1 | `space-4` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+The Code block has one size. Only the header changes with the form: it holds a title, tabs or nothing. Code padding is the space above and below the lines.
+
+| Form | Header | Header inset | Code padding | Copy button |
+| --- | --- | --- | --- | --- |
+| Title | 40 px | 16 · `space-4` | 16 · `space-4` | In the header |
+| Tabs | 48 px | 8 · `space-2` | 16 · `space-4` | In the header |
+| No title | none | – | 12 · `space-3` | Corner, 4 · `space-1` in |

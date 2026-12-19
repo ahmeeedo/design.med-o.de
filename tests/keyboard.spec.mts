@@ -154,6 +154,8 @@ test.describe('desktop', () => {
     const field = page.getByRole('searchbox', { name: 'Search the docs' });
     await expect(field).toBeFocused();
     await page.keyboard.type('install');
+    // Under load React can lag behind the typed keys; Esc on a field it still holds as empty closes the dialog.
+    await expect(field).toHaveValue('install');
     await page.keyboard.press('Escape');
     await expect(field).toHaveValue('');
     await expect(searchDialog(page)).toBeVisible();

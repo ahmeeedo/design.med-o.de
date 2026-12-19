@@ -7,6 +7,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Phase 0: done.** The site shell builds, deploys a preview per pull request and passes every check.
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
 - **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site, on design system 0.25. See "Phase 2: content".
+- **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. Texts that follow design system fixes wait for 0.26 ("After design system 0.26").
 - **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.25.0, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
@@ -112,12 +113,12 @@ The site shell (React, Next, header, search, theme select) loads about 250 kB, a
 | Area | Done | Left |
 |---|---|---|
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing | – |
-| Components | All 41 Beta pages (Alert Dialog is a part of Dialog) and Button | The 5 Experimental components, phase 3 |
+| Components | All 41 Beta pages (Alert Dialog is a part of Dialog), Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content (one page each) | – |
 | Patterns | Account, Form, Multi-step form, Search, Delete | A live example block (Figma) |
 | Overview | Introduction, Getting started, Changelog | – |
 
-`order` in the front matter follows the docs tree of the concept: Container 1, Grid 2, Stack 3, Button 4, Icon Button 5, Link 6, Menu 7, Toggle Button 8, Checkbox 9, Combobox 10, Date & Time 11, Form 12, Listbox 13, Radio 14, Search 15, Select 16, Slider 17, Switch 18, Text Field 19, Upload 20, Alert Dialog 21, Bottom Sheet 22, Dialog 23, Drawer 24, Popover 25, Tooltip 26, Alert 27, Badge 28, Empty State 29, Progress 30, Toast 31, Breadcrumbs 32, Navigation 33, Pagination 34, Stepper 35, Tabs 36, Accordion 37, Avatar 38, Bulk Action Bar 39, Card 40, Code block 41, Image & Media 42, List 43, List View 44, Table 45, Tag 46.
+`order` in the front matter follows the docs tree of the concept, groups in order and alphabetical inside a group: Container 1, Grid 2, Stack 3, Button 4, Icon Button 5, Link 6, Menu 7, Toggle Button 8, Checkbox 9, Combobox 10, Date & Time 11, Form 12, Listbox 13, Radio 14, Search 15, Select 16, Slider 17, Switch 18, Text Field 19, Upload 20, (Alert Dialog 21, a part of Dialog), Bottom Sheet 22, Dialog 23, Drawer 24, Popover 25, Tooltip 26, Alert 27, Badge 28, Empty State 29, Progress 30, Toast 31, Breadcrumbs 32, Navigation 33, On this page 34, Pagination 35, Stepper 36, Tabs 37, Accordion 38, Avatar 39, Bulk Action Bar 40, Card 41, Carousel 42, Code block 43, Image & Media 44, Inline code 45, List 46, List View 47, Table 48, Tag 49.
 
 How the component pages are built, different from the plan below:
 
@@ -139,13 +140,30 @@ Open, found while writing the pages:
 
 - The sidebar lists the 42 components flat in the concept's group order, without group labels; group labels need a design step.
 - Content tables break words mid-word at 390 px ("Tables do not stack below 640 px" in the open issues).
-- `<KeyboardTable />` prints "… has no keys of its own beyond Tab." also for components that take no focus (Badge, Container).
+- Fixed: `<KeyboardTable focus={false} />` says "… takes no focus; Tab moves past it." on the pages of components that take no focus (Avatar, Badge, Container, Grid, List, Progress, Stack). The manifest has no field for it, so the page says it; keys in the manifest together with `focus={false}` fail the build.
 - The example frame is `surface-subtle`: a neutral Badge and a disabled, selected Toggle Button are invisible on it. The pages put those on a `surface-default` panel.
-- The Playground cannot hide a control that has no effect (Badge: icon while dot is on) and cannot show a controlled prop (`isSelected`).
+- Fixed: the Playground hides a control that has no effect. The manifest does not carry the story's argTypes `if`, so the route names it in the same form (`playground.when`; Badge: icon while dot is off, Link: size and arrow for standalone). Moving `if` into the manifest would let the routes drop it. A controlled state (`isSelected`, `isOpen`, `isExpanded`) gets the component's handler from the Playground and stays live; no page shows one yet (Toggle Button leaves `isSelected` out).
 - Screen reader steps in the manifest name headings of the Storybook page; on the site they need the wording of the Playground.
 - Design system, fixed in 0.25 (the pages follow it): the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Still open: `@med-o/ui/tooltip` does not export `formatShortcut`; the Combobox list has no `aria-busy` while loading; the Dialog description is not linked in its sheet form; in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); several components show disabled with a typed `opacity: 0.5` instead of the disabled colors; React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply; the `font`, `typography` and `size` tokens have no descriptions, so the Usage column of their token tables is empty.
 - Manifest, fixed in 0.25: the screen reader steps lead through the Playground only, and the notes that described the code wrongly match it now.
-- Pages for the Experimental Stepper and Code block do not exist yet (phase 3); Multi-step form and the guides link to Storybook for them.
+- Fixed: the Experimental components have their pages; Multi-step form and the guides can link to them instead of Storybook.
+- The Playground takes language names in capitals (TSX, CSS, JSON) and hides an empty control bar (Form, Inline code).
+- Code block highlights its samples on the server: its route wraps the page in a provider (`CodeBlockSamples`) that passes the tokens to the client examples.
+
+### After design system 0.26
+
+The design system has fixes ready for 0.26. Once it is installed, change these texts:
+
+- `dialog/accessibility.mdx`: the sheet form links the description.
+- `upload/guidelines.mdx`: the percent follows the language ("67%" in English).
+- `patterns/search.mdx` (two places): no space before the ellipsis in English placeholders.
+- `guides/languages.mdx`: the German Select placeholder has a space before the ellipsis, as German writes it.
+- `table/guidelines.mdx`: content tables stack below 640 px; data tables keep their columns. Remove "Tables do not stack" from the open issues.
+- Disabled colors instead of opacity: `list-view` (guidelines, styling), `slider` (accessibility, styling), `upload/styling.mdx`.
+- `accordion/styling.mdx`: inset focus ring. `image-and-media/styling.mdx`: the image shows before hydration, with a blur while it loads.
+- Carousel: under reduced motion autoplay waits for Play, then the slides jump (`carousel/accessibility.mdx`, `carousel/guidelines.mdx`, the comment of `CarouselAutoplay` in its examples).
+- `tests/a11y.spec.mts` header: a code block is focusable before hydration now; keep the wait, change the example.
+- Optional: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading.
 
 
 ### The plan from phase 1
@@ -166,7 +184,7 @@ Goal: every foundation, guide and pattern page and every Stable and Beta compone
 
 The 41 Beta components by group: Layout 3 (Container, Grid, Stack) · Actions 4 (Icon Button, Link, Menu, Toggle Button) · Forms 11 (Checkbox, Combobox, Date & Time, Listbox, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays 5 (Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback 5 (Alert, Badge, Empty State, Progress, Toast) · Navigation 4 (Breadcrumbs, Navigation, Pagination, Tabs) · Data display 9 (Accordion, Avatar, Bulk Action Bar, Card, Image & Media, List, List View, Table, Tag).
 
-Not in phase 2: the 5 Experimental components (Code block, Inline code, Form, On this page, Stepper) – see the decisions below. The Experimental Quick search trigger is part of the Search page.
+Not in phase 2: the Experimental components – they got their pages in phase 3. The Experimental Quick search trigger is part of the Search page.
 
 ### Where each part of a page comes from
 
@@ -233,7 +251,7 @@ Open issues, filed in the design system repo, grouped by what they block:
   - `StaticTable` and `CodeBlockTabs` in their own modules, `Card` server-safe.
 - **Performance:** `Image` hides a loaded image until hydration (LCP).
 - **Layout and mobile:**
-  - Tables do not stack below 640 px.
+  - Tables do not stack below 640 px (fixed for 0.26).
   - `OnThisPage`: the rail does not mark the last sections on short pages, has no max height, and the disclosure is full width.
   - `SiteHeader`: compact logo width and the missing divider in the fullscreen menu.
   - `Card` breaks the native mobile `Select`.
@@ -244,7 +262,7 @@ Open issues, filed in the design system repo, grouped by what they block:
   - `Highlight` has no brand tone.
 - **Behavior before hydration:**
   - Tag fades in on insert under reduced motion.
-  - A scrolling code block is focusable only after hydration.
+  - A scrolling code block is focusable only after hydration (fixed for 0.26).
   - `aria-keyshortcuts` only after hydration.
 - **Data:**
   - Token docs without group usage and with descriptions on 126 of 423 tokens.
@@ -256,7 +274,7 @@ Open issues, filed in the design system repo, grouped by what they block:
 
 | Question | Proposal |
 |---|---|
-| Experimental components | Not in phase 2. They get pages in phase 3, before the launch, because the launch scope is all components. Until then they change too often. |
+| Experimental components | Done in phase 3: each has its four tabs and an "Experimental" badge. |
 | Alert Dialog | One page with Dialog, as in Storybook; the docs tree lists Alert Dialog as a link to that section. |
 | Storybook MDX pages after the move | Stay until the launch; in phase 3 each one becomes a short page that links to the new one. |
 | Spec images | SVGs with token colors, inlined: `scripts/spec-svg.mjs` converts any export, the check keeps raw colors out. Diagrams of tokens are markup. |
