@@ -27,7 +27,7 @@ excerpt: What the Carousel does for accessibility, the keys it uses and how it i
 - Give each item one link at most, such as a Card with `href`. A drag on the row does not open it, and Tab skips items out of view.
 - Pass one child per item. The carousel wraps each child in a group announced as “3 of 5”.
 - Keep `autoplay` to the default 6 s or set a number of at least 5000 ms. Shorter values are raised to 5000, so the slides stay readable.
-- Test with reduced motion turned on: arrows and dots then jump without animation, and autoplay stays off.
+- Test with reduced motion turned on: arrows and dots then jump without animation, and autoplay waits for Play; then the slides change without animation.
 
 ## Testing status
 

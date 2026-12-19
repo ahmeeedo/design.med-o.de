@@ -8,7 +8,7 @@
  * scan in the middle of a fade measures blended colors. Endless animations, such as a skeleton shimmer, are not
  * awaited.
  * Each scan waits for hydration and for the fonts, as the keyboard spec does: components add attributes after they
- * measure themselves (a scrolling code block becomes focusable), and the final font metrics decide what scrolls.
+ * measure themselves (a carousel row drops its tab stop when its items hold links), and the final font metrics decide what scrolls.
  * One exception: color-contrast skips [data-contrast-example], the don't samples on foundation pages that show a
  * failing color pair on purpose. They are pictures of a wrong example (WCAG 1.4.3, incidental text), named for screen
  * readers. The page is scanned without them, then they are scanned on their own with every rule but color-contrast.

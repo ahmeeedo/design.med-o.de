@@ -6,9 +6,9 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 
 - **Phase 0: done.** The site shell builds, deploys a preview per pull request and passes every check.
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
-- **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site, on design system 0.25. See "Phase 2: content".
-- **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. Texts that follow design system fixes wait for 0.26 ("After design system 0.26").
-- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.25.0, installed from npm.
+- **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site. See "Phase 2: content".
+- **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. On design system 0.26 ("Design system 0.26").
+- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.26.0, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
   - Docs site: https://github.com/ahmeeedo/design.med-o.de (public), locally `C:\Programming\design.med-o.de\design.med-o.de`. This repo.
@@ -139,32 +139,22 @@ Design system 0.25 is in: the imports of Alert Dialog and the app navigation use
 Open, found while writing the pages:
 
 - The sidebar lists the 42 components flat in the concept's group order, without group labels; group labels need a design step.
-- Content tables break words mid-word at 390 px ("Tables do not stack below 640 px" in the open issues).
+- Fixed in 0.26: content tables stack at 390 px instead of breaking words mid-word.
 - Fixed: `<KeyboardTable focus={false} />` says "… takes no focus; Tab moves past it." on the pages of components that take no focus (Avatar, Badge, Container, Grid, List, Progress, Stack). The manifest has no field for it, so the page says it; keys in the manifest together with `focus={false}` fail the build.
 - The example frame is `surface-subtle`: a neutral Badge and a disabled, selected Toggle Button are invisible on it. The pages put those on a `surface-default` panel.
 - Fixed: the Playground hides a control that has no effect. The manifest does not carry the story's argTypes `if`, so the route names it in the same form (`playground.when`; Badge: icon while dot is off, Link: size and arrow for standalone). Moving `if` into the manifest would let the routes drop it. A controlled state (`isSelected`, `isOpen`, `isExpanded`) gets the component's handler from the Playground and stays live; no page shows one yet (Toggle Button leaves `isSelected` out).
 - Screen reader steps in the manifest name headings of the Storybook page; on the site they need the wording of the Playground.
-- Design system, fixed in 0.25 (the pages follow it): the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Still open: `@med-o/ui/tooltip` does not export `formatShortcut`; the Combobox list has no `aria-busy` while loading; the Dialog description is not linked in its sheet form; in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); several components show disabled with a typed `opacity: 0.5` instead of the disabled colors; React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply; the `font`, `typography` and `size` tokens have no descriptions, so the Usage column of their token tables is empty.
+- Design system, fixed in 0.25 (the pages follow it): the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Fixed in 0.26: `formatShortcut` from `@med-o/ui/tooltip`, the Combobox `aria-busy` while loading, the Dialog description in its sheet form, the disabled colors. Still open: in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply. Fixed in 0.26 as well: every token has a description, so the Usage column of the token tables is filled.
 - Manifest, fixed in 0.25: the screen reader steps lead through the Playground only, and the notes that described the code wrongly match it now.
 - Fixed: the Experimental components have their pages; Multi-step form and the guides can link to them instead of Storybook.
 - The Playground takes language names in capitals (TSX, CSS, JSON) and hides an empty control bar (Form, Inline code).
 - Code block highlights its samples on the server: its route wraps the page in a provider (`CodeBlockSamples`) that passes the tokens to the client examples.
 
-### After design system 0.26
+### Design system 0.26
 
-The design system has fixes ready for 0.26. Once it is installed, change these texts:
+Design system 0.26 is in, and the texts follow it: the sheet form of Dialog links its description, the upload percent follows the language ("67%"), English placeholders have no space before the ellipsis and German ones do, content tables stack below 640 px, List View, Slider, Upload and Accordion use the disabled colors instead of 50 % opacity, an image shows before hydration with a blurred preview behind it, and Carousel autoplay waits for Play under reduced motion. The a11y spec no longer needs the code block as its example for waiting on hydration.
 
-- `dialog/accessibility.mdx`: the sheet form links the description.
-- `upload/guidelines.mdx`: the percent follows the language ("67%" in English).
-- `patterns/search.mdx` (two places): no space before the ellipsis in English placeholders.
-- `guides/languages.mdx`: the German Select placeholder has a space before the ellipsis, as German writes it.
-- `table/guidelines.mdx`: content tables stack below 640 px; data tables keep their columns. Remove "Tables do not stack" from the open issues.
-- Disabled colors instead of opacity: `list-view` (guidelines, styling), `slider` (accessibility, styling), `upload/styling.mdx`.
-- `accordion/styling.mdx`: inset focus ring. `image-and-media/styling.mdx`: the image shows before hydration, with a blur while it loads.
-- Carousel: under reduced motion autoplay waits for Play, then the slides jump (`carousel/accessibility.mdx`, `carousel/guidelines.mdx`, the comment of `CarouselAutoplay` in its examples).
-- `tests/a11y.spec.mts` header: a code block is focusable before hydration now; keep the wait, change the example.
-- Optional: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading.
-
+Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. The Code tabs list the new props from the manifest.
 
 ### The plan from phase 1
 
@@ -251,7 +241,7 @@ Open issues, filed in the design system repo, grouped by what they block:
   - `StaticTable` and `CodeBlockTabs` in their own modules, `Card` server-safe.
 - **Performance:** `Image` hides a loaded image until hydration (LCP).
 - **Layout and mobile:**
-  - Tables do not stack below 640 px (fixed for 0.26).
+  - Fixed in 0.26: tables stack below 640 px.
   - `OnThisPage`: the rail does not mark the last sections on short pages, has no max height, and the disclosure is full width.
   - `SiteHeader`: compact logo width and the missing divider in the fullscreen menu.
   - `Card` breaks the native mobile `Select`.
@@ -262,10 +252,10 @@ Open issues, filed in the design system repo, grouped by what they block:
   - `Highlight` has no brand tone.
 - **Behavior before hydration:**
   - Tag fades in on insert under reduced motion.
-  - A scrolling code block is focusable only after hydration (fixed for 0.26).
+  - Fixed in 0.26: a scrolling code block is focusable before hydration.
   - `aria-keyshortcuts` only after hydration.
 - **Data:**
-  - Token docs without group usage and with descriptions on 126 of 423 tokens.
+  - Token docs without group usage (fixed in 0.26: every token has a description).
   - No "last updated" per component in the manifest.
   - Button stories and Figma differ in the Playground (icon, label).
 - **Small component gaps:** swatch, card tile and media slot, compare handle, 48 px icon tile, avatar tone, list view current row, example frame.

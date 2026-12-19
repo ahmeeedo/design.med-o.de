@@ -104,7 +104,7 @@ export function CarouselCovers({ label, count, variant }: { label: string; count
 
 /**
  * A hero that moves on by itself – after the button turns it on, never with the page. A new key starts it from the
- * first slide each time. With reduced motion the carousel keeps it off.
+ * first slide each time. With reduced motion the slides wait for the carousel's own Play, then change without animation.
  */
 export function CarouselAutoplay() {
   const [on, setOn] = useState(false);

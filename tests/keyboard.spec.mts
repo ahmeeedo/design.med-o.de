@@ -37,8 +37,8 @@ const inHeader = (page: Page, role: 'link' | 'button', name: string) =>
 /** The theme select: React Aria names its button with the value first (“System Theme”). */
 const themeSelect = (page: Page) => page.getByRole('banner').getByRole('button', { name: /Theme$/ });
 const searchDialog = (page: Page) => page.getByRole('dialog', { name: 'Search the docs' });
-/** The desktop trigger is the field-like button “Search …”; on phones it is the icon button “Search”. */
-const searchTrigger = (page: Page, width: 'desktop' | 'phone') => inHeader(page, 'button', width === 'desktop' ? 'Search …' : 'Search');
+/** The desktop trigger is the field-like button “Search…”; on phones it is the icon button “Search”. */
+const searchTrigger = (page: Page, width: 'desktop' | 'phone') => inHeader(page, 'button', width === 'desktop' ? 'Search…' : 'Search');
 
 /**
  * Search results in the order the dialog shows them. Result ids end in "result:<path>" (site-search.tsx), which gives
@@ -146,7 +146,8 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(pathOf(first));
   });
 
-  test('Esc clears a filled search first, then closes it and returns focus to the button', async ({ page }) => {
+  // Quick search is a modal: Esc closes it at once, also with text in the field (patterns/search, "Esc in Quick search").
+  test('Esc closes a filled search and returns focus to the button', async ({ page }) => {
     await open(page, '/');
     const button = searchTrigger(page, 'desktop');
     await button.focus();
@@ -154,11 +155,7 @@ test.describe('desktop', () => {
     const field = page.getByRole('searchbox', { name: 'Search the docs' });
     await expect(field).toBeFocused();
     await page.keyboard.type('install');
-    // Under load React can lag behind the typed keys; Esc on a field it still holds as empty closes the dialog.
     await expect(field).toHaveValue('install');
-    await page.keyboard.press('Escape');
-    await expect(field).toHaveValue('');
-    await expect(searchDialog(page)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(searchDialog(page)).toBeHidden();
     await expect(button).toBeFocused();
@@ -172,6 +169,8 @@ test.describe('changelog', () => {
   test('search and type filter work by keyboard and survive a reload', async ({ page }) => {
     await open(page, '/docs/overview/changelog');
     const search = page.getByRole('searchbox', { name: 'Search changes' });
+    // open() waits for the header; the filters hydrate later, and keys typed before that are lost.
+    await expect.poll(() => search.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactFiber')))).toBe(true);
     await search.focus();
     await page.keyboard.type('dialog');
     await expect(page).toHaveURL(/[?&]q=dialog/);
