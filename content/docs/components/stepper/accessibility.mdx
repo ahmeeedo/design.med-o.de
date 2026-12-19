@@ -1,0 +1,34 @@
+---
+tab: accessibility
+excerpt: What the Stepper does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Name each step like its heading: “Address” in the Stepper and “Address” above the fields. Screen reader users then hear the same name in both places.
+- Show Back and Next buttons on every step. The Stepper only leads back, and its links are small targets on touch screens.
+- Don’t rely on the brand color alone: done steps show a check and the current step has a bold label and a thicker ring.
+- Keep the step names short. Four labels share one row from 640 px, and a long one wraps into several lines.
+- Use 3 to 5 steps. With more, the compact bar segments get too short to tell apart.
+
+## Development recommendations
+
+- Name the region after the task: `aria-label="Checkout"`. Without it, every Stepper is called “Progress”, and two of them on a page can’t be told apart.
+- Give every Step an `onPress` (steps on one page) or an `href` (one URL per step). Only done steps use it, so people can go back but not skip ahead.
+- After Next, Back or a Stepper link, move the focus to the heading of the new step (`tabIndex={-1}` on the heading). Otherwise the focus stays on a button or link that has moved on.
+- Keep `layout="auto"`, so phones get the compact form. Set `compact` only for a narrow container on a wide screen.
+- Keep the answers of every step in state above the Stepper, so going back loses nothing.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

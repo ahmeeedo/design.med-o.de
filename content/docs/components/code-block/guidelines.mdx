@@ -1,0 +1,121 @@
+---
+title: Code block
+excerpt: Shows code to read and copy – plain, with a file name or with tabs for variants.
+type: component
+component: Code block
+status: experimental
+storybookId: components-data-display-code-block--docs
+area: components
+order: 43
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Code block shows code that people read and copy: an install command, a setup step, the usage of a component. It is a `<figure>` with real text in `<pre><code>` and a copy button with a visible label, and long lines scroll instead of wrapping. Syntax colors come from `highlight()` in `@med-o/ui/highlight`: you call it at build time or in a server component and pass the result as `tokens`, so the highlighter never reaches the browser. `CodeBlockTabs` shows the same code in variants, one tab each.
+
+The Code block is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><CodeBlockAnatomy /></Example>
+
+- Container – a `<figure>` on `surface-subtle` with a border and large radius. It holds the header and the code.
+- Title (optional) – the file name or the language, as the `<figcaption>`. It also names the scroll area for screen readers.
+- Copy button – a small ghost Button with a visible label. It copies the code exactly as written, without line numbers.
+- Code area – the `<pre>`: one block per line. It scrolls sideways when a line is wider than the block.
+- Line numbers (optional) – CSS before each line. They are not copied and not read.
+- Marked line (optional) – a line on `surface-brand-muted`, for the one or two lines the text talks about.
+
+### Sizes
+
+The Code block has one size: code in `code-sm` (12 px) and a 32 px copy button. You don’t set it – the header follows from the title or the tabs.
+
+| Form | Header | Code area | Use for |
+| --- | --- | --- | --- |
+| Title | 40 px | 16 px padding | Code that belongs in a file. |
+| No title | none | 12 px top and bottom | A one-line command. The copy button sits in the corner. |
+| Tabs | 48 px | 16 px padding | The same code in 2 to 4 variants. |
+
+### Alignment and spacing
+
+The block takes the full width of its container; its height follows the lines. It has no margin of its own, so the layout around it sets the distance.
+
+- In running text, place it 16 px (`layout-gap-content`) below the paragraph that introduces it – the default gap of `medo-prose`.
+- Lines and the header share one inset of 16 px (`space-4`), so the title, the tabs and the code start on one line.
+- A line wider than the block scrolls sideways; it never wraps, because wrapped code can change its meaning.
+- Below 640 px nothing changes but the room: long lines scroll, a long title ends with “…”, and the tab list scrolls.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `label-sm` | The path from the project root: “app/layout.tsx”. Without a file: the tool or language, “Terminal”. |
+| Code | `code-sm` | Complete and short – it runs when copied. Placeholders instead of real data: example.com, “your-api-key”. |
+| Tab label | `label-md` | 1–2 words that name the variant: “npm”, “Next.js”. |
+| Copy label | `label-md` | Set by the library: “Copy”, then “Copied” for 2 s. |
+| Name | – | Without a title, `aria-label` names the code: “Install command”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><CodeBlockComplete /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Show the import, so the code works when copied.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><CodeBlockFragment /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A fragment that fails when it is pasted.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <Stack gap="group">
+    <h3 className="medo-text-heading-sm">Title</h3>
+    <p className="medo-text-body-md medo-text-secondary">The file name in the header tells the reader where the code goes. Use it whenever the file matters.</p>
+    <Example><CodeBlockTitled /></Example>
+  </Stack>
+  <Stack gap="group">
+    <h3 className="medo-text-heading-sm">No title</h3>
+    <p className="medo-text-body-md medo-text-secondary">For a short command, the copy button moves into the corner. Name the code with `aria-label`.</p>
+    <Example><CodeBlockBare /></Example>
+  </Stack>
+  <Stack gap="group">
+    <h3 className="medo-text-heading-sm">Tabs</h3>
+    <p className="medo-text-body-md medo-text-secondary">`CodeBlockTabs` shows the same code in variants: npm, pnpm and yarn. The copy button copies the selected tab.</p>
+    <Example><CodeBlockInstallTabs /></Example>
+  </Stack>
+  <Stack gap="group">
+    <h3 className="medo-text-heading-sm">Line numbers and a marked line</h3>
+    <p className="medo-text-body-md medo-text-secondary">Line numbers help when the text refers to a line. Mark the one or two lines it explains with `highlightLines`.</p>
+    <Example><CodeBlockMarked /></Example>
+  </Stack>
+  <Stack gap="group">
+    <h3 className="medo-text-heading-sm">Long lines</h3>
+    <p className="medo-text-body-md medo-text-secondary">A line wider than the block scrolls sideways. The code area then takes focus, so you can scroll it with the arrow keys.</p>
+    <Example><CodeBlockLongLine /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Inline code" subtitle="A name or value inside a sentence, not a block to copy." />
+  <RelatedComponent component="Tabs" subtitle="Switches between views of content. Code block tabs switch variants of one piece of code." />
+  <RelatedComponent component="Button" subtitle="The copy button is a small ghost Button with a visible label." />
+</Grid>

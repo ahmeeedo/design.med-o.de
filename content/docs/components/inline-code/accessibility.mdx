@@ -1,0 +1,34 @@
+---
+tab: accessibility
+excerpt: What inline code does for accessibility, why it has no keys and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable focus={false} />
+
+## Design recommendations
+
+- Name the code in the sentence: “the column `patient_id`”. Screen readers don’t announce code, so the words around it carry the meaning.
+- A value the reader must copy, such as a key, goes in a Code block: its Copy button saves selecting the text by hand.
+- Keep values short. A screen reader reads a long key character by character, which is hard to follow.
+- Put a link on the words around the code, not on the code, so the link keeps its own look.
+- For keyboard keys, write the key name in words (“Press Enter”). Inline code is for typed values, not for keys.
+
+## Development recommendations
+
+- Pass a string as `children` – the type allows nothing else, so the code stays one text node.
+- Keep `translate="no"`. Browser translation would otherwise change prop names and values.
+- Don’t add `role` or `aria-label`: the text is read as it is, and a label would hide the value.
+- Without React, write `<code class="medo-code" translate="no">`. In a `medo-prose` container, plain `<code>` looks the same.
+- Don’t set `white-space: nowrap` on a parent: long values must break to stay on screen at 390 px.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

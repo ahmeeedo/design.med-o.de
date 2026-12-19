@@ -28,6 +28,11 @@
   background: var(--medo-color-surface-subtle);
 }
 
+/* A stage without controls shows no empty bar. */
+.controls:empty {
+  display: none;
+}
+
 /* Select fields as wide as in Figma (200, size/width/sm). */
 .select {
   inline-size: var(--medo-size-width-sm);

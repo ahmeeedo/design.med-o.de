@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What “On this page” does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Use the exact words of the section headings. A screen reader user then hears the same name in the list and at the target.
+- Keep the title “On this page” unless the page has its own word for its parts. The title is also the name of the region in the landmarks list.
+- Show one variant at a time. Two regions with the same name are listed twice and read twice.
+- Keep the current section marked by bar, weight and color together. Color alone would not reach everyone.
+- List one heading level only. A flat list is quick to scan and to move through with Tab.
+
+## Development recommendations
+
+- Give every target the `id` of its item. The links are plain `#id` anchors and work before the page has loaded its scripts.
+- Set `scroll-margin-top` on the targets when the page has a sticky header. The jump puts the target at the top of the viewport, where the header would cover it.
+- Make the rail’s column sticky. The component does not stick by itself.
+- Hide the variant you don’t show with `display: none`, so it also leaves the accessibility tree.
+- The rail follows the scroll of the window, not of a scroll container. Use it on pages that scroll as a whole.
+- Leave the default title to the package’s translations, which come in English and German. Set `label` only for a different title, and translate it yourself.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

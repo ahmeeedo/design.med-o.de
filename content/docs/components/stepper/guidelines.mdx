@@ -1,0 +1,117 @@
+---
+title: Stepper
+excerpt: Shows where someone is in a task of several steps and leads back to the steps already done.
+type: component
+component: Stepper
+status: experimental
+storybookId: components-navigation-stepper--docs
+area: components
+order: 36
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Stepper shows where someone is in a task of 3 to 5 steps that build on each other, such as a checkout or a sign-up. Done steps are links back, the current step is marked, and upcoming steps can’t be reached yet. Below 640 px it turns into “Step 2 of 4” with one bar segment per step. How the Stepper, the step heading and the buttons work together is in the [Multi-step form](/docs/patterns/multi-step-form) pattern.
+
+The Stepper is Experimental: its API can still change in a minor release. [Versioning & support](/docs/guides/versioning-and-support) says what that means for your product.
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><StepperExample label="Team invitation" task="invitation" current={2} descriptions /></Example>
+
+- Region – a navigation region with an ordered list of the steps. Its name is the task: “Team invitation”.
+- Marker – a 24 px circle with the step’s number, or a check when the step is done.
+- Label – the name of the step, the same words as the step’s heading.
+- Description (optional) – a second line that says what the step holds.
+- Connector – the line to the next step. It turns to the brand color once the step before it is done.
+
+### Sizes
+
+The Stepper has one size per screen width. You don’t set a size: with `layout="auto"`, the default, it shows every step from 640 px and the compact form below.
+
+| Layout | Shows | Use for |
+| --- | --- | --- |
+| `horizontal` | Every step, 24 px markers | From 640 px, or a container that fits every label. |
+| `compact` | Counter, step name, 4 px bar | Below 640 px, or a panel too narrow for every label. |
+
+### Alignment and spacing
+
+The Stepper fills the width of its container and sits above the heading of the current step. The first step starts at the start edge, the last one ends at the end edge, and the connectors stretch between them.
+
+- Leave 32 px (`layout-gap-group`) between the Stepper and the step heading – the same gap the [Multi-step form](/docs/patterns/multi-step-form) uses between Stepper, heading and form.
+- Steps are 8 px apart (`space-2`). A connector is at least 24 px (`space-6`) long and meets the markers at their center.
+- A long label or description wraps inside its step, so every step keeps its place.
+- Below 640 px (`layout="auto"`) the compact form shows the counter, the name of the current step, its description and the bar, each 4 px apart (`space-1`).
+- In a panel too narrow for every label, such as a Drawer, set `layout="compact"` yourself.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | Sentence case, a noun, the same words as the step’s heading: “Address”. |
+| Description | `caption` | Optional, a few words: “Where we deliver”. All steps have one or none. |
+| Counter | `label-sm` | Built in: “Step 2 of 4”, in the language of the app. |
+| Title | `label-lg-strong` | Compact only: the label of the current step. |
+| Name | – | Not visible. Names the task: `aria-label="Checkout"`. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><StepperExample label="New invoice, named steps" task="invoice" current={1} /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Name what each step is about.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><StepperExample label="New invoice, numbered steps" task="numbered" current={1} /></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">Labels that repeat the number in the marker.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="group">
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">All steps</h3>
+      <p className="medo-text-body-md medo-text-secondary">The default from 640 px. Labels alone are enough when the step names explain themselves.</p>
+    </Stack>
+    <Example><StepperExample label="Sign-up" task="signup" current={1} /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">With descriptions</h3>
+      <p className="medo-text-body-md medo-text-secondary">A second line for steps whose name alone is not clear. Keep it short – it shares the width with the other steps.</p>
+    </Stack>
+    <Example><StepperExample label="Data import" task="import" current={1} descriptions /></Example>
+  </Stack>
+  <Stack gap="content">
+    <Stack gap="inline">
+      <h3 className="medo-text-heading-sm">Compact</h3>
+      <p className="medo-text-body-md medo-text-secondary">Below 640 px with `layout="auto"`, or in a narrow panel with `layout="compact"`. Screen readers hear one sentence: “Step 2 of 4: Practice”.</p>
+    </Stack>
+    <Example><StepperExample label="Account setup" task="setup" current={1} layout="compact" descriptions /></Example>
+  </Stack>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Multi-step form" subtitle="The Stepper with step heading, Back and Next, and the check before submit." href="/docs/patterns/multi-step-form" density="compact" />
+  <RelatedComponent component="Tabs" subtitle="Independent views that open in any order. A Stepper has a fixed order." />
+  <RelatedComponent component="Progress" subtitle="How far a running process is, not where someone is in a task." />
+  <RelatedComponent component="Breadcrumbs" subtitle="Where a page sits in a hierarchy, not in a sequence of steps." />
+</Grid>
