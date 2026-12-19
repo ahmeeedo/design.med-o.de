@@ -1,0 +1,36 @@
+---
+tab: accessibility
+excerpt: What the Carousel does for accessibility, the keys it uses and how it is tested.
+---
+
+## What med.o provides
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## Design recommendations
+
+- Put nothing on slide 2 and later that people must see. Most people never move past the first slide.
+- Give every carousel a title that names the set: “New releases”. It is also the name of the region, and two regions on a page need different names.
+- Write alt text for slides that are only an image, such as “Cover of Blonde by Frank Ocean”. A tile with a visible title takes a decorative image (`alt=""`), so the name is not read twice.
+- Keep controls and text off the images. The arrows and dots sit outside the content, so they stay readable on any photo.
+- Use autoplay only for a marketing hero, at 5 s per slide or more. Moving content distracts and is hard to read for many people.
+- Keep the items to one kind and one size. Mixed items make the row jump and are harder to scan.
+
+## Development recommendations
+
+- Pass `title`, or `aria-label` when there is no visible title. Without a name, screen readers do not list it among the regions of the page.
+- Set `headingLevel` to fit the page outline. The title is an h2 by default.
+- Give each item one link at most, such as a Card with `href`. A drag on the row does not open it, and Tab skips items out of view.
+- Pass one child per item. The carousel wraps each child in a group announced as “3 of 5”.
+- Keep `autoplay` to the default 6 s or set a number of at least 5000 ms. Shorter values are raised to 5000, so the slides stay readable.
+- Test with reduced motion turned on: arrows and dots then jump without animation, and autoplay stays off.
+
+## Testing status
+
+<TestingStatus />
+
+<ScreenReaderSteps />

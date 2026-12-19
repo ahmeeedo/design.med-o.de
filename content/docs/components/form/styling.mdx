@@ -1,0 +1,50 @@
+---
+tab: styling
+excerpt: The tokens behind the form – its error Alert, the field errors and the gap between the fields.
+---
+
+## Color
+
+The Form sets no color of its own. The error of the whole form is a danger Alert, and each field colors its own error text.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Form error | Background | `feedback-danger-surface` |
+| Form error | Border | `feedback-danger-border` |
+| Form error icon | Icon color | `feedback-danger-text` |
+| Form error title | Text color | `text-primary` |
+| Form error: focus | Outline | None – the Alert is the visible sign |
+| Field error | Text color | `text-danger` |
+
+## Typography
+
+The Form sets no type of its own. The texts come from the Alert and the fields.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Form error title | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Field error | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+The Form has no layout of its own: the gap between the fields comes from the `medo-gap-fields` class, the rest from the Alert and the fields.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Fields | Gap, below 640 px | 16 / 1 | `layout-gap-fields` |
+| Fields | Gap, from 640 px | 24 / 1.5 | `layout-gap-fields` |
+| Form error | Padding | 16 / 1 | `space-4` |
+| Form error | Padding right | 12 / 0.75 | `space-3` |
+| Form error | Border | 1 / 0.0625 | `border-width-thin` |
+| Form error | Border radius | 8 / 0.5 | `radius-md` |
+| Form error | Gap, icon and title | 12 / 0.75 | `space-3` |
+| Form error icon | Size | 20 / 1.25 | `size-icon-md` |
+| Field error icon | Size | 16 / 1 | `size-icon-sm` |
+
+## Sizes
+
+The Form has one size. Its width follows the container; only the gap between the fields changes with the layout.
+
+| Size | Width | Gap between fields | Form error |
+| --- | --- | --- | --- |
+| One size | The container’s | 16 / 24 · `layout-gap-fields` | `label-md` |

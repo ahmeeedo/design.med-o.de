@@ -6,7 +6,17 @@ import { Link } from '@med-o/ui/link';
 import { componentRoute } from '../../../../../components/component-route';
 import { LinkPlayground } from './playground';
 
-const route = componentRoute('link', { Link }, { playground: { stage: LinkPlayground } });
+// Size and arrow apply to a standalone link only, so their controls show for it alone, as in the story.
+const route = componentRoute(
+  'link',
+  { Link },
+  {
+    playground: {
+      stage: LinkPlayground,
+      when: { size: { arg: 'variant', eq: 'standalone' }, arrow: { arg: 'variant', eq: 'standalone' } },
+    },
+  },
+);
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

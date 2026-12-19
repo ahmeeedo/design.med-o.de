@@ -1,0 +1,75 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the stepper – color, type, structure and sizes.
+---
+
+## Color
+
+The state of a step sets its colors: upcoming steps are neutral, the current and the done steps carry the brand color.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Marker | Background | `surface-default` |
+| Marker | Border | `border-strong` |
+| Number, label | Text color | `text-secondary` |
+| Description | Text color | `text-secondary` |
+| Connector | Background | `border-default` |
+| Marker: done | Background | `action-primary` |
+| Check: done | Text color | `text-on-action` |
+| Label: done | Text color | `text-brand` |
+| Connector: done | Background | `action-primary` |
+| Marker: current | Border | `action-primary` |
+| Number: current | Text color | `text-brand` |
+| Label: current | Text color | `text-primary` |
+| Marker: hover | Background | `action-primary-hover` |
+| Label: hover | Text color | `text-brand-hover` |
+| Label: pressed | Text color | `text-brand-pressed` |
+| Focus ring | Box shadow | `focus-ring` |
+| Counter (compact) | Text color | `text-secondary` |
+| Title (compact) | Text color | `text-primary` |
+| Segment | Background | `surface-subtle` |
+| Segment: done, current | Background | `action-primary` |
+
+## Typography
+
+Labels are sentence case and wrap instead of being cut. The current step is bold, so it stands out without color.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Label: current | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Number | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Number: current | 12 px / 0.75 rem | Bold (700) | `typography-label-sm-strong` |
+| Description | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Counter (compact) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Title (compact) | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+
+## Structure
+
+The horizontal layout. Markers, padding and gaps are fixed; the connectors take the remaining width.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Marker | Size | 24 / 1.5 | `space-6` |
+| Marker | Border radius | Full | `radius-full` |
+| Marker | Border | 1 / 0.0625 | `border-width-thin` |
+| Marker: current | Border | 2 / 0.125 | `border-width-thick` |
+| Check | Size | 16 / 1 | `size-icon-sm` |
+| Step | Padding | 4 / 0.25 | `space-1` |
+| Step | Border radius | 4 / 0.25 | `radius-sm` |
+| Marker, text | Gap | 8 / 0.5 | `space-2` |
+| Text | Padding top | 2 / 0.125 | `space-0-5` |
+| List | Gap between steps | 8 / 0.5 | `space-2` |
+| Connector | Min width | 24 / 1.5 | `space-6` |
+| Connector | Height | 1 / 0.0625 | `border-width-thin` |
+| Connector | Distance from top | 16 / 1 | `space-1` + `space-3` |
+| Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
+
+## Sizes
+
+The Stepper has one size. The layout decides what it shows: every step from 640 px, the compact form below.
+
+| Layout | Marker | Label | Gap | Bar |
+| --- | --- | --- | --- | --- |
+| `horizontal` | 24 · `space-6` | `label-md` | 8 · `space-2` | – |
+| `compact` | – | `label-lg-strong` | 4 · `space-1` | 4 · `space-1` high |

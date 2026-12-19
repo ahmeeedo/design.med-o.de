@@ -1,0 +1,43 @@
+---
+tab: styling
+excerpt: The tokens behind inline code – color, type, structure and sizes.
+---
+
+## Color
+
+Inline code has no states: it is not interactive. In forced colors mode the background is dropped, so an outline takes its place.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Code | Background | `surface-subtle` |
+| Code | Text color | `text-primary` |
+| Code: forced colors | Outline | `CanvasText` (system color) |
+
+## Typography
+
+The font size is relative: 0.875 em of the text around it. The weight is not set, so the code takes the weight of the sentence.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Code in `body-lg` | 15.75 px / 0.984 rem | Regular (400) | `font-family-mono` |
+| Code in `body-md` | 14 px / 0.875 rem | Regular (400) | `font-family-mono` |
+| Code in `body-sm` | 12.25 px / 0.766 rem | Regular (400) | `font-family-mono` |
+
+## Structure
+
+The padding and radius are fixed; the width follows the text.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Code | Padding, top and bottom | 2 / 0.125 | `space-0-5` |
+| Code | Padding, sides | 4 / 0.25 | `space-1` |
+| Code | Border radius | 4 / 0.25 | `radius-sm` |
+| Code: forced colors | Outline width | 1 / 0.0625 | `border-width-thin` |
+
+## Sizes
+
+Inline code has one size, relative to the text around it. Only the font size changes with the text.
+
+| Size | Font size | Padding | Radius |
+| --- | --- | --- | --- |
+| One size | 0.875 em | 2 · `space-0-5`, 4 · `space-1` | 4 · `radius-sm` |

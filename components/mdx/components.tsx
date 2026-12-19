@@ -13,8 +13,8 @@
  *
  *   Data blocks, each under its own "##" or after the text it belongs to; they render nothing when the manifest has
  *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <UsageRules /> (do, don't) ·
- *   <A11yNotes /> (what med.o provides) · <KeyboardTable /> · <TestingStatus /> · <ScreenReaderSteps /> ·
- *   <StorybookCard />.
+ *   <A11yNotes /> (what med.o provides) · <KeyboardTable /> (a component that takes no focus:
+ *   <KeyboardTable focus={false} />) · <TestingStatus /> · <ScreenReaderSteps /> · <StorybookCard />.
  *
  *   A live example: <Example><Button>Save changes</Button></Example>; with a label below: <ExampleTile label="Primary">;
  *   with a title and text next to it: <ExampleRow title="Primary" body="…">. Several tiles: <Grid>.
@@ -32,7 +32,7 @@ import { A11yNotes, KeyboardTable, ScreenReaderSteps, TestingStatus } from '../a
 import { Example, ExampleRow, ExampleTile } from '../component-example';
 import type { DocPage } from '../docs-content';
 import { getComponent, type ManifestComponent } from '../manifest';
-import { Playground, type PlaygroundControl } from '../playground';
+import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
 import { UsageRules, UsageWhen } from '../usage-blocks';
@@ -41,6 +41,9 @@ import { Paragraph, SpecImage } from './spec-image';
 
 const CHOICE = new Set(['inline-radio', 'radio', 'select']);
 
+/** A controlled state and the handler that reports its change, as React Aria names them (components/playground.tsx). */
+const CONTROLLED: Record<string, string> = { isSelected: 'onChange', isOpen: 'onOpenChange', isExpanded: 'onExpandedChange' };
+
 /** What a route sets for its Playground (components/component-route.tsx). */
 export interface PlaygroundOptions {
   /** A client component that renders the composition from the control values (components/playground.tsx). */
@@ -48,10 +51,17 @@ export interface PlaygroundOptions {
   stage?: ComponentType<any>;
   /** The manifest controls to show, by name, in this order. Default: every choice and on/off control. */
   controls?: readonly string[];
+  /**
+   * When a control applies, by control name: the story's argTypes `if`, which the manifest does not carry
+   * (`{ icon: { arg: 'dot', truthy: false } }`). Both controls must be shown; the Playground hides the control otherwise.
+   */
+  when?: Readonly<Record<string, PlaygroundCondition>>;
 }
 
+type ManifestControl = NonNullable<ManifestComponent['playground']>['controls'][number];
+
 /** One manifest control as the Playground takes it, or undefined for a kind it does not show (text, number, object). */
-function playgroundControl(control: NonNullable<ManifestComponent['playground']>['controls'][number]): PlaygroundControl | undefined {
+function playgroundControl(entry: ManifestComponent, control: ManifestControl): PlaygroundControl | undefined {
   if (CHOICE.has(control.control) && control.options?.length) {
     const options = control.options.map((option) => (option === null ? 'none' : String(option)));
     const numeric = control.options.every((option) => typeof option === 'number');
@@ -64,30 +74,53 @@ function playgroundControl(control: NonNullable<ManifestComponent['playground']>
       ...(numeric && { numeric: true as const }),
     };
   }
-  if (control.control === 'boolean') return { name: control.name, kind: 'boolean', default: control.default === true };
+  if (control.control === 'boolean') {
+    const handler = CONTROLLED[control.name];
+    if (handler && !entry.props.some((prop) => prop.name === handler)) {
+      throw new Error(`Playground for ${entry.name}: control "${control.name}" is a controlled state, but the manifest lists no ${handler} to report its change.`);
+    }
+    return { name: control.name, kind: 'boolean', default: control.default === true, ...(handler && { handler }) };
+  }
   return undefined;
 }
 
 /**
- * The manifest's controls for the Playground: the choices and switches, or the ones the route names. A named control
- * that the manifest does not have, or of a kind the Playground does not show, fails the build.
+ * The manifest's controls for the Playground: the choices and switches, or the ones the route names, each with the
+ * route's condition. A named control that the manifest does not have, or of a kind the Playground does not show, fails
+ * the build; so does a condition on or about a control that is not shown, or with a value that control cannot take.
  */
-function playgroundControls(entry: ManifestComponent, pick?: readonly string[]): PlaygroundControl[] {
+function playgroundControls(entry: ManifestComponent, pick?: readonly string[], when: PlaygroundOptions['when'] = {}): PlaygroundControl[] {
   const all = entry.playground?.controls ?? [];
-  if (!pick) return all.map(playgroundControl).filter((control) => control !== undefined);
-  return pick.map((name) => {
-    const control = all.find((c) => c.name === name);
-    if (!control) {
-      throw new Error(`Playground for ${entry.name}: the route names the control "${name}", the manifest has ${all.map((c) => c.name).join(', ') || 'none'}.`);
+  const controls = pick
+    ? pick.map((name) => {
+        const control = all.find((c) => c.name === name);
+        if (!control) {
+          throw new Error(`Playground for ${entry.name}: the route names the control "${name}", the manifest has ${all.map((c) => c.name).join(', ') || 'none'}.`);
+        }
+        const shown = playgroundControl(entry, control);
+        if (!shown) {
+          throw new Error(
+            `Playground for ${entry.name}: control "${name}" is of kind "${control.control}", which the Playground does not show (components/playground.tsx).`,
+          );
+        }
+        return shown;
+      })
+    : all.map((control) => playgroundControl(entry, control)).filter((control) => control !== undefined);
+
+  for (const [name, condition] of Object.entries(when)) {
+    const control = controls.find((c) => c.name === name);
+    const arg = controls.find((c) => c.name === condition.arg);
+    const shown = controls.map((c) => c.name).join(', ');
+    if (!control) throw new Error(`Playground for ${entry.name}: playground.when names the control "${name}", the Playground shows ${shown}.`);
+    if (!arg || arg === control) {
+      throw new Error(`Playground for ${entry.name}: the condition of "${name}" reads "${condition.arg}", which must be another control the Playground shows (${shown}).`);
     }
-    const shown = playgroundControl(control);
-    if (!shown) {
-      throw new Error(
-        `Playground for ${entry.name}: control "${name}" is of kind "${control.control}", which the Playground does not show (components/playground.tsx).`,
-      );
-    }
-    return shown;
-  });
+    const value = 'eq' in condition ? condition.eq : 'neq' in condition ? condition.neq : undefined;
+    const fits = value === undefined || (arg.kind === 'choice' ? arg.options.includes(String(value)) : typeof value === 'boolean');
+    if (!fits) throw new Error(`Playground for ${entry.name}: the condition of "${name}" compares "${condition.arg}" with ${JSON.stringify(value)}, a value it cannot take.`);
+    control.when = condition;
+  }
+  return controls;
 }
 
 /**
@@ -99,7 +132,7 @@ export type RouteComponents = Record<string, ComponentType<any>>;
 
 function PlaygroundBlock({ entry, components, options }: { entry: ManifestComponent; components: RouteComponents; options: PlaygroundOptions }) {
   if (!entry.playground && !options.stage) return null;
-  const controls = playgroundControls(entry, options.controls);
+  const controls = playgroundControls(entry, options.controls, options.when);
   if (options.stage) return <Playground stage={options.stage} label={entry.name} controls={controls} />;
   const name = entry.import.name;
   const component = name ? components[name] : undefined;
@@ -143,7 +176,7 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
     UsageWhen: () => <UsageWhen entry={entry} />,
     UsageRules: () => <UsageRules entry={entry} />,
     A11yNotes: () => <A11yNotes entry={entry} />,
-    KeyboardTable: () => <KeyboardTable entry={entry} />,
+    KeyboardTable: ({ focus }: { focus?: boolean }) => <KeyboardTable entry={entry} focus={focus} />,
     TestingStatus: () => <TestingStatus entry={entry} />,
     ScreenReaderSteps: () => <ScreenReaderSteps entry={entry} />,
     StorybookCard: () => <StorybookCard entry={entry} />,

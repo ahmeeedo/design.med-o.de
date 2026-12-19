@@ -15,7 +15,8 @@ const route = componentRoute(
     BadgeCountExample,
     BadgeDotExample,
   },
-  { playground: { stage: BadgePlayground, controls: ['tone', 'size', 'dot', 'icon'] } },
+  // The dot wins over the icon, so the icon control shows while the dot is off, as in the story.
+  { playground: { stage: BadgePlayground, controls: ['tone', 'size', 'dot', 'icon'], when: { icon: { arg: 'dot', truthy: false } } } },
 );
 
 export const dynamicParams = false;

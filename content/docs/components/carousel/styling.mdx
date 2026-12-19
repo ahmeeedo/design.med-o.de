@@ -1,0 +1,76 @@
+---
+tab: styling
+excerpt: The tokens behind every part of the carousel – color, type, structure and sizes.
+---
+
+## Color
+
+The Carousel colors only its title and its indicator. The arrows and Pause are secondary Icon Buttons and keep their own colors; the items bring theirs.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Title | Text color | `text-primary` |
+| Dot | Background | `border-strong` |
+| Dot: hover | Background | `border-strong-hover` |
+| Dot: pressed | Background | `text-secondary` |
+| Dot: current | Background | `text-primary` |
+| Dot: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Counter | Text color | `text-secondary` |
+| Counter (aesthetic) | Text color | `text-primary` |
+| Indicator (aesthetic) | Background | `surface-subtle` |
+| Viewport: focus | Box shadow | `shadow-focus-ring` |
+
+## Typography
+
+The title is the only text of its own. View all is a text Button in size sm.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Title (aesthetic) | 30 px / 1.875 rem | Semibold (600) | `typography-heading-xl` |
+| View all | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Counter | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Counter (aesthetic) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+
+## Structure
+
+Base style, a row in size md. The item width and the gaps are fixed; the height follows the tallest item.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Item | Width | 320 / 20 | `size-width-xl` |
+| Items | Gap | 16 / 1 | `space-4` |
+| Header, items, footer | Gap | 16 / 1 | `space-4` |
+| Header | Gap | 8 / 0.5 | `space-2` |
+| Footer | Gap | 12 / 0.75 | `space-3` |
+| Arrows | Gap | 8 / 0.5 | `space-2` |
+| Arrow | Size | 32 / 2 | `size-control-sm` |
+| Image item, single slide | Border radius | 12 / 0.75 | `radius-lg` |
+| Dot | Size | 8 / 0.5 | `space-2` |
+| Dot: current | Width | 24 / 1.5 | `space-6` |
+| Dot | Hit area | 24 / 1.5 | `space-6` |
+| Dot: current | Hit area width | 32 / 2 | `space-8` |
+| Dot | Border radius | Full | `radius-full` |
+
+The aesthetic style changes these values:
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Items | Gap | 20 / 1.25 | `space-5` |
+| Header, items, footer | Gap | 24 / 1.5 | `space-6` |
+| Arrows | Gap | 12 / 0.75 | `space-3` |
+| Arrow | Size | 40 / 2.5 | `size-control-md` |
+| Image item, card, single slide | Border radius | 16 / 1 | `radius-xl` |
+| Indicator | Height | 40 / 2.5 | `size-control-md` |
+| Indicator | Padding left, right | 8 / 0.5 | `space-2` |
+| Indicator | Border radius | Full | `radius-full` |
+
+## Sizes
+
+Three item widths for rows. A single slide fills the carousel; below 640 px it leaves 32 px (`space-8`) and the gap for the next slide to peek in.
+
+| Size | Item width | Below 640 px |
+| --- | --- | --- |
+| `sm` | 280 · `size-width-lg` | 240 · `size-width-md` |
+| `md` | 320 · `size-width-xl` | 280 · `size-width-lg` |
+| `lg` | 400 · `size-width-2xl` | 300 · `size-width-lg` + `space-5` |

@@ -3,7 +3,8 @@
  * Accessibility 107:2591): what the component provides, the keyboard table, the testing status with one row per
  * screen reader and the screen reader steps, which lead through the Playground. "Report a result" opens a prefilled
  * issue in the design system repo, the same template Storybook uses. Optional data stays optional: a component
- * without keyboard data, notes or a screen reader test shows no table for it, and an untested screen reader says so.
+ * without keyboard data, notes or a screen reader test shows no table for it, and an untested screen reader says so;
+ * the keyboard block then says whether Tab stops on the component or moves past it.
  */
 import { Badge, Link, List, ListItem, StaticTable } from '@med-o/ui';
 import type { ManifestComponent } from './manifest';
@@ -48,8 +49,16 @@ export function A11yNotes({ entry }: { entry: ManifestComponent }) {
   );
 }
 
-export function KeyboardTable({ entry }: { entry: ManifestComponent }) {
+/**
+ * The manifest's keys, or one sentence without them. The manifest does not say whether a component takes focus, so a
+ * page of one that does not (Badge, Container) writes `focus={false}`; keys and `focus={false}` together fail the build.
+ */
+export function KeyboardTable({ entry, focus = true }: { entry: ManifestComponent; focus?: boolean }) {
   const keys = entry.a11y.keyboard ?? [];
+  if (!focus && keys.length) {
+    throw new Error(`KeyboardTable for ${entry.name}: focus={false}, but the manifest lists ${keys.length} keys for it.`);
+  }
+  if (!focus) return <p className="medo-text-body-md">{entry.name} takes no focus; Tab moves past it.</p>;
   if (!keys.length) return <p className="medo-text-body-md">{entry.name} has no keys of its own beyond Tab.</p>;
   return (
     <StaticTable variant="content" caption={`${entry.name} keyboard`} captionHidden>

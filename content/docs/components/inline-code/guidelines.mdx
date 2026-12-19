@@ -1,0 +1,92 @@
+---
+title: Inline code
+excerpt: Marks a short piece of code inside running text – a prop, a value, a file name.
+type: component
+component: Inline code
+status: experimental
+storybookId: components-data-display-inline-code--docs
+area: components
+order: 45
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+Inline code marks a short piece of code inside a sentence – a prop, a value, a token, a file name or a column name. The mono font and the quiet background show the reader which characters to type exactly. It is a `<code>` element with the class `medo-code`, so it also works without React.
+
+Inline code is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+
+<UsageWhen />
+
+## Formatting
+
+### Anatomy
+
+<Example><InlineCodeText>Name the column <Code>patient_id</Code> so the import matches each row.</InlineCodeText></Example>
+
+- Code – the value exactly as it is typed, in the mono font at 0.875 of the text size around it.
+- Background – `surface-subtle` with a 4 px radius and 2 px by 4 px of padding. It sets the code apart from the words.
+- Text around it – the sentence that says what the code is. Inline code never stands on its own.
+
+### Sizes
+
+Inline code has one size: 0.875 em of the text around it. You don’t set it – the text style of the sentence decides it.
+
+| Text | Code | Use for |
+| --- | --- | --- |
+| `body-lg` | 15.75 px | Intro text and large help text. |
+| `body-md` | 14 px | The default: body text, descriptions, dialogs. |
+| `body-sm` | 12.25 px | Help text under fields, table cells, captions. |
+
+### Alignment and spacing
+
+Inline code sits in the line of text, with no margin of its own. The normal space between words separates it from its neighbors.
+
+- Padding: 2 px above and below (`space-0-5`), 4 px at the sides (`space-1`). The vertical padding doesn’t change the line height, so the lines keep their rhythm.
+- Width: as wide as its text. A long value breaks at any character and keeps its background on both lines.
+- Below 640 px: nothing changes. Because long values break, they never widen the page.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Code | Mono, 0.875 em | The literal value only. Punctuation of the sentence stays outside. |
+| Text | `body-md`, `body-sm` | Names what the code is: “the column `patient_id`”, “the file `invoices.csv`”. |
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Stack gap="content">
+    <Example><InlineCodeText>Save the list as <Code>invoices-2026-12.csv</Code>.</InlineCodeText></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="success" size="sm">Do</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">End the sentence after the code.</p>
+    </Stack>
+  </Stack>
+  <Stack gap="content">
+    <Example><InlineCodeText>Save the list as <Code>invoices-2026-12.csv.</Code></InlineCodeText></Example>
+    <Stack gap="content" align="start">
+      <Badge tone="danger" size="sm">Don't</Badge>
+      <p className="medo-text-body-sm medo-text-secondary">A period inside the code changes the file name.</p>
+    </Stack>
+  </Stack>
+</Grid>
+
+<UsageRules />
+
+## Variants
+
+<Stack gap="content">
+  <ExampleRow title="In body text" body="The common case: a value inside a sentence of body text."><InlineCodeText>Set the time zone to <Code>Europe/Berlin</Code> for all locations.</InlineCodeText></ExampleRow>
+  <ExampleRow title="In small text" body="Help text, captions and table cells. The code shrinks with the text."><InlineCodeText size="sm">Allowed file types: <Code>.pdf</Code>, <Code>.jpg</Code> and <Code>.png</Code>.</InlineCodeText></ExampleRow>
+  <ExampleRow title="Long value" body="Keys and IDs break at any character instead of widening a narrow column."><InlineCodeText>Paste the key <Code>medo_live_7f3c9a2e41b84d0c9e6a5b1f</Code> into the field.</InlineCodeText></ExampleRow>
+</Stack>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Code block" subtitle="Code with more than one line, or code to copy." />
+  <RelatedComponent component="Link" subtitle="Goes to another page. Link the words around the code." />
+  <RelatedComponent component="Badge" subtitle="A short status label, not a value to type." />
+</Grid>
