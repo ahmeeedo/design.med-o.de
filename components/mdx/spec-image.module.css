@@ -1,16 +1,30 @@
 /*
  * A spec image: the inlined SVG at its own width at most, scaled down with the column, with the radius of the image
  * frames (radius/lg). Its colors are token variables, so the drawing follows the theme of the page.
+ * It is not scaled below size/width/5xl (640 px), where its labels could no longer be read: in a narrower column the
+ * image scrolls sideways and takes the keyboard focus (spec-image-focus.tsx).
  */
 .spec {
   display: block;
   inline-size: 100%;
-  overflow: hidden;
+  overflow: auto hidden;
   border-radius: var(--medo-radius-lg);
 }
 
-.spec > svg {
+.spec:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+@media (forced-colors: active) {
+  .spec:focus-visible {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+  }
+}
+
+.spec > span > svg {
   display: block;
   inline-size: 100%;
+  min-inline-size: min(var(--_width, 100%), var(--medo-size-width-5xl));
   block-size: auto;
 }

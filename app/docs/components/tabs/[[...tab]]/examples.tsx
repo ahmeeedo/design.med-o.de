@@ -1,7 +1,6 @@
 /**
  * The examples of the Tabs page. A tab takes its icon as an element, so the compositions live here on the client.
- * Every example sits on a panel in surface/default, as in a product: the example frame has the color of the track
- * and would hide it. All tab lists are on one page, next to the tabs of the page itself, so each has its own name.
+ * All tab lists are on one page, next to the tabs of the page itself, so each has its own name.
  */
 'use client';
 
@@ -19,19 +18,17 @@ interface View {
   panel: string;
 }
 
-const surface: CSSProperties = {
+/** Tabs fill their container: the area of an example, at most 560 px wide. */
+const area: CSSProperties = {
   flex: 'auto',
   minInlineSize: 0,
   maxInlineSize: 'var(--medo-size-width-4xl)',
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
 };
 
-/** One tab list with a line of text per panel, on its surface. `label` names the list, `width` caps the surface. */
+/** One tab list with a line of text per panel. `label` names the list, `width` caps the area. */
 function TabSet({ label, views, width, ...props }: { label: string; views: View[]; width?: string } & Omit<TabsProps, 'children'>) {
   return (
-    <div style={width ? { ...surface, maxInlineSize: width } : surface}>
+    <div style={width ? { ...area, maxInlineSize: width } : area}>
       <Tabs {...props}>
         <TabList aria-label={label}>
           {views.map((view) => (

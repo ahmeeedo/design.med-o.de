@@ -1,6 +1,6 @@
 /**
  * The pattern MDX map: content plus what pattern pages show – spec images exported from Figma, related components
- * with their status, check lists with Do and Don't badges, and reference links. Only the patterns route uses it, so
+ * with their status, check lists, the do and don't block, and reference links. Only the patterns route uses it, so
  * the image and card code stays off the other areas.
  *
  * Authoring, for copying into new pattern pages:
@@ -15,15 +15,16 @@
  *   <p>: the browser would split the paragraph and the page would not hydrate. So that paragraph renders the image
  *   alone, and an image inside running text fails the build.
  *
- *   Lists with markers and labels as in the Figma templates: <List type="check"> with <ListItem> for "When to use",
- *   Do and notes; <Badge tone="success" size="sm">Do</Badge> and <Badge tone="danger" size="sm">Don't</Badge> above
- *   the do and don't lists. Two lists side by side: <Grid minItemSize="var(--medo-size-width-lg)">.
+ *   Lists with markers as in the Figma templates: <List type="check"> with <ListItem> for "When to use" and notes.
+ *   Two lists side by side: <Grid minItemSize="var(--medo-size-width-lg)">. Do and don't:
+ *   <DoDont rules={{ do: ['…'], dont: ['…'] }} /> (do-dont.tsx); inline code goes in backticks.
  *
  *   References to other sites: <Stack gap="inline"> with one <Link href variant="standalone" size="md" external
  *   target="_blank"> per source.
  */
 import type { MDXComponents } from 'mdx/types';
-import { Badge, Link, List, ListItem, Stack } from '@med-o/ui';
+import { Link, List, ListItem, Stack } from '@med-o/ui';
+import { DoDont } from '../do-dont';
 import { RelatedComponent } from '../related-component';
 import { contentComponents } from './content';
 import { Paragraph, SpecImage } from './spec-image';
@@ -34,8 +35,8 @@ export const patternsComponents: MDXComponents = {
   img: SpecImage,
   List,
   ListItem,
-  Badge,
   Link,
   Stack,
+  DoDont,
   RelatedComponent,
 };

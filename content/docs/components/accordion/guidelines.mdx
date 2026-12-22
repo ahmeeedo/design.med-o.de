@@ -7,6 +7,7 @@ status: beta
 storybookId: components-data-display-accordion--docs
 area: components
 order: 38
+group: Data display
 ---
 
 ## Playground
@@ -23,20 +24,45 @@ An Accordion is a group of sections that open and close in place. It keeps a lon
 
 ### Anatomy
 
-<Example><AccordionAnatomy /></Example>
-
-- Group – the container with a border that holds the sections. A line separates one section from the next.
-- Header – a button inside a heading. The whole header opens and closes its section.
-- Icon (optional) – before the title. Decorative.
-- Title – says what is inside the section.
-- Description (optional) – a second line below the title.
-- Badge (optional) – a Badge in size sm for a status that has to show while the section is closed.
-- Chevron – at the end of the header. It points down when the section is closed and up when it is open.
-- Panel – the content of the section: text, a form or a list. It lines up with the title.
+<Anatomy
+  label="An accordion with three sections. The first one is open."
+  parts={[
+    { target: '.medo-accordion', name: 'Group', text: 'The container with a border that holds the sections. A line separates one section from the next.', side: 'left', at: 0.8 },
+    { target: '.medo-accordion__trigger', name: 'Header', text: 'A button inside a heading. The whole header opens and closes its section.', side: 'left' },
+    { target: '.medo-accordion__icon', name: 'Icon (optional)', text: 'Before the title. Decorative.' },
+    { target: '.medo-accordion__title', name: 'Title', text: 'Says what is inside the section.', at: 0.08 },
+    { target: '.medo-accordion__description', name: 'Description (optional)', text: 'A second line below the title.', at: 0.6 },
+    { target: '.medo-accordion__badge', name: 'Badge (optional)', text: 'A Badge in size sm for a status that has to show while the section is closed.' },
+    { target: '.medo-accordion__chevron', name: 'Chevron', text: 'At the end of the header. It points down when the section is closed and up when it is open.', side: 'right' },
+    { target: '.medo-accordion__panel', name: 'Panel', text: 'The content of the section: text, a form or a list. It lines up with the title.', side: 'right' },
+  ]}
+>
+  <AccordionAnatomy />
+</Anatomy>
 
 ### Sizes
 
 `md` is the default. Use one size for all groups on a page. The header grows with its text, so the heights below are the smallest ones.
+
+<Measure
+  label="Two closed sections in size md: the header is 48 px high, the icon 20 px wide."
+  lines={[
+    { kind: 'size', target: '.medo-accordion__trigger', axis: 'block', token: 'space-12' },
+    { kind: 'size', target: '.medo-accordion__icon svg', axis: 'inline', token: 'size-icon-md' },
+  ]}
+>
+  <AccordionSizeSpec size="md" />
+</Measure>
+
+<Measure
+  label="Two closed sections in size lg: the header is 68 px high, the icon 24 px wide."
+  lines={[
+    { kind: 'size', target: '.medo-accordion__trigger', axis: 'block' },
+    { kind: 'size', target: '.medo-accordion__icon svg', axis: 'inline', token: 'size-icon-lg' },
+  ]}
+>
+  <AccordionSizeSpec size="lg" />
+</Measure>
 
 | Size | Header | Use for |
 | --- | --- | --- |
@@ -45,13 +71,35 @@ An Accordion is a group of sections that open and close in place. It keeps a lon
 
 ### Alignment and spacing
 
-An Accordion fills the width of its container and has no margin of its own. Place it in the content column and keep 16 px (`layout-gap-content`) to the content before and after it.
+An Accordion fills the width of its container and has no margin of its own. Place it in the content column.
 
-- The sections touch: only a 1 px line separates them. The first and the last one take the 12 px radius of the group.
-- Icon, text, badge and chevron sit 12 px apart (`space-3`). The text takes the room that is left, so the badge and the chevron always sit at the end.
-- A long title wraps. The icon stays on its first line; the badge and the chevron are centered on the height of the header.
-- The panel starts at the left edge of the title: 16 px from the edge in `md`, 24 px in `lg`, and 48 px or 60 px when the section has an icon. Give all sections of a group an icon or none, so the panels line up.
-- “Expand all” sits above the group at the right, 8 px away (`space-2`). It appears on its own when a group has more than 6 sections and several may be open.
+<Measure
+  label="One open section in size md: 12 px between icon, text, badge and chevron, and the panel text 48 px from the left edge."
+  lines={[
+    { kind: 'gap', from: '.medo-accordion__icon', to: '.medo-accordion__text', axis: 'inline', token: 'space-3' },
+    { kind: 'gap', from: '.medo-accordion__badge', to: '.medo-accordion__chevron', axis: 'inline', token: 'space-3' },
+    { kind: 'padding', target: '.medo-accordion__content', side: 'left', place: 'bottom' },
+  ]}
+>
+  <AccordionSpacingSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Accordion to the content before and after it | 16 px | `layout-gap-content` |
+| Icon, text, badge and chevron | 12 px apart | `space-3` |
+| Header padding in `md` | 12 px above and below, 16 px at the sides | `space-3`, `space-4` |
+| Header padding in `lg` | 20 px above and below, 24 px at the sides | `space-5`, `space-6` |
+| Panel text from the left edge | 16 px in `md`, 24 px in `lg` | The side padding of the header |
+| Panel text from the left edge, with an icon | 48 px in `md`, 60 px in `lg` | Side padding, icon and gap |
+| “Expand all” to the group | 8 px | `space-2` |
+| Corner radius of the group | 12 px | `radius-lg` |
+
+- The sections touch: only a line separates them. The first and the last one take the radius of the group.
+- The text takes the room that is left, so the badge and the chevron always sit at the end.
+- A long title wraps. The icon stays on its first line; the badge and the chevron are centered on the header.
+- The panel starts at the left edge of the title. Give all sections of a group an icon or none, so the panels line up.
+- “Expand all” sits above the group at the right. It appears when a group has more than 6 sections and several may be open.
 - Below 640 px nothing changes: the group keeps its padding and the text wraps earlier.
 
 ## Content
@@ -65,64 +113,20 @@ An Accordion fills the width of its container and has no margin of its own. Plac
 | Panel text | Set by the content | Two to four sentences. Link to a page for more instead of a second level. |
 | “Expand all” | `label-md` | The built-in text. It changes to “Collapse all” when every section is open. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><AccordionQuestions /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">In an FAQ, write the question as people ask it.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><AccordionKeywords /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Keywords that leave the reader guessing which question they answer.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="In an FAQ, write the question as people ask it."><AccordionQuestions /></Do>
+  <Dont caption="Keywords that leave the reader guessing which question they answer."><AccordionKeywords /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Settings</h3>
-      <p className="medo-text-body-md medo-text-secondary">Size md, for apps. An icon and a description help to scan the groups, and a badge shows a status while the section is closed.</p>
-    </Stack>
-    <Example><AccordionSettings /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">FAQ</h3>
-      <p className="medo-text-body-md medo-text-secondary">Size lg, for websites. The titles are questions and need no icon; the answers stay short.</p>
-    </Stack>
-    <Example><AccordionFaq /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">One at a time</h3>
-      <p className="medo-text-body-md medo-text-secondary">Opening a section closes the one that was open. Only for short steps that exclude each other – never for content people want to compare.</p>
-    </Stack>
-    <Example><AccordionSteps /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Expand all</h3>
-      <p className="medo-text-body-md medo-text-secondary">A group with more than 6 sections gets a button above it that opens or closes all of them at once. It does not show when only one section may be open.</p>
-    </Stack>
-    <Example><AccordionExpandAll /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Disabled</h3>
-      <p className="medo-text-body-md medo-text-secondary">A section that can’t be opened right now shows at 50 %. Say why in its description, which stays readable.</p>
-    </Stack>
-    <Example><AccordionDisabled /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Settings" body="Size md, for apps. An icon and a description help to scan the groups, and a badge shows a status while the section is closed."><AccordionSettings /></Variant>
+  <Variant title="FAQ" body="Size lg, for websites. The titles are questions and need no icon; the answers stay short."><AccordionFaq /></Variant>
+  <Variant title="One at a time" body="Opening a section closes the one that was open. Only for short steps that exclude each other – never for content people want to compare."><AccordionSteps /></Variant>
+  <Variant title="Expand all" body="A group with more than 6 sections gets a button above it that opens or closes all of them at once. It does not show when only one section may be open."><AccordionExpandAll /></Variant>
+  <Variant title="Disabled" body="A section that can’t be opened right now shows in the disabled colors. Say why in its description, which stays readable."><AccordionDisabled /></Variant>
+</Variants>
 
 ## Related
 

@@ -7,12 +7,18 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { AlarmClock, Download, FileText, KeyRound, Plug, Users, Wallet } from 'lucide-react';
+import { AlarmClock, Download, FileText, KeyRound, Languages, Plug, Users, Wallet } from 'lucide-react';
 import { Accordion, AccordionItem } from '@med-o/ui/accordion';
 import { Badge } from '@med-o/ui/badge';
 
 /** As wide as a column of text, and narrower when the example frame is. */
 const WIDTH = { flexBasis: 'var(--medo-size-width-3xl)' } as const;
+/**
+ * A spec image measures its example, so that one has a fixed width: it does not follow the frame. 400 px, so the
+ * image with its lines fits the text column of a laptop (680 px) without scrolling.
+ */
+const SPEC = { inlineSize: 'var(--medo-size-width-2xl)' } as const;
+const SPEC_NARROW = { inlineSize: 'var(--medo-size-width-xl)' } as const;
 /** Questions are longer than setting names, so an FAQ gets more room. */
 const WIDE = { flexBasis: 'var(--medo-size-width-4xl)' } as const;
 
@@ -53,7 +59,7 @@ function Sections({ sections, size, single, headingLevel = 4 }: SectionsProps) {
 /** Every part at once: icon, title, description, badge, chevron and an open panel. */
 export function AccordionAnatomy() {
   return (
-    <div style={WIDTH}>
+    <div style={SPEC}>
       <Accordion headingLevel={4} defaultExpandedKeys={['members']}>
         <AccordionItem
           id="members"
@@ -73,6 +79,48 @@ export function AccordionAnatomy() {
         </AccordionItem>
         <AccordionItem id="sign-in" icon={<KeyRound />} title="Sign-in" description="Password rules and two-factor authentication">
           <Text>Two-factor authentication is required for all members.</Text>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  );
+}
+
+/**
+ * For the size images: two closed sections with an icon and a one-line title, so the header has its smallest height.
+ * The specimen of a spec image is inert, but its ids and titles are still unique on the page.
+ */
+export function AccordionSizeSpec({ size }: { size: 'md' | 'lg' }) {
+  return (
+    <div style={size === 'md' ? SPEC_NARROW : SPEC}>
+      <Accordion size={size} headingLevel={4}>
+        <AccordionItem id={`spec-${size}-language`} icon={<Languages />} title={size === 'md' ? 'Language' : 'Which languages are there?'}>
+          <Text size={size}>English and German.</Text>
+        </AccordionItem>
+        <AccordionItem id={`spec-${size}-export`} icon={<Download />} title={size === 'md' ? 'Export' : 'Can I export my data?'}>
+          <Text size={size}>As CSV or PDF.</Text>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  );
+}
+
+/** For the spacing image: one open section with every part, so the lines to the panel cross nothing. */
+export function AccordionSpacingSpec() {
+  return (
+    <div style={SPEC}>
+      <Accordion headingLevel={4} defaultExpandedKeys={['spec-billing']}>
+        <AccordionItem
+          id="spec-billing"
+          icon={<Wallet />}
+          title="Billing"
+          description="Plan and payment method"
+          badge={
+            <Badge tone="warning" size="sm">
+              Card expires
+            </Badge>
+          }
+        >
+          <Text>The Team plan renews on the first day of the month.</Text>
         </AccordionItem>
       </Accordion>
     </div>

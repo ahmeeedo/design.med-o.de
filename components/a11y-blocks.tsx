@@ -8,6 +8,7 @@
  */
 import { Badge, Link, List, ListItem, StaticTable } from '@med-o/ui';
 import type { ManifestComponent } from './manifest';
+import { TableColumns } from './mdx/content';
 import { RichText } from './rich-text';
 import { RESOURCES, storybookDocsUrl } from './site-data';
 
@@ -62,6 +63,7 @@ export function KeyboardTable({ entry, focus = true }: { entry: ManifestComponen
   if (!keys.length) return <p className="medo-text-body-md">{entry.name} has no keys of its own beyond Tab.</p>;
   return (
     <StaticTable variant="content" caption={`${entry.name} keyboard`} captionHidden>
+      <TableColumns headers={['Key', 'Action']} />
       <thead>
         <tr>
           <th scope="col">Key</th>

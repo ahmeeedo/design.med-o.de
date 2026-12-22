@@ -7,6 +7,7 @@ status: beta
 storybookId: components-navigation-pagination--docs
 area: components
 order: 35
+group: Navigation
 ---
 
 ## Playground
@@ -68,83 +69,28 @@ The texts are built in, in English and German. Replace them through the props wh
 | Ellipsis | `label-md` | “…”, built in. |
 | Compact label | `label-lg` | Page and total, in words: “Page 5 of 19”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><PaginationExample label="Order pages" variant="compact" defaultPage={5} totalPages={19} /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Say what the two numbers are.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><PaginationShortLabel label="Delivery pages" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Bare numbers can be a page, a row or a date.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Say what the two numbers are."><PaginationExample label="Order pages" variant="compact" defaultPage={5} totalPages={19} /></Do>
+  <Dont caption="Bare numbers can be a page, a row or a date."><PaginationShortLabel label="Delivery pages" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Full</h3>
-      <p className="medo-text-body-md medo-text-secondary">The default from 640 px: the summary and the page list. Use it below every table and list with more than one page. Below 640 px it turns compact on its own.</p>
+<Variants layout="full">
+  <Variant title="Full" body="The default from 640 px: the summary and the page list. Use it below every table and list with more than one page. Below 640 px it turns compact on its own."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
+  <Variant title="With rows per page" body="A Select next to the summary sets how many rows a page holds. Use it in tables where people compare many rows. A new size starts at page 1."><PaginationRows label="Payment pages" /></Variant>
+  <Variant title="Large" body={'Items of 48 px with 16 px numbers, `size="lg"`. Use it in touch-first layouts, such as a tablet at a counter.'}><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
+  <Variant title="Compact" body={'Previous, “Page 5 of 19” and next, with 48 px buttons. It is what you get below 640 px; set `variant="compact"` for narrow panels and cards on larger screens.'}><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
+  <Variant title="As links" body="With `getPageHref` every page, previous and next are real links. Use it on websites, such as search results: every page has a URL that can be shared, and the back button works. It looks the same as the buttons."><PaginationLinks label="Search result pages" /></Variant>
+  <Variant title="Up to seven pages" body="All pages show, without an ellipsis. With one page the Pagination shows nothing at all."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>
+  <Variant title="More than seven pages" body="The list keeps seven places. Near the start or the end it shows five pages in a row, in the middle the current page with one neighbor on each side. The first and the last page always show, and on the first page “Previous” is disabled.">
+    <Stack gap="content">
+      <PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} />
+      <PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} />
     </Stack>
-    <Example><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">With rows per page</h3>
-      <p className="medo-text-body-md medo-text-secondary">A Select next to the summary sets how many rows a page holds. Use it in tables where people compare many rows. A new size starts at page 1.</p>
-    </Stack>
-    <Example><PaginationRows label="Payment pages" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Large</h3>
-      <p className="medo-text-body-md medo-text-secondary">Items of 48 px with 16 px numbers, `size="lg"`. Use it in touch-first layouts, such as a tablet at a counter.</p>
-    </Stack>
-    <Example><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Compact</h3>
-      <p className="medo-text-body-md medo-text-secondary">Previous, “Page 5 of 19” and next, with 48 px buttons. It is what you get below 640 px; set `variant="compact"` for narrow panels and cards on larger screens.</p>
-    </Stack>
-    <Example><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">As links</h3>
-      <p className="medo-text-body-md medo-text-secondary">With `getPageHref` every page, previous and next are real links. Use it on websites, such as search results: every page has a URL that can be shared, and the back button works. It looks the same as the buttons.</p>
-    </Stack>
-    <Example><PaginationLinks label="Search result pages" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Up to seven pages</h3>
-      <p className="medo-text-body-md medo-text-secondary">All pages show, without an ellipsis. With one page the Pagination shows nothing at all.</p>
-    </Stack>
-    <Example><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">More than seven pages</h3>
-      <p className="medo-text-body-md medo-text-secondary">The list keeps seven places. Near the start or the end it shows five pages in a row, in the middle the current page with one neighbor on each side. The first and the last page always show, and on the first page “Previous” is disabled.</p>
-    </Stack>
-    <Example>
-      <Stack gap="content">
-        <PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} />
-        <PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} />
-      </Stack>
-    </Example>
-  </Stack>
-</Stack>
+    
+  </Variant>
+</Variants>
 
 ## Related
 

@@ -1,7 +1,7 @@
 /**
- * Progress on its docs page: the examples of the MDX. The track of a progress bar and a skeleton have the color of the
- * example frame, so every example sits on a default surface with a width of its own, as a card or a dialog gives it in
- * a product. The file row takes an icon as an element, so these compositions live here on the client.
+ * Progress on its docs page: the examples of the MDX. A progress bar and a skeleton fill their container, so every
+ * example gets a width of its own, as a card or a dialog gives it in a product. The file row takes an icon as an
+ * element, so these compositions live here on the client.
  */
 'use client';
 
@@ -9,16 +9,13 @@ import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
 import { ProgressBar, Skeleton } from '@med-o/ui/progress';
 
-/** A default surface inside the example frame: as wide as a column of text, and narrower when the frame is. */
+/** As wide as a column of text, and narrower when the example frame is. */
 const PANEL = {
   flexBasis: 'var(--medo-size-width-3xl)',
   minInlineSize: 0,
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
 } as const;
 
-/** The surface for a progress bar the MDX passes. */
+/** The width for a progress bar the MDX passes. */
 export function ProgressPanel({ children }: { children: ReactNode }) {
   return <div style={PANEL}>{children}</div>;
 }

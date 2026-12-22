@@ -45,19 +45,9 @@ const TASKS = {
   ],
 } as const;
 
-/**
- * Every Stepper sits on surface/default, as in a product: the bar track of the compact form (below 640 px with
- * `layout="auto"`) has the color of the example frame. A full Stepper fills the frame, which would shrink it; the
- * compact one gets the width of a narrow panel.
- */
-const PANEL: CSSProperties = {
-  minInlineSize: 'var(--medo-space-0)',
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
-};
-const COLUMN: CSSProperties = { ...PANEL, flex: 'auto' };
-const NARROW: CSSProperties = { ...PANEL, flexBasis: 'var(--medo-size-width-xl)' };
+/** A full Stepper fills the frame, which would shrink it; the compact one gets the width of a narrow panel. */
+const COLUMN: CSSProperties = { flex: 'auto', minInlineSize: 'var(--medo-space-0)' };
+const NARROW: CSSProperties = { flexBasis: 'var(--medo-size-width-xl)', minInlineSize: 'var(--medo-space-0)' };
 
 interface ExampleProps {
   /** The name of the navigation region. */

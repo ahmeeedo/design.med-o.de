@@ -90,16 +90,10 @@ export function ToggleToolbar() {
   );
 }
 
-/**
- * Disabled, on and off: on keeps a neutral fill, so the state stays visible. The pair sits on surface/default, as in
- * a product: the example frame has the color of that fill and would hide it.
- */
+/** Disabled, on and off: on keeps a neutral fill, so the state stays visible. */
 export function ToggleDisabled() {
   return (
-    <div
-      className={`${ROW} medo-gap-inline`}
-      style={{ padding: 'var(--medo-space-2)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}
-    >
+    <div className={`${ROW} medo-gap-inline`}>
       <ToggleButton icon={<ListTree />} defaultSelected isDisabled>
         Outline
       </ToggleButton>

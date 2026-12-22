@@ -1,0 +1,49 @@
+/*
+ * Variants (components/variants.tsx). Rows: the example in a column of size/width/xl (320 px) with the text beside
+ * it, layout/gap/content between rows. Full: title and text above an example as wide as the column, layout/gap/group
+ * between variants. Tokens only.
+ */
+.listOfRows,
+.listOfFull {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.listOfRows {
+  gap: var(--medo-layout-gap-content);
+}
+
+.listOfFull {
+  gap: var(--medo-layout-gap-group);
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: var(--medo-size-width-xl) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--medo-layout-gap-content);
+}
+
+.full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-layout-gap-content);
+}
+
+.text {
+  display: grid;
+  gap: var(--medo-layout-gap-inline);
+  min-inline-size: 0;
+}
+
+/* The text of a full variant reads like running text: not wider than the prose column. */
+.full > .text {
+  max-inline-size: var(--medo-container-prose);
+}
+
+/* Below 640 px the text goes under the example, as on the phone frames. */
+@media (max-width: 639.98px) {
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

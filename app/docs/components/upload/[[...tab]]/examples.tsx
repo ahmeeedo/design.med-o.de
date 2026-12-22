@@ -110,14 +110,10 @@ const FILES = {
   ],
 } satisfies Record<string, ExampleFile[]>;
 
-/** A default surface inside the example frame, as a form or a card gives it in a product. It shrinks with the frame. */
+/** The width a form or a card gives the field in a product. It shrinks with the frame. */
 const PANEL = {
-  boxSizing: 'border-box',
   flexBasis: 'var(--medo-size-width-5xl)',
   minInlineSize: 0,
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
 } as const;
 
 /**

@@ -7,6 +7,7 @@ status: beta
 storybookId: components-data-display-table--docs
 area: components
 order: 48
+group: Data display
 ---
 
 ## Playground
@@ -66,85 +67,23 @@ A table fills the width of its container. When the columns need more room, it sc
 | Code cell | `code-sm` | Token names, IDs and keys, on one line. |
 | Caption | `label-md` | Names the table in one to three words: “Plans and prices”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><TableUnits /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the unit once, in the header.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><TableUnits repeated /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A unit in every cell hides the numbers.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the unit once, in the header."><TableUnits /></Do>
+  <Dont caption="A unit in every cell hides the numbers."><TableUnits repeated /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Sortable</h3>
-      <p className="medo-text-body-md medo-text-secondary">A click on a header sorts by its column: ascending first, then descending. The sorted header is bold and keeps its arrow; the others show theirs on hover and focus. Make a column sortable when people look for the latest, the highest or a name.</p>
-    </Stack>
-    <Example><TableInvoices label="Invoices, sortable" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Selectable</h3>
-      <p className="medo-text-body-md medo-text-secondary">A checkbox column comes first, and the checkbox in the header selects all rows. Use it when people act on several records at once, and show those actions in a Bulk Action Bar.</p>
-    </Stack>
-    <Example><TableInvoices label="Invoices, selectable" selectable /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Compact</h3>
-      <p className="medo-text-body-md medo-text-secondary">Rows are 40 px and the header 36 px high. For dense data that people work in for a long time; keep standard everywhere else.</p>
-    </Stack>
-    <Example><TableInvoices label="Invoices, compact" density="compact" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Striped</h3>
-      <p className="medo-text-body-md medo-text-secondary">Every second row is tinted. It helps the eye to stay in a row that runs across many columns.</p>
-    </Stack>
-    <Example><TableInvoices label="Invoices, striped" striped /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Loading</h3>
-      <p className="medo-text-body-md medo-text-secondary">Skeleton rows in the shape of the data while it loads. The header stays, so nothing jumps when the rows arrive.</p>
-    </Stack>
-    <Example><TableLoading /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Empty</h3>
-      <p className="medo-text-body-md medo-text-secondary">The header stays and an inline Empty State takes the place of the rows. It says why the table is empty and offers the way back.</p>
-    </Stack>
-    <Example><TableEmpty /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Static</h3>
-      <p className="medo-text-body-md medo-text-secondary">`StaticTable` is a native table for reading: no sorting, no selection, no moving from cell to cell. Use it for simple data in content, such as plans and prices.</p>
-    </Stack>
-    <Example><TablePlans /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Content</h3>
-      <p className="medo-text-body-md medo-text-secondary">`StaticTable` with `variant="content"` is for documentation and running text. It has no frame and no header fill, only a line below each row, and sits flush with the text around it.</p>
-    </Stack>
-    <Example><TableContent /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Sortable" body="A click on a header sorts by its column: ascending first, then descending. The sorted header is bold and keeps its arrow; the others show theirs on hover and focus. Make a column sortable when people look for the latest, the highest or a name."><TableInvoices label="Invoices, sortable" /></Variant>
+  <Variant title="Selectable" body="A checkbox column comes first, and the checkbox in the header selects all rows. Use it when people act on several records at once, and show those actions in a Bulk Action Bar."><TableInvoices label="Invoices, selectable" selectable /></Variant>
+  <Variant title="Compact" body="Rows are 40 px and the header 36 px high. For dense data that people work in for a long time; keep standard everywhere else."><TableInvoices label="Invoices, compact" density="compact" /></Variant>
+  <Variant title="Striped" body="Every second row is tinted. It helps the eye to stay in a row that runs across many columns."><TableInvoices label="Invoices, striped" striped /></Variant>
+  <Variant title="Loading" body="Skeleton rows in the shape of the data while it loads. The header stays, so nothing jumps when the rows arrive."><TableLoading /></Variant>
+  <Variant title="Empty" body="The header stays and an inline Empty State takes the place of the rows. It says why the table is empty and offers the way back."><TableEmpty /></Variant>
+  <Variant title="Static" body="`StaticTable` is a native table for reading: no sorting, no selection, no moving from cell to cell. Use it for simple data in content, such as plans and prices."><TablePlans /></Variant>
+  <Variant title="Content" body={'`StaticTable` with `variant="content"` is for documentation and running text. It has no frame and no header fill, only a line below each row, and sits flush with the text around it.'}><TableContent /></Variant>
+</Variants>
 
 ## Related
 

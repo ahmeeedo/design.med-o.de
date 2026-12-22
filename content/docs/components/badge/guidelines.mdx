@@ -7,6 +7,7 @@ status: beta
 storybookId: components-feedback-badge--docs
 area: components
 order: 28
+group: Feedback
 ---
 
 ## Playground
@@ -65,39 +66,25 @@ A Badge sits on the same line as the object it describes, right after its name a
 | Count (sm) | `label-xs` | Same rules – sm only changes the size. |
 | Screen reader text of a count or dot | Not visible | Says what the number or the dot means: “3 unread messages”, “Online”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><Badge tone="success" dot>Paid</Badge></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the state the object is in.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><Badge tone="success" dot>Pay now</Badge></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A verb reads like a button, but nothing happens on click.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the state the object is in."><Badge tone="success" dot>Paid</Badge></Do>
+  <Dont caption="A verb reads like a button, but nothing happens on click."><Badge tone="success" dot>Pay now</Badge></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Neutral" body="The default tone, for states without a judgment: Draft, Archived, Internal."><StatusRow name="Invoice 2041"><Badge>Draft</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Brand" body="Marks something as new. Use it for few objects at a time, so it keeps its pull."><StatusRow name="Invoice 2042"><Badge tone="brand">New</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Success" body="A good or finished state: Paid, Active, Approved."><StatusRow name="Invoice 2043"><Badge tone="success" dot>Paid</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Warning" body="A state that needs attention soon: Due soon, Pending, Expiring."><StatusRow name="Invoice 2044"><Badge tone="warning" dot>Due soon</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Danger" body="A problem or a failed state: Overdue, Failed, Blocked."><StatusRow name="Invoice 2045"><Badge tone="danger" dot>Overdue</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Info" body="A notice without a judgment that is still worth a look: In review, Beta, Scheduled."><StatusRow name="Invoice 2048"><Badge tone="info" dot>In review</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Leading dot" body="A 6 px dot before the label, in the text color. Add it to the tones with a meaning, so the status has a second cue besides its color."><StatusRow name="Invoice 2049"><Badge tone="success" dot>Active</Badge></StatusRow></ExampleRow>
-  <ExampleRow title="Leading icon" body="A 12 px icon in place of the dot, when a symbol says more: a clock for Due soon. While the dot is on, the icon is not shown."><BadgeIconExample /></ExampleRow>
-  <ExampleRow title="Count" body="A number in a pill: on the corner of an Icon Button, in a tab or after a label. From 100 it shows “99+”, at 0 it disappears. Red by default; use neutral for plain totals."><BadgeCountExample /></ExampleRow>
-  <ExampleRow title="Dot" body="An 8 px dot for unread or presence. A dot alone says nothing, so it always comes with text or a label for screen readers."><BadgeDotExample /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Neutral" body="The default tone, for states without a judgment: Draft, Archived, Internal."><StatusRow name="Invoice 2041"><Badge>Draft</Badge></StatusRow></Variant>
+  <Variant title="Brand" body="Marks something as new. Use it for few objects at a time, so it keeps its pull."><StatusRow name="Invoice 2042"><Badge tone="brand">New</Badge></StatusRow></Variant>
+  <Variant title="Success" body="A good or finished state: Paid, Active, Approved."><StatusRow name="Invoice 2043"><Badge tone="success" dot>Paid</Badge></StatusRow></Variant>
+  <Variant title="Warning" body="A state that needs attention soon: Due soon, Pending, Expiring."><StatusRow name="Invoice 2044"><Badge tone="warning" dot>Due soon</Badge></StatusRow></Variant>
+  <Variant title="Danger" body="A problem or a failed state: Overdue, Failed, Blocked."><StatusRow name="Invoice 2045"><Badge tone="danger" dot>Overdue</Badge></StatusRow></Variant>
+  <Variant title="Info" body="A notice without a judgment that is still worth a look: In review, Beta, Scheduled."><StatusRow name="Invoice 2048"><Badge tone="info" dot>In review</Badge></StatusRow></Variant>
+  <Variant title="Leading dot" body="A 6 px dot before the label, in the text color. Add it to the tones with a meaning, so the status has a second cue besides its color."><StatusRow name="Invoice 2049"><Badge tone="success" dot>Active</Badge></StatusRow></Variant>
+  <Variant title="Leading icon" body="A 12 px icon in place of the dot, when a symbol says more: a clock for Due soon. While the dot is on, the icon is not shown."><BadgeIconExample /></Variant>
+  <Variant title="Count" body="A number in a pill: on the corner of an Icon Button, in a tab or after a label. From 100 it shows “99+”, at 0 it disappears. Red by default; use neutral for plain totals."><BadgeCountExample /></Variant>
+  <Variant title="Dot" body="An 8 px dot for unread or presence. A dot alone says nothing, so it always comes with text or a label for screen readers."><BadgeDotExample /></Variant>
+</Variants>
 
 ## Related
 

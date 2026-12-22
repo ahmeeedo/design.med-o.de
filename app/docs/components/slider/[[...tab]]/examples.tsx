@@ -1,5 +1,5 @@
 /**
- * The examples of the Slider page that need more than MDX can write: a surface for the sliders, and the SliderField,
+ * The examples of the Slider page that need more than MDX can write: a width for the sliders, and the SliderField,
  * which holds its value in state. Every slider has its own name, because all of them are on one page.
  */
 'use client';
@@ -11,23 +11,9 @@ import { SliderField } from '@med-o/ui/slider';
 const PERCENT = { style: 'percent', maximumFractionDigits: 0 } as const;
 const MEGABYTE = { style: 'unit', unit: 'megabyte' } as const;
 
-/**
- * A piece of surface/default with a width, as a settings or filter panel has in a product. A slider fills its
- * container, and its rail is made for this surface: on the example frame it would be hard to see.
- */
+/** A width, as a settings or filter panel has in a product: a slider fills its container. */
 export function SliderPanel({ children, width = 'xl' }: { children: ReactNode; width?: 'xl' | '2xl' }) {
-  return (
-    <div
-      style={{
-        flexBasis: `var(--medo-size-width-${width})`,
-        padding: 'var(--medo-space-4)',
-        borderRadius: 'var(--medo-radius-md)',
-        backgroundColor: 'var(--medo-color-surface-default)',
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div style={{ flexBasis: `var(--medo-size-width-${width})` }}>{children}</div>;
 }
 
 /** One value with its input after the track: drag for a rough value, type for an exact one. */

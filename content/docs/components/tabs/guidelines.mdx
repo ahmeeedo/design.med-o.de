@@ -7,6 +7,7 @@ status: beta
 storybookId: components-navigation-tabs--docs
 area: components
 order: 37
+group: Navigation
 ---
 
 ## Playground
@@ -60,71 +61,21 @@ The track sits directly above its panel, 16 px apart (`space-4`), and starts at 
 | Count label | Not visible | What the number counts, for screen readers: “3 new”. |
 | List label | Not visible | Names the tab list when no visible heading does: “Project”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><TabsNouns /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name what the panel holds, in one word where you can.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><TabsSentences /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A label that reads like an action. A tab shows a view, it runs nothing – and long labels push tabs out of sight.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name what the panel holds, in one word where you can."><TabsNouns /></Do>
+  <Dont caption="A label that reads like an action. A tab shows a view, it runs nothing – and long labels push tabs out of sight."><TabsSentences /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Labels</h3>
-      <p className="medo-text-body-md medo-text-secondary">The default: a label on every tab. Use it when the nouns are clear on their own, which is most of the time.</p>
-    </Stack>
-    <Example><TabsLabels /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Icons</h3>
-      <p className="medo-text-body-md medo-text-secondary">An icon before each label helps when people scan the same tabs many times a day. Give every tab an icon or none, so the labels stay in line.</p>
-    </Stack>
-    <Example><TabsIcons /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Counts</h3>
-      <p className="medo-text-body-md medo-text-secondary">A count shows how many items wait in a tab, such as new comments. A tab with nothing waiting shows no count, so set `count` only where the number tells people to look.</p>
-    </Stack>
-    <Example><TabsCounts /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Full width</h3>
-      <p className="medo-text-body-md medo-text-secondary">With `fullWidth` the tabs share the width of their container. Use it in a card, a dialog or a side panel, where a short track would leave a gap next to it.</p>
-    </Stack>
-    <Example><TabsFullWidth /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Disabled</h3>
-      <p className="medo-text-body-md medo-text-secondary">A disabled tab stays visible, but it cannot be selected and the arrow keys skip it. Use it when the view exists and is closed for now; hide a tab that someone can never use.</p>
-    </Stack>
-    <Example><TabsDisabled /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Not enough space</h3>
-      <p className="medo-text-body-md medo-text-secondary">When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own – shorten the labels or drop a tab before you rely on it.</p>
-    </Stack>
-    <Example><TabsOverflow /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Labels" body="The default: a label on every tab. Use it when the nouns are clear on their own, which is most of the time."><TabsLabels /></Variant>
+  <Variant title="Icons" body="An icon before each label helps when people scan the same tabs many times a day. Give every tab an icon or none, so the labels stay in line."><TabsIcons /></Variant>
+  <Variant title="Counts" body="A count shows how many items wait in a tab, such as new comments. A tab with nothing waiting shows no count, so set `count` only where the number tells people to look."><TabsCounts /></Variant>
+  <Variant title="Full width" body="With `fullWidth` the tabs share the width of their container. Use it in a card, a dialog or a side panel, where a short track would leave a gap next to it."><TabsFullWidth /></Variant>
+  <Variant title="Disabled" body="A disabled tab stays visible, but it cannot be selected and the arrow keys skip it. Use it when the view exists and is closed for now; hide a tab that someone can never use."><TabsDisabled /></Variant>
+  <Variant title="Not enough space" body="When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own – shorten the labels or drop a tab before you rely on it."><TabsOverflow /></Variant>
+</Variants>
 
 ## Related
 

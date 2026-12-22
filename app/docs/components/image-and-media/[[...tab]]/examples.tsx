@@ -23,12 +23,6 @@ const FILL = { flex: 'auto' } as const;
 const TILE = { flexBasis: 'var(--medo-size-width-md)' } as const;
 /** As wide as a content column, and narrower when the example frame is. */
 const COLUMN = { flexBasis: 'var(--medo-size-width-5xl)' } as const;
-/** A panel on the default surface: the frame of an image and the example frame share the subtle surface. */
-const PANEL = {
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
-} as const;
 
 /** What the embed shows after the click: a page in the address itself, in the colors of the system. */
 const EMBEDDED = `data:text/html,${encodeURIComponent(
@@ -46,7 +40,6 @@ export function ImageExample({
   meta,
   badge,
   width,
-  panel,
 }: Pick<ImageProps, 'alt' | 'ratio' | 'fit' | 'bordered'> & {
   /** Without a file the image stays in its loading state. */
   image?: keyof typeof FILES;
@@ -55,11 +48,9 @@ export function ImageExample({
   badge?: string;
   /** `tile` keeps the example narrow; without it the image fills the frame. */
   width?: 'tile';
-  /** Puts the image on the default surface, so the subtle surface of its frame shows. */
-  panel?: boolean;
 }) {
   return (
-    <div style={{ ...(width === 'tile' ? TILE : FILL), ...(panel && PANEL) }}>
+    <div style={width === 'tile' ? TILE : FILL}>
       <Image
         {...(image && FILES[image])}
         alt={alt}
@@ -119,11 +110,11 @@ const EMBEDS = {
   },
 } as const;
 
-/** A consent placeholder on a panel. The video keeps the width of a content column, the map fills a narrow frame. */
+/** A consent placeholder. The video keeps the width of a content column, the map fills a narrow frame. */
 export function EmbedExample({ type }: { type: keyof typeof EMBEDS }) {
   const { provider, title, style, texts } = EMBEDS[type];
   return (
-    <div style={{ ...style, ...PANEL }}>
+    <div style={style}>
       <EmbedConsent type={type} provider={provider} company="Example Media Ltd" src={EMBEDDED} title={title} privacyHref="/privacy" texts={texts} />
     </div>
   );

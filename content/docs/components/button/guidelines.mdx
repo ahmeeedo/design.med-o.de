@@ -7,6 +7,7 @@ status: stable
 storybookId: components-actions-button--docs
 area: components
 order: 4
+group: Actions
 ---
 
 ## Playground
@@ -60,35 +61,21 @@ Group related buttons in a Button group: 8 px apart (`space-2`), all the same si
 | Label (lg) | `label-lg` | Same rules – lg only changes the size. |
 | Pending label | `label-md` | Says what is happening: “Saving…”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><Button>Save changes</Button></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the action with a verb.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><Button>OK</Button></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A label that needs its context.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the action with a verb."><Button>Save changes</Button></Do>
+  <Dont caption="A label that needs its context."><Button>OK</Button></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Primary" body="The main action of an area. One per area, at the end of the reading path."><Button>Save changes</Button></ExampleRow>
-  <ExampleRow title="Secondary" body="Actions next to the main one, such as Cancel or Back."><Button variant="secondary">Cancel</Button></ExampleRow>
-  <ExampleRow title="Ghost" body="Low emphasis: toolbars, card headers and actions repeated in lists."><Button variant="ghost">Edit</Button></ExampleRow>
-  <ExampleRow title="Danger" body="Destructive actions, such as the confirming button in a delete dialog. Only for actions that destroy something."><Button variant="danger">Delete project</Button></ExampleRow>
-  <ExampleRow title="Ghost danger" body="Destructive actions with low emphasis, such as Remove in a list."><Button variant="ghost-danger">Remove</Button></ExampleRow>
-  <ExampleRow title="Text" body="Actions inside or next to text. It looks quiet but runs an action – for navigation, use a Link."><Button variant="text">Show details</Button></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Primary" body="The main action of an area. One per area, at the end of the reading path."><Button>Save changes</Button></Variant>
+  <Variant title="Secondary" body="Actions next to the main one, such as Cancel or Back."><Button variant="secondary">Cancel</Button></Variant>
+  <Variant title="Ghost" body="Low emphasis: toolbars, card headers and actions repeated in lists."><Button variant="ghost">Edit</Button></Variant>
+  <Variant title="Danger" body="Destructive actions, such as the confirming button in a delete dialog. Only for actions that destroy something."><Button variant="danger">Delete project</Button></Variant>
+  <Variant title="Ghost danger" body="Destructive actions with low emphasis, such as Remove in a list."><Button variant="ghost-danger">Remove</Button></Variant>
+  <Variant title="Text" body="Actions inside or next to text. It looks quiet but runs an action – for navigation, use a Link."><Button variant="text">Show details</Button></Variant>
+</Variants>
 
 ## Related
 

@@ -17,17 +17,6 @@ const COLUMN = { flexBasis: 'var(--medo-size-width-xl)' } as const;
  * shrink to the frame; without it the tags set the width.
  */
 const FILL = { flex: 'auto', minInlineSize: 'var(--medo-space-0)' } as const;
-/**
- * A panel on surface/default, as in a product: the example frame has the color of a read-only field and nearly that
- * of a disabled one, and would hide them.
- */
-const PANEL = {
-  flex: 'auto',
-  minInlineSize: 'var(--medo-space-0)',
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
-} as const;
 
 const COUNTRIES = [
   { id: 'de', name: 'Germany' },
@@ -38,7 +27,7 @@ const COUNTRIES = [
   { id: 'it', name: 'Italy' },
 ];
 
-function Frame({ style = FILL, children }: { style?: typeof COLUMN | typeof FILL | typeof PANEL; children: ReactNode }) {
+function Frame({ style = FILL, children }: { style?: typeof COLUMN | typeof FILL; children: ReactNode }) {
   return <div style={style}>{children}</div>;
 }
 
@@ -239,7 +228,7 @@ export function SelectInvalid() {
 /** A value that is set elsewhere: it can be read and focused, not changed. */
 export function SelectReadOnly() {
   return (
-    <Frame style={PANEL}>
+    <Frame>
       <Select label="Customer country" description="Taken from the billing address." isReadOnly defaultValue="at" items={COUNTRIES}>
         {(country) => <Option id={country.id}>{country.name}</Option>}
       </Select>
@@ -250,7 +239,7 @@ export function SelectReadOnly() {
 /** Not available, with the reason in the description. */
 export function SelectDisabled() {
   return (
-    <Frame style={PANEL}>
+    <Frame>
       <Select label="Shipping method" description="Digital products are not shipped." isDisabled defaultValue="standard">
         <Option id="standard">Standard</Option>
         <Option id="express">Express</Option>

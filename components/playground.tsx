@@ -110,8 +110,11 @@ function ChoiceField({ control, value, onChange }: { control: Extract<Playground
       </div>
     );
   }
+  // A segmented group does not wrap or shrink. One that may be wider than a column of the control grid takes two:
+  // per option about 8 px a letter and 24 px of padding, against the 200 px a column has at least.
+  const wide = control.options.reduce((width, option) => width + option.length * 8 + 24, 0) > 190;
   return (
-    <div className="medo-stack medo-gap-inline">
+    <div className={`medo-stack medo-stack--align-start medo-gap-inline${wide ? ` ${styles.wide}` : ''}`}>
       {/* The library field label, so a segmented group is labeled like the Select next to it. */}
       <span id={labelId}>
         <FieldLabel>{labelOf(control.name)}</FieldLabel>
@@ -172,22 +175,34 @@ export function Playground({
     }
   }
 
+  const choices = shown.filter((control) => control.kind === 'choice');
+  const switches = shown.filter((control) => control.kind === 'boolean');
+
   return (
     <div className={styles.playground}>
       <div className={styles.stage}>
         {Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}
       </div>
-      <div className={styles.controls}>
-        {shown.map((control) =>
-          control.kind === 'boolean' ? (
-            <Switch key={control.name} isSelected={values[control.name] === true} onChange={(on) => set(control.name, on)}>
-              {labelOf(control.name)}
-            </Switch>
-          ) : (
-            <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(v) => set(control.name, v)} />
-          ),
-        )}
-      </div>
+      {shown.length > 0 && (
+        <div className={styles.controls} data-block="playground-controls">
+          {choices.length > 0 && (
+            <div className={styles.fields}>
+              {choices.map((control) => (
+                <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(v) => set(control.name, v)} />
+              ))}
+            </div>
+          )}
+          {switches.length > 0 && (
+            <div className={styles.switches}>
+              {switches.map((control) => (
+                <Switch key={control.name} isSelected={values[control.name] === true} onChange={(on) => set(control.name, on)}>
+                  {labelOf(control.name)}
+                </Switch>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

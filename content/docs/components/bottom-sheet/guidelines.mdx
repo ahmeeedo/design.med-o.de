@@ -7,6 +7,7 @@ status: beta
 storybookId: components-overlays-bottom-sheet--docs
 area: components
 order: 22
+group: Overlays
 ---
 
 ## Playground
@@ -66,34 +67,20 @@ The sheet sits at the bottom edge of the viewport and fills its width. The top c
 
 Name the task or the object in the title: “Share project”, “Q3-Report.pdf”. For a list of options, use the label of the field. A button in the footer says what it applies: “Save”, “Show 128 files”. Select and Combobox show a count above their “Done” button: “3 selected”. The close and back buttons have no visible text. They are named “Close” and “Back”, in English and German out of the box.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><SheetSpecimen title="Share project">Everyone with the link can view the project.</SheetSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the task. The title is read out when the sheet opens.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><SheetSpecimen title="Options">Everyone with the link can view the project.</SheetSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A title that fits every sheet. It does not say what the user is about to change.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the task. The title is read out when the sheet opens."><SheetSpecimen title="Share project">Everyone with the link can view the project.</SheetSpecimen></Do>
+  <Dont caption="A title that fits every sheet. It does not say what the user is about to change."><SheetSpecimen title="Options">Everyone with the link can view the project.</SheetSpecimen></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Content height" body="The default. The sheet is as high as its content, up to 90 % of the viewport. Use it for a short list or a few controls."><SheetSort /></ExampleRow>
-  <ExampleRow title="Full height" body="A fixed 90 % of the viewport. Use it when the content has a search: the list changes while the user types, and the sheet does not jump."><SheetMembers /></ExampleRow>
-  <ExampleRow title="With a footer" body="Buttons that stay in view while the content scrolls. Use a footer when changes must be applied, with the primary button on top."><SheetFilter /></ExampleRow>
-  <ExampleRow title="Second view" body="A back button before the title. Use it to go one step deeper, such as into a folder, instead of opening a second sheet."><SheetMove /></ExampleRow>
-  <ExampleRow title="Scrim does not close" body="A tap on the scrim does nothing. Use it when a stray tap would lose what the user typed. The close button, Esc and a swipe still close the sheet."><SheetRename /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Content height" body="The default. The sheet is as high as its content, up to 90 % of the viewport. Use it for a short list or a few controls."><SheetSort /></Variant>
+  <Variant title="Full height" body="A fixed 90 % of the viewport. Use it when the content has a search: the list changes while the user types, and the sheet does not jump."><SheetMembers /></Variant>
+  <Variant title="With a footer" body="Buttons that stay in view while the content scrolls. Use a footer when changes must be applied, with the primary button on top."><SheetFilter /></Variant>
+  <Variant title="Second view" body="A back button before the title. Use it to go one step deeper, such as into a folder, instead of opening a second sheet."><SheetMove /></Variant>
+  <Variant title="Scrim does not close" body="A tap on the scrim does nothing. Use it when a stray tap would lose what the user typed. The close button, Esc and a swipe still close the sheet."><SheetRename /></Variant>
+</Variants>
 
 ## Related
 

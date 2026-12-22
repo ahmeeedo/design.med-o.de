@@ -7,6 +7,7 @@ status: beta
 storybookId: components-feedback-empty-state--docs
 area: components
 order: 29
+group: Feedback
 ---
 
 ## Playground
@@ -66,50 +67,22 @@ An Empty State fills the width of its container and centers its parts in it, one
 
 These are the styles of `page`. The smaller sizes use `heading-sm` or `label-md` for the title and `body-sm` for the description.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><EmptyStateExample size="section" title="No invoices yet" description="Invoices you send to customers show up here." action="Create invoice" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Say what is missing and offer the next step.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><EmptyStateExample size="section" title="No data" description="There is nothing to show." action="OK" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Text that names neither what is missing nor a real next step.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Say what is missing and offer the next step."><EmptyStateExample size="section" title="No invoices yet" description="Invoices you send to customers show up here." action="Create invoice" /></Do>
+  <Dont caption="Text that names neither what is missing nor a real next step."><EmptyStateExample size="section" title="No data" description="There is nothing to show." action="OK" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <ExampleRow title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry – the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></ExampleRow>
-    <ExampleRow title="No results" body="A search or filter finds nothing. Name the query and offer a way back to the full list. The text is announced while the focus stays in the search field."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></ExampleRow>
-    <ExampleRow title="Error" body="The content could not be loaded. Say what happened and whether the data is safe, and let users try again. The tile turns red."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></ExampleRow>
-    <ExampleRow title="No access" body="The content exists, but this user may not see it. Say who can grant access, or offer to request it."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></ExampleRow>
-    <ExampleRow title="All done" body="Everything is dealt with, such as an inbox with no open items. It needs no main action; a link to the archive is enough. The tile turns green."><EmptyStateExample type="all-done" size="inline" title="No open reviews" description="Files that need your review show up here." link="View reviewed files" /></ExampleRow>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">In a card</h3>
-      <p className="medo-text-body-md medo-text-secondary">Size `section` fills the body of a card or panel. The card keeps its title, and `headingLevel` puts the title of the Empty State one level below it.</p>
-    </Stack>
-    <Example><EmptyStateInCard /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">In a table</h3>
-      <p className="medo-text-body-md medo-text-secondary">Size `inline` takes the place of the rows. The header stays, so users see which columns the filter emptied.</p>
-    </Stack>
-    <Example><EmptyStateInTable /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry – the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></Variant>
+  <Variant title="No results" body="A search or filter finds nothing. Name the query and offer a way back to the full list. The text is announced while the focus stays in the search field."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></Variant>
+  <Variant title="Error" body="The content could not be loaded. Say what happened and whether the data is safe, and let users try again. The tile turns red."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></Variant>
+  <Variant title="No access" body="The content exists, but this user may not see it. Say who can grant access, or offer to request it."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></Variant>
+  <Variant title="All done" body="Everything is dealt with, such as an inbox with no open items. It needs no main action; a link to the archive is enough. The tile turns green."><EmptyStateExample type="all-done" size="inline" title="No open reviews" description="Files that need your review show up here." link="View reviewed files" /></Variant>
+  <Variant title="In a card" body="Size `section` fills the body of a card or panel. The card keeps its title, and `headingLevel` puts the title of the Empty State one level below it."><EmptyStateInCard /></Variant>
+  <Variant title="In a table" body="Size `inline` takes the place of the rows. The header stays, so users see which columns the filter emptied."><EmptyStateInTable /></Variant>
+</Variants>
 
 ## Related
 

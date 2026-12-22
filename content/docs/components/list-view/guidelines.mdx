@@ -7,6 +7,7 @@ status: beta
 storybookId: components-data-display-list-view--docs
 area: components
 order: 47
+group: Data display
 ---
 
 ## Playground
@@ -81,99 +82,25 @@ A List View fills the width of its container, and every row fills the list. The 
 | Swipe label | `label-sm` | One verb: “Archive”, “Delete”. |
 | List name | Not shown | What the list holds, for screen readers: “Inbox”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><ListViewWording label="Activity, named by person" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Start the title with what tells the rows apart.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><ListViewWording label="Activity, with repeated words" wordy /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">The same words at the start of every title. The difference is cut off first.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Start the title with what tells the rows apart."><ListViewWording label="Activity, named by person" /></Do>
+  <Dont caption="The same words at the start of every title. The difference is cut off first."><ListViewWording label="Activity, with repeated words" wordy /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Plain</h3>
-      <p className="medo-text-body-md medo-text-secondary">The default, for a list that is the page: an inbox, a file browser. It has no border, so it runs from edge to edge. Here every row has a “…” Menu with its actions.</p>
-    </Stack>
-    <Example><ListViewInbox label="Inbox" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Card</h3>
-      <p className="medo-text-body-md medo-text-secondary">A list inside a settings page or a dashboard, with a border and round corners. These rows go to another page, so each one ends with a chevron and has an icon tile as its leading element.</p>
-    </Stack>
-    <Example><ListViewSettings label="Workspace settings" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Cards</h3>
-      <p className="medo-text-body-md medo-text-secondary">Records as cards, the mobile form of a Table. A List Card shows the record and its key number, the owner, a date and a status. The whole card opens the record.</p>
-    </Stack>
-    <Example><ListViewInvoices label="Invoices" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Switch</h3>
-      <p className="medo-text-body-md medo-text-secondary">A setting per row that applies at once. The row itself has no action; Tab goes from switch to switch.</p>
-    </Stack>
-    <Example><ListViewSwitches label="Notification settings" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Buttons</h3>
-      <p className="medo-text-body-md medo-text-secondary">A decision per row, with at most two small buttons. The row is not clickable, so a press next to a button does nothing.</p>
-    </Stack>
-    <Example><ListViewInvitations label="Invitations" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Selection</h3>
-      <p className="medo-text-body-md medo-text-secondary">`selectionMode="multiple"` puts a checkbox before every row, and a press toggles the row. Use it for actions on several objects at once. A row that can’t be selected shows its text in the disabled color.</p>
-    </Stack>
-    <Example><ListViewFiles label="Files" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Loading</h3>
-      <p className="medo-text-body-md medo-text-secondary">`isLoading` shows three skeleton rows in place of the rows while the data loads, so the page keeps its shape.</p>
-    </Stack>
-    <Example><ListViewLoading label="Messages, loading" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Empty</h3>
-      <p className="medo-text-body-md medo-text-secondary">A list without rows shows an inline Empty State. It says why the list is empty and offers the next step.</p>
-    </Stack>
-    <Example><ListViewEmpty label="Messages" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Swipe actions</h3>
-      <p className="medo-text-body-md medo-text-secondary">A shortcut on touch screens: swipe toward the start for Delete, toward the end for a safe action such as Archive. From 88 px the action stays open and you tap it; a swipe over half the row runs it at once. The “…” Menu holds the same actions for mouse and keyboard.</p>
-    </Stack>
-    <Example><ListViewSwipe label="Conversations" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Icon tile on its own</h3>
-      <p className="medo-text-body-md medo-text-secondary">`ListRowIcon` also works outside a list, above or next to a title. `tone="brand"` gives it the brand surface for features; `neutral` is the default and what rows use.</p>
-    </Stack>
-    <Example><ListViewIconTiles /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Plain" body="The default, for a list that is the page: an inbox, a file browser. It has no border, so it runs from edge to edge. Here every row has a “…” Menu with its actions."><ListViewInbox label="Inbox" /></Variant>
+  <Variant title="Card" body="A list inside a settings page or a dashboard, with a border and round corners. These rows go to another page, so each one ends with a chevron and has an icon tile as its leading element."><ListViewSettings label="Workspace settings" /></Variant>
+  <Variant title="Cards" body="Records as cards, the mobile form of a Table. A List Card shows the record and its key number, the owner, a date and a status. The whole card opens the record."><ListViewInvoices label="Invoices" /></Variant>
+  <Variant title="Switch" body="A setting per row that applies at once. The row itself has no action; Tab goes from switch to switch."><ListViewSwitches label="Notification settings" /></Variant>
+  <Variant title="Buttons" body="A decision per row, with at most two small buttons. The row is not clickable, so a press next to a button does nothing."><ListViewInvitations label="Invitations" /></Variant>
+  <Variant title="Selection" body={'`selectionMode="multiple"` puts a checkbox before every row, and a press toggles the row. Use it for actions on several objects at once. A row that can’t be selected shows its text in the disabled color.'}><ListViewFiles label="Files" /></Variant>
+  <Variant title="Loading" body="`isLoading` shows three skeleton rows in place of the rows while the data loads, so the page keeps its shape."><ListViewLoading label="Messages, loading" /></Variant>
+  <Variant title="Empty" body="A list without rows shows an inline Empty State. It says why the list is empty and offers the next step."><ListViewEmpty label="Messages" /></Variant>
+  <Variant title="Swipe actions" body="A shortcut on touch screens: swipe toward the start for Delete, toward the end for a safe action such as Archive. From 88 px the action stays open and you tap it; a swipe over half the row runs it at once. The “…” Menu holds the same actions for mouse and keyboard."><ListViewSwipe label="Conversations" /></Variant>
+  <Variant title="Icon tile on its own" body={'`ListRowIcon` also works outside a list, above or next to a title. `tone="brand"` gives it the brand surface for features; `neutral` is the default and what rows use.'}><ListViewIconTiles /></Variant>
+</Variants>
 
 ## Related
 

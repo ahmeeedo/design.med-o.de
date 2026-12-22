@@ -7,6 +7,7 @@ status: beta
 storybookId: components-data-display-list--docs
 area: components
 order: 46
+group: Data display
 ---
 
 ## Playground
@@ -70,82 +71,61 @@ A List fills the width of its container and starts flush with the text around it
 
 Items take `body-sm` or `body-lg` with the sizes `sm` and `lg`.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example>
-      <List type="check" size="md">
-        <ListItem>Daily backups</ListItem>
-        <ListItem excluded>Single sign-on (SSO)</ListItem>
-      </List>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the feature. The cross says that it is not included.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example>
-      <List type="check" size="md">
-        <ListItem>Daily backups</ListItem>
-        <ListItem excluded>No single sign-on (SSO)</ListItem>
-      </List>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A “No” after the cross. A screen reader reads “Not included: No single sign-on”.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the feature. The cross says that it is not included.">
+    <List type="check" size="md">
+      <ListItem>Daily backups</ListItem>
+      <ListItem excluded>Single sign-on (SSO)</ListItem>
+    </List>
+  </Do>
+  <Dont caption="A “No” after the cross. A screen reader reads “Not included: No single sign-on”.">
+    <List type="check" size="md">
+      <ListItem>Daily backups</ListItem>
+      <ListItem excluded>No single sign-on (SSO)</ListItem>
+    </List>
+  </Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <ExampleRow title="Bullet" body="Points without an order: what an export holds, what a setting changes. The default type.">
+<Variants>
+  <Variant title="Bullet" body="Points without an order: what an export holds, what a setting changes. The default type.">
       <List size="md">
         <ListItem>All invoices of the year</ListItem>
         <ListItem>Payment status and due date</ListItem>
         <ListItem>Billing address</ListItem>
       </List>
-    </ExampleRow>
-    <ExampleRow title="Number" body="Steps and rankings, where the order matters. A first number continues a list after a paragraph – this one starts at 4.">
+    </Variant>
+  <Variant title="Number" body="Steps and rankings, where the order matters. A first number continues a list after a paragraph – this one starts at 4.">
       <List type="number" size="md" start={4}>
         <ListItem>Open Billing.</ListItem>
         <ListItem>Select the invoices.</ListItem>
         <ListItem>Choose “Export as CSV”.</ListItem>
       </List>
-    </ExampleRow>
-    <ExampleRow title="Feature list" body="What a plan or product includes. Keep all features in one list, the included ones first; an excluded item gets a cross and muted text.">
+    </Variant>
+  <Variant title="Feature list" body="What a plan or product includes. Keep all features in one list, the included ones first; an excluded item gets a cross and muted text.">
       <List type="check" size="md">
         <ListItem>Unlimited projects</ListItem>
         <ListItem>Up to 50 members</ListItem>
         <ListItem excluded>Audit log</ListItem>
       </List>
-    </ExampleRow>
-    <ExampleRow title="Two levels" body="Details of one item. The second level takes a ring in a bullet list and letters in a number list. There is no third level.">
+    </Variant>
+  <Variant title="Two levels" body="Details of one item. The second level takes a ring in a bullet list and letters in a number list. There is no third level.">
       <List size="md">
         <ListItem>Team plan<List><ListItem>Up to 50 members</ListItem><ListItem>Billed per month</ListItem></List></ListItem>
         <ListItem>Enterprise plan</ListItem>
       </List>
-    </ExampleRow>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Description list</h3>
-      <p className="medo-text-body-md medo-text-secondary">Term–value pairs for the details of one record: an invoice, an order, a profile. `layout="auto"` is the default and stacks the pairs in a narrow container; `horizontal` and `stacked` fix one of the two.</p>
-    </Stack>
-    <Example>
-      <DescriptionList style={{ flexBasis: 'var(--medo-size-width-3xl)' }}>
-        <DescriptionItem term="Invoice">2041</DescriptionItem>
-        <DescriptionItem term="Customer">Alpine Logistics GmbH</DescriptionItem>
-        <DescriptionItem term="Due date">30 Nov 2026</DescriptionItem>
-        <DescriptionItem term="Amount">€ 1,240.00</DescriptionItem>
-      </DescriptionList>
-    </Example>
-  </Stack>
-</Stack>
+    </Variant>
+  <Variant title="Description list" body={'Term–value pairs for the details of one record: an invoice, an order, a profile. `layout="auto"` is the default and stacks the pairs in a narrow container; `horizontal` and `stacked` fix one of the two.'}>
+    <DescriptionList style={{ flexBasis: 'var(--medo-size-width-3xl)' }}>
+      <DescriptionItem term="Invoice">2041</DescriptionItem>
+      <DescriptionItem term="Customer">Alpine Logistics GmbH</DescriptionItem>
+      <DescriptionItem term="Due date">30 Nov 2026</DescriptionItem>
+      <DescriptionItem term="Amount">€ 1,240.00</DescriptionItem>
+    </DescriptionList>
+    
+  </Variant>
+</Variants>
 
 ## Related
 

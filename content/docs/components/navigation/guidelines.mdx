@@ -7,6 +7,7 @@ status: beta
 storybookId: components-navigation-navigation--docs
 area: components
 order: 33
+group: Navigation
 ---
 
 ## Playground
@@ -73,77 +74,25 @@ The site header spans the page and stays at its top; the side navigation sits at
 | Tab bar label | `caption` | One word, always visible. |
 | User | `label-md`, `caption` | The name, and the email address below it. Both are cut with an ellipsis when they are too long. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><NavigationLabels name="Short labels" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the page with a noun.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><NavigationLabels name="Long labels" long /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A phrase with a verb reads like an action and fills the bar.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the page with a noun."><NavigationLabels name="Short labels" /></Do>
+  <Dont caption="A phrase with a verb reads like an action and fills the bar."><NavigationLabels name="Long labels" long /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Site header</h3>
-      <p className="medo-text-body-md medo-text-secondary">The header of a website: logo, up to 5 links and a list of at most 2 actions. The links follow the logo. Use it for marketing sites and other sites with few main pages.</p>
-    </Stack>
-    <Example><NavigationSite name="Product site" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Centered, with free actions</h3>
-      <p className="medo-text-body-md medo-text-secondary">The links sit in the middle of the bar, and the end holds any content in place of the action list, here a search button and a link in the look of a Button. Free actions show from 768 px; below, you choose what stays in the bar and what goes into the menu.</p>
-    </Stack>
-    <Example><NavigationHelpSite name="Help site" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Translucent</h3>
-      <p className="medo-text-body-md medo-text-secondary">The header has no background at the top of the page, so a gradient or a hero image runs through it. Once the page scrolls, it gets the surface at 80 % with a blur, and the links stay readable. This example follows the scroll position of this page.</p>
-    </Stack>
-    <Example><NavigationSite name="Launch page" translucent /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Compact</h3>
-      <p className="medo-text-body-md medo-text-secondary">Below 768 px the header shows the logo, the primary action and the menu button. The menu opens fullscreen with large links, groups that open in place and the actions pinned to the bottom. The switch happens in CSS; force it only for a preview like this one.</p>
-    </Stack>
-    <Example><NavigationSite name="Phone site" layout="mobile" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Side navigation and app header</h3>
-      <p className="medo-text-body-md medo-text-secondary">The frame of an app: many pages with icons, counts, a titled section and a group on the side, and the page title with its actions at the top. The app header also takes a search field, which shows from 640 px. The button next to the logo collapses the side navigation to the rail. Below 640 px the bottom tab bar replaces it.</p>
-    </Stack>
-    <Example><NavigationApp name="Workspace" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Bottom tab bar</h3>
-      <p className="medo-text-body-md medo-text-secondary">The main destinations of an app on a phone, in reach of the thumb: at most 4 and “More”, which opens the others in a Bottom Sheet. The labels are always visible, and a dot marks something new.</p>
-    </Stack>
-    <Example><NavigationTabBar name="Phone app" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <ExampleRow title="Nav list" body="A named navigation of your own in the sidebar form, such as the pages of an account. An item takes an icon, a count and an icon after the label for a page on another site; a section gives a part of the list a title."><NavigationAccount name="Account" /></ExampleRow>
-    <ExampleRow title="Rail" body="The side navigation collapsed to 64 px. The label shows as a tooltip on hover and on focus, an unread count turns into a dot and a plain total is hidden."><NavigationForm name="Collapsed workspace" variant="rail" /></ExampleRow>
-    <ExampleRow title="Filter and badges" body="For a long tree, such as docs. The filter hides what does not match and opens groups with a match. Groups nest two levels in the sidebar, and a badge marks a page that is not final."><NavigationTree name="Help center" /></ExampleRow>
-    <ExampleRow title="Skip link" body="The first stop of the keyboard on every page. It is hidden until it has the focus and jumps over the navigation to the content."><NavigationSkipLink label="Skip to the example text" /></ExampleRow>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Site header" body="The header of a website: logo, up to 5 links and a list of at most 2 actions. The links follow the logo. Use it for marketing sites and other sites with few main pages."><NavigationSite name="Product site" /></Variant>
+  <Variant title="Centered, with free actions" body="The links sit in the middle of the bar, and the end holds any content in place of the action list, here a search button and a link in the look of a Button. Free actions show from 768 px; below, you choose what stays in the bar and what goes into the menu."><NavigationHelpSite name="Help site" /></Variant>
+  <Variant title="Translucent" body="The header has no background at the top of the page, so a gradient or a hero image runs through it. Once the page scrolls, it gets the surface at 80 % with a blur, and the links stay readable. This example follows the scroll position of this page."><NavigationSite name="Launch page" translucent /></Variant>
+  <Variant title="Compact" body="Below 768 px the header shows the logo, the primary action and the menu button. The menu opens fullscreen with large links, groups that open in place and the actions pinned to the bottom. The switch happens in CSS; force it only for a preview like this one."><NavigationSite name="Phone site" layout="mobile" /></Variant>
+  <Variant title="Side navigation and app header" body="The frame of an app: many pages with icons, counts, a titled section and a group on the side, and the page title with its actions at the top. The app header also takes a search field, which shows from 640 px. The button next to the logo collapses the side navigation to the rail. Below 640 px the bottom tab bar replaces it."><NavigationApp name="Workspace" /></Variant>
+  <Variant title="Bottom tab bar" body="The main destinations of an app on a phone, in reach of the thumb: at most 4 and “More”, which opens the others in a Bottom Sheet. The labels are always visible, and a dot marks something new."><NavigationTabBar name="Phone app" /></Variant>
+  <Variant title="Nav list" body="A named navigation of your own in the sidebar form, such as the pages of an account. An item takes an icon, a count and an icon after the label for a page on another site; a section gives a part of the list a title."><NavigationAccount name="Account" /></Variant>
+  <Variant title="Rail" body="The side navigation collapsed to 64 px. The label shows as a tooltip on hover and on focus, an unread count turns into a dot and a plain total is hidden."><NavigationForm name="Collapsed workspace" variant="rail" /></Variant>
+  <Variant title="Filter and badges" body="For a long tree, such as docs. The filter hides what does not match and opens groups with a match. Groups nest two levels in the sidebar, and a badge marks a page that is not final."><NavigationTree name="Help center" /></Variant>
+  <Variant title="Skip link" body="The first stop of the keyboard on every page. It is hidden until it has the focus and jumps over the navigation to the content."><NavigationSkipLink label="Skip to the example text" /></Variant>
+</Variants>
 
 ## Related
 

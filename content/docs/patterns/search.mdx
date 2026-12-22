@@ -18,7 +18,7 @@ Search takes people from a term to the result they need: a search page to compar
   <div>
     ### When to use
 
-    <List type="check" size="md">
+    <List type="check" size="md" aria-label="When to use">
       <ListItem>Content too large to browse: help center articles, files, people, records.</ListItem>
       <ListItem>A search page with results, filters and sort.</ListItem>
       <ListItem>Quick search (Cmd / Ctrl + K) to open pages and objects from anywhere in an app.</ListItem>
@@ -27,8 +27,10 @@ Search takes people from a term to the result they need: a search page to compar
   <div>
     ### When not to use
 
-    - A short list that is already on the screen: filter it in place, without a results page.
-    - One value for a form field from a long list: a Combobox.
+    <List type="cross" size="md" aria-label="When not to use">
+      <ListItem>A short list that is already on the screen: filter it in place, without a results page.</ListItem>
+      <ListItem>One value for a form field from a long list: a Combobox.</ListItem>
+    </List>
   </div>
 </Grid>
 
@@ -168,27 +170,23 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
 
 ## Rules
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    <Badge tone="success" size="sm">Do</Badge>
-
-    <List type="check" size="md">
-      <ListItem>Put the search area in a `<search>` element.</ListItem>
-      <ListItem>Keep the term, the filters, the sort and the page in the URL.</ListItem>
-      <ListItem>Show the number of results and every match in bold.</ListItem>
-      <ListItem>Keep the term in the field after the search.</ListItem>
-      <ListItem>Offer a way out when nothing is found: other words, fewer filters.</ListItem>
-    </List>
-  </div>
-  <div>
-    <Badge tone="danger" size="sm">Don't</Badge>
-
-    - Show “No results” without a way forward – people are left at a dead end.
-    - Mark matches by color alone – people who cannot see the color miss them.
-    - Put 5 or more filters in a row above the results – the row wraps and pushes the results down.
-    - Show “No results” while hits are still loading – people give up on a search that would have found something.
-  </div>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Put the search area in a `<search>` element.',
+      'Keep the term, the filters, the sort and the page in the URL.',
+      'Show the number of results and every match in bold.',
+      'Keep the term in the field after the search.',
+      'Offer a way out when nothing is found: other words, fewer filters.',
+    ],
+    dont: [
+      'Show “No results” without a way forward – people are left at a dead end.',
+      'Mark matches by color alone – people who cannot see the color miss them.',
+      'Put 5 or more filters in a row above the results – the row wraps and pushes the results down.',
+      'Show “No results” while hits are still loading – people give up on a search that would have found something.',
+    ],
+  }}
+/>
 
 ## Related
 

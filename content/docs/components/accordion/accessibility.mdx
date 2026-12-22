@@ -18,15 +18,15 @@ excerpt: What the Accordion does for accessibility, the keys it uses and how it 
 - Keep a description to a few words. It is read after the name every time the focus reaches the header.
 - Don’t put meaning into the icon alone. It is decorative and hidden from screen readers, so the title has to say it.
 - Say why a section is disabled, in its description. A disabled header takes no focus and can’t be opened to find out.
-- Let several sections be open at once when people compare content. With one at a time, opening a section closes another and moves the page under the reader.
+- Let several sections be open at once when people compare content. With one at a time, opening one closes another and the page jumps.
 
 ## Development recommendations
 
-- Set `headingLevel` to the level that follows the heading above the accordion. The default is 3; a wrong level breaks the page outline that screen readers navigate by.
-- Give every item an `id` that is unique on the page and reads well in an address: `billing`. It becomes the `id` of the heading, so `#billing` links to the section and opens it.
-- Pass every `AccordionItem` as a direct child of the Accordion. It reads `id` and `isDisabled` from its children for links and for “Expand all”, so an item inside a fragment or a component of your own is not found.
+- Set `headingLevel` to the level below the heading above the accordion. The default is 3. A wrong level breaks the outline screen readers use.
+- Give every item an `id` that is unique on the page and reads well in a link, such as `billing`. The link opens the section.
+- Pass every `AccordionItem` as a direct child. Inside a fragment or your own component, links and “Expand all” do not find it.
 - Open sections with `defaultExpandedKeys` and let the component keep the state. If you control it with `expandedKeys`, keep every key the user opened.
-- Open the section of a field with an error before you move the focus to that field. Content in a closed panel stays in the page but is hidden, so the focus can’t reach it.
+- Open the section of a field with an error before you focus that field. A closed panel is hidden, so the focus can’t reach it.
 - Don’t add `aria-label` or `aria-hidden` to the icon. The Accordion already hides it and the chevron from screen readers.
 
 ## Testing status

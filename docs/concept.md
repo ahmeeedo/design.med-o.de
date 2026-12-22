@@ -143,7 +143,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and Storybook link; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container/prose` for text, examples up to `container/lg` | Container, Stack |
 | On this page | The page's sections, current one marked; a rail from 1280 px, a disclosure under the hero below | OnThisPage |
-| Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages add previous and next once they are designed in Figma | Link, Pagination-style pair |
+| Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
 
 ### Header
 
@@ -216,7 +216,7 @@ The site behaves like a product built with the system: every behavior below uses
 |---|---|---|
 | Search | Cmd/Ctrl + K opens a modal; results grouped by area (component, pattern, token, guide); token names and props are indexed; works offline after first load | Quick search pattern, Pagefind index |
 | Theme | Follows the system; a switch in the header stores Light or Dark; examples follow the page theme | `data-theme`, Theming guide |
-| Navigation | Header with Showcase, Docs and Updates; one sidebar in the docs; "On this page" rail from 1280 px; bottom of each page: previous and next, designed in Figma first | Side navigation |
+| Navigation | Header with Showcase, Docs and Updates; one sidebar in the docs; "On this page" rail from 1280 px; bottom of each page: previous and next | Side navigation |
 | Mobile | Below 640 px the sidebar becomes a drawer; tables stack; examples scroll inside their frame | Drawer, StackTable rules from Storybook |
 | Examples | Live, keyboard usable, "Show code" and "Copy"; "Open in Storybook" for every prop | Client components, Shiki |
 | Copy | Copy buttons on code, token names and hex values, with a toast | Toast |

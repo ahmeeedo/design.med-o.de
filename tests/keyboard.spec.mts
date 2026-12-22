@@ -271,3 +271,22 @@ test.describe('tablet', () => {
     await expect(button).toBeFocused();
   });
 });
+
+test.describe('docs sidebar groups', () => {
+  test.use({ viewport: DESKTOP });
+
+  test('the components stand under seven group titles; the filter hides a group without a match', async ({ page }) => {
+    await open(page, '/docs/components/button');
+    const tree = page.getByRole('navigation', { name: 'Docs' });
+    const titles = tree.locator('.medo-nav-section__title');
+    await expect(titles).toHaveText(['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display']);
+    // Each title names the list of its pages.
+    await expect(tree.getByRole('list', { name: 'Actions' }).getByRole('link')).toHaveText([/^Button/, /^Icon Button/, /^Link/, /^Menu/, /^Toggle Button/]);
+    // "tab": Tabs and Table, each under its group; the other groups are gone.
+    await tree.getByRole('searchbox', { name: 'Filter this menu' }).fill('tab');
+    await expect(titles).toHaveText(['Navigation', 'Data display']);
+    await expect(tree.getByRole('link', { name: /^Tabs/ })).toBeVisible();
+    await expect(tree.getByRole('link', { name: /^Table/ })).toBeVisible();
+    await expect(tree.getByRole('link', { name: /^Button/ })).toHaveCount(0);
+  });
+});

@@ -13,8 +13,11 @@ export interface SiteLink {
 /** One area of the docs tree, built from the content files (see docs-content.ts). */
 export interface DocsArea {
   label: string;
-  /** Pages with their status when the front matter sets one; the sidebar shows a badge for pages that are not stable. */
-  pages: (SiteLink & { status?: Status })[];
+  /**
+   * Pages with their status when the front matter sets one; the sidebar shows a badge for pages that are not stable.
+   * Component pages name their group; the sidebar shows the pages of a group under its title.
+   */
+  pages: (SiteLink & { status?: Status; group?: string })[];
 }
 
 /** Page links in the header and the mobile menu. Home has none: the logo leads there. */

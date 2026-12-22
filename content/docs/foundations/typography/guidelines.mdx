@@ -9,17 +9,19 @@ Pick the style by the role of the text, not by the size you want. The components
 | Role | Style | In the library |
 | --- | --- | --- |
 | Hero title of a landing page | `display/xl` … `display/md` | – |
-| Page title | `heading/xl` | Carousel title (aesthetic) |
-| Section heading | `heading/lg` | h2 in `medo-prose` |
-| Title of a dialog, drawer or empty state | `heading/md` | Dialog, Drawer, Empty State, app header |
-| Title of a card or a sub-section | `heading/sm` | Card, Accordion, Alert Dialog, h3 in `medo-prose` |
+| Page title of a content page: docs, website, legal text | `display/lg`, below 640 px `display/md` | – |
+| Page title of an app screen | `heading/xl` | Carousel title (aesthetic) |
+| Section heading on a content page | `heading/xl`, below 640 px `heading/lg` | h2 in `medo-prose` |
+| Section heading on an app screen | `heading/lg` | – |
+| Subsection heading; title of a dialog, drawer or empty state | `heading/md`, in running text below 640 px `heading/sm` | h3 in `medo-prose`, Dialog, Drawer, Empty State, app header |
+| Title of a card | `heading/sm` | Card, Accordion, Alert Dialog |
 | Running text | `body/md` | `medo-prose`, List md, large inputs |
 | Supporting text, table cells, help texts | `body/sm` | Card body, field descriptions, Table, inputs |
 | Button and field labels | `label/md` | Button, field labels, Link (standalone) |
 | Badges, small links, column headers | `label/sm` | Badge, Link sm, Table column headers |
 | Tooltips, timestamps, shortcuts, option descriptions | `caption` | Tooltip, Breadcrumbs, Menu shortcuts, Listbox descriptions |
 | Group label of options | `overline` | Listbox sections, Navigation sections |
-| Code samples and code values | `code/sm` | Code block, code cells in Table |
+| Code samples and code values | `code/md` | Code Block, code cells in Table |
 
 ## Headings
 
@@ -75,37 +77,25 @@ Text styles do not change with the theme; only the text colors do. Size, weight 
 
 ## Do and don't
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <TypeSample textStyle="body/sm" text="Use at least 8 characters, with one number." />
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A help text in body/sm: 14 px, comfortable to read before you act.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <TypeSample textStyle="caption" text="Use at least 8 characters, with one number." />
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">The same help text in caption: 12 px is for metadata, not for what people must read to act.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <List type="check" size="md">
-    <ListItem>Use a text style class or token for every text.</ListItem>
-    <ListItem>Choose the heading level by the outline and the style by the rank.</ListItem>
-    <ListItem>Use body/sm or larger for anything people must read to act.</ListItem>
-    <ListItem>Write labels and headings in sentence case.</ListItem>
-  </List>
-  <List type="bullet" size="md">
-    <ListItem>Set font size, weight or line height by hand.</ListItem>
-    <ListItem>Pick a heading level for its size.</ListItem>
-    <ListItem>Use the 11 and 12 px styles for running text.</ListItem>
-    <ListItem>Set labels or headings in capitals.</ListItem>
-  </List>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Use a text style class or token for every text.',
+      'Choose the heading level by the outline and the style by the rank.',
+      'Use body/sm or larger for anything people must read to act.',
+      'Write labels and headings in sentence case.',
+    ],
+    dont: [
+      'Set font size, weight or line height by hand.',
+      'Pick a heading level for its size.',
+      'Use the 11 and 12 px styles for running text.',
+      'Set labels or headings in capitals.',
+    ],
+  }}
+>
+  <Do caption="A help text in body/sm: 14 px, comfortable to read before you act." frame={false}><TypeSample textStyle="body/sm" text="Use at least 8 characters, with one number." /></Do>
+  <Dont caption="The same help text in caption: 12 px is for metadata, not for what people must read to act." frame={false}><TypeSample textStyle="caption" text="Use at least 8 characters, with one number." /></Dont>
+</DoDont>
 
 ## Related
 

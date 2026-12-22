@@ -7,6 +7,7 @@ status: beta
 storybookId: components-layout-container--docs
 area: components
 order: 1
+group: Layout
 ---
 
 ## Playground
@@ -66,16 +67,16 @@ A Container has no text of its own; these rules say what goes inside it.
 | Running text | Use `prose`. 680 px holds about 70 characters per line, which is easy to read. |
 | Space above and below | Set it on the Stack inside, with the same value as between sections. The Container only handles left and right. |
 
-<UsageRules />
+<DoDont />
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Page" body="Size xl, the default. The content area of a page, at most 1280 px wide: overviews, lists and tables."><ContainerPage /></ExampleRow>
-  <ExampleRow title="Running text" body="Size prose. At most 680 px wide, about 70 characters per line: articles, help pages and legal texts."><ContainerProse /></ExampleRow>
-  <ExampleRow title="Full width" body="Size full. No width limit, only the page margin stays: content that uses the whole page, such as a hero or a wide table."><ContainerFull /></ExampleRow>
-  <ExampleRow title="Start" body="Align start. The container sits at the start of the page instead of the middle: pages next to a sidebar, and sites that keep every page left."><ContainerSidebar /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Page" body="Size xl, the default. The content area of a page, at most 1280 px wide: overviews, lists and tables."><ContainerPage /></Variant>
+  <Variant title="Running text" body="Size prose. At most 680 px wide, about 70 characters per line: articles, help pages and legal texts."><ContainerProse /></Variant>
+  <Variant title="Full width" body="Size full. No width limit, only the page margin stays: content that uses the whole page, such as a hero or a wide table."><ContainerFull /></Variant>
+  <Variant title="Start" body="Align start. The container sits at the start of the page instead of the middle: pages next to a sidebar, and sites that keep every page left."><ContainerSidebar /></Variant>
+</Variants>
 
 ## Related
 

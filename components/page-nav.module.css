@@ -1,0 +1,26 @@
+/*
+ * Previous and next page (page-nav.tsx): the previous page at the start, the next one at the end, each under a small
+ * label. A line above sets the pair apart from the page. Tokens only.
+ */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--medo-layout-gap-content);
+  padding-block-start: var(--medo-space-6);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.previous,
+.next {
+  display: grid;
+  gap: var(--medo-space-1);
+  min-inline-size: 0;
+}
+
+/* Alone or not, the next page stands at the end. */
+.next {
+  justify-items: end;
+  margin-inline-start: auto;
+  text-align: end;
+}

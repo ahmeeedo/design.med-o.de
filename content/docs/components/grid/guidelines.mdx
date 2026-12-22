@@ -7,6 +7,7 @@ status: beta
 storybookId: components-layout-grid--docs
 area: components
 order: 2
+group: Layout
 ---
 
 ## Playground
@@ -61,50 +62,18 @@ A Grid has no text of its own. These rules apply to what you put inside it.
 - Order the items by importance. The grid fills each row from the start, so the first item stays first in one column and in four.
 - Don’t refer to an item by its place, such as “the card on the right”. The number of columns changes with the width.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><GridSection /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Put the heading above the grid.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><GridSection headingInGrid /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A heading inside the grid takes the place of a card.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Put the heading above the grid."><GridSection /></Do>
+  <Dont caption="A heading inside the grid takes the place of a card."><GridSection headingInGrid /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Columns that fit</h3>
-      <p className="medo-text-body-md medo-text-secondary">The default. The grid shows as many columns as fit, each at least 240 px wide, and moves the other items to the next row. Use it for cards and tiles – it needs no breakpoints.</p>
-    </Stack>
-    <Example><GridProjects count={5} /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Fixed columns</h3>
-      <p className="medo-text-body-md medo-text-secondary">A set number of equal columns on every screen. Use it for content that always has the same count and stays readable in a narrow column, such as three key figures.</p>
-    </Stack>
-    <Example><GridFigures /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Layout grid</h3>
-      <p className="medo-text-body-md medo-text-secondary">The 4, 8 or 12 columns of the page. Each area is a Grid item that says how many columns it spans, and a span is never wider than the grid: content on 8 and a sidebar on 4 columns sit side by side from 1024 px and below each other on a phone.</p>
-    </Stack>
-    <Example><GridPageAreas /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Columns that fit" body="The default. The grid shows as many columns as fit, each at least 240 px wide, and moves the other items to the next row. Use it for cards and tiles – it needs no breakpoints."><GridProjects count={5} /></Variant>
+  <Variant title="Fixed columns" body="A set number of equal columns on every screen. Use it for content that always has the same count and stays readable in a narrow column, such as three key figures."><GridFigures /></Variant>
+  <Variant title="Layout grid" body="The 4, 8 or 12 columns of the page. Each area is a Grid item that says how many columns it spans, and a span is never wider than the grid: content on 8 and a sidebar on 4 columns sit side by side from 1024 px and below each other on a phone."><GridPageAreas /></Variant>
+</Variants>
 
 ## Related
 

@@ -7,6 +7,7 @@ status: beta
 storybookId: components-actions-toggle-button--docs
 area: components
 order: 8
+group: Actions
 ---
 
 ## Playground
@@ -68,36 +69,22 @@ A Toggle Button has the heights of a Button, so both line up in one row at the s
 | Tooltip | `caption` | Icon only: the name of the toggle, taken from its `aria-label`: “Bold”. |
 | Shortcut | `caption` | Icon only: written as `Mod+B`. It shows after the name in the tooltip: ⌘ B on Apple devices and Ctrl B elsewhere. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><ToggleNamesAction /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name what the button turns on.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><ToggleNamesState /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A label that names the state is wrong while the button is off.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name what the button turns on."><ToggleNamesAction /></Do>
+  <Dont caption="A label that names the state is wrong while the button is off."><ToggleNamesState /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Single" body="One on/off action, such as showing the comments of a document. Off it looks like a ghost button; on it has a tinted fill and brand-colored text."><ToggleSingle /></ExampleRow>
-  <ExampleRow title="Icon only" body="For icons people know, in dense areas. Its accessible name also shows as a tooltip on hover and keyboard focus."><ToggleIconOnly /></ExampleRow>
-  <ExampleRow title="Segmented" body="One container, and the fill slides to the item you select, so the eye follows the change. You can’t turn the selected item off – only pick another one."><ToggleSegmented /></ExampleRow>
-  <ExampleRow title="Segmented, icon only" body="The same group with icons instead of labels, for views with well-known icons such as list and grid. Every item has a name and a tooltip."><ToggleSegmentedIcons /></ExampleRow>
-  <ExampleRow title="Full width" body="The segmented group fills its container and the items share the width equally. Without it the group is as wide as its items."><ToggleFullWidth /></ExampleRow>
-  <ExampleRow title="Toolbar" body="Formatting options without a container, each group divided from the next by a separator. A group allows any combination, or exactly one – as for text alignment."><ToggleToolbar /></ExampleRow>
-  <ExampleRow title="Disabled" body="Not available right now. Off has no fill, on keeps a neutral fill, so the state stays visible."><ToggleDisabled /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Single" body="One on/off action, such as showing the comments of a document. Off it looks like a ghost button; on it has a tinted fill and brand-colored text."><ToggleSingle /></Variant>
+  <Variant title="Icon only" body="For icons people know, in dense areas. Its accessible name also shows as a tooltip on hover and keyboard focus."><ToggleIconOnly /></Variant>
+  <Variant title="Segmented" body="One container, and the fill slides to the item you select, so the eye follows the change. You can’t turn the selected item off – only pick another one."><ToggleSegmented /></Variant>
+  <Variant title="Segmented, icon only" body="The same group with icons instead of labels, for views with well-known icons such as list and grid. Every item has a name and a tooltip."><ToggleSegmentedIcons /></Variant>
+  <Variant title="Full width" body="The segmented group fills its container and the items share the width equally. Without it the group is as wide as its items."><ToggleFullWidth /></Variant>
+  <Variant title="Toolbar" body="Formatting options without a container, each group divided from the next by a separator. A group allows any combination, or exactly one – as for text alignment."><ToggleToolbar /></Variant>
+  <Variant title="Disabled" body="Not available right now. Off has no fill, on keeps a neutral fill, so the state stays visible."><ToggleDisabled /></Variant>
+</Variants>
 
 ## Related
 

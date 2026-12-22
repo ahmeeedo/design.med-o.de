@@ -8,7 +8,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
 - **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site. See "Phase 2: content".
 - **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. On design system 0.26 ("Design system 0.26").
-- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.26.1, installed from npm.
+- **Readability rework, package 1: done.** Text column, heading scale, section spacing and the content blocks Do and don’t, Variants, Anatomy and Measure. Accordion is the model page. See "Readability and content blocks".
+- **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.28.0, installed from npm.
 - **Repos:**
   - Design system: https://github.com/ahmeeedo/medo-design_system, locally `~/Documents/GitHub/medo-design_system`.
   - Docs site: https://github.com/ahmeeedo/design.med-o.de (public), locally `C:\Programming\design.med-o.de\design.med-o.de`. This repo.
@@ -48,7 +49,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Component | Guidelines: Overview · Formatting · Content · Variants · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: What med.o provides · Keyboard · Design recommendations · Development recommendations · Testing status |
 | Overview | Free, at least one section |
 
-- **Component data blocks** (`components/mdx/components.tsx`): `<Playground />`, `<UsageWhen />`, `<UsageRules />`, `<A11yNotes />`, `<KeyboardTable />`, `<TestingStatus />`, `<ScreenReaderSteps />` and `<StorybookCard />` read the page's component from the `@med-o/ui` manifest. The front matter `status` and `storybookId` must match the manifest, or the build fails. The Playground renders Button only; a new component goes into `components/playground.tsx` and `PLAYGROUND_COMPONENTS`, and the build names what is missing.
+- **Component data blocks** (`components/mdx/components.tsx`): `<Playground />`, `<UsageWhen />`, `<DoDont>`, `<A11yNotes />`, `<KeyboardTable />`, `<TestingStatus />`, `<ScreenReaderSteps />` and `<StorybookCard />` read the page's component from the `@med-o/ui` manifest. The front matter `status` and `storybookId` must match the manifest, or the build fails. The Playground renders Button only; a new component goes into `components/playground.tsx` and `PLAYGROUND_COMPONENTS`, and the build names what is missing.
 - **Spec images:** SVGs under `public/spec/<page>/` whose colors are token variables, written as Markdown images (or `<SpecImage />`) with alt text that names the labeled parts. The page puts them inline (`components/mdx/spec-image.tsx`), so they follow Light, Dark and a custom brand. Any source works – a Figma export, a hand-drawn SVG: run `node scripts/spec-svg.mjs <file>` on it, which turns every color into its token and fails on a color it does not know (add that one to `COLORS` once). `npm run check:content` fails on a spec image with a raw color.
 - **Diagrams of tokens are markup, not images:** the layering model on Colors is `<LayeringModel />` (`components/color-samples.tsx`) – real surfaces with their names as text, in Light and Dark.
 
@@ -57,7 +58,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Tabs are routes** (`/docs/components/button/styling`): each tab has its own title, search entry and section anchors.
 - **One route per docs area:** Next ships every client component in a route's modules on every page of that route, so each area loads only its own client code. **Components go one step further, one route per page:** a component page's Playground and examples are client code, and with one shared route every component page would load every component (12 more components took the Button page from 269 to 342 kB).
 - **Figma first:** build only what an approved screen shows. Everything else is a design step, done in Figma before code.
-- **Previous and next links and a designed Open Graph image wait for a Figma design.** Until then every page shares `public/og.png` (`scripts/og-image.mjs`).
+- **A designed Open Graph image waits for a Figma design.** Until then every page shares `public/og.png` (`scripts/og-image.mjs`). Previous and next links stand at the end of every docs page (`components/page-nav.tsx`), in sidebar order.
 - **No count badges on tabs:** nothing on a docs page is a count.
 - **Foundation sections follow Figma:** Guidelines starts with free sections for the combinations, then Light and Dark, Do and don't, Related; Code has CSS, Tailwind, JavaScript.
 - **Playground controls by kind:** 5 or more options are a Select, up to 4 a segmented group, a boolean a Switch. The controls and the screen reader steps come from the manifest, so Storybook and the site agree.
@@ -82,7 +83,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 | `spelling` | `npm run check:spelling` | US English with `cspell-words.txt` |
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
-| `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu |
+| `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) and the spec images (`tests/spec-images.spec.mts`) |
 | `budget` | `npm run check:js-budget` | JavaScript per page, at most 300 kB gzip |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
@@ -138,10 +139,10 @@ Design system 0.25 is in: the imports of Alert Dialog and the app navigation use
 
 Open, found while writing the pages:
 
-- The sidebar lists the 42 components flat in the concept's group order, without group labels; group labels need a design step.
+- Fixed: the sidebar shows the components under seven group titles (see "Readability and content blocks").
 - Fixed in 0.26: content tables stack at 390 px instead of breaking words mid-word.
 - Fixed: `<KeyboardTable focus={false} />` says "… takes no focus; Tab moves past it." on the pages of components that take no focus (Avatar, Badge, Container, Grid, List, Progress, Stack). The manifest has no field for it, so the page says it; keys in the manifest together with `focus={false}` fail the build.
-- The example frame is `surface-subtle`: a neutral Badge and a disabled, selected Toggle Button are invisible on it. The pages put those on a `surface-default` panel.
+- Fixed: the example frame is the default surface with a border, so a neutral Badge and a disabled, selected Toggle Button show on it without a panel of their own.
 - Fixed: the Playground hides a control that has no effect. The manifest does not carry the story's argTypes `if`, so the route names it in the same form (`playground.when`; Badge: icon while dot is off, Link: size and arrow for standalone). Moving `if` into the manifest would let the routes drop it. A controlled state (`isSelected`, `isOpen`, `isExpanded`) gets the component's handler from the Playground and stays live; no page shows one yet (Toggle Button leaves `isSelected` out).
 - Screen reader steps in the manifest name headings of the Storybook page; on the site they need the wording of the Playground.
 - Design system, fixed in 0.25 (the pages follow it): the toast offset and the fourth toast, the invalid border on hover (Checkbox, Radio, Text Field, Select, Combobox), Switch `aria-busy`, the multiple Combobox styles and its Bottom Sheet with static children, the name of a multiple Select or Combobox (`label-content-name-mismatch`), Upload `isRequired`, the Text Field read-only focus, the Slider hit area. Fixed in 0.26: `formatShortcut` from `@med-o/ui/tooltip`, the Combobox `aria-busy` while loading, the Dialog description in its sheet form, the disabled colors. Still open: in en-US a 12-hour time renders differently on the server and in the browser, so hydration fails (the Date & Time page uses 24 hours); React Aria sets `z-index: 100000` on popovers, so their layer tokens do not apply. Fixed in 0.26 as well: every token has a description, so the Usage column of the token tables is filled.
@@ -154,7 +155,25 @@ Open, found while writing the pages:
 
 Design system 0.26 is in, and the texts follow it: the sheet form of Dialog links its description, the upload percent follows the language ("67%"), English placeholders have no space before the ellipsis and German ones do, content tables stack below 640 px, List View, Slider, Upload and Accordion use the disabled colors instead of 50 % opacity, an image shows before hydration with a blurred preview behind it, and Carousel autoplay waits for Play under reduced motion. The a11y spec no longer needs the code block as its example for waiting on hydration.
 
-Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. The Code tabs list the new props from the manifest.
+Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. None of the three shows on a Code tab either: `formatShortcut` is a function, Alert Dialog has no page of its own yet, and `aria-busy` is behavior, not a prop.
+
+### Readability and content blocks
+
+State on 2026-12-20. The pages read in one way and repeat their parts in one form. `npm run check:content` (`scripts/check-blocks.mjs`) fails on a block built by hand.
+
+- **Reading measures** (`app/docs/docs.module.css`, `components/page-title.tsx`): paragraphs, lists and headings end at 680 px (`container-prose`); examples, tables, code and images keep the column. Sections stand 64 px apart, 48 px below 640 px. Every page type has the same title, `PageTitle`: `display-lg`, `display-md` below 640 px. The heading scale comes from `medo-prose` in the design system.
+- **Example frame** (`components/component-example.tsx`): the default surface with a border, like the Playground stage. An example paints no surface of its own; `surface="subtle"` is for what only shows on the subtle surface.
+- **Do and don’t** (`components/do-dont.tsx`): `<DoDont>` with `<Do caption>` and `<Dont caption>`, once per Guidelines tab. On a component page the rules below the pair come from the manifest; other pages pass `rules={{ do, dont }}`. Six pages have the lists without a pair: Bulk Action Bar, Container, Dialog, Drawer, Menu, Toast.
+- **Variants** (`components/variants.tsx`): `<Variants>` with one `<Variant title body>` each. `layout="full"` for components that need the width; the default puts the example in a 320 px column beside the text.
+- **Spec images from the live component** (`components/spec/`): `<Anatomy>` puts numbered markers on the parts and lists them below; `<Measure>` draws a size, a gap or a padding with the measured pixels and the token. Both find their parts by CSS selector inside the example and follow Light, Dark and the brand. A selector whose part is not rendered, or a token whose value is not the measured one, sets `data-spec-problem` and logs an error; `tests/spec-images.spec.mts` opens every page with a spec image and fails on it.
+- **How to write an anatomy:** give the example a fixed width of at most 400 px (`inlineSize`, not `flexBasis`), so the image fits the 680 px column of a laptop, pass it as the child of `<Anatomy label parts>`, and choose `side` so the markers do not cross. `label` says what the picture shows; the list below carries the names. For sizes and distances add `<Measure label lines>` and a table "Element · Distance · Token" – numbers go into the table, not into list items. `content/docs/components/accordion/guidelines.mdx` is the model.
+- **Tables** (`components/table-kind.ts`): a table whose header row is a known kind (Element · Text style · Rule; Size · … · Use for; Element · Property · Token; Element · Distance · Token; Key · Action) has fixed column widths, the same on every page. Inline code in a table cell shows in code type without the chip (design system 0.28), so every token name in a table looks alike.
+- **Sidebar groups:** a component page names its `group` in the front matter (Layout, Actions, Forms, Overlays, Feedback, Navigation, Data display). The pages of a group follow each other in `order`.
+- **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.
+- **Playground controls** stand on a grid and stack on a phone. A drawn spec image (`<SpecImage>`) keeps at least 640 px and scrolls in a narrower column.
+- **Content rule for lists:** at most 25 words and two code terms per item. The check prints how many items are longer and in which files; the Accordion pages have none. Shortening them is the content pass over all component pages.
+- **When to use and when not to use** show checks and crosses, on component pages (`UsageWhen`) and on patterns.
+- **Open:** a better way to switch the options in the Playground (the owner wants a new idea for its controls); the content pass over the other 47 component pages, with Button as the second model page; pairs for the six pages without one; section names on the Accessibility tab.
 
 ### The plan from phase 1
 
@@ -216,7 +235,6 @@ Per page, before it counts as done:
 
 - **The budget was close to its limit.** The largest pages were at 266 to 269 kB of 270; it is 300 now, with one route per component page (see "JavaScript budget"). A page that needs more waits for a fix first, or the budget is raised on purpose, never by accident.
 - **Design steps that wait for Figma:**
-  - previous and next links;
   - a designed Open Graph image;
   - an Example block for patterns (live example with Show code);
   - mobile frames for guides, patterns and foundations;

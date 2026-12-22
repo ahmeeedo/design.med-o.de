@@ -9,27 +9,9 @@ import { useState, type ReactNode } from 'react';
 import { Eye, EyeOff, Link2, Mail } from 'lucide-react';
 import { InputAction, TextField, type InputSize } from '@med-o/ui/text-field';
 
-/**
- * The width of a form column for one field: 320 px (size/width/xl), less in a narrow frame. With `surface` the field
- * sits on surface/default, as in a product – the example frame has the color of a read-only and of a disabled input
- * and would hide it.
- */
-export function FieldWidth({ surface = false, children }: { surface?: boolean; children: ReactNode }) {
-  return (
-    <div
-      style={{
-        flexBasis: 'var(--medo-size-width-xl)',
-        minInlineSize: 'var(--medo-space-0)',
-        ...(surface && {
-          padding: 'var(--medo-space-4)',
-          borderRadius: 'var(--medo-radius-md)',
-          backgroundColor: 'var(--medo-color-surface-default)',
-        }),
-      }}
-    >
-      {children}
-    </div>
-  );
+/** The width of a form column for one field: 320 px (size/width/xl), less in a narrow frame. */
+export function FieldWidth({ children }: { children: ReactNode }) {
+  return <div style={{ flexBasis: 'var(--medo-size-width-xl)', minInlineSize: 'var(--medo-space-0)' }}>{children}</div>;
 }
 
 const ICONS = { mail: <Mail />, link: <Link2 /> } as const;

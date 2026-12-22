@@ -7,6 +7,7 @@ status: experimental
 storybookId: components-navigation-on-this-page--docs
 area: components
 order: 34
+group: Navigation
 ---
 
 ## Playground
@@ -60,31 +61,17 @@ The rail sits in its own column at the end of the content, the disclosure betwee
 | Link | `body-sm` | The heading’s words: “Retention”. |
 | Button | `label-md-strong` | The title. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><OnThisPageShortLabels /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Use the words of the headings, so each link matches what you find on the page.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><OnThisPageLongLabels /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Sentences instead of the headings: they wrap, and the reader can’t match them to the page.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Use the words of the headings, so each link matches what you find on the page."><OnThisPageShortLabels /></Do>
+  <Dont caption="Sentences instead of the headings: they wrap, and the reader can’t match them to the page."><OnThisPageLongLabels /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Rail" body="Wide screens, in a sticky column next to the content. It marks the section you are reading while you scroll."><OnThisPageRail /></ExampleRow>
-  <ExampleRow title="Disclosure" body="Small screens, below the page header. The same list behind a button; it closes after a jump and marks no current section."><OnThisPageDisclosure /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Rail" body="Wide screens, in a sticky column next to the content. It marks the section you are reading while you scroll."><OnThisPageRail /></Variant>
+  <Variant title="Disclosure" body="Small screens, below the page header. The same list behind a button; it closes after a jump and marks no current section."><OnThisPageDisclosure /></Variant>
+</Variants>
 
 ## Related
 

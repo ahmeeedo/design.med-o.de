@@ -8,7 +8,8 @@
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { Children, isValidElement, type ComponentPropsWithoutRef } from 'react';
+import { Children, isValidElement, type CSSProperties, type ComponentPropsWithoutRef } from 'react';
+import { SpecImageFocus } from './spec-image-focus';
 import styles from './spec-image.module.css';
 
 /** Images that pages may show: SVGs under public/spec/. */
@@ -33,10 +34,15 @@ export async function SpecImage({ src, alt = '' }: ComponentPropsWithoutRef<'img
     <span
       role="img"
       aria-label={alt}
+      // A scrolling image must be reachable by keyboard. The server cannot measure: it gives the tab stop, and the
+      // browser removes it when nothing scrolls (spec-image-focus.tsx).
+      tabIndex={0}
       className={styles.spec}
-      style={{ maxInlineSize: width ? `${width}px` : undefined }}
-      dangerouslySetInnerHTML={{ __html: drawing }}
-    />
+      style={{ maxInlineSize: width ? `${width}px` : undefined, '--_width': width ? `${width}px` : undefined } as CSSProperties}
+    >
+      <span dangerouslySetInnerHTML={{ __html: drawing }} />
+      <SpecImageFocus />
+    </span>
   );
 }
 

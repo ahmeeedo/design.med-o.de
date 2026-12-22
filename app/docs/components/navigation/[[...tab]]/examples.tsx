@@ -47,7 +47,6 @@ const previewStyle: CSSProperties = {
   contain: 'layout',
   border: 'var(--medo-border-width-thin) solid var(--medo-color-border-default)',
   borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
 };
 
 const logoStyle: CSSProperties = {
@@ -83,7 +82,6 @@ const panelStyle: CSSProperties = {
   padding: 'var(--medo-space-3)',
   border: 'var(--medo-border-width-thin) solid var(--medo-color-border-default)',
   borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
 };
 
 /**

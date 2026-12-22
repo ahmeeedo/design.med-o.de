@@ -7,6 +7,7 @@ status: experimental
 storybookId: components-forms-form--docs
 area: components
 order: 12
+group: Forms
 ---
 
 ## Playground
@@ -65,36 +66,22 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 | Error count | – | Built in, read by screen readers only: “2 fields need attention”. |
 | Label | `label-md` | Of the submit button, the result: “Create account”. Pending: “Creating account…”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><FormMessageClear /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><FormMessageVague /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Pass on the server’s error code.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Say what happened and what to do next."><FormMessageClear /></Do>
+  <Dont caption="Pass on the server’s error code."><FormMessageVague /></Dont>
+</DoDont>
 
 ## Variants
 
 The Form has no visual variants. What you choose is how a problem reaches the reader – press the button in each example to see it.
 
-<Stack gap="content">
-  <ExampleRow title="Errors at the fields" body="The browser checks: required, type, pattern. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></ExampleRow>
-  <ExampleRow title="Server error at a field" body="Reject onSave with FieldErrors and the field name. The message appears at the field and goes away once the field is changed and left."><FormServerError /></ExampleRow>
-  <ExampleRow title="Error of the whole form" body="A problem that belongs to no field, such as an expired invitation: FieldErrors with a second argument, or the formError prop."><FormWholeError /></ExampleRow>
-  <ExampleRow title="Save failed" body="Any other rejection, such as a lost connection, shows the built-in message above the fields. The input stays."><FormSaveFailed /></ExampleRow>
-  <ExampleRow title="Pending" body="While onSave runs, the form is pending: the submit button shows it and says what happens. A second submit is ignored."><FormPending /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Errors at the fields" body="The browser checks: required, type, pattern. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></Variant>
+  <Variant title="Server error at a field" body="Reject onSave with FieldErrors and the field name. The message appears at the field and goes away once the field is changed and left."><FormServerError /></Variant>
+  <Variant title="Error of the whole form" body="A problem that belongs to no field, such as an expired invitation: FieldErrors with a second argument, or the formError prop."><FormWholeError /></Variant>
+  <Variant title="Save failed" body="Any other rejection, such as a lost connection, shows the built-in message above the fields. The input stays."><FormSaveFailed /></Variant>
+  <Variant title="Pending" body="While onSave runs, the form is pending: the submit button shows it and says what happens. A second submit is ignored."><FormPending /></Variant>
+</Variants>
 
 ## Related
 

@@ -12,30 +12,42 @@
  * Authoring, for copying into new component pages:
  *
  *   Data blocks, each under its own "##" or after the text it belongs to; they render nothing when the manifest has
- *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <UsageRules /> (do, don't) ·
- *   <A11yNotes /> (what med.o provides) · <KeyboardTable /> (a component that takes no focus:
+ *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <A11yNotes /> (what med.o provides) · <KeyboardTable /> (a component that takes no focus:
  *   <KeyboardTable focus={false} />) · <TestingStatus /> · <ScreenReaderSteps /> · <StorybookCard />.
  *
- *   A live example: <Example><Button>Save changes</Button></Example>; with a label below: <ExampleTile label="Primary">;
- *   with a title and text next to it: <ExampleRow title="Primary" body="…">. Several tiles: <Grid>.
+ *   A live example: <Example><Button>Save changes</Button></Example>; with a label below: <ExampleTile label="Primary">.
+ *   Several tiles: <Grid>. The variants, under "## Variants" (variants.tsx): <Variants> with one
+ *   <Variant title="Primary" body="The main action of an area.">…</Variant> each; <Variants layout="full"> for
+ *   components that need the width of the column.
+ *   Do and don't, once per Guidelines tab, with the rules of the manifest below the pair (do-dont.tsx):
+ *   <DoDont><Do caption="Name the action with a verb."><Button>Save changes</Button></Do><Dont caption="…">…</Dont></DoDont>.
+ *   Without a pair the block is the two lists: <DoDont />.
  *   MDX renders on the server: an example that needs state, an event handler or a render function is a client
  *   component in the route's examples.tsx, passed by the route and written in MDX by its name.
  *
- *   Spec images: ![Alt text that names the labeled parts](/spec/<component>/<name>.svg) (spec-image.tsx).
+ *   Spec images from the live component (components/spec): the parts with numbered markers and the list below,
+ *   <Anatomy label="…" parts={[{ target: '.medo-accordion__title', name: 'Title', text: '…', side: 'top' }]}>, and
+ *   sizes and distances with their tokens, <Measure label="…" lines={[{ kind: 'size', target: '…', axis: 'block',
+ *   token: 'space-12' }]}>. `target` is a CSS selector inside the example. A drawn image stays possible:
+ *   ![Alt text that names the labeled parts](/spec/<component>/<name>.svg) (spec-image.tsx).
  *   Related components: <RelatedComponent component="Icon Button" subtitle="…" /> inside
  *   <Grid minItemSize="var(--medo-size-width-lg)">.
  */
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Badge, Button, List, ListItem, Stack } from '@med-o/ui';
 import { A11yNotes, KeyboardTable, ScreenReaderSteps, TestingStatus } from '../a11y-blocks';
-import { Example, ExampleRow, ExampleTile } from '../component-example';
+import { Example, ExampleTile } from '../component-example';
+import { Variant, Variants } from '../variants';
+import { Anatomy } from '../spec/anatomy';
+import { Measure } from '../spec/measure';
 import type { DocPage } from '../docs-content';
 import { getComponent, type ManifestComponent } from '../manifest';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
-import { UsageRules, UsageWhen } from '../usage-blocks';
+import { UsageWhen } from '../usage-blocks';
+import { Do, DoDont, Dont, type DoDontRules } from '../do-dont';
 import { contentComponents } from './content';
 import { Paragraph, SpecImage } from './spec-image';
 
@@ -155,7 +167,12 @@ export const componentsComponents: MDXComponents = {
   Button,
   Example,
   ExampleTile,
-  ExampleRow,
+  Variants,
+  Variant,
+  Anatomy,
+  Measure,
+  Do,
+  Dont,
   RelatedComponent,
 };
 
@@ -174,7 +191,7 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
     ...components,
     Playground: () => <PlaygroundBlock entry={entry} components={components} options={playground} />,
     UsageWhen: () => <UsageWhen entry={entry} />,
-    UsageRules: () => <UsageRules entry={entry} />,
+    DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules}>{children}</DoDont>,
     A11yNotes: () => <A11yNotes entry={entry} />,
     KeyboardTable: ({ focus }: { focus?: boolean }) => <KeyboardTable entry={entry} focus={focus} />,
     TestingStatus: () => <TestingStatus entry={entry} />,

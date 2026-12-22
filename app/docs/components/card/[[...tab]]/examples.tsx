@@ -23,14 +23,6 @@ const ROW = {
   gridTemplateColumns: 'minmax(0, 1fr)',
   gap: 'var(--medo-layout-gap-items)',
 } as const;
-/** A white area, as a page or a panel is: a filled card has the color of the example frame. */
-const PANEL = {
-  flex: '0 1 var(--medo-size-width-xl)',
-  minInlineSize: 0,
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
-} as const;
 
 /**
  * The photos in public/examples/. Decorative here: the card title names the topic. Two small files that every example
@@ -38,27 +30,16 @@ const PANEL = {
  */
 const photo = (name: 'day' | 'night') => <Image src={`/examples/landscape-${name}.jpg`} alt="" ratio="16:9" radius="none" loading="eager" />;
 
-/** One card from plain text: a photo by name, and `onPanel` for a card that needs a white area around it. */
+/** One card from plain text, with a photo by name. */
 export function CardExample({
   photo: name,
-  onPanel,
   children,
   ...card
 }: Omit<CardProps, 'media' | 'headerActions' | 'footer' | 'style' | 'className'> & {
   photo?: 'day' | 'night';
-  onPanel?: boolean;
   children?: ReactNode;
 }) {
   const media = name ? photo(name) : undefined;
-  if (onPanel) {
-    return (
-      <div style={PANEL}>
-        <Card {...card} media={media}>
-          {children}
-        </Card>
-      </div>
-    );
-  }
   return (
     <Card {...card} media={media} style={CARD}>
       {children}

@@ -13,7 +13,7 @@ import { TextField } from '@med-o/ui/text-field';
 
 /** As wide as a single-column form, and narrower when the example frame is. */
 const WIDTH = { flex: '0 1 var(--medo-size-width-2xl)', minInlineSize: 0 } as const;
-/** Fills the 280 px frame of an ExampleRow. */
+/** Fills the 320 px frame of a variant row. */
 const FILL = { flex: 'auto', minInlineSize: 0 } as const;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

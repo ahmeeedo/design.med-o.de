@@ -7,6 +7,7 @@ status: beta
 storybookId: components-feedback-alert--docs
 area: components
 order: 27
+group: Feedback
 ---
 
 ## Playground
@@ -63,36 +64,22 @@ An inline Alert fills the width of its container and has no margin of its own. P
 
 Write the title so that it works alone, and leave the description out when the title says it all. Keep the description to one or two sentences.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><AlertMessage tone="danger" title="Payment failed">Check your card details and try again.</AlertMessage></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><AlertMessage tone="danger" title="Error">Something went wrong.</AlertMessage></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A title that names neither the cause nor a way forward.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Say what happened and what to do next."><AlertMessage tone="danger" title="Payment failed">Check your card details and try again.</AlertMessage></Do>
+  <Dont caption="A title that names neither the cause nor a way forward."><AlertMessage tone="danger" title="Error">Something went wrong.</AlertMessage></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Info" body="Good to know, nothing is at risk: a new feature, a changed setting. Info is the default tone."><AlertMessage title="CSV export is here">Find it in the export menu of every report.</AlertMessage></ExampleRow>
-  <ExampleRow title="Success" body="Something is done and the result stays relevant. For feedback right after an action, use a Toast."><AlertMessage tone="success" title="Domain verified">Emails now come from your own address.</AlertMessage></ExampleRow>
-  <ExampleRow title="Warning" body="A risk ahead. Nothing has failed yet, and the user can still prevent it."><AlertMessage tone="warning" title="Trial ends in 3 days">Pick a plan to keep your projects.</AlertMessage></ExampleRow>
-  <ExampleRow title="Danger" body="Something failed or blocks the user. It stays until the problem is solved."><AlertMessage tone="danger" title="Sync failed">Check your connection and try again.</AlertMessage></ExampleRow>
-  <ExampleRow title="With actions" body="A way forward right in the alert. At most two text buttons, the main one first."><AlertActions /></ExampleRow>
-  <ExampleRow title="Dismissible" body="A close button, only when it is safe to hide the message. Danger alerts usually stay until the problem is solved."><AlertDismissible /></ExampleRow>
-  <ExampleRow title="Banner" body="Full width above the app header, for a state of the whole app such as maintenance or an outage. One at a time."><AlertBanner /></ExampleRow>
-</Stack>
+<Variants layout="full">
+  <Variant title="Info" body="Good to know, nothing is at risk: a new feature, a changed setting. Info is the default tone."><AlertMessage title="CSV export is here">Find it in the export menu of every report.</AlertMessage></Variant>
+  <Variant title="Success" body="Something is done and the result stays relevant. For feedback right after an action, use a Toast."><AlertMessage tone="success" title="Domain verified">Emails now come from your own address.</AlertMessage></Variant>
+  <Variant title="Warning" body="A risk ahead. Nothing has failed yet, and the user can still prevent it."><AlertMessage tone="warning" title="Trial ends in 3 days">Pick a plan to keep your projects.</AlertMessage></Variant>
+  <Variant title="Danger" body="Something failed or blocks the user. It stays until the problem is solved."><AlertMessage tone="danger" title="Sync failed">Check your connection and try again.</AlertMessage></Variant>
+  <Variant title="With actions" body="A way forward right in the alert. At most two text buttons, the main one first."><AlertActions /></Variant>
+  <Variant title="Dismissible" body="A close button, only when it is safe to hide the message. Danger alerts usually stay until the problem is solved."><AlertDismissible /></Variant>
+  <Variant title="Banner" body="Full width above the app header, for a state of the whole app such as maintenance or an outage. One at a time."><AlertBanner /></Variant>
+</Variants>
 
 ## Related
 

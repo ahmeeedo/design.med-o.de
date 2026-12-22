@@ -1,6 +1,7 @@
 /*
  * The Playground (Figma Component · Guidelines 106:3998): a stage that shows the component, centered, and a control
- * bar below on surface/subtle. Tokens only. The stage keeps a fixed minimum height (size/width/md, 240), so the page
+ * bar below on surface/subtle. The controls stand on a grid – the fields in columns of at least size/width/sm, the
+ * switches in a row of their own below – so they line up at every width and stack on a phone. Tokens only. The stage keeps a fixed minimum height (size/width/md, 240), so the page
  * does not jump when a control changes the component's size.
  */
 .playground {
@@ -19,21 +20,32 @@
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--medo-space-6);
+  display: grid;
+  gap: var(--medo-space-4);
   padding: var(--medo-space-4) var(--medo-space-6);
   border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   background: var(--medo-color-surface-subtle);
+  /* The bar measures itself: a wide control spans two columns only where the grid has two. */
+  container-type: inline-size;
 }
 
-/* A stage without controls shows no empty bar. */
-.controls:empty {
-  display: none;
+.fields,
+.switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--medo-size-width-sm)), 1fr));
+  align-items: end;
+  gap: var(--medo-space-4) var(--medo-space-6);
 }
 
-/* Select fields as wide as in Figma (200, size/width/sm). */
+/* Two columns of size/width/sm and their gap; queries cannot read tokens. */
+@container (min-width: 424px) {
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+/* Select fields as wide as in Figma (200, size/width/sm), and not wider than their column. */
 .select {
   inline-size: var(--medo-size-width-sm);
+  max-inline-size: 100%;
 }

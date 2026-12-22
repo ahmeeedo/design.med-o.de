@@ -7,6 +7,7 @@ status: beta
 storybookId: components-navigation-breadcrumbs--docs
 area: components
 order: 32
+group: Navigation
 ---
 
 ## Playground
@@ -65,64 +66,20 @@ The text styles are those of `md`. In `sm`, links are `caption` and the current 
 | Back link | `body-sm` | The name of the parent page alone, without “Back to”. |
 | Menu item | `body-sm` | The full name of a hidden level. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><BreadcrumbsExample path="project" label="Breadcrumb, do" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Show where the page sits in the hierarchy.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><BreadcrumbsExample path="history" label="Breadcrumb, don’t" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A list of the pages someone visited. The browser’s Back button covers that.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Show where the page sits in the hierarchy."><BreadcrumbsExample path="project" label="Breadcrumb, do" /></Do>
+  <Dont caption="A list of the pages someone visited. The browser’s Back button covers that."><BreadcrumbsExample path="history" label="Breadcrumb, don’t" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Full path</h3>
-      <p className="medo-text-body-md medo-text-secondary">Every level as a link, for paths of up to 4 levels. This is what `layout="auto"` shows from 640 px.</p>
-    </Stack>
-    <Example><BreadcrumbsExample label="Breadcrumb, full path" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Collapsed</h3>
-      <p className="medo-text-body-md medo-text-secondary">From 5 levels the middle moves into a “…” menu, so the path stays short. You don’t set it: it follows the number of items.</p>
-    </Stack>
-    <Example><BreadcrumbsExample path="six" label="Breadcrumb, collapsed" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Long label</h3>
-      <p className="medo-text-body-md medo-text-secondary">A link over 200 px ends with “…” and shows its full name in a Tooltip on hover and focus. The full name stays its accessible name.</p>
-    </Stack>
-    <Example><BreadcrumbsExample path="long" label="Breadcrumb, long label" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Back link</h3>
-      <p className="medo-text-body-md medo-text-secondary">One link to the parent page with a left chevron. `layout="auto"` shows it below 640 px; set `layout="back"` for a narrow container on a wide screen, such as a side panel.</p>
-    </Stack>
-    <Example><BreadcrumbsExample layout="back" label="Breadcrumb, back link" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Text as first level</h3>
-      <p className="medo-text-body-md medo-text-secondary">With `homeIcon={false}` the first level is text. Use it when the path starts at a section and not at the start page: a house icon promises the start page.</p>
-    </Stack>
-    <Example><BreadcrumbsExample path="section" homeIcon={false} label="Breadcrumb, text as first level" /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Full path" body={'Every level as a link, for paths of up to 4 levels. This is what `layout="auto"` shows from 640 px.'}><BreadcrumbsExample label="Breadcrumb, full path" /></Variant>
+  <Variant title="Collapsed" body="From 5 levels the middle moves into a “…” menu, so the path stays short. You don’t set it: it follows the number of items."><BreadcrumbsExample path="six" label="Breadcrumb, collapsed" /></Variant>
+  <Variant title="Long label" body="A link over 200 px ends with “…” and shows its full name in a Tooltip on hover and focus. The full name stays its accessible name."><BreadcrumbsExample path="long" label="Breadcrumb, long label" /></Variant>
+  <Variant title="Back link" body={'One link to the parent page with a left chevron. `layout="auto"` shows it below 640 px; set `layout="back"` for a narrow container on a wide screen, such as a side panel.'}><BreadcrumbsExample layout="back" label="Breadcrumb, back link" /></Variant>
+  <Variant title="Text as first level" body="With `homeIcon={false}` the first level is text. Use it when the path starts at a section and not at the start page: a house icon promises the start page."><BreadcrumbsExample path="section" homeIcon={false} label="Breadcrumb, text as first level" /></Variant>
+</Variants>
 
 ## Related
 
