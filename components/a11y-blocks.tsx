@@ -132,7 +132,7 @@ export function TestingStatus({ entry }: { entry: ManifestComponent }) {
                     </Badge>
                     <p className="medo-text-secondary">
                       Tested with {result.versions} on {DATE.format(new Date(`${result.date}T12:00:00Z`))}
-                      {result.issue ? `, #${result.issue}` : ''}
+                      {result.issue ? ` (#${result.issue})` : ''}
                     </p>
                   </>
                 ) : (

@@ -1,7 +1,8 @@
 /**
  * The docs tree (Figma Site/Sidebar 123:4710): a filter field above one NavGroup per docs area, the current page
- * marked, a status badge on pages that are not stable. Pages that name a group (the components) stand under its
- * title, so a long area reads in parts; the filter hides a group without a match. Used in the docs sidebar, its
+ * marked, a status badge on pages that are not stable. Pages that name a group (the components) stand in a group of
+ * their own on the second level, so a long area shows its groups first: the one with the current page is open, the
+ * others open on a click. The filter opens the groups with a match and hides the rest. Used in the docs sidebar, its
  * tablet drawer and the mobile menu. The tree comes from the content files (getDocsTree); `onNavigate` lets an
  * overlay close when a page is chosen. A tab page (/docs/components/button/styling) marks its page item, so the
  * match is "at or below" the href.
@@ -9,7 +10,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { Badge, NavGroup, NavItem, NavList, NavSection } from '@med-o/ui';
+import { Badge, NavGroup, NavItem, NavList } from '@med-o/ui';
 import { isWithin, type DocsArea } from './site-data';
 import { STATUS } from './status';
 
@@ -51,9 +52,9 @@ export function DocsNav({ areas, onNavigate }: { areas: DocsArea[]; onNavigate?:
         <NavGroup key={area.label} label={area.label}>
           {parts(area.pages).map((part) =>
             part.group ? (
-              <NavSection key={part.group} title={part.group}>
+              <NavGroup key={part.group} label={part.group}>
                 {part.pages.map(item)}
-              </NavSection>
+              </NavGroup>
             ) : (
               part.pages.map(item)
             ),

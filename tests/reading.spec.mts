@@ -127,35 +127,60 @@ test('tables of one kind have the same columns on every page', async ({ page }) 
   expect(keys).toEqual(await firstColumn('/docs/components/accordion/accessibility', 'Key'));
 });
 
-test('playground controls stand on a grid and stack on a phone', async ({ page }) => {
-  const controls = () =>
-    page.locator('[data-block="playground-controls"] > * > *').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
+test('playground: the main choice and one button in the bar, the other settings in a popover below it, the code as its own block', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
-  await page.goto('/docs/components/alert');
-  const wide = await controls();
-  expect(wide.length).toBeGreaterThan(2);
-  // Every control starts on a column of the grid: few distinct left edges, shared by the rows.
-  const columns = [...new Set(wide.map((rect) => Math.round(rect.left)))];
-  expect(columns.length).toBeLessThanOrEqual(3);
-  await page.setViewportSize(PHONE);
-  const narrow = await controls();
-  expect(new Set(narrow.map((rect) => Math.round(rect.left))).size).toBe(1);
-  expect(Math.max(...narrow.map((rect) => rect.right))).toBeLessThanOrEqual(PHONE.width);
-  // No control runs into its neighbor: a segmented group that is wider than a column takes two.
-  const overflow = () =>
-    page.locator('[data-block="playground-controls"] > * > *').evaluateAll((cells) =>
-      cells.flatMap((cell) => {
-        const inner = Math.max(...[...cell.querySelectorAll('*')].map((el) => el.getBoundingClientRect().right));
-        return inner > cell.getBoundingClientRect().right + 1 ? [cell.textContent ?? ''] : [];
-      }),
-    );
+  await page.goto('/docs/components/button');
+  const bar = page.locator('[data-block="playground-controls"]');
+  const code = page.locator('[data-block="playground-controls"]').locator('xpath=../following-sibling::*').locator('code');
+  // At rest: the variant, one button, and the code for the default.
+  await expect(bar.getByRole('button', { name: /Variant/ })).toBeVisible();
+  await expect(bar.getByRole('radiogroup')).toHaveCount(0);
+  await expect(bar.getByRole('switch')).toHaveCount(0);
+  await expect(code).toHaveText('<Button>Button</Button>');
+  const more = bar.getByRole('button', { name: 'More settings' });
+  await more.click();
+  const settings = page.getByRole('dialog', { name: 'More settings' });
+  await expect(settings).toBeVisible();
+  // It opens below the bar, so the stage stays free: the page has moved the Playground up for it.
+  const [panel, barBox] = [await settings.boundingBox(), await bar.boundingBox()];
+  expect(panel!.y).toBeGreaterThan(barBox!.y);
+  expect(panel!.y + panel!.height).toBeLessThanOrEqual(DESKTOP.height);
+  // A change shows in the code at once, and the button counts it.
+  await settings.getByRole('radio', { name: 'lg' }).click();
+  // The switch itself is the library's hidden input; people press its label.
+  await settings.getByText('Disabled', { exact: true }).click();
+  await expect(code).toHaveText('<Button size="lg" isDisabled>Button</Button>');
+  await expect(bar.getByRole('button', { name: 'More settings (2)' })).toBeVisible();
+  await settings.getByRole('button', { name: 'Reset' }).click();
+  await expect(code).toHaveText('<Button>Button</Button>');
+  // No control of the bar runs out of it, on pages with long choices too.
   for (const url of ['/docs/components/alert', '/docs/components/icon-button', '/docs/components/breadcrumbs']) {
     await page.goto(url);
     for (const width of [1440, 1920, 700]) {
       await page.setViewportSize({ width, height: 900 });
-      expect(await overflow(), `${url} at ${width} px`).toEqual([]);
+      const [inner, outer] = await bar.evaluate((el) => [Math.max(...[...el.querySelectorAll('*')].map((child) => child.getBoundingClientRect().right)), el.getBoundingClientRect().right]);
+      expect(inner, `${url} at ${width} px`).toBeLessThanOrEqual(outer + 1);
     }
   }
+});
+
+test('playground on a phone: one Settings button, every setting in a sheet, choices as select fields', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/docs/components/button');
+  const bar = page.locator('[data-block="playground-controls"]');
+  await expect(bar.getByRole('button')).toHaveCount(1);
+  const button = bar.getByRole('button', { name: 'Settings' });
+  const box = await button.boundingBox();
+  expect(box!.width).toBeGreaterThan(PHONE.width * 0.7);
+  await button.click();
+  const sheet = page.getByRole('dialog', { name: 'Settings' });
+  await expect(sheet).toBeVisible();
+  // Variant, size and icon are select fields here; on and off stays a switch.
+  await expect(sheet.getByRole('radiogroup')).toHaveCount(0);
+  await expect(sheet.getByRole('combobox')).toHaveCount(3);
+  await expect(sheet.getByRole('switch', { name: 'Disabled' })).toBeVisible();
+  await sheet.getByRole('combobox', { name: 'Size' }).selectOption('lg');
+  await expect(page.locator('.medo-code-block code').first()).toHaveText('<Button size="lg">Button</Button>');
 });
 
 test('a spec image keeps a readable size on a phone and scrolls', async ({ page }) => {

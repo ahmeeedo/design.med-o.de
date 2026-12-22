@@ -72,8 +72,10 @@
   display: none;
 }
 
+/* Below 768 px the tree and the sections of the page open from the bar at the bottom (components/site-header.tsx). */
 @media (max-width: 767.98px) {
-  .drawer {
+  .drawer,
+  .disclosure {
     display: none;
   }
 }

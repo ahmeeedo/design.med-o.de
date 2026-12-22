@@ -1,14 +1,17 @@
 /*
- * The Playground (Figma Component · Guidelines 106:3998): a stage that shows the component, centered, and a control
- * bar below on surface/subtle. The controls stand on a grid – the fields in columns of at least size/width/sm, the
- * switches in a row of their own below – so they line up at every width and stack on a phone. Tokens only. The stage keeps a fixed minimum height (size/width/md, 240), so the page
- * does not jump when a control changes the component's size.
+ * The Playground (Figma Component · Guidelines 106:3998): a stage that shows the component, centered, and a bar below
+ * on surface/subtle. From 640 px the bar holds the main choice at the start and the button for the other settings at
+ * the end; below 640 px only the button, across the width, as the settings open in a sheet there. Tokens only.
+ * The stage keeps a fixed minimum height (size/width/md, 240), so the page does not jump when a setting changes the
+ * component's size. The code for the stage follows as a block of its own (components/playground.tsx).
  */
 .playground {
   overflow: hidden;
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-lg);
   background: var(--medo-color-surface-default);
+  /* When it moves to the top of the window, it stops below the header (space/16) with a gap. */
+  scroll-margin-block-start: calc(var(--medo-space-16) + var(--medo-space-4));
 }
 
 .stage {
@@ -19,33 +22,65 @@
   padding: var(--medo-space-6);
 }
 
-.controls {
-  display: grid;
-  gap: var(--medo-space-4);
-  padding: var(--medo-space-4) var(--medo-space-6);
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--medo-space-3) var(--medo-space-6);
+  padding: var(--medo-space-3) var(--medo-space-4);
   border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   background: var(--medo-color-surface-subtle);
-  /* The bar measures itself: a wide control spans two columns only where the grid has two. */
-  container-type: inline-size;
 }
 
-.fields,
-.switches {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--medo-size-width-sm)), 1fr));
-  align-items: end;
-  gap: var(--medo-space-4) var(--medo-space-6);
+.main {
+  min-inline-size: 0;
 }
 
-/* Two columns of size/width/sm and their gap; queries cannot read tokens. */
-@container (min-width: 424px) {
-  .wide {
-    grid-column: span 2;
-  }
+.more {
+  margin-inline-start: auto;
 }
 
-/* Select fields as wide as in Figma (200, size/width/sm), and not wider than their column. */
+.phoneOnly,
+.phoneLabel {
+  display: none;
+}
+
+/* A Select in the bar: its label before it, the field as wide as in Figma (200, size/width/sm). */
 .select {
-  inline-size: var(--medo-size-width-sm);
+  inline-size: calc(var(--medo-size-width-sm) + var(--medo-space-16));
   max-inline-size: 100%;
+}
+
+/* The settings in the Popover or the sheet: one below the other, Reset at the end. */
+.panel {
+  display: grid;
+  gap: var(--medo-space-4);
+}
+
+.reset {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 639.98px) {
+  .main,
+  .wideLabel {
+    display: none;
+  }
+
+  .phoneLabel {
+    display: inline;
+  }
+
+  .more,
+  .phoneOnly {
+    display: block;
+    flex: 1;
+  }
+
+  /* The one control of the bar takes its width (a layout size on the library button, not a restyle). */
+  .button {
+    inline-size: 100%;
+  }
 }
