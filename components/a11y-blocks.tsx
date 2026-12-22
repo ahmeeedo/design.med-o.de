@@ -27,10 +27,10 @@ type Steps = [string, string][];
 function reportUrl(component: string, reader: (typeof READERS)[number], steps: Steps) {
   const query = new URLSearchParams({
     template: 'screen-reader-test.yml',
-    title: `Screen reader test: ${component} · ${reader.name}`,
+    title: `Screen reader test: ${component}, ${reader.name}`,
     component,
     reader: `${reader.name} (${reader.setup})`,
-    steps: steps.map(([action, hear], i) => `- [ ] ${i + 1}. ${action} → ${hear}`).join('\n'),
+    steps: steps.map(([action, hear], i) => `- [ ] ${i + 1}. ${action} Expected: ${hear}`).join('\n'),
   });
   return `${REPO}/issues/new?${query}`;
 }
@@ -111,7 +111,7 @@ export function TestingStatus({ entry }: { entry: ManifestComponent }) {
             <Badge tone="success" size="sm">
               Passed
             </Badge>
-            <p className="medo-text-secondary">WCAG 2.2 A + AA in the Storybook tests – a violation fails the build.</p>
+            <p className="medo-text-secondary">WCAG 2.2 A and AA in the Storybook tests. A violation fails the build.</p>
           </td>
           <td />
         </tr>
@@ -132,7 +132,7 @@ export function TestingStatus({ entry }: { entry: ManifestComponent }) {
                     </Badge>
                     <p className="medo-text-secondary">
                       Tested with {result.versions} on {DATE.format(new Date(`${result.date}T12:00:00Z`))}
-                      {result.issue ? ` · #${result.issue}` : ''}
+                      {result.issue ? `, #${result.issue}` : ''}
                     </p>
                   </>
                 ) : (
@@ -164,7 +164,7 @@ export function ScreenReaderSteps({ entry }: { entry: ManifestComponent }) {
     <div className="medo-stack medo-gap-content">
       <h3 className="medo-text-heading-sm">How to test with a screen reader</h3>
       <p className="medo-text-body-md">
-        The same steps with NVDA, VoiceOver and TalkBack: what to do and what you must hear – the words may differ, the
+        The same steps with NVDA, VoiceOver and TalkBack: what to do and what you must hear. The words may differ, the
         meaning not. Listen only, don’t look at the screen.
       </p>
       <StaticTable variant="content" caption={`${entry.name} screen reader steps`} captionHidden>

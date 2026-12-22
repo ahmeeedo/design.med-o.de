@@ -1,6 +1,6 @@
 ---
 title: Multi-step form
-excerpt: Split a long form into steps – check each step, show all answers before the binding submit, then confirm.
+excerpt: Split a long form into steps. Check each step, show all answers before the binding submit, then confirm.
 type: pattern
 area: patterns
 order: 3
@@ -49,12 +49,12 @@ Split a long form into 2 to 5 steps of one topic each, so people see how much is
 
 A multi-step form is one Stepper above one step at a time; the last step shows every answer before the binding submit.
 
-1. Stepper – the steps in order. Done steps are links back, the current step is marked, upcoming steps are plain text.
-2. Step heading – the name of the step, the same words as in the Stepper. It takes the focus after every step change.
-3. Step form – one Form per step with that step’s fields, so Continue checks only them.
-4. Buttons – Continue first, then Back, in a Button group with the context `content`.
-5. Check your answers – one Card per step with its answers in a Description list and a Change button.
-6. Confirmation – a heading and a success Alert that say what happened and what happens next.
+1. Stepper: the steps in order. Done steps are links back, the current step is marked, upcoming steps are plain text.
+2. Step heading: the name of the step, the same words as in the Stepper. It takes the focus after every step change.
+3. Step form: one Form per step with that step’s fields, so Continue checks only them.
+4. Buttons: Continue first, then Back, in a Button group with the context `content`.
+5. Check your answers: one Card per step with its answers in a Description list and a Change button.
+6. Confirmation: a heading and a success Alert that say what happened and what happens next.
 
 ## Building it
 
@@ -189,11 +189,11 @@ After the save, replace the form with a heading that takes the focus (“Account
       'If the server refuses an answer, go to its step and show the message at the field.',
     ],
     dont: [
-      'Disable Continue until the step is valid – people then cannot tell what is missing.',
-      'Collect the errors for the end – the step with the problem is no longer in front of people.',
-      'Put all fields on one page with an error summary on top – split the form into steps instead.',
-      'Lose the answers of a step when people use the Stepper or Back – they would have to type them again.',
-      'Use the Stepper as the only way forward – every step needs its Continue and Back buttons.',
+      'Disable Continue until the step is valid. People then cannot tell what is missing.',
+      'Collect the errors for the end: the step with the problem is no longer in front of people.',
+      'Put all fields on one page with an error summary on top. Split the form into steps instead.',
+      'Lose the answers of a step when people use the Stepper or Back. They would have to type them again.',
+      'Use the Stepper as the only way forward: every step needs its Continue and Back buttons.',
     ],
   }}
 />
@@ -213,10 +213,10 @@ After the save, replace the form with a heading that takes the focus (“Account
 ## References
 
 <Stack gap="inline">
-  <Link href="https://www.w3.org/WAI/tutorials/forms/multi-page/" variant="standalone" size="md" external target="_blank">W3C WAI · Multi-page forms</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.4 Error prevention (legal, financial, data)</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.7 Redundant entry</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.3 Focus order</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.1 Error identification</Link>
-  <Link href="https://design-system.service.gov.uk/patterns/check-answers/" variant="standalone" size="md" external target="_blank">GOV.UK Design System · Check answers</Link>
+  <Link href="https://www.w3.org/WAI/tutorials/forms/multi-page/" variant="standalone" size="md" external target="_blank">W3C WAI: Multi-page forms</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.4 Error prevention (legal, financial, data)</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.7 Redundant entry</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.4.3 Focus order</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.1 Error identification</Link>
+  <Link href="https://design-system.service.gov.uk/patterns/check-answers/" variant="standalone" size="md" external target="_blank">GOV.UK Design System: Check answers</Link>
 </Stack>

@@ -63,7 +63,7 @@ export function Release({ version, id, headingLevel = 2, query, preview = RELEAS
             <time dateTime={version.date}>{DATE.format(new Date(`${version.date}T00:00:00Z`))}</time>
           </p>
         )}
-        <p className={`medo-text-body-sm medo-text-secondary ${styles.packages}`}>{packages.join(' · ')}</p>
+        <p className={`medo-text-body-sm medo-text-secondary ${styles.packages}`}>{packages.join(', ')}</p>
       </div>
       {groups.map((group) => (
         <div key={group.category} className={styles.group}>

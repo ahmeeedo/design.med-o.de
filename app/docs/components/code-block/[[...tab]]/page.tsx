@@ -150,7 +150,7 @@ function CodeBlockLongLine() {
     <Highlighted
       title="app/layout.tsx"
       language="tsx"
-      code={`import '@med-o/design-tokens/css/tokens.css'; // the variables, Light and Dark – once, at the root of the app, before every other style`}
+      code={`import '@med-o/design-tokens/css/tokens.css'; // the variables, Light and Dark: once, at the root of the app, before every other style`}
     />
   );
 }

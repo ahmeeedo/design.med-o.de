@@ -1,6 +1,6 @@
 ---
 title: Avatar
-excerpt: Shows a person or an organization as a photo – with initials and an icon as fallbacks.
+excerpt: Shows a person or an organization as a photo, with initials and an icon as fallbacks.
 type: component
 component: Avatar
 status: beta
@@ -16,7 +16,7 @@ group: Data display
 
 ## Overview
 
-An Avatar shows who something belongs to: the author of a comment, the assignee of a task, the account that is signed in. It always has something to show – the photo, the initials when there is no photo or it fails to load, and an icon when the name is unknown. It is an image with the name as its text for screen readers, not a control. Several people who share something go into an AvatarGroup, which overlaps them and counts the rest.
+An Avatar shows who something belongs to: the author of a comment, the assignee of a task, the account that is signed in. It always has something to show: the photo, the initials when there is no photo or it fails to load, and an icon when the name is unknown. It is an image with the name as its text for screen readers, not a control. Several people who share something go into an AvatarGroup, which overlaps them and counts the rest.
 
 <UsageWhen />
 
@@ -32,11 +32,11 @@ An Avatar shows who something belongs to: the author of a comment, the assignee 
   </AvatarRow>
 </Example>
 
-- Container – a circle for a person, a square with rounded corners for an organization. Width and height come from the size.
-- Image – the photo. It fills the container and is cropped to its shape. A 1 px inner border keeps a light photo apart from the surface.
-- Initials – one or two letters from the name, on one of six colors. They show while the photo loads, when it fails to load and when there is none.
-- Icon – a person in a circle, a building in a square. It shows when the name is unknown.
-- Status (optional) – a dot on the bottom end corner for presence: online, away, busy or offline.
+- Container: a circle for a person, a square with rounded corners for an organization. Width and height come from the size.
+- Image: the photo. It fills the container and is cropped to its shape. A 1 px inner border keeps a light photo apart from the surface.
+- Initials: one or two letters from the name, on one of six colors. They show while the photo loads, when it fails to load and when there is none.
+- Icon: a person in a circle, a building in a square. It shows when the name is unknown.
+- Status (optional): a dot on the bottom end corner for presence: online, away, busy or offline.
 
 ### Sizes
 
@@ -64,7 +64,7 @@ An Avatar sits at the start of a row, before the name it stands for, and is cent
 - The Avatar never shrinks. In a narrow row the text next to it gives way: let the name wrap or cut it with an ellipsis.
 - In running text an Avatar centers itself on the line. Use `xs` there, because 20 px is the line height of 14 px text.
 - The status dot sits on the bottom end corner, inside the width and height of the container. It has a 2 px ring (`border-width-thick`) in `surface-default`, so place an Avatar with a status on a default surface.
-- In an AvatarGroup every avatar covers 25 % of the next one – 8 px at `md` – with the same 2 px ring between them. Four avatars and “+N” are 128 px wide at `md`.
+- In an AvatarGroup every avatar covers 25 % of the next one (8 px at `md`) with the same 2 px ring between them. Four avatars and “+N” are 128 px wide at `md`.
 - Below 640 px nothing changes: an Avatar keeps its size, and a group keeps its 4 avatars and “+N”. When a row gets too narrow, drop the second line of text before you drop the Avatar.
 
 ## Content
@@ -72,7 +72,7 @@ An Avatar sits at the start of a row, before the name it stands for, and is cent
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Initials | `avatar-md` | Made from `name`: the first letters of the first and the last word, or the first two letters of a single word. Always capitals. |
-| Initials, other sizes | `avatar-xs` to `avatar-2xl` | Same rules – every size has its own text style. |
+| Initials, other sizes | `avatar-xs` to `avatar-2xl` | Same rules: every size has its own text style. |
 | “+N” | `label-sm` | The number of avatars the group does not show. `label-xs` in the sizes `xs` and `sm`. |
 | Name | Not visible | The text for screen readers: the full name, then the status. “Lea Meyer, online”. |
 | Unknown name | Not visible | “Unknown person” or “Unknown organization” by default. Say more with `unknownLabel`: “Guest”, “Deleted account”. |

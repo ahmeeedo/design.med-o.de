@@ -26,14 +26,14 @@ A Select is a field that opens a list of options and shows the chosen value. It 
 
 <Example><SelectAnatomy /></Example>
 
-- Label – names the field, above it. A required field shows an asterisk after it.
-- Field – one button that opens the list. Its border shows the state.
-- Leading icon (optional) – before the value. Decorative, so it never replaces the label.
-- Value – the label of the chosen option in one line. A placeholder while the field is empty, tags when several values are chosen.
-- Clear button (optional) – removes the value. It shows only while there is a value.
-- Chevron – marks the field as a list. It turns while the list is open.
-- Description (optional) – helper text below the field. The error message replaces it.
-- List – the options, in a popover below the field. A check marks the chosen option; with several values every option has a checkbox.
+- Label: names the field, above it. A required field shows an asterisk after it.
+- Field: one button that opens the list. Its border shows the state.
+- Leading icon (optional): before the value. Decorative, so it never replaces the label.
+- Value: the label of the chosen option in one line. A placeholder while the field is empty, tags when several values are chosen.
+- Clear button (optional): removes the value. It shows only while there is a value.
+- Chevron: marks the field as a list. It turns while the list is open.
+- Description (optional): helper text below the field. The error message replaces it.
+- List: the options, in a popover below the field. A check marks the chosen option; with several values every option has a checkbox.
 
 ### Sizes
 
@@ -89,7 +89,7 @@ A Select fills the width of its container, so you set the width on the column an
   <Variant title="Apply on close" body="For filters with several values: the results load once when the list closes, not after every option. Shown here in the Bottom Sheet, whose button says what the choice gives."><SelectApplyOnClose /></Variant>
   <Variant title="Invalid" body="A required field that is empty when the form is sent. The message says what to do and replaces the description."><SelectInvalid /></Variant>
   <Variant title="Read-only" body="The value can be read and focused but not changed, so the field has no chevron and does not open. Use it for a value that is set elsewhere."><SelectReadOnly /></Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SelectDisabled /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description. It stays readable."><SelectDisabled /></Variant>
 </Variants>
 
 ## Related

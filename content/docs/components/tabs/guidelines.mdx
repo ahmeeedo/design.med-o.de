@@ -1,6 +1,6 @@
 ---
 title: Tabs
-excerpt: Switches between views of the same context – one panel visible at a time.
+excerpt: "Switches between views of the same context: one panel visible at a time."
 type: component
 component: Tabs
 status: beta
@@ -26,12 +26,12 @@ Tabs switch between views of the same context, such as the overview, the activit
 
 <Example><TabsAnatomy /></Example>
 
-- Track – the tab list. It holds 2 to 6 tabs in one row and never wraps.
-- Tab – one view. Its label is a noun of one or two words.
-- Thumb – the raised surface behind the selected tab. It slides to the tab you select.
-- Icon (optional) – before the label. It is decorative, so the label carries the meaning.
-- Count (optional) – the number of items that wait in the tab, as a neutral Badge count. It hides at 0.
-- Panel – the content of the selected tab, directly below the track.
+- Track: the tab list. It holds 2 to 6 tabs in one row and never wraps.
+- Tab: one view. Its label is a noun of one or two words.
+- Thumb: the raised surface behind the selected tab. It slides to the tab you select.
+- Icon (optional): before the label. It is decorative, so the label carries the meaning.
+- Count (optional): the number of items that wait in the tab, as a neutral Badge count. It hides at 0.
+- Panel: the content of the selected tab, directly below the track.
 
 ### Sizes
 
@@ -46,7 +46,7 @@ Tabs switch between views of the same context, such as the overview, the activit
 
 The track sits directly above its panel, 16 px apart (`space-4`), and starts at the left edge of the content it switches. Place it below the title of the object the views belong to, so it is clear what the tabs change.
 
-- Width: the track is as wide as its tabs and never wider than its container. With `fullWidth` it fills the container and the tabs share the width equally – use it in narrow containers, such as a card or a dialog.
+- Width: the track is as wide as its tabs and never wider than its container. With `fullWidth` it fills the container and the tabs share the width equally. Use it in narrow containers, such as a card or a dialog.
 - Inside the track: the tabs are 4 px apart and the track has 4 px padding (`space-1`). Icon, label and count are 8 px apart (`space-2`).
 - Not enough room: the track scrolls sideways and fades over 32 px (`space-8`) at an edge that still has tabs. Tabs never wrap, and the selected tab scrolls into view.
 - Below 640 px: up to 3 tabs fill the width. From 4 tabs on they keep their width and the track scrolls.
@@ -56,14 +56,14 @@ The track sits directly above its panel, 16 px apart (`space-4`), and starts at 
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Label | `label-md` | Sentence case, 1–2 words, a noun: “Activity”. It stays on one line. |
-| Label (`lg`) | `label-lg` | Same rules – `lg` only changes the size. |
+| Label (`lg`) | `label-lg` | Same rules: `lg` only changes the size. |
 | Count | `label-xs` | A number. Above 99 it shows “99+”. |
 | Count label | Not visible | What the number counts, for screen readers: “3 new”. |
 | List label | Not visible | Names the tab list when no visible heading does: “Project”. |
 
 <DoDont>
   <Do caption="Name what the panel holds, in one word where you can."><TabsNouns /></Do>
-  <Dont caption="A label that reads like an action. A tab shows a view, it runs nothing – and long labels push tabs out of sight."><TabsSentences /></Dont>
+  <Dont caption="A label that reads like an action. A tab shows a view and runs nothing, and long labels push tabs out of sight."><TabsSentences /></Dont>
 </DoDont>
 
 ## Variants
@@ -74,7 +74,7 @@ The track sits directly above its panel, 16 px apart (`space-4`), and starts at 
   <Variant title="Counts" body="A count shows how many items wait in a tab, such as new comments. A tab with nothing waiting shows no count, so set `count` only where the number tells people to look."><TabsCounts /></Variant>
   <Variant title="Full width" body="With `fullWidth` the tabs share the width of their container. Use it in a card, a dialog or a side panel, where a short track would leave a gap next to it."><TabsFullWidth /></Variant>
   <Variant title="Disabled" body="A disabled tab stays visible, but it cannot be selected and the arrow keys skip it. Use it when the view exists and is closed for now; hide a tab that someone can never use."><TabsDisabled /></Variant>
-  <Variant title="Not enough space" body="When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own – shorten the labels or drop a tab before you rely on it."><TabsOverflow /></Variant>
+  <Variant title="Not enough space" body="When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own. Shorten the labels or drop a tab before you rely on it."><TabsOverflow /></Variant>
 </Variants>
 
 ## Related

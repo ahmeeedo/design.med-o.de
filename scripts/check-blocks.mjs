@@ -4,6 +4,9 @@
  *   Do and don't: <DoDont> with <Do> and <Dont> (components/do-dont.tsx) – no hand-made label badges, and exactly
  *   one block on the Guidelines tab of a component.
  *   Variants: <Variants> with <Variant> (components/variants.tsx) – no hand-made rows or headings.
+ * Plain punctuation: the text does without the marks nobody types. No middle dot as a separator, no dash as a pause, no
+ * arrows, check marks or emoji; a comma, a colon, a period or a word says the same. Code and quoted interface texts are
+ * left alone, and so is a range between numbers (Oct 1 – 14). The rule is on the Content page, under Punctuation.
  * And a note, not an error: list items that are hard to scan – more than 25 words, or more than two code terms. A
  * list is for short points; measures and token names belong in a table. The count per file shows where to edit.
  */
@@ -23,6 +26,17 @@ const BANNED = [
   [/<ExampleRow\b/, '<ExampleRow> – use <Variants> with <Variant>'],
   [/<h3 className=/, 'a hand-made heading – write "### Title", or a <Variant> with its title'],
 ];
+
+/** Marks the text does without, with what to write instead. Checked outside code and outside quoted interface texts. */
+const MARKS = [
+  [/·/, 'a middle dot as a separator: write a comma, or the second part in parentheses'],
+  [/—/, 'an em dash: write a comma, a colon or a new sentence'],
+  [/(?<!\d) – | – (?!\d)/, 'a dash as a pause: write a comma, a colon or a new sentence'],
+  [/[←-⇿➔-➿›»]/u, 'an arrow: name the key, the step or the page in words'],
+  [/[✓✔✗✘]|\p{Extended_Pictographic}/u, 'a symbol or emoji in the text: use a word, or a block that brings its icon'],
+];
+/** The line without what the marks rule leaves alone: inline code and texts in “…”, which quote an interface as it is. */
+const plain = (line) => line.replace(/`[^`]*`/g, '').replace(/“[^”]*”/g, '');
 
 /** Blocks the Guidelines tab of a component has exactly once. */
 const ONCE = [[/<DoDont\b/g, '<DoDont>']];
@@ -51,6 +65,8 @@ function check(file, source) {
   let long = 0;
   text.split('\n').forEach((line, i) => {
     for (const [pattern, message] of BANNED) if (pattern.test(line)) problems.push(`${file}:${i + 1}: ${message}`);
+    const prose = plain(line);
+    for (const [pattern, message] of MARKS) if (pattern.test(prose)) problems.push(`${file}:${i + 1}: ${message}`);
     const item = listItem(line);
     if (!item) return;
     const code = item.match(/`[^`]+`/g)?.length ?? 0;
@@ -88,6 +104,19 @@ function check(file, source) {
   // Only a component's Guidelines tab needs the blocks; a code sample may show the old form.
   finds('content/docs/guides/styling.mdx', '## Goal');
   finds(GUIDELINES, `${good}\n\`\`\`tsx\n<ExampleRow title="Primary">\n<DoDont>\n\`\`\``);
+  // Marks: found in running text and in tables, left alone in code, in quoted interface texts and between numbers.
+  const PAGE = 'content/docs/guides/styling.mdx';
+  finds(PAGE, '| Min height | 48 · `space-12` |', 'middle dot');
+  finds(PAGE, 'The panel opens — and stays open.', 'em dash');
+  finds(PAGE, 'The panel opens – and stays open.', 'dash as a pause');
+  finds(PAGE, '- Term – what it means.', 'dash as a pause');
+  finds(PAGE, 'Press → to move on.', 'an arrow');
+  finds(PAGE, 'Settings › Accessibility', 'an arrow');
+  finds(PAGE, '✓ Saved', 'symbol or emoji');
+  finds(PAGE, 'Done ✅', 'symbol or emoji');
+  finds(PAGE, 'A range of 81–100, on Oct 1 – 14, shown as “2 of 3 files · about 12 s left” or `a · b`.');
+  finds(PAGE, 'Write “Monday – Friday”, with “›” between the levels, and ⌘ K or 24 × 24 as they are.');
+  finds(PAGE, '```tsx\n// first → second – third\n```');
   const words = (count) => Array.from({ length: count }, () => 'word').join(' ');
   assert.equal(check(GUIDELINES, `- ${words(25)}\n- A \`one\` and \`two\`.\n1. ${words(25)}`).long, 0);
   assert.equal(check(GUIDELINES, `- ${words(26)}\n- \`one\`, \`two\`, \`three\`\n<ListItem>${words(26)}</ListItem>`).long, 3);

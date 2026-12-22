@@ -73,7 +73,7 @@ async function textStyles(): Promise<TextStyle[]> {
 }
 
 const meta = (style: TextStyle) =>
-  [`${style.sizePx} / ${style.lineHeightPx} px`, style.weight, style.tracking && `tracking ${style.tracking}`].filter(Boolean).join(' · ');
+  [`${style.sizePx} / ${style.lineHeightPx} px`, style.weight, style.tracking && `tracking ${style.tracking}`].filter(Boolean).join(', ');
 
 export interface TypeScaleProps {
   /** Styles whose name starts with one of these, e.g. ['display', 'heading'] or ['caption', 'overline']. */
@@ -145,7 +145,7 @@ export async function TypefaceSpecimen({ family, label, weights }: { family: 'sa
               {FAMILY_SAMPLE}
             </span>
             <span className="medo-text-caption medo-text-secondary">
-              {line.name} · {line.value}
+              {line.name}, {line.value}
             </span>
           </li>
         ))}
@@ -164,7 +164,7 @@ export async function TypeSample({ textStyle, text }: { textStyle: string; text:
         <p className={style.className}>{text}</p>
       </div>
       <p className="medo-text-code-sm medo-text-secondary" translate="no">
-        {style.name} · {meta(style)}
+        {style.name}, {meta(style)}
       </p>
     </div>
   );

@@ -25,7 +25,7 @@ excerpt: What the Tabs do for accessibility, the keys they use and how they are 
 - Name the list with `aria-label` on the TabList when no visible heading names the tabs. With several tab lists on a page, each needs its own name.
 - Give every Tab a TabPanel with the same `id`. The selected tab points to its panel, and a missing panel leaves that reference empty.
 - Set `countLabel` next to `count`: “3 new”. Without it screen readers only read the number.
-- Set `keyboardActivation="manual"` when a panel loads data or a tab is a link (`href`). The arrow keys then only move the focus, and Enter or Space selects – no load per key press.
+- Set `keyboardActivation="manual"` when a panel loads data or a tab is a link (`href`). The arrow keys then only move the focus, and Enter or Space selects: no load per key press.
 - Keep the selected tab in the URL with `selectedKey` and `onSelectionChange`. Reload, shared links and the back button then open the same view.
 - Leave `keepMounted` on for panels with fields, so input survives a switch. Set it to `false` only for heavy panels, such as large tables or charts.
 

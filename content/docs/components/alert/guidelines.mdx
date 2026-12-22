@@ -26,12 +26,12 @@ An Alert is a message inside the page that stays: it is there until its cause is
 
 <Example><AlertAnatomy /></Example>
 
-- Container – a tinted surface with a border. Its colors come from the tone.
-- Icon – shows the tone together with the color. It is set by the tone and is decorative.
-- Title – says what happened. The only part every alert needs.
-- Description (optional) – says what to do next. It can hold several paragraphs or a list.
-- Actions (optional) – at most two text buttons below the text, the main one first.
-- Close button (optional) – an Icon Button in the top corner at the end. It appears when you set `onDismiss`.
+- Container: a tinted surface with a border. Its colors come from the tone.
+- Icon: shows the tone together with the color. It is set by the tone and is decorative.
+- Title: says what happened. The only part every alert needs.
+- Description (optional): says what to do next. It can hold several paragraphs or a list.
+- Actions (optional): at most two text buttons below the text, the main one first.
+- Close button (optional): an Icon Button in the top corner at the end. It appears when you set `onDismiss`.
 
 ### Sizes
 
@@ -48,7 +48,7 @@ An inline Alert fills the width of its container and has no margin of its own. P
 
 - Icon, text and close button sit 12 px apart (`space-3`). In an inline alert the icon and the close button stay on the first line when the text wraps; in a banner they are centered on its height.
 - The actions start 12 px below the text and sit 16 px apart (`space-4`). Text buttons have no padding, so the usual 8 px would join them.
-- A banner has no radius and only a bottom border, so it sits flush with the top and the sides of the page. Show one banner at a time – the most urgent one.
+- A banner has no radius and only a bottom border, so it sits flush with the top and the sides of the page. Show one banner at a time: the most urgent one.
 - In a banner, title, description and actions share one line, 12 px apart (`space-3`). What does not fit wraps to the next line.
 - Long words and addresses break instead of widening the page.
 - Below 640 px nothing changes: the text wraps and a second action moves below the first when the two no longer fit side by side.
@@ -86,6 +86,6 @@ Write the title so that it works alone, and leave the description out when the t
 <Grid minItemSize="var(--medo-size-width-lg)">
   <RelatedComponent component="Toast" subtitle="Short feedback after an action. It disappears on its own." />
   <RelatedComponent component="Alert Dialog" subtitle="A decision that needs an answer before the user goes on." />
-  <RelatedComponent component="Text Field" subtitle="Label, input and error text as one unit – for the error of one field." />
+  <RelatedComponent component="Text Field" subtitle="Label, input and error text as one unit, for the error of one field." />
   <RelatedComponent component="Badge" subtitle="A short status label on one object, not a message." />
 </Grid>

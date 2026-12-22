@@ -23,10 +23,10 @@ const QUEUE_SONGS = [
 ];
 
 const ALBUMS = [
-  { title: 'Blonde', artist: 'Frank Ocean', cover: 'frank-ocean-blonde', length: '17 songs · 60:08' },
-  { title: 'Astroworld', artist: 'Travis Scott', cover: 'travis-scott-astroworld', length: '17 songs · 58:33' },
-  { title: 'Dangerous Summer', artist: 'Yeat', cover: 'yeat-dangerous-summer', length: '11 songs · 33:47' },
-  { title: 'Honestly, Nevermind', artist: 'Drake', cover: 'drake-honestly-nevermind', length: '14 songs · 52:32' },
+  { title: 'Blonde', artist: 'Frank Ocean', cover: 'frank-ocean-blonde', length: '17 songs, 60:08' },
+  { title: 'Astroworld', artist: 'Travis Scott', cover: 'travis-scott-astroworld', length: '17 songs, 58:33' },
+  { title: 'Dangerous Summer', artist: 'Yeat', cover: 'yeat-dangerous-summer', length: '11 songs, 33:47' },
+  { title: 'Honestly, Nevermind', artist: 'Drake', cover: 'drake-honestly-nevermind', length: '14 songs, 52:32' },
 ];
 
 export function PlayerExample() {
@@ -109,7 +109,7 @@ function AlbumsExample() {
 }
 
 const PLAYER: ExampleCard = { title: 'Now playing', subtitle: 'From “Her Loss”', body: <PlayerExample /> };
-const QUEUE: ExampleCard = { title: 'Up next', subtitle: '4 songs · 13:38', body: <QueueExample /> };
+const QUEUE: ExampleCard = { title: 'Up next', subtitle: '4 songs, 13:38', body: <QueueExample /> };
 const SOUND: ExampleCard = { title: 'Sound', subtitle: 'Output and levels', body: <SoundExample /> };
 const ALBUMS_CARD: ExampleCard = { title: 'Saved albums', subtitle: 'In your library', body: <AlbumsExample /> };
 

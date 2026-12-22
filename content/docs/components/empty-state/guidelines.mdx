@@ -1,6 +1,6 @@
 ---
 title: Empty State
-excerpt: Says why a list, table or view has nothing to show – and what users can do next.
+excerpt: Says why a list, table or view has nothing to show, and what users can do next.
 type: component
 component: Empty State
 status: beta
@@ -16,7 +16,7 @@ group: Feedback
 
 ## Overview
 
-An Empty State takes the place of content that is not there: a list before its first entry, a search without results, a view that failed to load. It says what the situation is and offers the next step, so the empty area is never a dead end. The component ships no text – title, description and actions always come from your app.
+An Empty State takes the place of content that is not there: a list before its first entry, a search without results, a view that failed to load. It says what the situation is and offers the next step, so the empty area is never a dead end. The component ships no text: title, description and actions always come from your app.
 
 <UsageWhen />
 
@@ -26,12 +26,12 @@ An Empty State takes the place of content that is not there: a list before its f
 
 <Example><EmptyStateAnatomy /></Example>
 
-- Icon – a decorative icon on a round tile. The type sets the icon and the color of the tile.
-- Title – the situation in plain words. The only part every Empty State needs.
-- Description (optional) – why it is empty or what comes next, in one or two sentences.
-- Main action (optional) – a Button that solves the situation. It is primary for first use and secondary for every other type.
-- Second action (optional) – a Link when it goes to another page, a text button when it runs an action.
-- Illustration (optional) – replaces the icon. Only from the shared illustration style; the Playground shows a placeholder.
+- Icon: a decorative icon on a round tile. The type sets the icon and the color of the tile.
+- Title: the situation in plain words. The only part every Empty State needs.
+- Description (optional): why it is empty or what comes next, in one or two sentences.
+- Main action (optional): a Button that solves the situation. It is primary for first use and secondary for every other type.
+- Second action (optional): a Link when it goes to another page, a text button when it runs an action.
+- Illustration (optional): replaces the icon. Only from the shared illustration style; the Playground shows a placeholder.
 
 ### Sizes
 
@@ -75,7 +75,7 @@ These are the styles of `page`. The smaller sizes use `heading-sm` or `label-md`
 ## Variants
 
 <Variants layout="full">
-  <Variant title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry – the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></Variant>
+  <Variant title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry: the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></Variant>
   <Variant title="No results" body="A search or filter finds nothing. Name the query and offer a way back to the full list. The text is announced while the focus stays in the search field."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></Variant>
   <Variant title="Error" body="The content could not be loaded. Say what happened and whether the data is safe, and let users try again. The tile turns red."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></Variant>
   <Variant title="No access" body="The content exists, but this user may not see it. Say who can grant access, or offer to request it."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></Variant>

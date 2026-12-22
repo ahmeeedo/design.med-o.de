@@ -26,11 +26,11 @@ export const ALBUMS = [
 ] as const;
 
 const PLAYLISTS = [
-  ['Focus at work', '42 songs · 2 h 31 min', 'Calm instrumentals for long sessions.'],
-  ['Morning run', '28 songs · 1 h 36 min', 'Fast tracks that keep your pace.'],
-  ['Late-night drive', '35 songs · 2 h 8 min', 'Slow R&B for the way home.'],
-  ['Weekend mix', '30 songs · 1 h 52 min', 'New songs from the artists you play most.'],
-  ['Throwbacks', '50 songs · 3 h 12 min', 'Your favorites from five years ago.'],
+  ['Focus at work', '42 songs, 2 h 31 min', 'Calm instrumentals for long sessions.'],
+  ['Morning run', '28 songs, 1 h 36 min', 'Fast tracks that keep your pace.'],
+  ['Late-night drive', '35 songs, 2 h 8 min', 'Slow R&B for the way home.'],
+  ['Weekend mix', '30 songs, 1 h 52 min', 'New songs from the artists you play most.'],
+  ['Throwbacks', '50 songs, 3 h 12 min', 'Your favorites from five years ago.'],
 ] as const;
 
 const cover = (name: string) => `/examples/covers/${name}.jpg`;

@@ -2,7 +2,7 @@
 
 /**
  * Measure: the component with dimension lines – a size, the gap between two parts, the padding of a part. Each line
- * shows the pixels the browser measured and the token that sets them, e.g. "48 · size-control-lg".
+ * shows the pixels the browser measured and the token that sets them, e.g. "48 px (size-control-lg)".
  *
  *   <Measure label="The header of an accordion, size md" lines={[
  *     { kind: 'size', target: '.medo-accordion__trigger', axis: 'block', token: 'space-12' },
@@ -102,7 +102,7 @@ export function Measure({ label, lines, children }: { label: string; lines: Meas
               place === 'top' ? specimen.top - room.top / 3 : place === 'bottom' ? specimen.bottom + room.bottom / 3 : place === 'left' ? specimen.left - room.left / 6 : specimen.right + room.right / 6;
             const near = place === 'top' || place === 'left' ? extent.across[0] : extent.across[1];
             const middle = (extent.from + extent.to) / 2;
-            return { extent, size, place, position, near, middle, text: `${Math.round(size)}${line.token ? ` · ${line.token}` : ''}` };
+            return { extent, size, place, position, near, middle, text: `${Math.round(size)} px${line.token ? ` (${line.token})` : ''}` };
           });
           return {
             problems,

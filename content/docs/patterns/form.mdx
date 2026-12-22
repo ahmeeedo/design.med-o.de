@@ -1,6 +1,6 @@
 ---
 title: Form
-excerpt: Collect what people type or choose and send it once – with labels, help and errors at every field.
+excerpt: Collect what people type or choose and send it once, with labels, help and errors at every field.
 type: pattern
 area: patterns
 order: 2
@@ -10,7 +10,7 @@ related:
 
 ## Overview
 
-Collect data the user types or chooses – contact, sign-up, settings, checkout – and send it once.
+Collect data the user types or chooses (contact, sign-up, settings, checkout) and send it once.
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <div>
@@ -43,10 +43,10 @@ Collect data the user types or chooses – contact, sign-up, settings, checkout 
 
 ![A form with a name field and an email field showing an error, and a Send message button. Marker 1 points to the label, 2 to the input, 3 to the error text below the email field, 4 to the submit button.](/spec/form/anatomy.svg)
 
-1. Label – visible on every field. Required fields are marked.
-2. Input – the right type and autoComplete, so browsers can fill in.
-3. Help or error text – below the field, linked to it. An error says how to fix it.
-4. Submit – a Button that names the result.
+1. Label: visible on every field. Required fields are marked.
+2. Input: the right type and autoComplete, so browsers can fill in.
+3. Help or error text: below the field, linked to it. An error says how to fix it.
+4. Submit: a Button that names the result.
 
 ## Building it
 
@@ -78,7 +78,7 @@ Put the buttons in a Button group in the footer context, primary on the right, a
 ## Content
 
 - Give every field a visible label, and put help text below the label, never in the placeholder.
-- Mark the few optional fields, or all required ones – not both.
+- Mark the few optional fields, or all required ones, not both.
 - Write error messages that say how to fix the problem: “Enter a valid email address”.
 - Name the submit button with the result: “Send message”, “Create account”.
 
@@ -106,10 +106,10 @@ Put the buttons in a Button group in the footer context, primary on the right, a
       'Group related choices with their own label.',
     ],
     dont: [
-      'Disable submit until the form is valid – let people submit and show what is missing.',
+      'Disable submit until the form is valid. Let people submit and show what is missing.',
       'Validate while someone is still typing.',
       'Clear what the user entered after an error.',
-      'Collect errors in a summary above a long form – show them at the fields.',
+      'Collect errors in a summary above a long form. Show them at the fields.',
     ],
   }}
 />
@@ -126,8 +126,8 @@ Put the buttons in a Button group in the footer context, primary on the right, a
 ## References
 
 <Stack gap="inline">
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.1 Error identification</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.2 Labels or instructions</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.3 Error suggestion</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 1.3.5 Identify input purpose</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.1 Error identification</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.2 Labels or instructions</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.3 Error suggestion</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 1.3.5 Identify input purpose</Link>
 </Stack>

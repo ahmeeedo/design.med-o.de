@@ -1,6 +1,6 @@
 ---
 title: Content
-excerpt: Short, clear, helpful – texts that say what happens and what to do, in one voice across the app.
+excerpt: "Short, clear, helpful: texts that say what happens and what to do, in one voice across the app."
 type: overview
 area: foundations
 order: 7
@@ -67,7 +67,7 @@ Every field has a visible label that names what goes in it, as a noun: “Email 
 - Keep labels to one to three words, without a colon at the end.
 - Put the expected format or range in the help text under the field (`description`), never only in the placeholder: “Up to 10 files, PDF or PNG.”
 - Write a placeholder only as an example of a value, and keep it short. The built-in placeholders are “Select…” and “Search…”.
-- Mark the few optional fields, or all required ones – not both. The [Form](/docs/patterns/form) pattern has the full rules.
+- Mark the few optional fields, or all required ones, not both. The [Form](/docs/patterns/form) pattern has the full rules.
 
 ## Messages
 
@@ -102,7 +102,7 @@ Write the result, not the process: “Invite sent”, not “Sending the invite 
 
 ### Empty states
 
-An empty state says what is missing and what to do next – never just “No data”. [Empty State](/docs/components/empty-state) requires a title for this reason.
+An empty state says what is missing and what to do next. Never just “No data”. [Empty State](/docs/components/empty-state) requires a title for this reason.
 
 | Type | Title | Description |
 | --- | --- | --- |
@@ -148,7 +148,10 @@ Use the typographic characters, not their typewriter stand-ins. The built-in tex
 | Quotation marks | English “…”, German „…“. | “Berlin” | "Berlin" |
 | Apostrophe | The curly one. | don’t | don't |
 | Range of numbers | En dash without spaces. | 81–100, 1–25 of 380 | 81-100 |
-| Range of words or dates | En dash with spaces. | Monday – Friday | Monday-Friday |
+| Range of words or dates | En dash with spaces. | “Monday – Friday” | “Monday-Friday” |
+| Pause in a sentence | A comma, a colon or a new sentence. No dash. | “The file is too large. Choose a smaller one.” | “The file is too large – choose a smaller one.” |
+| Two facts in one line | A comma, or the second fact in parentheses. No middle dot. | “2.4 MB, PDF” | “2.4 MB · PDF” |
+| Keys, steps and paths | Words. No arrow characters. | “Press the Down arrow key.” | “Press ↓.” |
 | Ellipsis | One character, for “continues” and for a process that runs. | “Saving…” | “Saving...” |
 | End of a sentence | A period after a sentence; none after a label, button or title. | “Choose another day.” | “Save changes.” |
 
@@ -156,8 +159,8 @@ Use the typographic characters, not their typewriter stand-ins. The built-in tex
 
 The German built-in texts follow their own short rules. Use them for your own German texts too, so the components and your screens match.
 
-- Buttons use the infinitive, because it names the action without addressing anyone: `Speichern`, `Dateien auswählen` – not `Speichere` or `Klicken Sie hier`.
-- Messages leave out the form of address: `Bitte ein Datum ab dem 12.10.2026 wählen.` – not `Bitte wählen Sie ein Datum.`
+- Buttons use the infinitive, because it names the action without addressing anyone: `Speichern`, `Dateien auswählen`, not `Speichere` or `Klicken Sie hier`.
+- Messages leave out the form of address: `Bitte ein Datum ab dem 12.10.2026 wählen.`, not `Bitte wählen Sie ein Datum.`
 - `Ihre` appears only where the sentence does not work without it, as in `Daten wie Ihre IP-Adresse`.
 - Quotation marks are German, `„Bericht“`, and the Control key is `Strg`.
 
@@ -173,10 +176,10 @@ For another tone, such as “du”, pass your own texts with `MessagesProvider`;
     <ListItem>Let the locale format dates and numbers.</ListItem>
   </List>
   <List type="bullet" size="md">
-    <ListItem>Write “OK” or “Yes” – people must read the question to know what it does.</ListItem>
-    <ListItem>Write “Something went wrong” – it leaves people without a way out.</ListItem>
-    <ListItem>Write “Remove” here and “Delete” there for the same action – people expect two results.</ListItem>
-    <ListItem>Build “10/12/2026” from parts – the order is wrong in most languages.</ListItem>
+    <ListItem>Write “OK” or “Yes”. People must read the question to know what it does.</ListItem>
+    <ListItem>Write “Something went wrong”. It leaves people without a way out.</ListItem>
+    <ListItem>Write “Remove” here and “Delete” there for the same action. People expect two results.</ListItem>
+    <ListItem>Build “10/12/2026” from parts: the order is wrong in most languages.</ListItem>
   </List>
 </Grid>
 

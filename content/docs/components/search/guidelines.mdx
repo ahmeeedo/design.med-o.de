@@ -28,11 +28,11 @@ A Search field takes the term people look for: a text field with a search icon a
   <SearchExample label="Search customers" defaultValue="Miller" description="Searches names, customer numbers and email addresses." clearLabel="Clear customer search" />
 </Example>
 
-- Label – names what the field searches. You can leave it out where the surroundings name it, such as a table toolbar.
-- Icon – a magnifying glass before the input, or a funnel when the field filters a list on the page. Decorative.
-- Input – holds the term. While it is empty it shows the placeholder.
-- Clear button – an × at the end of the field. It only shows when the field holds a term, and it empties the field.
-- Description (optional) – one line of help below the field, such as what is searched.
+- Label: names what the field searches. You can leave it out where the surroundings name it, such as a table toolbar.
+- Icon: a magnifying glass before the input, or a funnel when the field filters a list on the page. Decorative.
+- Input: holds the term. While it is empty it shows the placeholder.
+- Clear button: an × at the end of the field. It only shows when the field holds a term, and it empties the field.
+- Description (optional): one line of help below the field, such as what is searched.
 
 ### Sizes
 
@@ -87,7 +87,7 @@ The clear button has no visible text. Its name for screen readers is “Clear se
   <Variant title="Filter" body="A funnel in place of the magnifying glass, for a field that narrows a list on the page while you type, such as the filter above a long navigation. It opens no results page."><SearchExample filter aria-label="Filter projects" placeholder="Filter projects" /></Variant>
   <Variant title="Small" body="32 px high, for toolbars. It lines up with small buttons and selects."><SearchExample size="sm" aria-label="Search receipts" placeholder="Search receipts" /></Variant>
   <Variant title="Large" body="48 px high with 16 px text, for the search page, Quick search and touch-first layouts."><SearchExample size="lg" aria-label="Search all content" placeholder="Search files and people" /></Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SearchExample isDisabled label="Search archive" description="Your plan has no archive." /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description. It stays readable."><SearchExample isDisabled label="Search archive" description="Your plan has no archive." /></Variant>
 </Variants>
 
 ### Quick search

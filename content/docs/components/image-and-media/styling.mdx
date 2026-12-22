@@ -1,6 +1,6 @@
 ---
 tab: styling
-excerpt: The tokens behind every part of Image, Figure and the embed placeholder – color, type, structure and sizes.
+excerpt: "The tokens behind every part of Image, Figure and the embed placeholder: color, type, structure and sizes."
 ---
 
 ## Color
@@ -48,12 +48,12 @@ The frame fills its container and takes its height from the ratio. The parts on 
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
-| Frame | Width | 100 % | – |
+| Frame | Width | 100 % | None |
 | Frame | Border radius | 8 / 0.5 | `radius-md` |
 | Frame: bordered | Border width | 1 / 0.0625 | `border-width-thin` |
 | Error icon | Size | 24 / 1.5 | `size-icon-lg` |
 | Preview | Blur | 24 / 1.5 | `space-6` |
-| Overlay | Height | 55 % | – |
+| Overlay | Height | 55 % | None |
 | Overlay | Min height | 96 / 6 | `space-24` |
 | Overlay | Padding | 16 / 1 | `space-4` |
 | Overlay title, meta | Gap | 2 / 0.125 | `space-0-5` |
@@ -78,18 +78,18 @@ The frame has no sizes: the container sets its width and the ratio its height. T
 | Radius | Border radius |
 | --- | --- |
 | `none` | 0 |
-| `sm` | 4 · `radius-sm` |
-| `md` | 8 · `radius-md` |
-| `lg` | 12 · `radius-lg` |
+| `sm` | 4 px (`radius-sm`) |
+| `md` | 8 px (`radius-md`) |
+| `lg` | 12 px (`radius-lg`) |
 
 | Play | Button | Icon |
 | --- | --- | --- |
-| `md` | 48 · `size-control-lg` | 20 · `size-icon-md` |
-| `lg` | 64 · `space-16` | 28 · `size-icon-lg` plus `space-1` |
+| `md` | 48 px (`size-control-lg`) | 20 px (`size-icon-md`) |
+| `lg` | 64 px (`space-16`) | 28 px (`size-icon-lg`) plus `space-1` |
 
 The embed placeholder measures its own width: from 480 px it is the default, below it is compact.
 
 | Embed | Padding | Gap | Title | Button, link |
 | --- | --- | --- | --- | --- |
-| Default | 32 · `space-8` | 16 · `space-4` | `label-lg` | md |
-| Compact | 16 · `space-4` | 12 · `space-3` | `label-md` | sm |
+| Default | 32 px (`space-8`) | 16 px (`space-4`) | `label-lg` | md |
+| Compact | 16 px (`space-4`) | 12 px (`space-3`) | `label-md` | sm |

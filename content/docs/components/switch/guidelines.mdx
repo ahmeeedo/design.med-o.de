@@ -16,7 +16,7 @@ group: Forms
 
 ## Overview
 
-A Switch turns one setting on or off, and the change takes effect at once – there is no save button. It is a track with a thumb and a label, and pressing either one toggles it. It is built on React Aria and announced as a switch with its state, so keyboard and screen readers work without extra code.
+A Switch turns one setting on or off, and the change takes effect at once. There is no save button. It is a track with a thumb and a label, and pressing either one toggles it. It is built on React Aria and announced as a switch with its state, so keyboard and screen readers work without extra code.
 
 <UsageWhen />
 
@@ -28,10 +28,10 @@ A Switch turns one setting on or off, and the change takes effect at once – th
   <Switch defaultSelected description="Keeps your recent files on this device.">Offline access</Switch>
 </Example>
 
-- Track – the pill that shows the state by its color: gray when off, the action color when on.
-- Thumb – the circle that moves to the other end of the track. It shows a cross when off, a check when on and a spinner while the change is saved.
-- Label – names the setting. Pressing it toggles the switch, like pressing the track.
-- Description (optional) – a line below the label that says what changes when the switch is on.
+- Track: the pill that shows the state by its color: gray when off, the action color when on.
+- Thumb: the circle that moves to the other end of the track. It shows a cross when off, a check when on and a spinner while the change is saved.
+- Label: names the setting. Pressing it toggles the switch, like pressing the track.
+- Description (optional): a line below the label that says what changes when the switch is on.
 
 ### Sizes
 
@@ -57,7 +57,7 @@ By default the track sits before the label, 8 px apart (`space-2`), and lines up
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Label | `body-sm` | The name of the setting, sentence case, no period, 1–3 words: “Email notifications”. |
-| Label (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
+| Label (`lg`) | `body-md` | Same rules: `lg` only changes the size. |
 | Description | `body-sm` | One sentence: what changes when the switch is on, or why it is disabled. |
 
 A label reads the same on and off, because the thumb shows the state. Word it so that on means that something happens.
@@ -74,7 +74,7 @@ A label reads the same on and off, because the thumb shows the state. Word it so
   <Variant title="Label at the start" body="The label first and the track on the end edge of the row. Use it in settings lists, where all tracks line up in one column."><SwitchSettingsList /></Variant>
   <Variant title="With description" body="A second line for what the label can’t say in a few words: what changes when the switch is on. Keep it to one sentence."><Switch description="Deleted files stay in the trash for 30 days.">Keep deleted files</Switch></Variant>
   <Variant title="While saving" body="When the change takes a moment to save, the thumb shows a spinner and the switch can’t be toggled until the answer is there. Try it: this one takes a second to save."><SwitchSaving /></Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SwitchDisabled /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description. It stays readable."><SwitchDisabled /></Variant>
   <Variant title="Large" body="A 44 × 24 px track and 16 px text for touch-first layouts."><Switch size="lg" defaultSelected>Camera uploads</Switch></Variant>
 </Variants>
 
@@ -82,7 +82,7 @@ A label reads the same on and off, because the thumb shows the state. Word it so
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <RelatedComponent component="Checkbox" subtitle="An option that is saved with a form. A switch takes effect at once." />
-  <RelatedComponent component="Toggle Button" subtitle="A button that stays pressed – for on/off in toolbars, not for settings." />
+  <RelatedComponent component="Toggle Button" subtitle="A button that stays pressed, for on/off in toolbars, not for settings." />
   <RelatedComponent component="Radio" subtitle="Exactly one of several options. A switch has only on and off." />
   <RelatedComponent component="Button" subtitle="Runs an action once. A switch keeps a state." />
 </Grid>

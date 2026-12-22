@@ -22,7 +22,7 @@ const SUPPORT = [
   { title: 'Fixes', text: 'The latest version gets every fix. Update to get it.' },
   {
     title: 'Versions',
-    text: 'Until 1.0 a minor version may break – always marked “Breaking”, with how to update. From 1.0 on: semantic versioning.',
+    text: 'Until 1.0 a minor version may break. It is always marked “Breaking”, with how to update. From 1.0 on: semantic versioning.',
   },
   {
     title: 'Deprecations',
@@ -34,7 +34,7 @@ const SUPPORT = [
 const BROWSERS = [
   { name: 'Chrome', logo: 'chrome', versions: '117+' },
   { name: 'Edge', logo: 'edge', versions: '117+' },
-  { name: 'Safari', logo: 'safari', versions: '17.5+ · macOS and iOS' },
+  { name: 'Safari', logo: 'safari', versions: '17.5+, macOS and iOS' },
   { name: 'Firefox', logo: 'firefox', versions: '129+' },
   { name: 'Samsung Internet', logo: 'samsung-internet', versions: '24+' },
 ];

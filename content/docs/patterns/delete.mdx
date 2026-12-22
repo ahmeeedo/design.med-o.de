@@ -1,6 +1,6 @@
 ---
 title: Delete
-excerpt: Undo when you can, confirm when you must – delete at once with Undo, and ask only when the result cannot be taken back.
+excerpt: "Undo when you can, confirm when you must: delete at once with Undo, and ask only when the result cannot be taken back."
 type: pattern
 area: patterns
 order: 5
@@ -47,11 +47,11 @@ Delete what can be restored at once and offer Undo; ask first only when the resu
 
 ## Anatomy
 
-1. Delete action – where the user starts: a Menu item “Delete…” behind the row’s “…” Icon Button, a `danger` action in the Bulk Action Bar, a swipe action of a List View row, or a Danger Button in a settings section (“Delete account”).
-2. Selection and count – for several objects: the checkboxes of a Table or List View and the count of the Bulk Action Bar, “4 selected”.
-3. Confirmation – only when the deletion cannot be undone: an Alert Dialog with the `danger` tone – question, consequence, Cancel and Delete.
-4. Result – a Toast that names what was deleted, with “Undo” when it can be restored.
-5. Empty list – an Empty State in place of the list once its last row is gone.
+1. Delete action: where the user starts: a Menu item “Delete…” behind the row’s “…” Icon Button, a `danger` action in the Bulk Action Bar, a swipe action of a List View row, or a Danger Button in a settings section (“Delete account”).
+2. Selection and count: for several objects: the checkboxes of a Table or List View and the count of the Bulk Action Bar, “4 selected”.
+3. Confirmation: only when the deletion cannot be undone. An Alert Dialog with the `danger` tone holds the question, the consequence, Cancel and Delete.
+4. Result: a Toast that names what was deleted, with “Undo” when it can be restored.
+5. Empty list: an Empty State in place of the list once its last row is gone.
 
 ## Building it
 
@@ -168,7 +168,7 @@ When only some deletions succeed, remove those from the list with one Toast and 
 
 ### Swipe on touch
 
-Give a List View row a swipe action with `swipeActions.end`: swiping toward the start reveals Delete in `danger` tone. It reacts to touch and pen only; mouse and keyboard use the row’s “…” Menu, which holds the same action. Use a swipe only for objects that can be restored, and answer it with a Toast and Undo – never with a dialog.
+Give a List View row a swipe action with `swipeActions.end`: swiping toward the start reveals Delete in `danger` tone. It reacts to touch and pen only; mouse and keyboard use the row’s “…” Menu, which holds the same action. Use a swipe only for objects that can be restored, and answer it with a Toast and Undo, never with a dialog.
 
 ## Behavior
 
@@ -199,7 +199,7 @@ Give a List View row a swipe action with `swipeActions.end`: swiping toward the 
 | Error | Names what failed. | “Could not delete Q3-Report.pdf” |
 
 - Name the object everywhere: in the question, the button where it fits and the toast. A toast is announced on its own, away from the row it belongs to.
-- Say the consequence once, in the text: “This cannot be undone.” – not in the title as well.
+- Say the consequence once, in the text: “This cannot be undone.” Don’t repeat it in the title.
 - Never write “Are you sure?”, “OK” or “Yes”: each needs the title to make sense.
 - Use “Delete” when the object is gone, and “Remove” when it still exists elsewhere, such as a member taken out of a project.
 
@@ -210,7 +210,7 @@ Give a List View row a swipe action with `swipeActions.end`: swiping toward the 
 | Enter / Space | On “Delete…” in a Menu: opens the Alert Dialog. In the dialog: runs the focused button. |
 | Tab / Shift + Tab | In the Alert Dialog: moves between Cancel and Delete. The focus stays inside. |
 | Esc | In the Alert Dialog: cancels, nothing is deleted. In the Bulk Action Bar: clears the selection. |
-| ← / → | Moves between the actions of the Bulk Action Bar. |
+| Left arrow, Right arrow | Moves between the actions of the Bulk Action Bar. |
 | F6 | Moves the focus into the toast region, to reach “Undo”. |
 
 <List type="check" size="md">
@@ -235,12 +235,12 @@ After a row is gone, move the focus to the next row, to the previous one when it
       'Delete on the server at once and restore it on Undo.',
     ],
     dont: [
-      'Ask before every deletion – people learn to confirm without reading.',
-      'Ask for an object that can be restored – Undo stops only those who need it.',
-      'Label the buttons “OK” or “Yes” – they need the title to make sense.',
-      'Confirm a swipe with a dialog – it interrupts every time, and Undo works with a keyboard too.',
-      'Rely on the toast alone – it leaves after 8 s.',
-      'Delete in the toast’s `onClose` – it runs for Undo as well.',
+      'Ask before every deletion. People learn to confirm without reading.',
+      'Ask for an object that can be restored: Undo stops only those who need it.',
+      'Label the buttons “OK” or “Yes”. They need the title to make sense.',
+      'Confirm a swipe with a dialog. It interrupts every time, and Undo works with a keyboard too.',
+      'Rely on the toast alone. It leaves after 8 s.',
+      'Delete in the toast’s `onClose`. It runs for Undo as well.',
     ],
   }}
 />
@@ -259,9 +259,9 @@ After a row is gone, move the focus to the next row, to the previous one when it
 ## References
 
 <Stack gap="inline">
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 3.3.4 Error prevention (legal, financial, data)</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 4.1.3 Status messages</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.2.1 Timing adjustable</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.5.1 Pointer gestures</Link>
-  <Link href="https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/" variant="standalone" size="md" external target="_blank">ARIA Authoring Practices · Alert and message dialogs</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 3.3.4 Error prevention (legal, financial, data)</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 4.1.3 Status messages</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.2.1 Timing adjustable</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.5.1 Pointer gestures</Link>
+  <Link href="https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/" variant="standalone" size="md" external target="_blank">ARIA Authoring Practices: Alert and message dialogs</Link>
 </Stack>

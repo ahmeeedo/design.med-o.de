@@ -238,9 +238,9 @@ export function ListViewInvitations({ label }: ExampleProps) {
 }
 
 const FILES = [
-  { id: 'report', name: 'Q3 report.pdf', text: 'Edited by Alex W. · 2.4 MB', meta: 'Oct 12' },
-  { id: 'budget', name: 'Budget 2027.xlsx', text: 'Edited by Lea M. · 310 KB', meta: 'Oct 11' },
-  { id: 'roadmap', name: 'Roadmap 2027.pdf', text: 'Edited by Sam K. · 1.1 MB', meta: 'Oct 9' },
+  { id: 'report', name: 'Q3 report.pdf', text: 'Edited by Alex W., 2.4 MB', meta: 'Oct 12' },
+  { id: 'budget', name: 'Budget 2027.xlsx', text: 'Edited by Lea M., 310 KB', meta: 'Oct 11' },
+  { id: 'roadmap', name: 'Roadmap 2027.pdf', text: 'Edited by Sam K., 1.1 MB', meta: 'Oct 9' },
   { id: 'contract', name: 'Contract draft.docx', text: 'Locked while Jonas B. edits it', meta: 'Oct 2' },
 ];
 

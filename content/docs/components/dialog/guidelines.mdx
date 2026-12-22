@@ -1,6 +1,6 @@
 ---
 title: Dialog
-excerpt: A modal window for a focused task – the page behind is blocked until it closes.
+excerpt: "A modal window for a focused task: the page behind is blocked until it closes."
 type: component
 component: Dialog
 status: beta
@@ -26,13 +26,13 @@ A Dialog is a modal window for one short, focused task, such as a small form or 
 
 <Example><DialogCreate /></Example>
 
-- Scrim – dims the page behind the dialog. A click on it closes the dialog, unless there is unsaved input.
-- Window – the raised surface that holds everything. Its width comes from the size.
-- Title – names the task. It is required, because screen readers announce it when the dialog opens.
-- Description (optional) – one or two sentences under the title.
-- Close button – the X in the header. It closes the dialog like Cancel does.
-- Body – the content or the form. It is the only part that scrolls.
-- Footer – Cancel and the main action. A dialog without a main action has no footer.
+- Scrim: dims the page behind the dialog. A click on it closes the dialog, unless there is unsaved input.
+- Window: the raised surface that holds everything. Its width comes from the size.
+- Title: names the task. It is required, because screen readers announce it when the dialog opens.
+- Description (optional): one or two sentences under the title.
+- Close button: the X in the header. It closes the dialog like Cancel does.
+- Body: the content or the form. It is the only part that scrolls.
+- Footer: Cancel and the main action. A dialog without a main action has no footer.
 
 ### Sizes
 
@@ -55,7 +55,7 @@ The dialog sits in the center of the viewport. It keeps at least 32 px (`space-8
 - The footer holds a Button group: right-aligned, Cancel first, the main action last, 8 px apart (`space-2`).
 - When the content is too long, the body scrolls between header and footer. Both get a dividing line, and the body 16 px (`space-4`) of space above and below.
 - Below 640 px a dialog changes its shape by default: a form opens fullscreen, and short content with `mobile="sheet"` opens as a Bottom Sheet. Both are shown under Variants.
-- A window that stays centered below 640 px – an Alert Dialog, or a dialog with `overlay="dialog"` – keeps 16 px (`space-4`) to the viewport. Its buttons stack at full width, the main action on top.
+- A window that stays centered below 640 px (an Alert Dialog, or a dialog with `overlay="dialog"`) keeps 16 px (`space-4`) to the viewport. Its buttons stack at full width, the main action on top.
 
 ## Content
 
@@ -68,7 +68,7 @@ The dialog sits in the center of the viewport. It keeps at least 32 px (`space-8
 | Cancel | `label-md` | “Cancel” by default. |
 | Bar title | `label-lg` | One line, cut if longer. |
 
-The title names the task in sentence case and without a period: “Invite member”. The description adds what the title cannot say. The main action is a verb that says what happens, such as “Send invite” – never “OK”, “Yes” or “Confirm”, because those need the title to make sense. Cancel closes the dialog and changes nothing. In the fullscreen shape the title sits in the bar on one line, and a longer title is cut with an ellipsis, so keep it short.
+The title names the task in sentence case and without a period: “Invite member”. The description adds what the title cannot say. The main action is a verb that says what happens, such as “Send invite”. Never “OK”, “Yes” or “Confirm”, because those need the title to make sense. Cancel closes the dialog and changes nothing. In the fullscreen shape the title sits in the bar on one line, and a longer title is cut with an ellipsis, so keep it short.
 
 <DoDont />
 
@@ -106,7 +106,7 @@ The title asks a question that names the object: “Delete Q3-Report.pdf?”. Th
   <Variant title="Without footer" body="Content to read, without a main action. There is no footer and no Cancel, so keep the close button. Esc and a click on the scrim close it too."><DialogDetails /></Variant>
   <Variant title="Long content" body="When the content is higher than the viewport minus 64 px, only the body scrolls. Header and footer stay visible and get a dividing line."><DialogTerms /></Variant>
   <Variant title="Unsaved changes" body="Mark the dialog as dirty once the user has typed something. Cancel, the close button and Esc then ask “Discard changes?” first, and a click on the scrim does nothing."><DialogUnsaved /></Variant>
-  <Variant title="Pending" body="When the action returns a promise, the main action shows the pending state and the dialog closes when it resolves. The user can still close the dialog – the saving goes on."><DialogPending /></Variant>
+  <Variant title="Pending" body="When the action returns a promise, the main action shows the pending state and the dialog closes when it resolves. The user can still close the dialog: the saving goes on."><DialogPending /></Variant>
   <Variant title="Blocking action" body="While the action runs, Cancel and the close button are disabled, and Esc and the scrim do nothing. Use it only when people must see the result before they go on: a payment, deleting many records."><DialogBlocking /></Variant>
   <Variant title="Fullscreen" body="How a form opens below 640 px: Cancel, the title and the main action share a bar on top, so the on-screen keyboard never covers the action. Forced here at every width."><DialogFullscreen /></Variant>
   <Variant title="Bottom Sheet" body="How short content opens below 640 px when you choose the sheet for mobile. The buttons are 48 px high and easy to hit. Forced here at every width."><DialogSheet /></Variant>

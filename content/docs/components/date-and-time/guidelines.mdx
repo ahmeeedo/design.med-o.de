@@ -26,12 +26,12 @@ Date & Time is a set of fields for dates, date ranges and times: DateField, Date
 
 <Example><DatePickerExample label="Next appointment" description="Clients get a reminder the day before." value="2026-10-19" /></Example>
 
-- Label – names the date. A required field shows an asterisk after it.
-- Field – the box with the look of a Text Field. It holds the segments and the button, and it fills the width of its container.
-- Segments – month, day and year, or hour and minute, one input each. An empty segment shows its format in gray, such as MM/DD/YYYY, until you fill it.
-- Calendar button – opens the calendar. A DateField has none, and a TimeField with time slots has a clock button in its place.
-- Description (optional) – help below the field, such as the days you can choose. The error message replaces it when the date is not valid.
-- Calendar – the month with its days, a title that switches to months and years, and arrows to the month before and after. A range picker can show a list of periods next to it, and a date and time picker a time field below it.
+- Label: names the date. A required field shows an asterisk after it.
+- Field: the box with the look of a Text Field. It holds the segments and the button, and it fills the width of its container.
+- Segments: month, day and year, or hour and minute, one input each. An empty segment shows its format in gray, such as MM/DD/YYYY, until you fill it.
+- Calendar button: opens the calendar. A DateField has none, and a TimeField with time slots has a clock button in its place.
+- Description (optional): help below the field, such as the days you can choose. The error message replaces it when the date is not valid.
+- Calendar: the month with its days, a title that switches to months and years, and arrows to the month before and after. A range picker can show a list of periods next to it, and a date and time picker a time field below it.
 
 ### Sizes
 
@@ -66,7 +66,7 @@ A field fills the width of its container, so the column of the form decides how 
 | --- | --- | --- |
 | Label | `label-md` | Names the date in 1–3 words, sentence case: “Appointment date”. |
 | Value | `body-sm` | Digits only. Order and separators come from the locale: 10/12/2026 in US English, 12.10.2026 in German. |
-| Value (`lg`) | `body-md` | Same rules – `lg` only changes the size. |
+| Value (`lg`) | `body-md` | Same rules: `lg` only changes the size. |
 | Format | `body-sm` | The empty segments show it: MM/DD/YYYY. It comes from the locale, so you don’t write it. |
 | Help text | `body-sm` | The description. One sentence on what you can choose: “Monday to Friday, up to 6 weeks ahead.” |
 | Error | `body-sm` | Names the rule and its limit: “Choose a date from 10/12/2026 on.” |
@@ -83,12 +83,12 @@ An error message says which dates work, so the next try can succeed. The built-i
 ## Variants
 
 <Variants layout="full">
-  <Variant title="Date field" body="DateField: a date you type, without a calendar. Use it for a date people know by heart, such as a date of birth – a calendar would mean many steps back."><DateFieldExample label="Date of birth" value="1990-05-17" /></Variant>
+  <Variant title="Date field" body="DateField: a date you type, without a calendar. Use it for a date people know by heart, such as a date of birth: a calendar would mean many steps back."><DateFieldExample label="Date of birth" value="1990-05-17" /></Variant>
   <Variant title="Date picker" body="DatePicker: the same field with a calendar behind its button. Use it for a date near today, or when the weekday matters. Picking a day closes the calendar."><DatePickerExample label="Follow-up date" value="2026-10-12" /></Variant>
   <Variant title="Time field" body="TimeField: hours and minutes to type, in 12 or 24 hours as the locale has it. The times on this page are set to 24 hours. Use it for any time that is free to choose."><TimeFieldExample label="Opening time" value="08:00" /></Variant>
   <Variant title="Time slots" body="A TimeField with fixed times behind a clock button, for bookings. A time that is taken stays in the list, disabled, with the reason."><TimeFieldExample label="Appointment time" value="09:30" slots /></Variant>
   <Variant title="Invalid" body="A date outside the allowed days: before the earliest, after the latest or on a day that is not available. The message replaces the description and names the rule."><DatePickerExample label="Appointment day" description="Monday to Friday." value="2026-10-17" closedOnWeekends="We are closed on weekends. Choose a weekday." /></Variant>
-  <Variant title="Disabled" body="A date that can’t be changed right now. Keyboard focus skips it, so say why in the description – it stays readable."><DatePickerExample label="Last appointment" description="Set from the booking history." value="2026-09-28" isDisabled /></Variant>
+  <Variant title="Disabled" body="A date that can’t be changed right now. Keyboard focus skips it, so say why in the description. It stays readable."><DatePickerExample label="Last appointment" description="Set from the booking history." value="2026-09-28" isDisabled /></Variant>
   <Variant title="Large" body="48 px high with 16 px text, for touch-first layouts. Use it for every field of the form, not for a single one."><DatePickerExample label="Preferred date" value="2026-10-21" size="lg" /></Variant>
   <Variant title="Date range" body="DateRangePicker: start and end in one field. The calendar shows two months from 640 px; the first click sets the start, the second the end, and hovering previews the range."><DateRangeExample label="Vacation" start="2026-10-05" end="2026-10-16" /></Variant>
   <Variant title="Date range with periods" body="With `presets` a list of periods opens next to the calendar, from “Today” to “Last month”, or your own list. Use it in dashboards and filters, where most people want one of a few periods."><DateRangeExample label="Report period" start="2026-09-01" end="2026-09-30" presets /></Variant>

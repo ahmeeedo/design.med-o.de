@@ -24,7 +24,7 @@ import styles from './shell.module.css';
 // Defaults for every page. Pages add their canonical URL and share tags through pageMetadata (site-metadata.ts).
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
-  title: { template: `%s · ${SITE_NAME}`, default: SITE_NAME },
+  title: { template: `%s | ${SITE_NAME}`, default: SITE_NAME },
   description: SITE_DESCRIPTION,
   ...shareMetadata(SITE_NAME, SITE_DESCRIPTION),
 };

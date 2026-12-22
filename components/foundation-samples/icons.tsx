@@ -75,7 +75,7 @@ export async function IconSizes() {
             {label && <span className={text}>{label}</span>}
           </div>
           <p className="medo-text-code-sm medo-text-secondary" translate="no">
-            {tokens[index].name} · {px(tokens[index].light)}
+            {tokens[index].name}, {px(tokens[index].light)}
           </p>
           <p className="medo-text-body-sm medo-text-secondary">{pairs}</p>
         </Stack>

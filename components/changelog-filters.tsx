@@ -127,7 +127,7 @@ export function ChangelogView({
         <div className={styles.search}>
           <SearchField
             aria-label="Search changes"
-            placeholder="Search changes – a component, prop or token"
+            placeholder="Search by component, prop or token"
             value={filter.q}
             onChange={(q) => set({ q })}
             className={styles.field}

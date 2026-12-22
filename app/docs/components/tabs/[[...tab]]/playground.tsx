@@ -25,7 +25,7 @@ export function TabsPlayground({ size, fullWidth, isDisabled }: { size?: 'md' | 
           <Tab id="settings">Settings</Tab>
         </TabList>
         <TabPanel id="overview">
-          <p className="medo-text-body-sm medo-text-secondary">24 open tasks · 7 due this week · 12 members.</p>
+          <p className="medo-text-body-sm medo-text-secondary">24 open tasks, 7 due this week, 12 members.</p>
         </TabPanel>
         <TabPanel id="activity">
           <p className="medo-text-body-sm medo-text-secondary">3 new comments since your last visit.</p>
@@ -38,7 +38,7 @@ export function TabsPlayground({ size, fullWidth, isDisabled }: { size?: 'md' | 
             <TextField
               label="Project name"
               defaultValue="Website relaunch"
-              description="Type something, switch tabs and come back – the input is kept."
+              description="Type something, switch tabs and come back: the input is kept."
             />
           </div>
         </TabPanel>

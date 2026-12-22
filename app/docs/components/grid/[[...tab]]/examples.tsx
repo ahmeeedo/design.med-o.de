@@ -63,15 +63,15 @@ export function GridPageAreas({ headingLevel = 4 }: { headingLevel?: Level }) {
   return (
     <Grid columns="layout" style={fill}>
       <GridItem span="full" style={cell}>
-        <Card title="Website relaunch" subtitle="Header · full row" headingLevel={headingLevel} density="compact" />
+        <Card title="Website relaunch" subtitle="Header, full row" headingLevel={headingLevel} density="compact" />
       </GridItem>
       <GridItem span={8} style={cell}>
-        <Card title="Tasks" subtitle="Content · span 8" headingLevel={headingLevel} density="compact">
+        <Card title="Tasks" subtitle="Content, span 8" headingLevel={headingLevel} density="compact">
           12 open, 4 due this week.
         </Card>
       </GridItem>
       <GridItem span={4} style={cell}>
-        <Card title="Team" subtitle="Sidebar · span 4" headingLevel={headingLevel} density="compact">
+        <Card title="Team" subtitle="Sidebar, span 4" headingLevel={headingLevel} density="compact">
           5 members.
         </Card>
       </GridItem>

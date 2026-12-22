@@ -10,7 +10,7 @@ import { ProgressBar } from '@med-o/ui/progress';
 type Status = 'default' | 'success' | 'error';
 
 const UPLOADS: Record<Status, { label: string; value: number; description: string }> = {
-  default: { label: 'Uploading 3 files', value: 64, description: '2 of 3 files · about 12 s left' },
+  default: { label: 'Uploading 3 files', value: 64, description: '2 of 3 files, about 12 s left' },
   success: { label: 'Upload complete', value: 100, description: '3 of 3 files' },
   error: { label: 'Upload failed', value: 64, description: 'Connection lost. Try again.' },
 };

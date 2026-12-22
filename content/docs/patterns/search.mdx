@@ -1,6 +1,6 @@
 ---
 title: Search
-excerpt: Lead people from a term to the right result – a search field, results with every match in bold, filters that fit the screen, and Quick search from anywhere.
+excerpt: "Lead people from a term to the right result: a search field, results with every match in bold, filters that fit the screen, and Quick search from anywhere."
 type: pattern
 area: patterns
 order: 4
@@ -51,29 +51,29 @@ Search is built from library components; the parts below name the component each
 
 ### The search page
 
-1. Search landmark – a `<search>` element around the field and the type tabs, so screen readers can jump to it.
-2. Search field – Search field `lg`, named by a label or `aria-label`.
-3. Type tabs – Tabs with a count per type: All, Pages, Files, People.
-4. Result heading – the count and the term, such as 7 results for “invoice”, in a polite status.
-5. Filter bar – a Select `sm` per filter, a Select for the sort and, where hits have images, a Toggle Button group for list or grid.
-6. Active filters – removable Tags in a Tag group, with a text Button “Clear all”.
-7. Results – one Search result per hit in a list, with Pagination below it.
+1. Search landmark: a `<search>` element around the field and the type tabs, so screen readers can jump to it.
+2. Search field: Search field `lg`, named by a label or `aria-label`.
+3. Type tabs: Tabs with a count per type: All, Pages, Files, People.
+4. Result heading: the count and the term, such as 7 results for “invoice”, in a polite status.
+5. Filter bar: a Select `sm` per filter, a Select for the sort and, where hits have images, a Toggle Button group for list or grid.
+6. Active filters: removable Tags in a Tag group, with a text Button “Clear all”.
+7. Results: one Search result per hit in a list, with Pagination below it.
 
 ### One result
 
-1. Leading – the type icon, an Avatar for a person or an image for media.
-2. Path – where the hit lives, such as Help center › Billing.
-3. Title – the link to the hit, with the term in bold.
-4. Snippet – the text around the match, at most 2 lines.
-5. Meta – a type Badge `sm` (“PDF”) and a line such as “Updated 3 days ago”.
+1. Leading: the type icon, an Avatar for a person or an image for media.
+2. Path: where the hit lives, such as “Help center › Billing”.
+3. Title: the link to the hit, with the term in bold.
+4. Snippet: the text around the match, at most 2 lines.
+5. Meta: a type Badge `sm` (“PDF”) and a line such as “Updated 3 days ago”.
 
 ### The Quick search dialog
 
-1. Trigger – the Quick search trigger, a button in the look of a field, from 1280 px; an Icon Button below.
-2. Dialog – a modal 640 px wide (`size-width-5xl`) and at most 560 px high (`size-width-4xl`), near the top of the screen.
-3. Field – a Search field `lg` that has the focus when the dialog opens.
-4. List – Listbox sections: Recent and Suggested while the field is empty, the hits grouped by type while you type.
-5. Footer – the keys ↑ ↓, Enter and Esc as hints, and a link to all results on the search page.
+1. Trigger: the Quick search trigger, a button in the look of a field, from 1280 px; an Icon Button below.
+2. Dialog: a modal 640 px wide (`size-width-5xl`) and at most 560 px high (`size-width-4xl`), near the top of the screen.
+3. Field: a Search field `lg` that has the focus when the dialog opens.
+4. List: Listbox sections: Recent and Suggested while the field is empty, the hits grouped by type while you type.
+5. Footer: the up and down arrow keys, Enter and Esc as hints, and a link to all results on the search page.
 
 ## Building it
 
@@ -145,7 +145,7 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
 - Name the count and the term in the result heading: 7 results for “invoice”. Write “1 result” in the singular.
 - Say what was searched when nothing is found, and what to try: “Check the spelling or remove some filters.”
 - Name the button of the filter sheet with the result, “Show 3 results”, not “Apply”, so people know what they get before the sheet closes.
-- Write the path from the general to the specific, with › between the levels: Help center › Billing.
+- Write the path from the general to the specific, with “›” between the levels: “Help center › Billing”.
 - Keep the type labels short, one word each: Page, PDF, Video, Person.
 
 ## Accessibility
@@ -155,7 +155,7 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
 | Enter | Submits the search. In Quick search: opens the highlighted hit. |
 | Esc | In the Search field: clears it. In Quick search: closes it, also with text in the field. |
 | Cmd / Ctrl + K | Opens Quick search. |
-| ↑ / ↓ | In Quick search: moves through the hits while the focus stays in the field. |
+| Up arrow, Down arrow | In Quick search: moves through the hits while the focus stays in the field. |
 | Tab / Shift + Tab | On the search page: moves through the field, the tabs, the filters and one stop per result. |
 
 <List type="check" size="md">
@@ -180,10 +180,10 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
       'Offer a way out when nothing is found: other words, fewer filters.',
     ],
     dont: [
-      'Show “No results” without a way forward – people are left at a dead end.',
-      'Mark matches by color alone – people who cannot see the color miss them.',
-      'Put 5 or more filters in a row above the results – the row wraps and pushes the results down.',
-      'Show “No results” while hits are still loading – people give up on a search that would have found something.',
+      'Show “No results” without a way forward. People are left at a dead end.',
+      'Mark matches by color alone. People who cannot see the color miss them.',
+      'Put 5 or more filters in a row above the results: the row wraps and pushes the results down.',
+      'Show “No results” while hits are still loading. People give up on a search that would have found something.',
     ],
   }}
 />
@@ -204,9 +204,9 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
 ## References
 
 <Stack gap="inline">
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 4.1.3 Status messages</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 1.4.1 Use of color</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.5 Multiple ways</Link>
-  <Link href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search" variant="standalone" size="md" external target="_blank">MDN · The search element</Link>
-  <Link href="https://react-spectrum.adobe.com/react-aria/Autocomplete.html" variant="standalone" size="md" external target="_blank">React Aria · Autocomplete</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 4.1.3 Status messages</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 1.4.1 Use of color</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.4.5 Multiple ways</Link>
+  <Link href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search" variant="standalone" size="md" external target="_blank">MDN: The search element</Link>
+  <Link href="https://react-spectrum.adobe.com/react-aria/Autocomplete.html" variant="standalone" size="md" external target="_blank">React Aria: Autocomplete</Link>
 </Stack>

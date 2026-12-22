@@ -1,6 +1,6 @@
 ---
 title: List View
-excerpt: An interactive list of objects in an app – an inbox, people, files or settings.
+excerpt: "An interactive list of objects in an app: an inbox, people, files or settings."
 type: component
 component: List View
 status: beta
@@ -16,7 +16,7 @@ group: Data display
 
 ## Overview
 
-A List View shows objects of one kind as rows that you can open, select or act on – the messages of an inbox, people, files, settings. Every row has the same parts in the same place, so the list is quick to scan. It is built on React Aria GridList, so the arrow keys move between the rows and Tab reaches the controls inside a row.
+A List View shows objects of one kind as rows that you can open, select or act on: the messages of an inbox, people, files, settings. Every row has the same parts in the same place, so the list is quick to scan. It is built on React Aria GridList, so the arrow keys move between the rows and Tab reaches the controls inside a row.
 
 <UsageWhen />
 
@@ -26,15 +26,15 @@ A List View shows objects of one kind as rows that you can open, select or act o
 
 <Example><ListViewAnatomy label="Notifications" /></Example>
 
-- List – the container. It holds the rows and has a name for screen readers, such as “Inbox”.
-- Row – one object. A press on the row opens it, or toggles it in selection mode.
-- Leading (optional) – an Avatar, an icon tile or a thumbnail of 40 px. It helps to recognize the object and is decorative.
-- Title – names the object in one line. It is also the accessible name of the row.
-- Description (optional) – one line below the title, or two lines in a three-line row.
-- Meta (optional) – a short fact at the end of the row, such as a time or a file size.
-- Unread dot – marks a new row, below the meta. Title and description are strong as well.
-- Trailing (optional) – one kind of control per list: a Badge, a “…” Menu, a Switch or up to two small buttons.
-- Divider – a line between two rows. It starts at the text, and the last row has none.
+- List: the container. It holds the rows and has a name for screen readers, such as “Inbox”.
+- Row: one object. A press on the row opens it, or toggles it in selection mode.
+- Leading (optional): an Avatar, an icon tile or a thumbnail of 40 px. It helps to recognize the object and is decorative.
+- Title: names the object in one line. It is also the accessible name of the row.
+- Description (optional): one line below the title, or two lines in a three-line row.
+- Meta (optional): a short fact at the end of the row, such as a time or a file size.
+- Unread dot: marks a new row, below the meta. Title and description are strong as well.
+- Trailing (optional): one kind of control per list: a Badge, a “…” Menu, a Switch or up to two small buttons.
+- Divider: a line between two rows. It starts at the text, and the last row has none.
 
 In selection mode a checkbox sits before the leading element, and a row that goes to another page ends with a chevron. Both are shown under Variants.
 

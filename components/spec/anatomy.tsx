@@ -98,7 +98,7 @@ export function Anatomy({ label, parts, children }: { label: string; parts: Anat
       <List type="number" size="md">
         {parts.map((part) => (
           <ListItem key={part.name}>
-            <strong>{part.name}</strong> – <RichText text={part.text} />
+            <strong>{part.name}:</strong> <RichText text={part.text} />
           </ListItem>
         ))}
       </List>

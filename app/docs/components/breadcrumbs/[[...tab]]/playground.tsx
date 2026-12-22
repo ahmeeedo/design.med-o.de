@@ -33,7 +33,7 @@ const six: BreadcrumbItem[] = [
 const long: BreadcrumbItem[] = [
   { label: 'Home', href: '#' },
   { label: 'Projects', href: '#' },
-  { label: 'Annual report 2026 – marketing and communication', href: '#' },
+  { label: 'Annual report 2026: marketing and communication', href: '#' },
   { label: 'Design review' },
 ];
 

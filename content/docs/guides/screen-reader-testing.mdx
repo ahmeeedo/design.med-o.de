@@ -25,12 +25,12 @@ The project tests with one screen reader each for Windows, iOS and Android, and 
 | Screen reader | Runs on | Turn it on | Turn it off |
 | --- | --- | --- | --- |
 | NVDA | Windows | Install it from [NV Access](https://www.nvaccess.org/download/), then press `Ctrl + Alt + N`. | Press `NVDA + Q`, then `Enter`. The NVDA key is `Insert`. |
-| VoiceOver | iPhone | Settings → Accessibility → VoiceOver. | The same switch. |
-| TalkBack | Android | Settings → Accessibility → TalkBack. | The same switch. |
+| VoiceOver | iPhone | Settings > Accessibility > VoiceOver. | The same switch. |
+| TalkBack | Android | Settings > Accessibility > TalkBack. | The same switch. |
 
 `Ctrl + Alt + N` works when the NVDA installer has created the desktop shortcut.
 
-Set a shortcut on the phone before you start, because every tap works differently while the screen reader is on. On the iPhone, set Settings → Accessibility → Accessibility Shortcut to VoiceOver, then triple-click the side button, or the Home button on an iPhone that has one. On Android, hold both volume buttons until TalkBack starts; the TalkBack shortcut in the same settings turns this on and off.
+Set a shortcut on the phone before you start, because every tap works differently while the screen reader is on. On the iPhone, set Settings > Accessibility > Accessibility Shortcut to VoiceOver, then triple-click the side button, or the Home button on an iPhone that has one. On Android, hold both volume buttons until TalkBack starts; the TalkBack shortcut in the same settings turns this on and off.
 
 ### Open the component page
 
@@ -45,17 +45,17 @@ The steps use the same few words for every screen reader, and each screen reader
 | In the steps | NVDA | VoiceOver | TalkBack |
 | --- | --- | --- | --- |
 | Go to the heading “…” | `H` until you hear it | Rotor to Headings, then swipe down | Reading control to Headings, then swipe down |
-| Next or previous element | `↓` or `↑` | Swipe right or left | Swipe right or left |
+| Next or previous element | Down arrow or Up arrow | Swipe right or left | Swipe right or left |
 | Tab | `Tab`, which moves the focus as for a keyboard user | Swipe right to the element | Swipe right to the element |
 | Activate | `Enter` or `Space` | Double-tap | Double-tap |
 | Type | Type in the field: NVDA switches to focus mode on its own. If it does not, press `NVDA + Space`. | Double-tap the field, then type | Double-tap the field, then type |
-| Arrow keys | `↑`, `↓`, `←`, `→` in focus mode | Swipe right or left | Swipe right or left |
+| Arrow keys | The four arrow keys in focus mode | Swipe right or left | Swipe right or left |
 | Close or Esc | `Esc` | Two-finger scrub: a quick Z | Swipe down then left, or the Back button |
 | Stop speech | `Ctrl` | Two-finger tap | Two-finger tap |
 
 Set the rotor of VoiceOver by turning two fingers on the screen like a dial until you hear “Headings”. Change the reading control of TalkBack by swiping up then down, or down with three fingers, until you hear “Headings”.
 
-A step names the gesture itself where the phone works differently. The Slider, for example, goes up with `→` in NVDA, a swipe up in VoiceOver and the volume up button in TalkBack.
+A step names the gesture itself where the phone works differently. The Slider, for example, goes up with the right arrow key in NVDA, a swipe up in VoiceOver and the volume up button in TalkBack.
 
 Every other key and gesture is in the [NVDA user guide](https://download.nvaccess.org/documentation/userGuide.html), in [Use VoiceOver gestures](https://support.apple.com/guide/iphone/iph3e2e2281/ios) and in [Use TalkBack gestures](https://support.google.com/accessibility/android/answer/6151827).
 
@@ -97,8 +97,8 @@ The [Button](/docs/components/button/accessibility) has five steps, and each one
 | Do | You hear |
 | --- | --- |
 | Go to the heading “Playground”, then to the button with the next element. | “Button, button”. |
-| Activate it. | Nothing new – the focus stays on the button. |
-| In the Playground, set Icon to “start”, then go back to the button. | Still “Button, button” – the icon is not read. |
+| Activate it. | Nothing new: the focus stays on the button. |
+| In the Playground, set Icon to “start”, then go back to the button. | Still “Button, button”: the icon is not read. |
 | Set Icon to “none” and turn on Disabled. Go back to the button with the next element, not with Tab. | “Button, button” with “unavailable”, “dimmed” or “disabled”. Tab skips it, and that is right. |
 | Turn off Disabled and turn on Pending. Go back to the button and activate it. | “Button, button” with “unavailable” or “dimmed”. Nothing happens and the focus stays on the button. |
 
@@ -110,9 +110,9 @@ Button passed with all three screen readers on November 7, 2026, and it is the o
 
 | Screen reader | Tested with | Result | Issue |
 | --- | --- | --- | --- |
-| NVDA | NVDA 2026.3 · Chrome 156 · Windows 11 | Passed | #17 |
-| VoiceOver | iOS 27.0.1 · Safari | Passed | #18 |
-| TalkBack | Android 13 · Chrome 156 | Passed | #19 |
+| NVDA | NVDA 2026.3, Chrome 156, Windows 11 | Passed | #17 |
+| VoiceOver | iOS 27.0.1, Safari | Passed | #18 |
+| TalkBack | Android 13, Chrome 156 | Passed | #19 |
 
 The page shows each result as a badge with one line, such as “Tested with NVDA 2026.3 · Chrome 156 · Windows 11 on Nov 7, 2026 · #17”. The number is the issue with the ticked steps.
 

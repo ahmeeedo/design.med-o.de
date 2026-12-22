@@ -28,11 +28,11 @@ The Stepper is Experimental: its API can still change in a minor release. [Versi
 
 <Example><StepperExample label="Team invitation" task="invitation" current={2} descriptions /></Example>
 
-- Region – a navigation region with an ordered list of the steps. Its name is the task: “Team invitation”.
-- Marker – a 24 px circle with the step’s number, or a check when the step is done.
-- Label – the name of the step, the same words as the step’s heading.
-- Description (optional) – a second line that says what the step holds.
-- Connector – the line to the next step. It turns to the brand color once the step before it is done.
+- Region: a navigation region with an ordered list of the steps. Its name is the task: “Team invitation”.
+- Marker: a 24 px circle with the step’s number, or a check when the step is done.
+- Label: the name of the step, the same words as the step’s heading.
+- Description (optional): a second line that says what the step holds.
+- Connector: the line to the next step. It turns to the brand color once the step before it is done.
 
 ### Sizes
 
@@ -47,7 +47,7 @@ The Stepper has one size per screen width. You don’t set a size: with `layout=
 
 The Stepper fills the width of its container and sits above the heading of the current step. The first step starts at the start edge, the last one ends at the end edge, and the connectors stretch between them.
 
-- Leave 32 px (`layout-gap-group`) between the Stepper and the step heading – the same gap the [Multi-step form](/docs/patterns/multi-step-form) uses between Stepper, heading and form.
+- Leave 32 px (`layout-gap-group`) between the Stepper and the step heading: the same gap the [Multi-step form](/docs/patterns/multi-step-form) uses between Stepper, heading and form.
 - Steps are 8 px apart (`space-2`). A connector is at least 24 px (`space-6`) long and meets the markers at their center.
 - A long label or description wraps inside its step, so every step keeps its place.
 - Below 640 px (`layout="auto"`) the compact form shows the counter, the name of the current step, its description and the bar, each 4 px apart (`space-1`).
@@ -61,7 +61,7 @@ The Stepper fills the width of its container and sits above the heading of the c
 | Description | `caption` | Optional, a few words: “Where we deliver”. All steps have one or none. |
 | Counter | `label-sm` | Built in: “Step 2 of 4”, in the language of the app. |
 | Title | `label-lg-strong` | Compact only: the label of the current step. |
-| Name | – | Not visible. Names the task: `aria-label="Checkout"`. |
+| Name | None | Not visible. Names the task: `aria-label="Checkout"`. |
 
 <DoDont>
   <Do caption="Name what each step is about."><StepperExample label="New invoice, named steps" task="invoice" current={1} /></Do>
@@ -72,7 +72,7 @@ The Stepper fills the width of its container and sits above the heading of the c
 
 <Variants layout="full">
   <Variant title="All steps" body="The default from 640 px. Labels alone are enough when the step names explain themselves."><StepperExample label="Sign-up" task="signup" current={1} /></Variant>
-  <Variant title="With descriptions" body="A second line for steps whose name alone is not clear. Keep it short – it shares the width with the other steps."><StepperExample label="Data import" task="import" current={1} descriptions /></Variant>
+  <Variant title="With descriptions" body="A second line for steps whose name alone is not clear. Keep it short. It shares the width with the other steps."><StepperExample label="Data import" task="import" current={1} descriptions /></Variant>
   <Variant title="Compact" body={'Below 640 px with `layout="auto"`, or in a narrow panel with `layout="compact"`. Screen readers hear one sentence: “Step 2 of 4: Practice”.'}><StepperExample label="Account setup" task="setup" current={1} layout="compact" descriptions /></Variant>
 </Variants>
 

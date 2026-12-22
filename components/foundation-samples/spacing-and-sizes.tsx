@@ -92,7 +92,7 @@ const show = (row: LayoutRow, mode: Mode) => (isCount(row) ? String(row.values[m
 /** "16 · 24 · 24 px", or "8 px" when the value is the same in every mode. */
 function acrossModes(row: LayoutRow) {
   const values = MODES.map((mode) => row.values[mode]);
-  return values.every((v) => v === values[0]) ? px(values[0]) : `${values.join(' · ')} px`;
+  return values.every((v) => v === values[0]) ? px(values[0]) : `${values.join(', ')} px`;
 }
 
 /** "Rule: cards and tiles in a grid or list. Equals …" → "Cards and tiles in a grid or list." */
@@ -110,7 +110,7 @@ export async function SpacingRules() {
         <tr>
           <th scope="col">Rule</th>
           <th scope="col">Use for</th>
-          <th scope="col">Mobile · Tablet · Desktop</th>
+          <th scope="col">Mobile, Tablet, Desktop</th>
           <th scope="col">At this width</th>
         </tr>
       </thead>

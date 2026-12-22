@@ -8,11 +8,11 @@ Pick the style by the role of the text, not by the size you want. The components
 
 | Role | Style | In the library |
 | --- | --- | --- |
-| Hero title of a landing page | `display/xl` … `display/md` | – |
-| Page title of a content page: docs, website, legal text | `display/lg`, below 640 px `display/md` | – |
+| Hero title of a landing page | `display/xl` … `display/md` | None |
+| Page title of a content page: docs, website, legal text | `display/lg`, below 640 px `display/md` | None |
 | Page title of an app screen | `heading/xl` | Carousel title (aesthetic) |
 | Section heading on a content page | `heading/xl`, below 640 px `heading/lg` | h2 in `medo-prose` |
-| Section heading on an app screen | `heading/lg` | – |
+| Section heading on an app screen | `heading/lg` | None |
 | Subsection heading; title of a dialog, drawer or empty state | `heading/md`, in running text below 640 px `heading/sm` | h3 in `medo-prose`, Dialog, Drawer, Empty State, app header |
 | Title of a card | `heading/sm` | Card, Accordion, Alert Dialog |
 | Running text | `body/md` | `medo-prose`, List md, large inputs |
@@ -29,14 +29,14 @@ The element follows the page outline, and the style follows the visual rank. A d
 
 - Use one h1 per page and keep the levels in order: a screen reader user moves through the page by its headings.
 - Set the level where the component asks for it, such as `headingLevel` on Card, and keep the component’s style.
-- Keep headings short – one line on a phone where you can. A heading that wraps keeps its line height; never tighten it by hand.
+- Keep headings short: one line on a phone where you can. A heading that wraps keeps its line height; never tighten it by hand.
 
 ## Running text
 
 Running text is `body/md` on `text/primary`, in a column of at most 680 px (`Container size="prose"`, `--medo-container-prose`). Longer lines are harder to follow back to the next one.
 
 - Wrap long text in `medo-prose`: it sets h2, h3, h4, paragraphs, lists, links and inline code, with the content gap between them.
-- Emphasize with weight – `<strong>` or `body/sm-strong` – never with a color or capitals.
+- Emphasize with weight: `<strong>` or `body/sm-strong`, never with a color or capitals.
 - Keep one style per paragraph. A second size in the middle of a text breaks its line grid.
 
 ## Small text
@@ -45,7 +45,7 @@ The 11 px (`label/xs`) and 12 px styles (`label/sm`, `caption`, `overline`, `cod
 
 ## Text colors
 
-Text outside components – a caption, a category line, secondary text – takes its color from a class: one per `text/*` token, such as `medo-text-secondary`. Combine it with a text style; both follow Light and Dark.
+Text outside components (a caption, a category line, secondary text) takes its color from a class: one per `text/*` token, such as `medo-text-secondary`. Combine it with a text style; both follow Light and Dark.
 
 | Class | For |
 | --- | --- |
@@ -59,7 +59,7 @@ Text outside components – a caption, a category line, secondary text – takes
 
 - What people must read to act stays `text/primary`; `text/secondary` is for what they may skip.
 - Hover and pressed tones have no class: they belong to the components that react.
-- Use only the pairs under Colors › Text on backgrounds; each reaches 4.5 : 1 in Light and Dark.
+- Use only the pairs under “Text on backgrounds” on the Colors page; each reaches 4.5 : 1 in Light and Dark.
 
 ## Numbers
 
@@ -73,7 +73,7 @@ Numbers that change or stand in columns use tabular figures, so they do not jump
 Text styles do not change with the theme; only the text colors do. Size, weight and line height stay the same in Light and Dark, so a screen keeps its layout when the theme switches.
 
 - Check text in both themes before handoff, especially secondary text on brand surfaces.
-- Don’t make text bolder or larger in Dark to make up for contrast – change a color token instead (Guides › Theming).
+- Don’t make text bolder or larger in Dark to make up for contrast. Change a color token instead (see the Theming guide).
 
 ## Do and don't
 

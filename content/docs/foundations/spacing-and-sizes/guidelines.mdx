@@ -16,7 +16,7 @@ Choose the rule by how the elements belong together. Two elements of one group t
 | Sections of a page | `section` | Hero, features, FAQ. The same as `layout/section`. |
 
 - A heading belongs to what follows it: below it is `content`, above it the gap of its level, `group` or `section`.
-- Set the gap on the parent – Stack, Grid or a `medo-gap-*` class. A margin on one child breaks the rule for every other child.
+- Set the gap on the parent: Stack, Grid or a `medo-gap-*` class. A margin on one child breaks the rule for every other child.
 - Use one rule for one kind of thing on every page: cards are always `items` apart, fields always `fields`.
 - A form sets no layout of its own: space its fields with `fields` and its fieldsets with `group`.
 
@@ -29,7 +29,7 @@ Components bring their padding, so you add none around them. Your own blocks tak
 | Card, standard | 24 px | `space/6` |
 | Card, compact | 16 px | `space/4` |
 | Dialog body, at the sides | 24 px | `space/6` |
-| Button sm · md · lg, at the sides | 12 · 16 · 20 px | `space/3`, `space/4`, `space/5` |
+| Button sm, md, lg, at the sides | 12, 16, 20 px | `space/3`, `space/4`, `space/5` |
 | Menu, around its items | 4 px | `space/1` |
 
 Padding belongs to a component, gaps to a layout. Never use a spacing rule as padding: it grows with the screen, and the component would change its size at 640 px.

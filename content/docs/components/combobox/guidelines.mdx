@@ -26,15 +26,15 @@ A Combobox is a Select you can type into: typing filters the list, and the part 
 
 <Example><ComboboxPeople label="Project owner" description="Type a name or a part of it." icon="user" defaultValue="fischer" /></Example>
 
-- Label – names the value: “Project owner”. A required field shows an asterisk after it.
-- Field – looks like a Text Field and holds the parts below. Pressing its free space puts the cursor in the input.
-- Leading icon (optional) – a decorative icon before the text, such as a person or a magnifier.
-- Input – the text you type and, after a choice, the name of the chosen option. While it is empty it shows the placeholder, “Search…” by default.
-- Tags (multiple only) – one removable Tag per chosen value, in one line before the input. Values that don’t fit are counted as “+N”.
-- Clear button – removes the text and the value. It is there only while there is something to clear.
-- Chevron button – opens and closes the list. The chevron turns while the list is open.
-- Description (optional) – help below the field. The error message replaces it when the field is invalid.
-- List – the options, in a popover below the field. An option has a label and, optionally, an icon and a description. The chosen option shows a check; in a multiple Combobox every option has a checkbox.
+- Label: names the value: “Project owner”. A required field shows an asterisk after it.
+- Field: looks like a Text Field and holds the parts below. Pressing its free space puts the cursor in the input.
+- Leading icon (optional): a decorative icon before the text, such as a person or a magnifier.
+- Input: the text you type and, after a choice, the name of the chosen option. While it is empty it shows the placeholder, “Search…” by default.
+- Tags (multiple only): one removable Tag per chosen value, in one line before the input. Values that don’t fit are counted as “+N”.
+- Clear button: removes the text and the value. It is there only while there is something to clear.
+- Chevron button: opens and closes the list. The chevron turns while the list is open.
+- Description (optional): help below the field. The error message replaces it when the field is invalid.
+- List: the options, in a popover below the field. An option has a label and, optionally, an icon and a description. The chosen option shows a check; in a multiple Combobox every option has a checkbox.
 
 ### Sizes
 
@@ -93,7 +93,7 @@ In `lg` the field and the options use `body-md`, the option detail `body-sm` and
   <Variant title="Required" body="An asterisk after the label. An empty field stops the form from being sent and shows its error message."><ComboboxPeople label="Budget owner" isRequired /></Variant>
   <Variant title="Invalid" body="A red border and a message that says what to do. The message replaces the description."><ComboboxPeople label="Cost center owner" description="The person who signs off the costs." isInvalid errorMessage="Choose a person." /></Variant>
   <Variant title="Read-only" body="Shows a value that can’t be changed here. The field stays focusable and readable, and it has no clear button and no chevron."><ComboboxPeople label="Created by" defaultValue="hansen" isReadOnly /></Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><ComboboxPeople label="Signatory" description="Only workspace admins can change the signatory." defaultValue="eriksson" isDisabled /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description. It stays readable."><ComboboxPeople label="Signatory" description="Only workspace admins can change the signatory." defaultValue="eriksson" isDisabled /></Variant>
 </Variants>
 
 ## Related

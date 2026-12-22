@@ -23,10 +23,10 @@ const run = () => undefined;
 const STAGE: CSSProperties = { contain: 'layout', flex: 'auto', minInlineSize: 0, overflowX: 'clip' };
 
 const invoices = [
-  { id: '2041', title: 'Invoice 2041', text: 'Harbor Dental · $1,240.00' },
-  { id: '2042', title: 'Invoice 2042', text: 'Northwind Studio · $380.00' },
-  { id: '2043', title: 'Invoice 2043', text: 'Maple Street Clinic · $2,915.50' },
-  { id: '2044', title: 'Invoice 2044', text: 'Blue Door Bakery · $96.00' },
+  { id: '2041', title: 'Invoice 2041', text: 'Harbor Dental, $1,240.00' },
+  { id: '2042', title: 'Invoice 2042', text: 'Northwind Studio, $380.00' },
+  { id: '2043', title: 'Invoice 2043', text: 'Maple Street Clinic, $2,915.50' },
+  { id: '2044', title: 'Invoice 2044', text: 'Blue Door Bakery, $96.00' },
 ];
 
 const ACTIONS: Record<string, BulkAction[]> = {
