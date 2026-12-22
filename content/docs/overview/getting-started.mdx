@@ -16,30 +16,47 @@ This page takes you from an empty React project to a first screen with med.o com
 
 ## Before you start
 
-You need React 19 and a build tool that imports CSS from packages, such as Vite or Next.js.
+You need React 19 and a build tool that imports CSS from packages, such as Next.js or Vite. A new project of either one is a good start.
+
+<CodeTabs label="Build tool">
+
+```bash title="Next.js"
+npx create-next-app@latest my-app --yes
+```
+
+```bash title="Vite"
+npm create vite@latest my-app -- --template react-ts
+```
+
+</CodeTabs>
 
 - React and React DOM 19: both are peer dependencies of `@med-o/ui` (`^19.0.0`), so npm reports a conflict with an older React.
-- Node.js: the packages set no version of their own, your build tool does. Next.js 16 needs Node.js 20.9 or later, Vite 8 needs 20.19 or 22.12 and later; the design system builds and tests its packages on Node.js 24.
-- Vite and Next.js are both tested: on every pull request of the design system, a fresh app of each builds with the packed packages, exactly as npm ships them.
+- Node.js: the packages set no version of their own, your build tool does. Next.js 16 needs Node.js 20.9 or later, Vite 8 needs 20.19 or 22.12 and later.
+- Next.js and Vite are both tested: on every pull request, a new app of each is built with the code on this page.
 - Browsers: Chrome and Edge 117, Safari 17.5, Firefox 129 and Samsung Internet 24 are the minimum. [Versioning & support](/docs/guides/versioning-and-support) has the details.
 
 ## Install the packages
 
-One command installs the components, the tokens, React Aria Components and the two fonts.
+Two commands install the components, the tokens, React Aria Components, the icons and the two fonts.
 
-```bash
-npm install @med-o/ui @med-o/design-tokens react-aria-components @fontsource/dm-sans @fontsource/dm-mono
-```
+<Install packages={['@med-o/ui @med-o/design-tokens react-aria-components lucide-react', '@fontsource/dm-sans @fontsource/dm-mono']} />
 
 - `@med-o/ui` depends on exactly its own version of `@med-o/design-tokens`, so install and update the two together.
-- `react-aria-components` is already a dependency of `@med-o/ui`. List it yourself, because you import `I18nProvider` from it, and pnpm only lets you import what your own `package.json` lists.
+- `react-aria-components` and `lucide-react` are already dependencies of `@med-o/ui`. List them yourself, because your app imports from both, and pnpm only lets you import what your own `package.json` lists.
 - The packages contain no font files. The tokens name DM Sans for text and DM Mono for code; the Fontsource packages serve both from your own app, so no request goes to a font service.
+
+## Remove the template styles
+
+A new project brings its own styles, and they would win over the components. Remove them before you import med.o.
+
+- Next.js: empty `app/globals.css`. The next step fills it. Delete `app/page.module.css` if your template has one.
+- Vite: empty `src/index.css`. The next step fills it. Delete `src/App.css`; its import goes when you replace `src/App.tsx`.
 
 ## Import the styles and fonts
 
-Import the styles once, at the root of the app, in this order: fonts, tokens, text styles, page base, components.
+Import the styles once, at the root of the app, in this order: fonts, tokens, text styles, page base, components. This is the whole content of `app/globals.css` in Next.js and of `src/index.css` in Vite. Both templates import that file already.
 
-```css title="app/globals.css" lineNumbers
+```css title="globals.css" lineNumbers
 /* DM Sans in the four weights of the text styles, DM Mono for code */
 @import "@fontsource/dm-sans/400.css";
 @import "@fontsource/dm-sans/500.css";
@@ -53,8 +70,6 @@ Import the styles once, at the root of the app, in this order: fonts, tokens, te
 @import "@med-o/ui/styles.css";
 ```
 
-Then import the file once: `import './globals.css';` at the top of `app/layout.tsx` in Next.js, or of `src/main.tsx` in Vite. You can also import the same files from JavaScript, such as `import '@med-o/ui/styles.css';`, as long as the order stays.
-
 - `tokens.css` holds every `--medo-*` variable, in Light and Dark. The components read only these, so it comes first.
 - `typography.css` adds the `medo-text-*` classes for your own text, such as `medo-text-heading-lg`.
 - `base.css` removes the browser margins, sets `border-box` and gives `body` the page background, text color and font.
@@ -62,16 +77,20 @@ Then import the file once: `import './globals.css';` at the top of `app/layout.t
 
 DM Mono loads in 400 only, because the code text styles use the regular weight.
 
-## Set the language
+## Set the language and the toasts
 
-Wrap the app in one `I18nProvider` and pin the locale, even when your app has one language. Without it, the built-in texts of the components (close buttons, screen reader names, validation messages) follow the browser, so a German browser shows German texts next to your English content.
+Wrap the app in one `I18nProvider` and pin the locale, even when your app has one language. Without it, the built-in texts of the components (close buttons, screen reader names, error texts of fields) follow the browser, so a German browser shows German texts next to your English content. `ToastRegion` is the place where toasts appear; render it once.
 
-```tsx title="app/providers.tsx" lineNumbers
+<CodeTabs label="Build tool">
+
+```tsx title="Next.js" lineNumbers
+// app/providers.tsx
 'use client';
 
 import type { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { I18nProvider, RouterProvider } from 'react-aria-components';
+import { ToastRegion } from '@med-o/ui';
 
 export function Providers({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -79,35 +98,92 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <I18nProvider locale="en-US">
       <RouterProvider navigate={router.push}>{children}</RouterProvider>
+      <ToastRegion />
     </I18nProvider>
   );
 }
 ```
 
-- In Next.js, wrap `{children}` in `app/layout.tsx` with `<Providers>`. The file starts with `'use client'`, because React context needs a client component.
-- `RouterProvider` lets links and menus of `@med-o/ui` navigate with the Next.js router instead of loading the whole page. In Vite, leave it out or pass the `navigate` function of your router, and wrap `<App />` in `src/main.tsx`.
-- Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it.
+```tsx title="Vite" lineNumbers nocheck
+// src/main.tsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { I18nProvider } from 'react-aria-components';
+import { ToastRegion } from '@med-o/ui';
+import App from './App';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <I18nProvider locale="en-US">
+      <App />
+      <ToastRegion />
+    </I18nProvider>
+  </StrictMode>,
+);
+```
+
+</CodeTabs>
+
+In Next.js, the layout then wraps every page with the providers. In Vite there is no layout: skip this file.
+
+```tsx title="app/layout.tsx" lineNumbers nocheck
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { Providers } from './providers';
+import './globals.css';
+
+export const metadata: Metadata = { title: 'My app' };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+- The providers file starts with `'use client'`, because React context needs a client component.
+- `RouterProvider` lets links and menus of `@med-o/ui` navigate with the Next.js router instead of loading the whole page. In Vite, add it with the `navigate` function of your router once you have one.
+- Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it. In Vite it stands in `index.html`.
 
 `@med-o/ui` ships its built-in texts in English and German. [Languages](/docs/guides/languages) shows how to switch to German, add another language or replace a single text.
 
 ## Build a first screen
 
-A first screen is a form with one Text Field and one Button, laid out by Container and Stack.
+A first screen is a form with one Text Field and one Button, laid out by Container and Stack. It checks what the server answers and confirms the result with a Toast.
 
-```tsx title="app/sign-up/page.tsx" lineNumbers
+<CodeTabs label="Build tool">
+
+```tsx title="Next.js" lineNumbers
+// app/sign-up/page.tsx
 'use client';
 
-import { Button, Container, Form, Stack, TextField } from '@med-o/ui';
+import { Button, ButtonGroup, Container, FieldErrors, Form, Stack, TextField, toast } from '@med-o/ui';
+
+async function signUp(data: FormData) {
+  const response = await fetch('/api/sign-up', { method: 'POST', body: data });
+  // A problem with one field shows at that field.
+  if (response.status === 409) throw new FieldErrors({ email: 'Already registered. Sign in instead.' });
+  // Any other failure shows the built-in message above the fields. The input stays.
+  if (!response.ok) throw new Error(`Sign-up failed with ${response.status}`);
+  toast('Account created');
+}
 
 export default function SignUpPage() {
   return (
     <Container as="main" size="prose">
       <Stack>
         <h1 className="medo-text-heading-lg">Sign up</h1>
-        <Form onSave={(data) => fetch('/api/sign-up', { method: 'POST', body: data })}>
+        <Form onSave={signUp}>
           <Stack gap="fields">
             <TextField name="email" label="Email" type="email" isRequired />
-            <Button type="submit">Create account</Button>
+            <ButtonGroup context="content">
+              <Button type="submit">Create account</Button>
+            </ButtonGroup>
           </Stack>
         </Form>
       </Stack>
@@ -116,10 +192,48 @@ export default function SignUpPage() {
 }
 ```
 
+```tsx title="Vite" lineNumbers
+// src/App.tsx
+import { Button, ButtonGroup, Container, FieldErrors, Form, Stack, TextField, toast } from '@med-o/ui';
+
+async function signUp(data: FormData) {
+  const response = await fetch('/api/sign-up', { method: 'POST', body: data });
+  // A problem with one field shows at that field.
+  if (response.status === 409) throw new FieldErrors({ email: 'Already registered. Sign in instead.' });
+  // Any other failure shows the built-in message above the fields. The input stays.
+  if (!response.ok) throw new Error(`Sign-up failed with ${response.status}`);
+  toast('Account created');
+}
+
+export default function App() {
+  return (
+    <Container as="main" size="prose">
+      <Stack>
+        <h1 className="medo-text-heading-lg">Sign up</h1>
+        <Form onSave={signUp}>
+          <Stack gap="fields">
+            <TextField name="email" label="Email" type="email" isRequired />
+            <ButtonGroup context="content">
+              <Button type="submit">Create account</Button>
+            </ButtonGroup>
+          </Stack>
+        </Form>
+      </Stack>
+    </Container>
+  );
+}
+```
+
+</CodeTabs>
+
+In Next.js, open `/sign-up`. The address `/api/sign-up` stands for your own server: until it exists, the form shows “Could not save. Your input is kept. Try again.”
+
 - `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule (`content` by default, `fields` between form fields) so you choose no pixel value.
-- `Form` checks the fields on submit, shows each error at its field and moves the focus to the first one. `onSave` runs only when every field is valid, and the form stays pending while its promise runs.
+- `Form` checks the fields on submit, shows each error at its field and moves the focus to the first one. The texts for a missing or wrong entry are built in.
+- `onSave` runs only when every field is valid. While its promise runs, the submit Button shows the pending state by itself. When the promise fails, the form says so.
+- `ButtonGroup` with `context="content"` keeps the button at the start, in line with the fields.
 - The props follow React Aria: `onPress` instead of `onClick`, `isRequired` and `isDisabled` instead of `required` and `disabled`.
-- `'use client'` is needed in the Next.js App Router, because the page passes a function to `Form`. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript. In Vite, leave the line out and use the component as your `App`.
+- `'use client'` is needed in the Next.js App Router, because the page passes a function to `Form`. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript.
 
 Every component has its own page with its rules and examples: start with [Button](/docs/components/button), [Text Field](/docs/components/text-field), [Container](/docs/components/container) and [Stack](/docs/components/stack). The [Form](/docs/patterns/form) pattern shows validation, loading and errors in detail.
 
@@ -136,9 +250,31 @@ Each theme also sets `color-scheme`, so scrollbars and native form controls swit
 
 ## With Tailwind CSS
 
-The Tailwind theme turns every token into a utility class, and the components work next to it. Set up Tailwind CSS v4 for your build tool first: the theme uses `@theme`, which v3 does not know.
+The Tailwind theme turns every token into a utility class, and the components work next to it. It needs Tailwind CSS v4, because it uses `@theme`, which v3 does not know. Two steps set Tailwind up: install it with the plugin of your build tool, then add the plugin to the config.
 
-```css title="app/globals.css" lineNumbers
+<CodeTabs label="Build tool">
+
+```js title="Next.js"
+// npm install tailwindcss @tailwindcss/postcss
+// postcss.config.mjs
+export default { plugins: { '@tailwindcss/postcss': {} } };
+```
+
+```ts title="Vite" nocheck
+// npm install tailwindcss @tailwindcss/vite
+// vite.config.ts
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+export default defineConfig({ plugins: [react(), tailwindcss()] });
+```
+
+</CodeTabs>
+
+Then this is the whole CSS file:
+
+```css title="globals.css" lineNumbers
 @import "tailwindcss";
 @import "@fontsource/dm-sans/400.css";
 @import "@fontsource/dm-sans/500.css";

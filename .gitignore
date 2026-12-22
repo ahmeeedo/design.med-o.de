@@ -7,7 +7,7 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Written by scripts/page-dates.mjs before every build
+# Written by scripts/page-dates.mjs and scripts/facts.mjs before every build
 generated/
 
 # Playwright

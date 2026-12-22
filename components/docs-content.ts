@@ -12,6 +12,7 @@ import { VFile } from 'vfile';
 import { matter } from 'vfile-matter';
 import { z } from 'zod';
 import { TABS, isTabbed, type PageType, type Tab } from './content-schema';
+import { fillFacts } from './facts';
 import type { DocsArea } from './site-data';
 
 /** The docs areas in sidebar order. */
@@ -120,10 +121,10 @@ const fail = (file: string, problems: string[]): never => {
 const issues = (error: z.ZodError) =>
   error.issues.map((issue) => `${issue.path.join('.') || 'front matter'} – ${issue.message}`);
 
-/** Reads one MDX file and strips its front matter; the raw matter stays in file.data.matter. */
+/** Reads one MDX file, puts the package facts in and strips its front matter; the raw matter stays in file.data.matter. */
 async function readMdx(...segments: string[]): Promise<{ relative: string; file: VFile; matter: unknown }> {
   const relative = path.posix.join('content/docs', ...segments);
-  const file = new VFile({ path: relative, value: await readFile(path.join(ROOT, ...segments), 'utf8') });
+  const file = new VFile({ path: relative, value: fillFacts(await readFile(path.join(ROOT, ...segments), 'utf8'), relative) });
   matter(file, { strip: true });
   return { relative, file, matter: file.data.matter };
 }

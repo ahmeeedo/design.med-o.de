@@ -33,7 +33,7 @@ Try the Playground: the email `taken@example.com` is already registered, the inv
 - Form: the element around the fields. It sets no layout of its own and holds the pending state while it saves.
 - Form error (only after a failed save): a danger Alert above the first field for a problem that belongs to no field. It takes the focus.
 - Fields: Text Fields and other fields, each with a `name`. Their own error text appears below them.
-- Submit button: a Button with `type="submit"`. It shows the pending state while the form saves.
+- Submit button: a Button with `type="submit"`. It shows the pending state by itself while `onSave` runs.
 - Error count (not visible): a polite announcement for screen readers after a submit with errors: “2 fields need attention”.
 
 ### Sizes
@@ -51,7 +51,7 @@ The Form has one size: it is as wide as its container and adds no height of its 
 Put the fields in one column with the rule `fields` between them: 16 px below 640 px and 24 px from 640 px (`layout-gap-fields`). The Form sets no gap itself, so add `className="medo-stack medo-gap-fields"`.
 
 - Form error: the first item in the form, above the first field, with the same gap.
-- Submit: after the last field, at the start of the line in a page form. Footer layouts with a Cancel button follow the [Form pattern](/docs/patterns/form).
+- Submit: after the last field, at the start of the line. [Button](/docs/components/button) has the position for every other place, such as a Dialog.
 - Width: the Form fills its container. Keep a single-column form to about 400 px (`size-width-2xl`), as in the examples, so lines stay short.
 - Below 640 px: the gap shrinks to 16 px and the Form error wraps; nothing else changes.
 
@@ -59,7 +59,7 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Field error | `body-sm` | How to fix it: “Enter a valid email address.” |
+| Field error | `body-sm` | How to fix it: “Enter your work email.” Without your own text, a built-in one names the rule. |
 | Server error | `body-sm` | The problem and the way out: “Already registered. Sign in instead.” |
 | Form error | `label-md` | One sentence with what to do: “This invite has expired. Ask for a new one.” |
 | Save failed | `label-md` | Built in. Set your own with `saveErrorMessage`. |
@@ -76,7 +76,7 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 The Form has no visual variants. What you choose is how a problem reaches the reader: press the button in each example to see it.
 
 <Variants>
-  <Variant title="Errors at the fields" body="The browser checks: required, type, pattern. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></Variant>
+  <Variant title="Errors at the fields" body="The browser checks: required, type, pattern. Without an own text, a built-in one says what to do. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></Variant>
   <Variant title="Server error at a field" body="Reject onSave with FieldErrors and the field name. The message appears at the field and goes away once the field is changed and left."><FormServerError /></Variant>
   <Variant title="Error of the whole form" body="A problem that belongs to no field, such as an expired invitation: FieldErrors with a second argument, or the formError prop."><FormWholeError /></Variant>
   <Variant title="Save failed" body="Any other rejection, such as a lost connection, shows the built-in message above the fields. The input stays."><FormSaveFailed /></Variant>

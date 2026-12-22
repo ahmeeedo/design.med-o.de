@@ -14,7 +14,7 @@ related:
 
 You know what an update can change before you install it, and which browsers and components you can build on. The version number, the changelog and the status of a component each make one promise, and an update is safe when you check all three.
 
-`@med-o/ui` and `@med-o/design-tokens` are released together and always share one version number. Version 0.23.0 lists 49 components: 1 is Stable, 42 are Beta and 6 are Experimental. Use Beta and Stable components in products, and Experimental ones when you can follow an API change in the next minor release.
+`@med-o/ui` and `@med-o/design-tokens` are released together and always share one version number. Version {facts.version} lists {facts.components} components: {facts.stable} Stable, {facts.beta} Beta and {facts.experimental} Experimental. Use Beta and Stable components in products, and Experimental ones when you can follow an API change in the next minor release.
 
 ## Steps
 
@@ -41,46 +41,32 @@ Four enhancements depend on one browser feature each. A browser without the feat
 
 `@med-o/ui` depends on exactly its own version of `@med-o/design-tokens`, so install and update both in one command.
 
-<CodeTabs label="Package manager">
-
-```bash title="npm"
-npm install @med-o/ui@latest @med-o/design-tokens@latest
-```
-
-```bash title="pnpm"
-pnpm add @med-o/ui@latest @med-o/design-tokens@latest
-```
-
-```bash title="yarn"
-yarn add @med-o/ui@latest @med-o/design-tokens@latest
-```
-
-</CodeTabs>
+<Install packages="@med-o/ui@latest @med-o/design-tokens@latest" />
 
 `npm ls @med-o/design-tokens` lists every copy in the project. One copy is right: with two, your CSS imports other token values than the components are built with.
 
 ### Choose the version range
 
-The range in `package.json` decides which releases an install takes on its own. While the packages are 0.x, `^0.23.0` allows patch releases only: 0.23.1, but not 0.24.0. The package managers write this range by default.
+The range in `package.json` decides which releases an install takes on its own. While the packages are 0.x, `^{facts.version}` allows patch releases only: {facts.nextPatch}, but not {facts.nextMinor}. The package managers write this range by default.
 
 ```json title="package.json" lineNumbers
 {
   "dependencies": {
-    "@med-o/design-tokens": "^0.23.0",
-    "@med-o/ui": "^0.23.0"
+    "@med-o/design-tokens": "^{facts.version}",
+    "@med-o/ui": "^{facts.version}"
   }
 }
 ```
 
-A patch release holds bug fixes only, so take it without a check. Fixes go into the latest version only: when 0.24.0 is out, 0.23 gets no more patches.
+A patch release holds bug fixes only, so take it without a check. Fixes go into the latest version only: when {facts.nextMinor} is out, {facts.minorVersion} gets no more patches.
 
-Releases have no fixed day. A version is published when its changes are merged and every test passed for that commit. The changelog lists 30 releases from 0.2.0 on October 28, 2026 to 0.23.0 on November 30, 2026: 22 minor and 8 patch.
+Releases have no fixed day. A version is published when its changes are merged and every test passed for that commit. The changelog lists {facts.releases} releases from {facts.firstVersion} on {facts.firstDate} to {facts.version} on {facts.latestDate}: {facts.minorReleases} minor and {facts.patchReleases} patch.
 
 ### Read the breaking changes before a minor update
 
 A minor release can break your code while the packages are 0.x, and the changelog marks each such change with “Breaking:”. Open the Changelog, set the filter to Breaking and read every entry between your version and the new one. Each entry ends with a sentence that starts with “Update:” and says what to do.
 
-6 of the 22 minor releases hold a breaking change, 8 changes in total. 6 of the 8 are new built-in texts, which concern you only when you pass your own language to `MessagesProvider`.
+{facts.breakingReleases} of the {facts.releases} releases hold a breaking change, {facts.breakingChanges} changes in total. Many of them are new built-in texts, which concern you only when you pass your own language to `MessagesProvider`.
 
 Install the new version, then run your type check. A renamed prop, a removed value and a missing built-in text are TypeScript errors, so the compiler finds the places for you.
 
@@ -115,8 +101,8 @@ The third number is a patch, the second a minor and the first a major release. S
 
 | Release | Example | May contain |
 | --- | --- | --- |
-| Patch | 0.23.1, later 1.2.1 | Bug fixes only. |
-| Minor while 0.x | 0.24.0 | New features and breaking changes, each marked “Breaking:”. |
+| Patch | {facts.nextPatch}, later 1.2.1 | Bug fixes only. |
+| Minor while 0.x | {facts.nextMinor} | New features and breaking changes, each marked “Breaking:”. |
 | Minor from 1.0 | 1.3.0 | New features only. Nothing you use stops working. |
 | Major | 2.0.0 | Breaking changes, each with how to update. |
 
@@ -175,7 +161,7 @@ for (const name of used) {
 }
 ```
 
-Node.js 24 runs the file as it is. With 0.23.0 it prints `stable` for Button, `beta` for Dialog and `experimental` for Stepper, and ends with the error code 1.
+Node.js 24 runs the file as it is. With {facts.version} it prints `stable` for Button, `beta` for Dialog and `experimental` for Stepper, and ends with the error code 1.
 
 ```bash
 node scripts/component-status.ts
@@ -190,7 +176,7 @@ node scripts/component-status.ts
 | React 19 | `react` and `react-dom` are peer dependencies with the range `^19.0.0`. |
 | ESM only | One module per component, each with its own import path such as `@med-o/ui/button`. |
 | Server components | `Stack`, `Grid`, `Container`, `Badge` and `Code` render in React Server Components. Every interactive component is marked `"use client"`. |
-| React Aria Components 1.22.1 or newer | Installed with `@med-o/ui`. `Toast` builds on React Aria’s toast, which React Aria still marks as unstable. |
+| React Aria Components {facts.reactAria} or newer | Installed with `@med-o/ui`. `Toast` builds on React Aria’s toast, which React Aria still marks as unstable. |
 | Shiki 4, optional | Only `highlight` from `@med-o/ui/highlight` needs it. |
 | WCAG 2.2 AA | The accessibility target in Light and Dark. A violation is a bug: report it as an issue on GitHub. |
 
@@ -198,10 +184,10 @@ A CI run every Monday builds a fresh Vite app and a fresh Next.js app with the n
 
 ## Pitfalls
 
-- Two different versions, such as `@med-o/ui` 0.23.0 with `@med-o/design-tokens` 0.22.0: the package manager installs a second copy of the tokens for the components, and your CSS still imports the older one. Update both in one command.
-- `npm update` for a fix while the packages are 0.x: it stays inside 0.23, and fixes go into the latest version only. Install `@latest` after you read the breaking changes.
-- A minor update without the changelog while the packages are 0.x: 6 of the 22 minor releases changed something you may use. Set the filter to Breaking first.
-- Beta read as “not ready”: a Beta component is complete and tested automatically, and 42 of the 49 components are Beta. Use it, and test your main flows with a screen reader, because that check is still open.
+- Two different versions, such as `@med-o/ui` {facts.version} with `@med-o/design-tokens` {facts.previousMinor}: the package manager installs a second copy of the tokens for the components, and your CSS still imports the older one. Update both in one command.
+- `npm update` for a fix while the packages are 0.x: it stays inside {facts.minorVersion}, and fixes go into the latest version only. Install `@latest` after you read the breaking changes.
+- A minor update without the changelog while the packages are 0.x: {facts.breakingReleases} of the {facts.releases} releases changed something you may use. Set the filter to Breaking first.
+- Beta read as “not ready”: a Beta component is complete and tested automatically, and {facts.beta} of the {facts.components} components are Beta. Use it, and test your main flows with a screen reader, because that check is still open.
 - An Experimental component used directly on many screens: its API can change in the next minor release. Wrap it in one component of your own, so a change has one place.
 - The automatic tests as proof for phones: they run in desktop engines, and real mobile devices are not tested. Test your main flows on a phone before a release.
 - A deprecated name left in the code: it keeps working for at least one more minor version, and then its removal breaks the build. Replace it in the update that marks it.

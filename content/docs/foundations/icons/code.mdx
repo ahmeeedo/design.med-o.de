@@ -55,17 +55,7 @@ export function Hint({ children }: { children: ReactNode }) {
 
 The components take icons from `lucide-react`. `@med-o/ui` depends on it already, but your app imports the icons, so add it to your own `package.json`: a package manager such as pnpm only lets you import what is listed there.
 
-<CodeTabs label="Package manager">
-
-```bash title="npm"
-npm install lucide-react
-```
-
-```bash title="pnpm"
-pnpm add lucide-react
-```
-
-</CodeTabs>
+<Install packages="lucide-react" />
 
 Pass the icon as an element, without props. The component sizes it, colors it and hides it from screen readers.
 
@@ -93,6 +83,6 @@ export function ReportToolbar({ onClose }: { onClose: () => void }) {
 | `icon` in an action object | Bulk Action Bar actions, List View swipe actions |
 | `leadingIcon` | Text Field, Select, Combobox |
 
-Icon Button and Menu items require an icon; everywhere else it is optional.
+Icon Button, Menu items, a Submenu, List View swipe actions and the `InputAction` in a Text Field require an icon. Everywhere else it is optional.
 
 The size values are also in JavaScript, for code without CSS variables: `tokens['size-icon-md']` from `@med-o/design-tokens/js` holds the rem value.

@@ -78,7 +78,7 @@ The texts are built in, in English and German. Replace them through the props wh
 
 <Variants layout="full">
   <Variant title="Full" body="The default from 640 px: the summary and the page list. Use it below every table and list with more than one page. Below 640 px it turns compact on its own."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
-  <Variant title="With rows per page" body="A Select next to the summary sets how many rows a page holds. Use it in tables where people compare many rows. A new size starts at page 1."><PaginationRows label="Payment pages" /></Variant>
+  <Variant title="With rows per page" body="A Select next to the summary sets how many rows a page holds. Use it in tables where people compare many rows. Your app goes back to page 1 when the size changes."><PaginationRows label="Payment pages" /></Variant>
   <Variant title="Large" body={'Items of 48 px with 16 px numbers, `size="lg"`. Use it in touch-first layouts, such as a tablet at a counter.'}><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
   <Variant title="Compact" body={'Previous, “Page 5 of 19” and next, with 48 px buttons. It is what you get below 640 px; set `variant="compact"` for narrow panels and cards on larger screens.'}><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
   <Variant title="As links" body="With `getPageHref` every page, previous and next are real links. Use it on websites, such as search results: every page has a URL that can be shared, and the back button works. It looks the same as the buttons."><PaginationLinks label="Search result pages" /></Variant>

@@ -13,7 +13,7 @@ related:
 
 Your app shows Light, Dark and your own brand without a change to any component. A theme is a set of token values, and the components read only tokens, so a new value reaches all of them at once.
 
-97 color tokens have one value for Light and one for Dark. A brand sets 11 tokens, the `primary` ramp, and 14 color tokens follow in both themes. Use `data-theme` when your app needs its own theme switch, and the ramp when buttons, links and brand surfaces take your color.
+{facts.themedColors} color tokens take another value in Dark than in Light. A brand sets 11 tokens, the `primary` ramp, and 14 color tokens follow in both themes. Use `data-theme` when your app needs its own theme switch, and the ramp when buttons, links and brand surfaces take your color.
 
 ## Steps
 
@@ -49,6 +49,47 @@ export function setTheme(theme: Theme) {
     // Storage is blocked: the choice still applies to this page.
   }
 }
+
+/** The stored choice, or "system" when there is none. */
+export function getTheme(): Theme {
+  try {
+    const stored = localStorage.getItem('theme');
+    return stored === 'light' || stored === 'dark' ? stored : 'system';
+  } catch {
+    return 'system';
+  }
+}
+```
+
+The switch itself can be a segmented Toggle Button group with the three choices.
+
+```tsx title="ThemeSwitch.tsx" lineNumbers
+'use client';
+
+import { useEffect, useState } from 'react';
+import { ToggleButton, ToggleButtonGroup } from '@med-o/ui/toggle-button';
+import { getTheme, setTheme, type Theme } from './theme';
+
+export function ThemeSwitch() {
+  const [theme, setValue] = useState<Theme>('system');
+  // The server does not know the stored choice, so it is read after the first render.
+  useEffect(() => setValue(getTheme()), []);
+
+  return (
+    <ToggleButtonGroup
+      aria-label="Theme"
+      selectedKeys={[theme]}
+      onSelectionChange={([key]) => {
+        setTheme(key as Theme);
+        setValue(key as Theme);
+      }}
+    >
+      <ToggleButton id="system">System</ToggleButton>
+      <ToggleButton id="light">Light</ToggleButton>
+      <ToggleButton id="dark">Dark</ToggleButton>
+    </ToggleButtonGroup>
+  );
+}
 ```
 
 Apply the stored choice in `<head>`, before the first paint. A script that runs later paints the system theme first, so the page flashes.
@@ -66,7 +107,7 @@ Apply the stored choice in `<head>`, before the first paint. A script that runs 
 </head>
 ```
 
-In React, add `suppressHydrationWarning` to `<html>`, because the script sets the attribute before React hydrates.
+In Next.js, put the script into the `<head>` of `app/layout.tsx` with `dangerouslySetInnerHTML`, and add `suppressHydrationWarning` to `<html>`, because the script sets the attribute before React hydrates. In Vite, it goes into `index.html` as shown.
 
 ### Set your brand
 
@@ -90,7 +131,7 @@ Your brand is one ramp of 11 steps, `--medo-color-primary-50` to `--medo-color-p
 
 Import the file after the tokens. Both write to `:root`, and the later rule wins.
 
-```css title="main.css" lineNumbers
+```css title="globals.css" lineNumbers
 @import "@med-o/design-tokens/css/tokens.css";
 @import "@med-o/ui/styles.css";
 @import "./brand.css";
@@ -100,7 +141,7 @@ Make each step darker than the one before. The themes count on that order: Light
 
 ### Check the contrast
 
-Every text pair must reach 4.5 : 1, the WCAG 2.2 AA minimum for text. The token build checks 80 pairs with med.o’s colors and fails below that, but 36 of them read the ramp, so your values need their own check.
+Every text pair must reach 4.5 : 1, the WCAG 2.2 AA minimum for text. The token build checks {facts.contrastPairs} pairs with med.o’s colors and fails below that, but 36 of them read the ramp, so your values need their own check.
 
 Nine pairs decide for a ramp that gets darker with each step: when they pass, every checked pair that reads the ramp passes. Check them with any contrast tool, or with the script under Examples.
 

@@ -44,14 +44,22 @@ md is the default. Use one size per group of buttons.
 
 ### Alignment and spacing
 
-Group related buttons in a Button group: 8 px apart (`space-2`), all the same size, at most one primary. The main action sits at the end of the reading path.
+Group related buttons in a Button group: 8 px apart (`space-2`), all the same size, at most one primary. Where the buttons stand decides their alignment and their order.
 
 ![A Button group with Delete on the left and Cancel and Save on the right. A redline marks the 8 px gap between Cancel and Save.](/spec/button/spacing.svg)
 
-- Footer of forms, dialogs and sheets: right-aligned, primary on the right, a destructive action on the far left.
-- Content (hero, teaser, empty state): left-aligned, primary first.
-- Below 640 px: stacked, full width, primary on top.
-- More than three actions: move the rest into an overflow menu.
+| Where | Alignment | Order |
+| --- | --- | --- |
+| Form on a page, step of a long form | Start, in line with the fields | Main action first |
+| Content: hero, teaser, Alert | Start, in line with the text | Main action first |
+| Empty State | Centered with the text | Main action first |
+| Footer of a Dialog, Drawer, Bottom Sheet or Card | End | Main action last, a destructive one alone at the start |
+| Header, next to a title | End | Main action last |
+| Button group below 640 px | Full width, one below the other | Main action on top |
+
+In a page form the eye runs down the start edge from field to field, so the button waits there. A footer closes a surface, so the main action stands at its end, where the reading stops.
+
+With more than three actions, move the rest into an overflow menu.
 
 ## Content
 
@@ -69,7 +77,7 @@ Group related buttons in a Button group: 8 px apart (`space-2`), all the same si
 ## Variants
 
 <Variants>
-  <Variant title="Primary" body="The main action of an area. One per area, at the end of the reading path."><Button>Save changes</Button></Variant>
+  <Variant title="Primary" body="The main action of an area. One per area."><Button>Save changes</Button></Variant>
   <Variant title="Secondary" body="Actions next to the main one, such as Cancel or Back."><Button variant="secondary">Cancel</Button></Variant>
   <Variant title="Ghost" body="Low emphasis: toolbars, card headers and actions repeated in lists."><Button variant="ghost">Edit</Button></Variant>
   <Variant title="Danger" body="Destructive actions, such as the confirming button in a delete dialog. Only for actions that destroy something."><Button variant="danger">Delete project</Button></Variant>

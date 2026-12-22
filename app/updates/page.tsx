@@ -148,7 +148,7 @@ export default async function Updates() {
               ))}
             </Grid>
             <p className="medo-text-body-sm medo-text-secondary">
-              Tested in every pull request: Chromium, WebKit and Firefox, in Light and Dark.
+              Tested in every pull request: Chromium in Light and Dark, Firefox and WebKit in Light.
             </p>
           </Section>
           <Section id="help" title="Help and resources" text="Report a problem, read the source, open the design files.">

@@ -11,9 +11,9 @@ related:
 
 ## Goal
 
-The components speak the language of your app: their built-in texts, dates and numbers follow one locale. You set it once at the root, and every close button, screen reader name, announcement and validation message switches with it.
+The components speak the language of your app: their built-in texts, dates and numbers follow one locale. You set it once at the root, and every close button, screen reader name, announcement and error text of a field switches with it.
 
-`@med-o/ui` holds 158 built-in texts in 28 groups, in English and German. Use the built-in languages when your app is in English or German, and your own texts for any other language or a different tone.
+`@med-o/ui` holds {facts.texts} built-in texts in {facts.textGroups} groups, in English and German. Use the built-in languages when your app is in English or German, and your own texts for any other language or a different tone.
 
 ## Steps
 
@@ -21,21 +21,7 @@ The components speak the language of your app: their built-in texts, dates and n
 
 The locale comes from the `I18nProvider` of React Aria, so your app imports `react-aria-components` itself. `@med-o/ui` already depends on it, but a package manager such as pnpm only lets you import what your own `package.json` lists.
 
-<CodeTabs label="Package manager">
-
-```bash title="npm"
-npm install react-aria-components
-```
-
-```bash title="pnpm"
-pnpm add react-aria-components
-```
-
-```bash title="yarn"
-yarn add react-aria-components
-```
-
-</CodeTabs>
+<Install packages="react-aria-components" />
 
 Keep one copy in the project: a second copy has its own locale, and the components do not see your provider. `npm ls react-aria-components` lists every copy.
 
@@ -119,7 +105,7 @@ export function Providers({ children }: { children: ReactNode }) {
 }
 ```
 
-47 of the 158 texts are functions, because they contain a number or a name. Each language builds its own plural forms there, as `more` does above.
+{facts.textFunctions} of the {facts.texts} texts are functions, because they contain a number or a name. Each language builds its own plural forms there, as `more` does above.
 
 Remove `...enMessages` when the translation is complete. Without the spread TypeScript reports every missing text and every wrong parameter; with it, a missing text stays English without a warning.
 

@@ -46,14 +46,14 @@ A Checkbox turns one option on or off: a box with a label, and pressing either o
 | Size | Box and text | Use for |
 | --- | --- | --- |
 | `md` | 16 px box, 14 px text | The default, for pointer and keyboard. |
-| `lg` | 20 px box, 16 px text | Touch-first layouts. A row is 24 px high, not 20 px. |
+| `lg` | 20 px box, 16 px text | Touch-first layouts. The hit area is 44 px high. |
 
 ### Alignment and spacing
 
 The box sits before the label, 8 px apart (`space-2`), and lines up with the first line of the label. A long label wraps next to the box, not under it.
 
 - Description and error message start where the label starts: 24 px from the edge in `md`, 28 px in `lg`.
-- In a group the options sit 8 px apart (`space-2`), with 8 px to the group label above and to the text below.
+- In a group the options sit 8 px apart (`space-2`), in `lg` 20 px (`space-5`), so their hit areas do not overlap. The group label above and the text below stay 8 px away.
 - A horizontal group puts 24 px between the options (`space-6`) and wraps to the next row when they don’t fit. Use it for 2–3 short options; stack everything else.
 - The area you can press is as wide as the box and the label. The space after a short label does nothing, so a press there can’t change the value by accident.
 - In a form a checkbox or a group is one field: align the box with the start edge of the other fields and keep the field distance, 24 px (`layout-gap-fields`).
