@@ -123,22 +123,17 @@ export function TagLongLabel() {
   );
 }
 
-/**
- * A tag that cannot be removed next to one that can. The pair sits on surface/default, as in a product: the example
- * frame has the color of the disabled fill and would hide it.
- */
+/** A tag that cannot be removed next to one that can. */
 export function TagDisabled() {
   return (
-    <div style={{ padding: 'var(--medo-space-3)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}>
-      <TagGroup label="Owners" onRemove={() => {}} disabledKeys={['workspace']}>
-        <Tag id="workspace" icon={<User />}>
-          Finance team
-        </Tag>
-        <Tag id="frieda" icon={<User />}>
-          Frieda Holm
-        </Tag>
-      </TagGroup>
-    </div>
+    <TagGroup label="Owners" onRemove={() => {}} disabledKeys={['workspace']}>
+      <Tag id="workspace" icon={<User />}>
+        Finance team
+      </Tag>
+      <Tag id="frieda" icon={<User />}>
+        Frieda Holm
+      </Tag>
+    </TagGroup>
   );
 }
 

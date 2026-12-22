@@ -1,6 +1,6 @@
 /**
  * The examples of the Switch page that need more than MDX can write: the saving switch holds its state and a timer,
- * and the settings list and the disabled pair need a surface with a width. Every switch has its own name, because
+ * and the settings list and the disabled pair need a width. Every switch has its own name, because
  * all of them are on one page.
  */
 'use client';
@@ -8,23 +8,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Switch } from '@med-o/ui/switch';
 
-/**
- * A piece of surface/default that fills the example frame, as a settings panel does in a product. A switch with its
- * label at the start needs the width, and a disabled track would be hard to see on the frame itself.
- */
+/** A group that fills the example frame, as a settings panel does in a product: a switch with its label at the start needs the width. */
 function Panel({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="medo-stack medo-gap-content"
-      style={{
-        flex: 'auto',
-        padding: 'var(--medo-space-4)',
-        borderRadius: 'var(--medo-radius-md)',
-        backgroundColor: 'var(--medo-color-surface-default)',
-      }}
-    >
+    <div role="group" aria-label={label} className="medo-stack medo-gap-content" style={{ flex: 'auto' }}>
       {children}
     </div>
   );

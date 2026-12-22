@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-text-field--docs
 area: components
 order: 19
+group: Forms
 ---
 
 ## Playground
@@ -78,70 +79,56 @@ A field is as wide as its container, so the layout decides the width: a form col
 
 Put everything a person needs while typing in the description. A placeholder is gone with the first character, so a format or a rule written there can’t be checked against the input.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example>
-      <FieldWidth>
-        <TextField label="Delivery postal code" description="5 digits, for example 68159." />
-      </FieldWidth>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Write the format in the description. It stays while the person types.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example>
-      <FieldWidth>
-        <TextField label="Billing postal code" placeholder="5 digits, for example 68159" />
-      </FieldWidth>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A format in the placeholder is gone with the first character.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Write the format in the description. It stays while the person types.">
+    <FieldWidth>
+      <TextField label="Delivery postal code" description="5 digits, for example 68159." />
+    </FieldWidth>
+  </Do>
+  <Dont caption="A format in the placeholder is gone with the first character.">
+    <FieldWidth>
+      <TextField label="Billing postal code" placeholder="5 digits, for example 68159" />
+    </FieldWidth>
+  </Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Single line" body="The default: one line of free text, such as a name, an email or a title. Enter submits the form around it.">
+<Variants>
+  <Variant title="Single line" body="The default: one line of free text, such as a name, an email or a title. Enter submits the form around it.">
     <FieldWidth><TextField label="Full name" description="As it appears on your invoices." /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Required" body="An asterisk after the label marks a field that must be filled in. Screen readers announce the field as required.">
+  </Variant>
+  <Variant title="Required" body="An asterisk after the label marks a field that must be filled in. Screen readers announce the field as required.">
     <FieldWidth><TextField label="Company name" isRequired /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Leading icon" body="A decorative icon before the text hints at the kind of input, such as an envelope for an email. It never replaces the label.">
+  </Variant>
+  <Variant title="Leading icon" body="A decorative icon before the text hints at the kind of input, such as an envelope for an email. It never replaces the label.">
     <FieldWidth><IconTextField icon="link" type="url" label="Website" placeholder="https://example.com" /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Trailing action" body="An icon button at the end of the input acts on the value, such as showing a password. Its name says what it does now: “Show password”, then “Hide password”.">
+  </Variant>
+  <Variant title="Trailing action" body="An icon button at the end of the input acts on the value, such as showing a password. Its name says what it does now: “Show password”, then “Hide password”.">
     <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Multi-line" body="A text area for longer text. It starts at 3 rows, grows with the text up to 8 rows and scrolls after that. Enter adds a line.">
+  </Variant>
+  <Variant title="Multi-line" body="A text area for longer text. It starts at 3 rows, grows with the text up to 8 rows and scrolls after that. Enter adds a line.">
     <FieldWidth><TextField multiline label="Message to the customer" placeholder="For example: Thank you for your order." description="Appears on the invoice above the total." /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Character limit" body="A counter below the input shows the length and the limit. The limit is soft: you can type past it, the counter turns red and says how many characters are too many.">
+  </Variant>
+  <Variant title="Character limit" body="A counter below the input shows the length and the limit. The limit is soft: you can type past it, the counter turns red and says how many characters are too many.">
     <FieldWidth><TextField label="Invoice title" defaultValue="Consulting, October 2026" characterLimit={60} /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Invalid" body="The border turns red and the message takes the place of the description. It says what is wrong and how to fix it, and it goes away as soon as the input is valid.">
+  </Variant>
+  <Variant title="Invalid" body="The border turns red and the message takes the place of the description. It says what is wrong and how to fix it, and it goes away as soon as the input is valid.">
     <FieldWidth><TextField type="email" label="Reply-to email" defaultValue="anna@" isInvalid errorMessage="Enter a valid email address, for example name@example.com." /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Read-only" body="Shows a value that can’t be changed here, on a subtle background. It stays focusable, so people can select and copy the value.">
-    <FieldWidth surface><TextField label="Customer number" defaultValue="K-1042" isReadOnly /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable.">
-    <FieldWidth surface><TextField label="Workspace address" defaultValue="finance.example.com" isDisabled description="Only the owner can change the address." /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Small" body="32 px high, for dense areas such as filter bars, toolbars and table rows. Single line only.">
+  </Variant>
+  <Variant title="Read-only" body="Shows a value that can’t be changed here, on a subtle background. It stays focusable, so people can select and copy the value.">
+    <FieldWidth><TextField label="Customer number" defaultValue="K-1042" isReadOnly /></FieldWidth>
+  </Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable.">
+    <FieldWidth><TextField label="Workspace address" defaultValue="finance.example.com" isDisabled description="Only the owner can change the address." /></FieldWidth>
+  </Variant>
+  <Variant title="Small" body="32 px high, for dense areas such as filter bars, toolbars and table rows. Single line only.">
     <FieldWidth><TextField size="sm" label="Discount code" /></FieldWidth>
-  </ExampleRow>
-  <ExampleRow title="Large" body="48 px high with 16 px text, for mobile and touch. Mobile browsers zoom in when a field with smaller text gets the focus.">
+  </Variant>
+  <Variant title="Large" body="48 px high with 16 px text, for mobile and touch. Mobile browsers zoom in when a field with smaller text gets the focus.">
     <FieldWidth><TextField size="lg" type="tel" label="Mobile number" placeholder="+49 151 23456789" /></FieldWidth>
-  </ExampleRow>
-</Stack>
+  </Variant>
+</Variants>
 
 ## Related
 

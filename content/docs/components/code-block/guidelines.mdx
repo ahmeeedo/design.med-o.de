@@ -7,6 +7,7 @@ status: experimental
 storybookId: components-data-display-code-block--docs
 area: components
 order: 43
+group: Data display
 ---
 
 ## Playground
@@ -63,54 +64,20 @@ The block takes the full width of its container; its height follows the lines. I
 | Copy label | `label-md` | Set by the library: “Copy”, then “Copied” for 2 s. |
 | Name | – | Without a title, `aria-label` names the code: “Install command”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><CodeBlockComplete /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Show the import, so the code works when copied.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><CodeBlockFragment /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A fragment that fails when it is pasted.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Show the import, so the code works when copied."><CodeBlockComplete /></Do>
+  <Dont caption="A fragment that fails when it is pasted."><CodeBlockFragment /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <Stack gap="group">
-    <h3 className="medo-text-heading-sm">Title</h3>
-    <p className="medo-text-body-md medo-text-secondary">The file name in the header tells the reader where the code goes. Use it whenever the file matters.</p>
-    <Example><CodeBlockTitled /></Example>
-  </Stack>
-  <Stack gap="group">
-    <h3 className="medo-text-heading-sm">No title</h3>
-    <p className="medo-text-body-md medo-text-secondary">For a short command, the copy button moves into the corner. Name the code with `aria-label`.</p>
-    <Example><CodeBlockBare /></Example>
-  </Stack>
-  <Stack gap="group">
-    <h3 className="medo-text-heading-sm">Tabs</h3>
-    <p className="medo-text-body-md medo-text-secondary">`CodeBlockTabs` shows the same code in variants: npm, pnpm and yarn. The copy button copies the selected tab.</p>
-    <Example><CodeBlockInstallTabs /></Example>
-  </Stack>
-  <Stack gap="group">
-    <h3 className="medo-text-heading-sm">Line numbers and a marked line</h3>
-    <p className="medo-text-body-md medo-text-secondary">Line numbers help when the text refers to a line. Mark the one or two lines it explains with `highlightLines`.</p>
-    <Example><CodeBlockMarked /></Example>
-  </Stack>
-  <Stack gap="group">
-    <h3 className="medo-text-heading-sm">Long lines</h3>
-    <p className="medo-text-body-md medo-text-secondary">A line wider than the block scrolls sideways. The code area then takes focus, so you can scroll it with the arrow keys.</p>
-    <Example><CodeBlockLongLine /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Title" body="The file name in the header tells the reader where the code goes. Use it whenever the file matters."><CodeBlockTitled /></Variant>
+  <Variant title="No title" body="For a short command, the copy button moves into the corner. Name the code with `aria-label`."><CodeBlockBare /></Variant>
+  <Variant title="Tabs" body="`CodeBlockTabs` shows the same code in variants: npm, pnpm and yarn. The copy button copies the selected tab."><CodeBlockInstallTabs /></Variant>
+  <Variant title="Line numbers and a marked line" body="Line numbers help when the text refers to a line. Mark the one or two lines it explains with `highlightLines`."><CodeBlockMarked /></Variant>
+  <Variant title="Long lines" body="A line wider than the block scrolls sideways. The code area then takes focus, so you can scroll it with the arrow keys."><CodeBlockLongLine /></Variant>
+</Variants>
 
 ## Related
 

@@ -7,6 +7,7 @@
  */
 import { Badge, Link, Stack } from '@med-o/ui';
 import type { Status } from './docs-content';
+import { PageTitle } from './page-title';
 import { STATUS } from './status';
 import styles from './docs-hero.module.css';
 
@@ -29,7 +30,7 @@ export function DocsHero({ category, title, excerpt, status, updated, link }: Do
           <p className="medo-text-label-sm medo-text-secondary" data-pagefind-meta="area">
             {category}
           </p>
-          <h1 className={`medo-text-display-xl ${styles.title}`}>{title}</h1>
+          <PageTitle>{title}</PageTitle>
         </Stack>
         <p className={`medo-text-body-lg medo-text-secondary ${styles.excerpt}`}>{excerpt}</p>
         <Stack direction="horizontal" gap="content" align="center" wrap data-pagefind-ignore="all">

@@ -7,6 +7,7 @@ status: beta
 storybookId: components-actions-link--docs
 area: components
 order: 6
+group: Actions
 ---
 
 ## Playground
@@ -65,33 +66,19 @@ An inline link flows and wraps with its sentence. A standalone link sits on its 
 | Text (sm) | `label-sm` | Same rules – sm only changes the size. |
 | New tab text | Hidden | “(opens in a new tab)”, built in. Set `newTabLabel` only for a different wording. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><p className="medo-text-body-md">Download the <Link href="#">invoice for March</Link>.</p></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Link the words that name the target.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><p className="medo-text-body-md"><Link href="#">Download the invoice for March from the billing page.</Link></p></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A whole sentence as a link. The target is hard to find in it.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Link the words that name the target."><p className="medo-text-body-md">Download the <Link href="#">invoice for March</Link>.</p></Do>
+  <Dont caption="A whole sentence as a link. The target is hard to find in it."><p className="medo-text-body-md"><Link href="#">Download the invoice for March from the billing page.</Link></p></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Inline" body="A link inside running text. It is always underlined, so it stands out from the text without relying on color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></ExampleRow>
-  <ExampleRow title="Standalone" body="A link on its own line, such as “Back to overview” or a link in a list. The underline shows on hover."><Link variant="standalone" href="#">Back to overview</Link></ExampleRow>
-  <ExampleRow title="Standalone with arrow" body="A link that moves forward: to the full list, the next step, the details. Standalone links only."><Link variant="standalone" href="#" arrow>View all team members</Link></ExampleRow>
-  <ExampleRow title="External" body="A link to another website. The icon shows that you leave the product; together with a new tab, screen readers also hear “opens in a new tab”."><Link variant="standalone" href="https://example.com" target="_blank" external>Help center</Link></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Inline" body="A link inside running text. It is always underlined, so it stands out from the text without relying on color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></Variant>
+  <Variant title="Standalone" body="A link on its own line, such as “Back to overview” or a link in a list. The underline shows on hover."><Link variant="standalone" href="#">Back to overview</Link></Variant>
+  <Variant title="Standalone with arrow" body="A link that moves forward: to the full list, the next step, the details. Standalone links only."><Link variant="standalone" href="#" arrow>View all team members</Link></Variant>
+  <Variant title="External" body="A link to another website. The icon shows that you leave the product; together with a new tab, screen readers also hear “opens in a new tab”."><Link variant="standalone" href="https://example.com" target="_blank" external>Help center</Link></Variant>
+</Variants>
 
 ## Related
 

@@ -7,6 +7,7 @@ status: beta
 storybookId: components-actions-icon-button--docs
 area: components
 order: 5
+group: Actions
 ---
 
 ## Playground
@@ -62,36 +63,22 @@ An Icon Button is always a square: its width is its height, and it never stretch
 | Shortcut | `caption` | Written as `Mod+K`. `Mod` shows as ⌘ on Apple devices and Ctrl elsewhere. |
 | Name of a link in a new tab | Not visible | The component adds “(opens in a new tab)”. Don’t write it into the label. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><IconAction icon="delete" label="Delete Budget 2027" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">An icon that reads without its tooltip: a trash can deletes.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><IconAction icon="automation" label="Run automation" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">An action without a common icon. It needs a Button with a label.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="An icon that reads without its tooltip: a trash can deletes."><IconAction icon="delete" label="Delete Budget 2027" /></Do>
+  <Dont caption="An action without a common icon. It needs a Button with a label."><IconAction icon="automation" label="Run automation" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Ghost" body="The default. No fill until you hover or press it, so many of them fit in toolbars, table rows and headers."><IconAction icon="edit" label="Rename Q3-Report.pdf" /></ExampleRow>
-  <ExampleRow title="Secondary" body="A filled square for an action that stands alone and must be seen as a button, such as Download next to a title."><IconAction variant="secondary" icon="download" label="Download Q3-Report.pdf" /></ExampleRow>
-  <ExampleRow title="Primary" body="The one action that must stand out where a label does not fit. If there is room, use a Button with a label."><IconAction variant="primary" icon="add" label="Upload file" /></ExampleRow>
-  <ExampleRow title="Danger" body="A destructive action with high emphasis. In rows that repeat, use ghost with the same icon, so the list stays calm."><IconAction variant="danger" icon="delete" label="Delete Invoice 2041" /></ExampleRow>
-  <ExampleRow title="Media" body="On photos and video: a dark circle keeps the white icon readable on any image. sm is 28 px with a 44 px hit area."><MediaPhoto /></ExampleRow>
-  <ExampleRow title="Media ghost" body="Player controls on a gradient bar. It has no fill, so the gradient behind it carries the contrast."><MediaBar /></ExampleRow>
-  <ExampleRow title="Link" body="With href it renders a link in the same look. Use it for navigation that has no room for text, such as Help in a header."><IconAction variant="secondary" icon="external" label="Open Icon Button in Storybook" href="https://storybook.med-o.de/?path=/docs/components-actions-icon-button--docs" target="_blank" /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Ghost" body="The default. No fill until you hover or press it, so many of them fit in toolbars, table rows and headers."><IconAction icon="edit" label="Rename Q3-Report.pdf" /></Variant>
+  <Variant title="Secondary" body="A filled square for an action that stands alone and must be seen as a button, such as Download next to a title."><IconAction variant="secondary" icon="download" label="Download Q3-Report.pdf" /></Variant>
+  <Variant title="Primary" body="The one action that must stand out where a label does not fit. If there is room, use a Button with a label."><IconAction variant="primary" icon="add" label="Upload file" /></Variant>
+  <Variant title="Danger" body="A destructive action with high emphasis. In rows that repeat, use ghost with the same icon, so the list stays calm."><IconAction variant="danger" icon="delete" label="Delete Invoice 2041" /></Variant>
+  <Variant title="Media" body="On photos and video: a dark circle keeps the white icon readable on any image. sm is 28 px with a 44 px hit area."><MediaPhoto /></Variant>
+  <Variant title="Media ghost" body="Player controls on a gradient bar. It has no fill, so the gradient behind it carries the contrast."><MediaBar /></Variant>
+  <Variant title="Link" body="With href it renders a link in the same look. Use it for navigation that has no room for text, such as Help in a header."><IconAction variant="secondary" icon="external" label="Open Icon Button in Storybook" href="https://storybook.med-o.de/?path=/docs/components-actions-icon-button--docs" target="_blank" /></Variant>
+</Variants>
 
 ## Related
 

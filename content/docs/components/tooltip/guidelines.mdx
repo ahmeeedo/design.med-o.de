@@ -7,6 +7,7 @@ status: beta
 storybookId: components-overlays-tooltip--docs
 area: components
 order: 26
+group: Overlays
 ---
 
 ## Playground
@@ -61,34 +62,20 @@ A Tooltip sits above its trigger, centered on it and 8 px away. The 8 px are the
 
 An Icon Button writes the shortcut this way itself when you pass it as `Mod+C`.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><TooltipSpecimen>Copy link</TooltipSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the action, as the label of a button would.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><TooltipSpecimen>Click to copy the link</TooltipSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Describing the gesture. “Click to” fits every button, and it is wrong on a keyboard.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the action, as the label of a button would."><TooltipSpecimen>Copy link</TooltipSpecimen></Do>
+  <Dont caption="Describing the gesture. “Click to” fits every button, and it is wrong on a keyboard."><TooltipSpecimen>Click to copy the link</TooltipSpecimen></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Label" body="Names an icon-only button. An Icon Button shows its name this way on its own, so you write no Tooltip for it."><TooltipIcon icon="download" label="Download invoice" /></ExampleRow>
-  <ExampleRow title="Label with shortcut" body="Adds the keys that run the action, dimmed after the text. The tooltip only shows them: your app runs the shortcut."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></ExampleRow>
-  <ExampleRow title="Long text" body="A detail for a control that has a label, one sentence at most. It wraps at 240 px. If people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></ExampleRow>
-  <ExampleRow title="Cut label" body="Shows the full text of a label that is cut off. Tag and Breadcrumbs do this themselves; a Tag cuts its label at 200 px."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></ExampleRow>
-  <ExampleRow title="Placement" body="Top is the default. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Label" body="Names an icon-only button. An Icon Button shows its name this way on its own, so you write no Tooltip for it."><TooltipIcon icon="download" label="Download invoice" /></Variant>
+  <Variant title="Label with shortcut" body="Adds the keys that run the action, dimmed after the text. The tooltip only shows them: your app runs the shortcut."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
+  <Variant title="Long text" body="A detail for a control that has a label, one sentence at most. It wraps at 240 px. If people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></Variant>
+  <Variant title="Cut label" body="Shows the full text of a label that is cut off. Tag and Breadcrumbs do this themselves; a Tag cuts its label at 200 px."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
+  <Variant title="Placement" body="Top is the default. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
+</Variants>
 
 ## Related
 

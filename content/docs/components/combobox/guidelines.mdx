@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-combobox--docs
 area: components
 order: 10
+group: Forms
 ---
 
 ## Playground
@@ -74,46 +75,26 @@ The field is as wide as its container, so the column of the form sets its width.
 
 In `lg` the field and the options use `body-md`, the option detail `body-sm` and the tags `label-md`.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><ComboboxPeople label="Contact person" description="Type a first or a last name." /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Put the instruction in the description. It stays visible while you type.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><ComboboxPeople label="Deputy" placeholder="Type a first or a last name to search" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A placeholder as the instruction is cut off in a narrow field and gone with the first letter.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Put the instruction in the description. It stays visible while you type."><ComboboxPeople label="Contact person" description="Type a first or a last name." /></Do>
+  <Dont caption="A placeholder as the instruction is cut off in a narrow field and gone with the first letter."><ComboboxPeople label="Deputy" placeholder="Type a first or a last name to search" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Single" body="One value from a long list. After the choice the field shows the name of the option, and the list closes."><ComboboxPeople label="Approver" defaultValue="lorenz" /></ExampleRow>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Multiple</h3>
-      <p className="medo-text-body-md medo-text-secondary">Several values. Each one becomes a tag before the input, and the list stays open while you pick. Backspace in the empty input removes the last tag.</p>
-    </Stack>
-    <Example><ComboboxPeople label="Reviewers" selectionMode="multiple" defaultValue={['mueller', 'kaya', 'jensen']} /></Example>
-  </Stack>
-  <ExampleRow title="Create new values" body="Multiple only. Text that matches no option exactly shows an “Add …” row at the end of the list. Use it where new values make sense, such as tags."><ComboboxTags label="Tags" /></ExampleRow>
-  <ExampleRow title="Groups" body="Options under group titles, with a line between the groups. Typing keeps the groups that still have a match."><ComboboxCountry label="Country" /></ExampleRow>
-  <ExampleRow title="Server search" body="For lists that are too long to load at once. A loading row shows that results are on their way; the results before it stay in the list."><ComboboxServer label="Customer" /></ExampleRow>
-  <ExampleRow title="Sheet" body="Below 640 px the field is a button that opens a Bottom Sheet with a search field. A single Combobox closes on the choice; a multiple one has a “Done” button."><ComboboxPeople label="Account manager" overlay="sheet" defaultValue="garcia" /></ExampleRow>
-  <ExampleRow title="Sheet as a filter" body="A multiple Combobox that applies its selection once, when the sheet closes. The button says how many results the selection gives."><ComboboxFilter label="Teams" /></ExampleRow>
-  <ExampleRow title="Required" body="An asterisk after the label. An empty field stops the form from being sent and shows its error message."><ComboboxPeople label="Budget owner" isRequired /></ExampleRow>
-  <ExampleRow title="Invalid" body="A red border and a message that says what to do. The message replaces the description."><ComboboxPeople label="Cost center owner" description="The person who signs off the costs." isInvalid errorMessage="Choose a person." /></ExampleRow>
-  <ExampleRow title="Read-only" body="Shows a value that can’t be changed here. The field stays focusable and readable, and it has no clear button and no chevron."><ComboboxPeople label="Created by" defaultValue="hansen" isReadOnly onPanel /></ExampleRow>
-  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><ComboboxPeople label="Signatory" description="Only workspace admins can change the signatory." defaultValue="eriksson" isDisabled onPanel /></ExampleRow>
-</Stack>
+<Variants layout="full">
+  <Variant title="Single" body="One value from a long list. After the choice the field shows the name of the option, and the list closes."><ComboboxPeople label="Approver" defaultValue="lorenz" /></Variant>
+  <Variant title="Multiple" body="Several values. Each one becomes a tag before the input, and the list stays open while you pick. Backspace in the empty input removes the last tag."><ComboboxPeople label="Reviewers" selectionMode="multiple" defaultValue={['mueller', 'kaya', 'jensen']} /></Variant>
+  <Variant title="Create new values" body="Multiple only. Text that matches no option exactly shows an “Add …” row at the end of the list. Use it where new values make sense, such as tags."><ComboboxTags label="Tags" /></Variant>
+  <Variant title="Groups" body="Options under group titles, with a line between the groups. Typing keeps the groups that still have a match."><ComboboxCountry label="Country" /></Variant>
+  <Variant title="Server search" body="For lists that are too long to load at once. A loading row shows that results are on their way; the results before it stay in the list."><ComboboxServer label="Customer" /></Variant>
+  <Variant title="Sheet" body="Below 640 px the field is a button that opens a Bottom Sheet with a search field. A single Combobox closes on the choice; a multiple one has a “Done” button."><ComboboxPeople label="Account manager" overlay="sheet" defaultValue="garcia" /></Variant>
+  <Variant title="Sheet as a filter" body="A multiple Combobox that applies its selection once, when the sheet closes. The button says how many results the selection gives."><ComboboxFilter label="Teams" /></Variant>
+  <Variant title="Required" body="An asterisk after the label. An empty field stops the form from being sent and shows its error message."><ComboboxPeople label="Budget owner" isRequired /></Variant>
+  <Variant title="Invalid" body="A red border and a message that says what to do. The message replaces the description."><ComboboxPeople label="Cost center owner" description="The person who signs off the costs." isInvalid errorMessage="Choose a person." /></Variant>
+  <Variant title="Read-only" body="Shows a value that can’t be changed here. The field stays focusable and readable, and it has no clear button and no chevron."><ComboboxPeople label="Created by" defaultValue="hansen" isReadOnly /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><ComboboxPeople label="Signatory" description="Only workspace admins can change the signatory." defaultValue="eriksson" isDisabled /></Variant>
+</Variants>
 
 ## Related
 

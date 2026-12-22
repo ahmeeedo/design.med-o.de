@@ -9,6 +9,7 @@ import { Container, Grid, ListRowIcon, Stack } from '@med-o/ui';
 import { Eye, Globe, LayoutGrid, Link as LinkIcon, ListChecks, SunMoon } from 'lucide-react';
 import { ShowcaseHighlights, ShowcaseThemeCompare } from '../../components/examples/lazy';
 import { PageMain } from '../../components/page-main';
+import { PageTitle } from '../../components/page-title';
 import { pageMetadata } from '../../components/site-metadata';
 import styles from './showcase.module.css';
 
@@ -53,7 +54,7 @@ export default function Showcase() {
       <Stack gap="section" className={styles.page}>
         <Container>
           <Stack gap="content" data-pagefind-body data-pagefind-meta="area:Pages">
-            <h1 className="medo-text-display-lg">Showcase</h1>
+            <PageTitle>Showcase</PageTitle>
             <p className="medo-text-body-lg medo-text-secondary">
               Real interfaces built only from med.o components. Every one is accessible, follows Light and Dark, and
               takes your brand.

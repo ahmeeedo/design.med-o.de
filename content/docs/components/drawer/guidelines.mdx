@@ -7,6 +7,7 @@ status: beta
 storybookId: components-overlays-drawer--docs
 area: components
 order: 24
+group: Overlays
 ---
 
 ## Playground
@@ -68,17 +69,17 @@ A Drawer sits at the right edge of the viewport and fills its height. Set `side=
 
 Use the label of the trigger as the title, so people see that they landed where they wanted to go: a “Filter” button opens a drawer named “Filter”. The question before unsaved input is lost reads “Discard changes?” with “Discard” and “Keep editing”. Change it with `discardText` only if your product has its own words for it.
 
-<UsageRules />
+<DoDont />
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Links and settings" body="Size sm from the right, no footer. Links and switches act right away, so there is nothing to apply."><DrawerAccount label="Account" /></ExampleRow>
-  <ExampleRow title="With a footer" body="Size md with a footer for the decision. “Apply” closes the drawer, “Reset” clears the choices and leaves it open."><DrawerFilter label="Filter by status" /></ExampleRow>
-  <ExampleRow title="Details" body="Size lg for one record of a list. The list stays visible behind the scrim, so people keep their place."><DrawerDetails label="Invoice #1042" /></ExampleRow>
-  <ExampleRow title="Navigation" body="From the left with hideHeader, so the tree starts at the top. There is no close button: Esc, the scrim and a swipe close it."><DrawerNavigation label="Open navigation" /></ExampleRow>
-  <ExampleRow title="Unsaved changes" body="With isDirty the scrim no longer closes the drawer, and the close button, Esc and “Cancel” ask “Discard changes?” first. Change the name to try it."><DrawerUnsaved label="Edit customer" /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Links and settings" body="Size sm from the right, no footer. Links and switches act right away, so there is nothing to apply."><DrawerAccount label="Account" /></Variant>
+  <Variant title="With a footer" body="Size md with a footer for the decision. “Apply” closes the drawer, “Reset” clears the choices and leaves it open."><DrawerFilter label="Filter by status" /></Variant>
+  <Variant title="Details" body="Size lg for one record of a list. The list stays visible behind the scrim, so people keep their place."><DrawerDetails label="Invoice #1042" /></Variant>
+  <Variant title="Navigation" body="From the left with hideHeader, so the tree starts at the top. There is no close button: Esc, the scrim and a swipe close it."><DrawerNavigation label="Open navigation" /></Variant>
+  <Variant title="Unsaved changes" body="With isDirty the scrim no longer closes the drawer, and the close button, Esc and “Cancel” ask “Discard changes?” first. Change the name to try it."><DrawerUnsaved label="Edit customer" /></Variant>
+</Variants>
 
 ## Related
 

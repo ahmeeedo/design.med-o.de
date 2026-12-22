@@ -94,7 +94,7 @@ export function OnThisPageRail() {
   );
 }
 
-/** The disclosure below the header of a small page, on a surface of its own so the subtle box stays visible. */
+/** The disclosure below the header of a small page. */
 export function OnThisPageDisclosure() {
   return (
     <Preview
@@ -102,9 +102,6 @@ export function OnThisPageDisclosure() {
         flex: 'auto',
         display: 'grid',
         gap: 'var(--medo-layout-gap-content)',
-        padding: 'var(--medo-space-4)',
-        borderRadius: 'var(--medo-radius-lg)',
-        background: 'var(--medo-color-surface-default)',
       }}
     >
       <p className="medo-text-heading-sm">Release notes 4.2</p>

@@ -77,7 +77,7 @@ interface ExampleProps {
 
 /**
  * One bar with the checkbox that selects its objects. The checkbox stands for the list: it brings the bar back after
- * × or Esc, and focus returns to it. With `variant="mobile"` the box is a small screen, so the bar has an edge to sit on.
+ * × or Esc, and focus returns to it. With `variant="mobile"` the box is as narrow as a small screen, so the bar has an edge to sit on.
  */
 function BulkBarExample({ variant = 'auto', count, objects, actions }: ExampleProps) {
   const [isSelected, setSelected] = useState(true);
@@ -86,9 +86,6 @@ function BulkBarExample({ variant = 'auto', count, objects, actions }: ExamplePr
       ? {
           maxInlineSize: 'var(--medo-size-width-xl)',
           minBlockSize: 'calc(var(--medo-space-24) + var(--medo-space-12))',
-          paddingBlockStart: 'var(--medo-space-4)',
-          borderRadius: 'var(--medo-radius-md)',
-          background: 'var(--medo-color-surface-default)',
           overflowY: 'clip',
         }
       : { minBlockSize: 'calc(var(--medo-space-24) + var(--medo-space-8))' };

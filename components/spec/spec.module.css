@@ -1,0 +1,137 @@
+/*
+ * Spec images (components/spec): the frame of an example, a canvas that keeps room around the specimen for the
+ * drawing, and the drawing – markers and leader lines (Anatomy), dimension lines and values (Measure). The drawing
+ * is placed by script from the positions of the parts; its colors and sizes are tokens, so it follows the theme.
+ */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-layout-gap-content);
+}
+
+/* The frame of an example (component-example.module.css). It scrolls when the canvas is wider. */
+.frame {
+  overflow-x: auto;
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-default);
+}
+
+.frame:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+/* As wide as its content at least, so the specimen never shrinks; centered while the frame is wider. */
+.canvas {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+/* The room for one row of markers on each side. */
+.anatomy {
+  padding: var(--medo-space-10);
+}
+
+/* Lines above and below, and lines with their values beside the specimen. */
+.measure {
+  padding: var(--medo-space-12) var(--medo-size-width-2xs);
+}
+
+.specimen {
+  display: flex;
+  justify-content: center;
+  flex: none;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--medo-color-text-brand);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: var(--medo-border-width-thin);
+}
+
+.lines circle {
+  stroke: none;
+}
+
+.extension {
+  stroke-dasharray: var(--medo-space-0-5) var(--medo-space-0-5);
+  opacity: var(--medo-opacity-60);
+}
+
+.band {
+  stroke: none;
+  opacity: var(--medo-opacity-60);
+  fill: var(--medo-color-surface-brand-muted);
+}
+
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--medo-space-6);
+  block-size: var(--medo-space-6);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-action-primary);
+  font: var(--medo-typography-label-sm-strong);
+  color: var(--medo-color-text-on-action);
+  translate: -50% -50%;
+}
+
+.value {
+  position: absolute;
+  padding-inline: var(--medo-space-1);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-default);
+  font: var(--medo-typography-label-sm);
+  white-space: nowrap;
+}
+
+.top {
+  translate: -50% calc(-100% - var(--medo-space-1-5));
+}
+
+.bottom {
+  translate: -50% var(--medo-space-1-5);
+}
+
+.right {
+  translate: var(--medo-space-2) -50%;
+}
+
+.left {
+  translate: calc(-100% - var(--medo-space-2)) -50%;
+}
+
+@media (forced-colors: active) {
+  .frame:focus-visible {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+  }
+
+  .drawing {
+    color: CanvasText;
+  }
+
+  .marker {
+    border: var(--medo-border-width-thin) solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

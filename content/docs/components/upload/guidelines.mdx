@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-upload--docs
 area: components
 order: 20
+group: Forms
 ---
 
 ## Playground
@@ -79,58 +80,22 @@ The hint gives the types, then the size. It is built from `typesLabel` and `maxS
 
 A long file name is cut in the middle, so its start and its extension stay visible. The meta line shows the size, and the progress while the file uploads. A file error says what happened and how to fix it. Below a tile the caption is the file name; after an error it names the problem in a few words: “Too large · 14 MB”.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><UploadExample label="Signed contract" layout="compact" files="errorSentence" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Say what happened and what to do next, at the file.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><UploadExample label="Countersigned offer" layout="compact" files="errorCode" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">An error code tells nobody whether to try again or to pick another file.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Say what happened and what to do next, at the file."><UploadExample label="Signed contract" layout="compact" files="errorSentence" /></Do>
+  <Dont caption="An error code tells nobody whether to try again or to pick another file."><UploadExample label="Countersigned offer" layout="compact" files="errorCode" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Drop zone and list</h3>
-      <p className="medo-text-body-md medo-text-secondary">The default, `layout="auto"`. Use it where adding files is a main task and there is room for the zone. Images show a thumbnail, other files a type icon.</p>
-    </Stack>
-    <Example><UploadExample label="Planning documents" files="planning" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <ExampleRow title="File trigger" body="A label, a button and the hint, with layout compact. Use it in forms with many fields, where a drop zone would take too much room."><UploadExample label="Attachments" layout="compact" /></ExampleRow>
-    <ExampleRow title="Single file" body="With maxFiles 1 the button says “Choose file”, the picker takes one file and the hint drops “each”."><UploadExample label="Handover protocol" layout="compact" maxFiles={1} acceptedFileTypes={['.pdf']} typesLabel="PDF" /></ExampleRow>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Grid</h3>
-      <p className="medo-text-body-md medo-text-secondary">Tiles in place of rows, `layout="grid"`. Use it only where nothing but images is allowed. Progress and Retry sit on the image, Remove in its top corner.</p>
-    </Stack>
-    <Example><UploadExample label="Site photos" layout="grid" files="photos" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">File states</h3>
-      <p className="medo-text-body-md medo-text-secondary">Every file has its own state: uploading with progress and Cancel, done with its size and Remove, failed with the reason, Retry and Remove. A file that is too large can’t be tried again, so it only has Remove. The first upload here is held.</p>
-    </Stack>
-    <Example><UploadExample label="Tender documents" files="states" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <ExampleRow title="Invalid" body="An error of the whole field, such as a required upload that is empty when the form is sent. In a drop zone the dashed border turns red too."><UploadExample label="Proof of insurance" layout="compact" isRequired errorMessage="Add at least one file." /></ExampleRow>
-    <ExampleRow title="Disabled" body="Files can’t be added right now, and keyboard focus skips the button. Say why in the hint."><UploadExample label="Acceptance report" layout="compact" isDisabled hint="You can add files after the inspection." /></ExampleRow>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Drop zone and list" body={'The default, `layout="auto"`. Use it where adding files is a main task and there is room for the zone. Images show a thumbnail, other files a type icon.'}><UploadExample label="Planning documents" files="planning" /></Variant>
+  <Variant title="File trigger" body="A label, a button and the hint, with layout compact. Use it in forms with many fields, where a drop zone would take too much room."><UploadExample label="Attachments" layout="compact" /></Variant>
+  <Variant title="Single file" body="With maxFiles 1 the button says “Choose file”, the picker takes one file and the hint drops “each”."><UploadExample label="Handover protocol" layout="compact" maxFiles={1} acceptedFileTypes={['.pdf']} typesLabel="PDF" /></Variant>
+  <Variant title="Grid" body={'Tiles in place of rows, `layout="grid"`. Use it only where nothing but images is allowed. Progress and Retry sit on the image, Remove in its top corner.'}><UploadExample label="Site photos" layout="grid" files="photos" /></Variant>
+  <Variant title="File states" body="Every file has its own state: uploading with progress and Cancel, done with its size and Remove, failed with the reason, Retry and Remove. A file that is too large can’t be tried again, so it only has Remove. The first upload here is held."><UploadExample label="Tender documents" files="states" /></Variant>
+  <Variant title="Invalid" body="An error of the whole field, such as a required upload that is empty when the form is sent. In a drop zone the dashed border turns red too."><UploadExample label="Proof of insurance" layout="compact" isRequired errorMessage="Add at least one file." /></Variant>
+  <Variant title="Disabled" body="Files can’t be added right now, and keyboard focus skips the button. Say why in the hint."><UploadExample label="Acceptance report" layout="compact" isDisabled hint="You can add files after the inspection." /></Variant>
+</Variants>
 
 ## Related
 

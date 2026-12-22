@@ -7,6 +7,7 @@ status: experimental
 storybookId: components-data-display-inline-code--docs
 area: components
 order: 45
+group: Data display
 ---
 
 ## Playground
@@ -56,32 +57,18 @@ Inline code sits in the line of text, with no margin of its own. The normal spac
 | Code | Mono, 0.875 em | The literal value only. Punctuation of the sentence stays outside. |
 | Text | `body-md`, `body-sm` | Names what the code is: “the column `patient_id`”, “the file `invoices.csv`”. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><InlineCodeText>Save the list as <Code>invoices-2026-12.csv</Code>.</InlineCodeText></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">End the sentence after the code.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><InlineCodeText>Save the list as <Code>invoices-2026-12.csv.</Code></InlineCodeText></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A period inside the code changes the file name.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="End the sentence after the code."><InlineCodeText>Save the list as <Code>invoices-2026-12.csv</Code>.</InlineCodeText></Do>
+  <Dont caption="A period inside the code changes the file name."><InlineCodeText>Save the list as <Code>invoices-2026-12.csv.</Code></InlineCodeText></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="In body text" body="The common case: a value inside a sentence of body text."><InlineCodeText>Set the time zone to <Code>Europe/Berlin</Code> for all locations.</InlineCodeText></ExampleRow>
-  <ExampleRow title="In small text" body="Help text, captions and table cells. The code shrinks with the text."><InlineCodeText size="sm">Allowed file types: <Code>.pdf</Code>, <Code>.jpg</Code> and <Code>.png</Code>.</InlineCodeText></ExampleRow>
-  <ExampleRow title="Long value" body="Keys and IDs break at any character instead of widening a narrow column."><InlineCodeText>Paste the key <Code>medo_live_7f3c9a2e41b84d0c9e6a5b1f</Code> into the field.</InlineCodeText></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="In body text" body="The common case: a value inside a sentence of body text."><InlineCodeText>Set the time zone to <Code>Europe/Berlin</Code> for all locations.</InlineCodeText></Variant>
+  <Variant title="In small text" body="Help text, captions and table cells. The code shrinks with the text."><InlineCodeText size="sm">Allowed file types: <Code>.pdf</Code>, <Code>.jpg</Code> and <Code>.png</Code>.</InlineCodeText></Variant>
+  <Variant title="Long value" body="Keys and IDs break at any character instead of widening a narrow column."><InlineCodeText>Paste the key <Code>medo_live_7f3c9a2e41b84d0c9e6a5b1f</Code> into the field.</InlineCodeText></Variant>
+</Variants>
 
 ## Related
 

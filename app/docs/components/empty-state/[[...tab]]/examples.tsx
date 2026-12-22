@@ -1,7 +1,6 @@
 /**
- * The Empty State on its docs page: the examples of the MDX. An empty state fills its container and its neutral icon
- * tile has the color of the example frame, so every example gets a panel on the default surface here. The table takes
- * its empty state from a render function – client code. Every title and every action has its own name, so no two
+ * The Empty State on its docs page: the examples of the MDX. An empty state fills its container, so every example
+ * gets an area with a width here. The table takes its empty state from a render function – client code. Every title and every action has its own name, so no two
  * sections or controls on the page are called the same.
  */
 'use client';
@@ -10,12 +9,9 @@ import { Card } from '@med-o/ui/card';
 import { EmptyState, type EmptyStateProps } from '@med-o/ui/empty-state';
 import { Column, Table, TableBody, TableHeader } from '@med-o/ui/table';
 
-/** A white panel that fills the example frame, as a card or a page area would hold the empty state. */
+/** An area that fills the example frame, as a card or a page area would hold the empty state. */
 const PANEL = {
   flex: 'auto',
-  paddingInline: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
 } as const;
 
 /** As wide as a card in a dashboard, and narrower when the example frame is. */

@@ -14,17 +14,6 @@ import { ListBoxSection, Option } from '@med-o/ui/list-box';
 /** A field fills its container. The example frame centers its content, so the field gets the width of a form column. */
 const FIELD: CSSProperties = { flexBasis: 'var(--medo-size-width-xl)', minInlineSize: 'var(--medo-space-0)' };
 
-/**
- * The same on surface/default, as in a product: a disabled or read-only field has the color of the example frame and
- * would disappear on it.
- */
-const PANEL: CSSProperties = {
-  ...FIELD,
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
-};
-
 type Size = 'sm' | 'md' | 'lg';
 type Overlay = 'auto' | 'popover' | 'sheet';
 
@@ -64,14 +53,13 @@ const person = (item: Person) => (
 
 /**
  * A field that picks one member of the workspace, or several with `selectionMode="multiple"`. `defaultValue` takes
- * the id of a person, or a list of ids. `onPanel` puts the field on surface/default.
+ * the id of a person, or a list of ids.
  */
 export function ComboboxPeople({
   label,
   selectionMode = 'single',
   defaultValue,
   icon = 'none',
-  onPanel = false,
   ...props
 }: {
   label: string;
@@ -87,11 +75,10 @@ export function ComboboxPeople({
   isInvalid?: boolean;
   isDisabled?: boolean;
   isReadOnly?: boolean;
-  onPanel?: boolean;
 }) {
   const shared = { ...props, label, leadingIcon: ICONS[icon], defaultItems: PEOPLE };
   return (
-    <div style={onPanel ? PANEL : FIELD}>
+    <div style={FIELD}>
       {/* The key starts a new field when the mode changes, so each mode gets its own default value. */}
       {selectionMode === 'multiple' ? (
         <Combobox<Person, 'multiple'> key="multiple" {...shared} selectionMode="multiple" defaultValue={Array.isArray(defaultValue) ? defaultValue : []}>

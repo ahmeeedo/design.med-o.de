@@ -11,6 +11,8 @@ import {
   AccordionKeywords,
   AccordionQuestions,
   AccordionSettings,
+  AccordionSizeSpec,
+  AccordionSpacingSpec,
   AccordionSteps,
 } from './examples';
 import { AccordionPlayground } from './playground';
@@ -19,6 +21,8 @@ const route = componentRoute(
   'accordion',
   {
     AccordionAnatomy,
+    AccordionSizeSpec,
+    AccordionSpacingSpec,
     AccordionQuestions,
     AccordionKeywords,
     AccordionSettings,

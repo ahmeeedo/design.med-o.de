@@ -1,0 +1,116 @@
+/**
+ * One way to write each content block: the pages use the blocks of components/ and do not build them by hand, so a
+ * block looks and reads the same on every page. Checked in the MDX source, without a build.
+ *   Do and don't: <DoDont> with <Do> and <Dont> (components/do-dont.tsx) – no hand-made label badges, and exactly
+ *   one block on the Guidelines tab of a component.
+ *   Variants: <Variants> with <Variant> (components/variants.tsx) – no hand-made rows or headings.
+ * And a note, not an error: list items that are hard to scan – more than 25 words, or more than two code terms. A
+ * list is for short points; measures and token names belong in a table. The count per file shows where to edit.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = 'content/docs';
+const files = readdirSync(ROOT, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile() && entry.name.endsWith('.mdx'))
+  .map((entry) => join(entry.parentPath, entry.name).replaceAll('\\', '/'));
+
+/** Markup no page writes by hand, with what to write instead. */
+const BANNED = [
+  [/>Do<\/Badge>|>Don['’]t<\/Badge>/, 'a hand-made Do or Don’t label – use <DoDont> with <Do> and <Dont>'],
+  [/<UsageRules\b/, '<UsageRules /> – the rules are part of <DoDont>'],
+  [/<ExampleRow\b/, '<ExampleRow> – use <Variants> with <Variant>'],
+  [/<h3 className=/, 'a hand-made heading – write "### Title", or a <Variant> with its title'],
+];
+
+/** Blocks the Guidelines tab of a component has exactly once. */
+const ONCE = [[/<DoDont\b/g, '<DoDont>']];
+
+const MAX_WORDS = 25;
+const MAX_CODE = 2;
+/** The text of a list item on this line, or undefined: a Markdown item ("- …", "1. …") or a <ListItem>. */
+const listItem = (line) => /^\s*(?:[-*]|\d+\.)\s+(.+)$/.exec(line)?.[1] ?? /<ListItem[^>]*>(.+?)<\/ListItem>/.exec(line)?.[1];
+/** The page without its code samples: a sample may show what a page must not write. */
+const withoutFences = (text) => {
+  let fenced = false;
+  return text
+    .split('\n')
+    .map((line) => {
+      const fence = /^\s*```/.test(line);
+      if (fence) fenced = !fenced;
+      return fenced || fence ? '' : line;
+    })
+    .join('\n');
+};
+
+/** The problems of one page and the number of its list items that are hard to scan. */
+function check(file, source) {
+  const text = withoutFences(source);
+  const problems = [];
+  let long = 0;
+  text.split('\n').forEach((line, i) => {
+    for (const [pattern, message] of BANNED) if (pattern.test(line)) problems.push(`${file}:${i + 1}: ${message}`);
+    const item = listItem(line);
+    if (!item) return;
+    const code = item.match(/`[^`]+`/g)?.length ?? 0;
+    const words = item.replace(/`[^`]+`/g, 'code').split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+    if (words > MAX_WORDS || code > MAX_CODE) long++;
+  });
+  if (/^content\/docs\/components\/[^/]+\/guidelines\.mdx$/.test(file)) {
+    if (!/<Variants\b/.test(text)) problems.push(`${file}: no <Variants>, a component's Guidelines tab shows its variants in one`);
+    for (const [pattern, name] of ONCE) {
+      const count = text.match(pattern)?.length ?? 0;
+      if (count !== 1) problems.push(`${file}: ${count} × ${name}, a component's Guidelines tab has exactly one`);
+    }
+  }
+  return { problems, long };
+}
+
+// The rules check themselves first: each one finds what it is for and leaves alone what it is not.
+{
+  const GUIDELINES = 'content/docs/components/button/guidelines.mdx';
+  const good = '<DoDont>\n</DoDont>\n<Variants>\n</Variants>\n### A heading\n- A short item.';
+  const finds = (file, text, ...parts) => {
+    const { problems } = check(file, text);
+    for (const part of parts) assert.ok(problems.some((problem) => problem.includes(part)), `"${part}" in ${JSON.stringify(problems)}`);
+    assert.equal(problems.length, parts.length, JSON.stringify(problems));
+  };
+  finds(GUIDELINES, good);
+  finds(GUIDELINES, `${good}\n<Badge tone="success" size="sm">Do</Badge>`, 'hand-made Do or Don’t label');
+  finds(GUIDELINES, `${good}\n<Badge tone="danger" size="sm">Don’t</Badge>`, 'hand-made Do or Don’t label');
+  finds(GUIDELINES, `${good}\n<UsageRules />`, '<UsageRules />');
+  finds(GUIDELINES, `${good}\n<ExampleRow title="Primary" body="…">`, '<ExampleRow>');
+  finds(GUIDELINES, `${good}\n<h3 className="medo-text-heading-sm">Primary</h3>`, 'hand-made heading');
+  finds(GUIDELINES, good.replace('<Variants>\n</Variants>', ''), 'no <Variants>');
+  finds(GUIDELINES, good.replace('<DoDont>\n</DoDont>', ''), '0 × <DoDont>');
+  finds(GUIDELINES, `${good}\n<DoDont />`, '2 × <DoDont>');
+  // Only a component's Guidelines tab needs the blocks; a code sample may show the old form.
+  finds('content/docs/guides/styling.mdx', '## Goal');
+  finds(GUIDELINES, `${good}\n\`\`\`tsx\n<ExampleRow title="Primary">\n<DoDont>\n\`\`\``);
+  const words = (count) => Array.from({ length: count }, () => 'word').join(' ');
+  assert.equal(check(GUIDELINES, `- ${words(25)}\n- A \`one\` and \`two\`.\n1. ${words(25)}`).long, 0);
+  assert.equal(check(GUIDELINES, `- ${words(26)}\n- \`one\`, \`two\`, \`three\`\n<ListItem>${words(26)}</ListItem>`).long, 3);
+}
+
+const long = new Map();
+const problems = [];
+for (const file of files) {
+  const result = check(file, readFileSync(file, 'utf8'));
+  problems.push(...result.problems);
+  if (result.long) long.set(file, result.long);
+}
+
+if (problems.length) {
+  console.error(`${problems.join('\n')}\n\n× ${problems.length} content block problem${problems.length > 1 ? 's' : ''}`);
+  process.exit(1);
+}
+console.log(`Content blocks: ${files.length} pages, every block written one way.`);
+if (long.size) {
+  const total = [...long.values()].reduce((sum, count) => sum + count, 0);
+  const all = process.argv.includes('--all');
+  const sorted = [...long].sort((a, b) => b[1] - a[1]);
+  const list = sorted.slice(0, all ? undefined : 10).map(([file, count]) => `  ${String(count).padStart(3)}  ${file}`);
+  const more = all || sorted.length <= 10 ? '' : `\n       … and ${sorted.length - 10} more files: node scripts/check-blocks.mjs --all`;
+  console.log(`Note: ${total} list items in ${long.size} files have more than ${MAX_WORDS} words or more than ${MAX_CODE} code terms.\n${list.join('\n')}${more}`);
+}

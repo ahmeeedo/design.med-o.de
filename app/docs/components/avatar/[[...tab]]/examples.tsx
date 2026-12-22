@@ -1,8 +1,7 @@
 /**
- * The examples of the Avatar page's MDX. The example frame has the background of the icon fallback and of “+N”, and
- * the ring of a status dot and of a group has the color of the default surface, so every example sits on a default
- * surface, as a card or a list row gives it in a product. The group clones its children, so it is put together here
- * on the client.
+ * The examples of the Avatar page's MDX. The ring of a status dot and of a group has the color of the default
+ * surface, which the example frame is, as a card or a list row in a product. The group clones its children, so it is
+ * put together here on the client.
  */
 'use client';
 
@@ -22,29 +21,12 @@ const TEAM = [
   { name: 'Tom Wagner', colorKey: 'u-1041' },
 ];
 
-/** A default surface inside the example frame. 12 px of padding, so the six sizes fit on one line at 390 px. */
-function Surface({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        padding: 'var(--medo-space-3)',
-        borderRadius: 'var(--medo-radius-md)',
-        background: 'var(--medo-color-surface-default)',
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
 /** Avatars side by side, 8 px apart, as the MDX passes them. */
 export function AvatarRow({ children }: { children: ReactNode }) {
   return (
-    <Surface>
-      <Stack direction="horizontal" align="center" wrap>
-        {children}
-      </Stack>
-    </Surface>
+    <Stack direction="horizontal" align="center" wrap>
+      {children}
+    </Stack>
   );
 }
 
@@ -54,15 +36,13 @@ export function AvatarRow({ children }: { children: ReactNode }) {
  */
 export function AvatarPerson({ title, detail, ...avatar }: { title?: string; detail: string } & AvatarProps) {
   return (
-    <Surface>
-      <Stack direction="horizontal" align="center">
-        <Avatar size="lg" decorative {...avatar} />
-        <span style={{ display: 'grid' }}>
-          <span className="medo-text-label-md medo-text-primary">{title ?? avatar.name}</span>
-          <span className="medo-text-body-sm medo-text-secondary">{detail}</span>
-        </span>
-      </Stack>
-    </Surface>
+    <Stack direction="horizontal" align="center">
+      <Avatar size="lg" decorative {...avatar} />
+      <span style={{ display: 'grid' }}>
+        <span className="medo-text-label-md medo-text-primary">{title ?? avatar.name}</span>
+        <span className="medo-text-body-sm medo-text-secondary">{detail}</span>
+      </span>
+    </Stack>
   );
 }
 
@@ -80,12 +60,10 @@ export function AvatarSizes() {
 /** Six people on one invoice: the group shows the first four and counts the other two. `label` names the group. */
 export function AvatarAssignees({ label }: { label: string }) {
   return (
-    <Surface>
-      <AvatarGroup aria-label={label}>
-        {TEAM.map((person) => (
-          <Avatar key={person.colorKey} {...person} />
-        ))}
-      </AvatarGroup>
-    </Surface>
+    <AvatarGroup aria-label={label}>
+      {TEAM.map((person) => (
+        <Avatar key={person.colorKey} {...person} />
+      ))}
+    </AvatarGroup>
   );
 }

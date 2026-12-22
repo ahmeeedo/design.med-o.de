@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import { CONTENT_SCHEMA, TABS, checkSections } from '../components/content-schema.ts';
+import { TABLE_COLUMNS, tableKind } from '../components/table-kind.ts';
 
 const FILE = 'content/docs/components/button/styling.mdx';
 const passes = (type, tab, headings) => assert.doesNotThrow(() => checkSections(FILE, type, tab, headings));
@@ -53,4 +54,22 @@ passes('foundation', 'code', ['CSS', 'Tailwind', 'JavaScript']);
 // Unknown tabs have no rule.
 fails('component', 'props', ['Color'], 'no content schema');
 
-console.log('Content schema: every rule present, missing and misplaced sections fail with the expected order.');
+// Table kinds (components/table-kind.ts): the header row tells the kind, every kind has a width per column.
+const kinds = [
+  [['Element', 'Text style', 'Rule'], 'content'],
+  [['Key', 'Action'], 'keyboard'],
+  [['Element', 'Property', 'Token'], 'styling-3'],
+  [['Element', 'Property', 'px / rem', 'Token'], 'styling-4'],
+  [['Element', 'Font size', 'Font weight', 'Token'], 'styling-4'],
+  [['Size', 'Header', 'Use for'], 'sizes'],
+  [['Indicator', 'Height', 'Use for'], 'sizes'],
+  [['Element', 'Distance', 'Token'], 'spacing'],
+  [['Prop', 'Type', 'Default'], undefined],
+  [['Token', 'Value'], undefined],
+];
+for (const [headers, kind] of kinds) assert.equal(tableKind(headers), kind, `table kind of ${headers.join(' · ')}`);
+for (const [kind, widths] of Object.entries(TABLE_COLUMNS)) {
+  assert.equal(widths.reduce((sum, width) => sum + width, 0), 100, `the columns of "${kind}" add up to 100 %`);
+}
+
+console.log('Content schema: every rule present, missing and misplaced sections fail with the expected order. Table kinds: every header row has its kind.');

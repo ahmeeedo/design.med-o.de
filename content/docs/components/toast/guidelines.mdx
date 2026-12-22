@@ -7,6 +7,7 @@ status: beta
 storybookId: components-feedback-toast--docs
 area: components
 order: 31
+group: Feedback
 ---
 
 ## Playground
@@ -60,16 +61,16 @@ Toasts appear in the bottom right corner of the viewport, 24 px (`space-6`) from
 
 Write the result, not the process: “Q3-Report.pdf deleted”, not “Deleting your file”. An error names what failed: “Could not save changes”. The action is “Undo”, “View” or “Retry”. Keep the message to about 50 characters, because a toast leaves after 5 seconds and every word has to be read in that time.
 
-<UsageRules />
+<DoDont />
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Message" body="A short confirmation: saved, sent, copied. It stays 5 seconds."><ToastExample label="Save changes" message="Changes saved" /></ExampleRow>
-  <ExampleRow title="With Undo" body="The result of an action that was done right away, and a way to take it back. With an action a toast stays 8 seconds. Prefer it to asking first."><ToastExample label="Delete Invoice 2041" message="Invoice 2041 deleted" action="Undo" /></ExampleRow>
-  <ExampleRow title="With View" body="A way to the result, when the action made something that is not on the screen."><ToastExample label="Invite members" message="3 members invited" action="View" /></ExampleRow>
-  <ExampleRow title="Errors" body="An error stays until the user closes it and offers “Retry”. If the user must read it to go on, use an Alert or an Alert Dialog."><ToastExample label="Save (fails)" message="Could not save changes" action="Retry" persistent /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Message" body="A short confirmation: saved, sent, copied. It stays 5 seconds."><ToastExample label="Save changes" message="Changes saved" /></Variant>
+  <Variant title="With Undo" body="The result of an action that was done right away, and a way to take it back. With an action a toast stays 8 seconds. Prefer it to asking first."><ToastExample label="Delete Invoice 2041" message="Invoice 2041 deleted" action="Undo" /></Variant>
+  <Variant title="With View" body="A way to the result, when the action made something that is not on the screen."><ToastExample label="Invite members" message="3 members invited" action="View" /></Variant>
+  <Variant title="Errors" body="An error stays until the user closes it and offers “Retry”. If the user must read it to go on, use an Alert or an Alert Dialog."><ToastExample label="Save (fails)" message="Could not save changes" action="Retry" persistent /></Variant>
+</Variants>
 
 ## Related
 

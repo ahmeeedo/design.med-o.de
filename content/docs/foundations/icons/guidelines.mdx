@@ -44,35 +44,23 @@ Icons switch with the theme by themselves, because they take the color of their 
 
 ## Do and don't
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <IconExample icon="circle-alert" text="The file is larger than 10 MB." tone="danger" label="A danger icon with the text: The file is larger than 10 MB." />
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A status icon with a text that says what happened.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <IconExample icon="circle-alert" tone="danger" label="A danger icon without text." />
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">An icon alone: people have to guess what is wrong, and screen readers hear nothing.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <List type="check" size="md">
-    <ListItem>Use the icon from the fixed list for its meaning.</ListItem>
-    <ListItem>Pass the icon without props and let the component set size and color.</ListItem>
-    <ListItem>Give an icon-only action an Icon Button with an `aria-label`.</ListItem>
-  </List>
-  <List type="bullet" size="md">
-    <ListItem>Use a listed icon for another meaning – it no longer says one thing.</ListItem>
-    <ListItem>Set `size`, `color` or `strokeWidth` on an icon in a slot – the slot already sets them.</ListItem>
-    <ListItem>Show a status by an icon or its color alone.</ListItem>
-  </List>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Use the icon from the fixed list for its meaning.',
+      'Pass the icon without props and let the component set size and color.',
+      'Give an icon-only action an Icon Button with an `aria-label`.',
+    ],
+    dont: [
+      'Use a listed icon for another meaning – it no longer says one thing.',
+      'Set `size`, `color` or `strokeWidth` on an icon in a slot – the slot already sets them.',
+      'Show a status by an icon or its color alone.',
+    ],
+  }}
+>
+  <Do caption="A status icon with a text that says what happened." frame={false}><IconExample icon="circle-alert" text="The file is larger than 10 MB." tone="danger" label="A danger icon with the text: The file is larger than 10 MB." /></Do>
+  <Dont caption="An icon alone: people have to guess what is wrong, and screen readers hear nothing." frame={false}><IconExample icon="circle-alert" tone="danger" label="A danger icon without text." /></Dont>
+</DoDont>
 
 ## Related
 

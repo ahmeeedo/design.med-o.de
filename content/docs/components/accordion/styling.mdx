@@ -35,6 +35,20 @@ The size sets the type of the header. Titles and descriptions wrap instead of be
 
 Size `md`. Padding and gaps are fixed; the width follows the container and the height follows the text.
 
+<Measure
+  label="One open section in size md with its paddings: 12 px above and below in the header, 16 px at its sides, and 12 px above, 16 px beside and below the panel text."
+  lines={[
+    { kind: 'padding', target: '.medo-accordion__trigger', side: 'top', token: 'space-3' },
+    { kind: 'padding', target: '.medo-accordion__content', side: 'bottom', token: 'space-4' },
+    { kind: 'padding', target: '.medo-accordion__trigger', side: 'left', token: 'space-4' },
+    { kind: 'gap', from: '.medo-accordion__badge', to: '.medo-accordion__chevron', axis: 'inline', token: 'space-3' },
+    { kind: 'padding', target: '.medo-accordion__content', side: 'top', token: 'space-3', place: 'left' },
+    { kind: 'padding', target: '.medo-accordion__content', side: 'right', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <AccordionSpacingSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Group | Border width | 1 / 0.0625 | `border-width-thin` |

@@ -15,6 +15,7 @@ import { matter } from 'vfile-matter';
 import { z } from 'zod';
 import { proseComponents } from './mdx/prose';
 import { PageMain } from './page-main';
+import { PageTitle } from './page-title';
 import { rehypeSections } from './rehype-sections';
 
 const FrontMatter = z.strictObject({
@@ -45,7 +46,7 @@ export async function LegalPage({ name }: { name: LegalName }) {
       <Container size="prose">
         <Stack gap="group">
           <Stack gap="content">
-            <h1 className="medo-text-heading-xl">{page.title}</h1>
+            <PageTitle>{page.title}</PageTitle>
             <p className="medo-text-body-lg medo-text-secondary">{page.excerpt}</p>
           </Stack>
           <Content components={proseComponents} />

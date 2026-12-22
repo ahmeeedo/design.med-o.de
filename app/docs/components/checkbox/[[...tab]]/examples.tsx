@@ -39,16 +39,10 @@ export function CheckboxSelectAll() {
   );
 }
 
-/**
- * Disabled, off and on, each with the reason in its description. The pair sits on surface/default, as in a product:
- * the example frame has the color of the disabled box and would hide it.
- */
+/** Disabled, off and on, each with the reason in its description. */
 export function CheckboxDisabled() {
   return (
-    <div
-      className="medo-stack medo-gap-inline"
-      style={{ padding: 'var(--medo-space-4)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}
-    >
+    <div className="medo-stack medo-gap-inline">
       <Checkbox isDisabled description="Your plan has no mobile sync.">
         Sync over mobile data
       </Checkbox>

@@ -19,7 +19,7 @@ Split a long form into 2 to 5 steps of one topic each, so people see how much is
   <div>
     ### When to use
 
-    <List type="check" size="md">
+    <List type="check" size="md" aria-label="When to use">
       <ListItem>A form with more than about 8 fields, or with parts that build on each other: sign-up, an application, a checkout.</ListItem>
       <ListItem>People need to see how much is left.</ListItem>
     </List>
@@ -27,9 +27,11 @@ Split a long form into 2 to 5 steps of one topic each, so people see how much is
   <div>
     ### When not to use
 
-    - A short form: one page, the [Form](/docs/patterns/form) pattern.
-    - Independent settings: one page with sections, each saved on its own.
-    - More than about 5 steps: shorten the task or split it into two.
+    <List type="cross" size="md" aria-label="When not to use">
+      <ListItem>A short form: one page, the [Form](/docs/patterns/form) pattern.</ListItem>
+      <ListItem>Independent settings: one page with sections, each saved on its own.</ListItem>
+      <ListItem>More than about 5 steps: shorten the task or split it into two.</ListItem>
+    </List>
   </div>
 </Grid>
 
@@ -177,28 +179,24 @@ After the save, replace the form with a heading that takes the focus (“Account
 
 ## Rules
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    <Badge tone="success" size="sm">Do</Badge>
-
-    <List type="check" size="md">
-      <ListItem>One topic per step, 2 to 5 steps, each named like its heading.</ListItem>
-      <ListItem>Check the step on Continue and keep people there with the errors at the fields.</ListItem>
-      <ListItem>Keep every answer when people go back, forward or change something.</ListItem>
-      <ListItem>End with “Check your answers”: the answers per step, each with Change.</ListItem>
-      <ListItem>If the server refuses an answer, go to its step and show the message at the field.</ListItem>
-    </List>
-  </div>
-  <div>
-    <Badge tone="danger" size="sm">Don’t</Badge>
-
-    - Disable Continue until the step is valid – people then cannot tell what is missing.
-    - Collect the errors for the end – the step with the problem is no longer in front of people.
-    - Put all fields on one page with an error summary on top – split the form into steps instead.
-    - Lose the answers of a step when people use the Stepper or Back – they would have to type them again.
-    - Use the Stepper as the only way forward – every step needs its Continue and Back buttons.
-  </div>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'One topic per step, 2 to 5 steps, each named like its heading.',
+      'Check the step on Continue and keep people there with the errors at the fields.',
+      'Keep every answer when people go back, forward or change something.',
+      'End with “Check your answers”: the answers per step, each with Change.',
+      'If the server refuses an answer, go to its step and show the message at the field.',
+    ],
+    dont: [
+      'Disable Continue until the step is valid – people then cannot tell what is missing.',
+      'Collect the errors for the end – the step with the problem is no longer in front of people.',
+      'Put all fields on one page with an error summary on top – split the form into steps instead.',
+      'Lose the answers of a step when people use the Stepper or Back – they would have to type them again.',
+      'Use the Stepper as the only way forward – every step needs its Continue and Back buttons.',
+    ],
+  }}
+/>
 
 ## Related
 

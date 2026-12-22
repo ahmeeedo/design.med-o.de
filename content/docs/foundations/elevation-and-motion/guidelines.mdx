@@ -64,37 +64,25 @@ Elevation and motion switch with the theme without a change in your code. The sh
 
 ## Do and don't
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <ElevationExample shadow="shadow/elevation/2" label="A menu: surface/raised, a border and shadow/elevation/2" />
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A floating surface with its level: it reads as a layer that closes again.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <ElevationExample shadow="shadow/elevation/4" surface="surface/default" label="A content card with shadow/elevation/4" />
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A card in the page with the level of a dialog: it looks like a layer that blocks the page.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <List type="check" size="md">
-    <ListItem>Use the elevation tokens for every shadow.</ListItem>
-    <ListItem>Use a layer token for every z-index.</ListItem>
-    <ListItem>Cross-fade instead of sliding when reduced motion is on.</ListItem>
-    <ListItem>Show a disabled state with the disabled colors.</ListItem>
-  </List>
-  <List type="bullet" size="md">
-    <ListItem>Write your own box-shadow – it does not switch with the theme.</ListItem>
-    <ListItem>Use numbers such as 9999 – they land above dialogs and toasts.</ListItem>
-    <ListItem>Slide or scale without a reduced-motion rule.</ListItem>
-    <ListItem>Use opacity for disabled – its contrast depends on the background.</ListItem>
-  </List>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Use the elevation tokens for every shadow.',
+      'Use a layer token for every z-index.',
+      'Cross-fade instead of sliding when reduced motion is on.',
+      'Show a disabled state with the disabled colors.',
+    ],
+    dont: [
+      'Write your own box-shadow – it does not switch with the theme.',
+      'Use numbers such as 9999 – they land above dialogs and toasts.',
+      'Slide or scale without a reduced-motion rule.',
+      'Use opacity for disabled – its contrast depends on the background.',
+    ],
+  }}
+>
+  <Do caption="A floating surface with its level: it reads as a layer that closes again." frame={false}><ElevationExample shadow="shadow/elevation/2" label="A menu: surface/raised, a border and shadow/elevation/2" /></Do>
+  <Dont caption="A card in the page with the level of a dialog: it looks like a layer that blocks the page." frame={false}><ElevationExample shadow="shadow/elevation/4" surface="surface/default" label="A content card with shadow/elevation/4" /></Dont>
+</DoDont>
 
 ## Related
 

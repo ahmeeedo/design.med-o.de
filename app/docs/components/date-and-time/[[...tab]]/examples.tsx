@@ -23,13 +23,6 @@ const FIELD: CSSProperties = { flexBasis: 'var(--medo-size-width-md)' };
 /** Two dates or a date with a time: the segments never wrap, so these get more room. */
 const WIDE: CSSProperties = { flexBasis: 'var(--medo-size-width-xl)' };
 
-/** A disabled field has the color of the example frame: it sits on surface/default, as in a product. */
-const SURFACE: CSSProperties = {
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-md)',
-  backgroundColor: 'var(--medo-color-surface-default)',
-};
-
 /** A calendar on its own has no surface. The panel stands in for the card or popover it sits on in a product. */
 const PANEL: CSSProperties = {
   border: 'var(--medo-border-width-thin) solid var(--medo-color-border-default)',
@@ -82,7 +75,7 @@ export function DatePickerExample({
   const withTime = value?.includes('T') ?? false;
   const date = !value ? undefined : withTime ? parseDateTime(value) : parseDate(value);
   return (
-    <div style={props.isDisabled ? { ...FIELD, ...SURFACE } : withTime ? WIDE : FIELD}>
+    <div style={withTime ? WIDE : FIELD}>
       <DatePicker
         {...props}
         defaultValue={date}

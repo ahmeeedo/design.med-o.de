@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-radio--docs
 area: components
 order: 14
+group: Forms
 ---
 
 ## Playground
@@ -70,73 +71,59 @@ The circle sits before the label, 8 px apart (`space-2`), and lines up with the 
 
 Write all options of a group in the same form – all nouns or all short phrases – so people compare the options and not the wording. Options exclude each other: when two of them could both be true, the question needs checkboxes.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example>
-      <RadioGroup label="Payment reminder" defaultValue="none">
-        <Radio value="none">No reminder</Radio>
-        <Radio value="before">3 days before the due date</Radio>
-        <Radio value="due">On the due date</Radio>
-      </RadioGroup>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Offer “No reminder” as an option of its own. A selected radio can’t be cleared, so this is the way back.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example>
-      <RadioGroup label="Second reminder">
-        <Radio value="7">After 7 days</Radio>
-        <Radio value="14">After 14 days</Radio>
-      </RadioGroup>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">An optional question without a way back: after the first press one reminder is always set.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Offer “No reminder” as an option of its own. A selected radio can’t be cleared, so this is the way back.">
+    <RadioGroup label="Payment reminder" defaultValue="none">
+      <Radio value="none">No reminder</Radio>
+      <Radio value="before">3 days before the due date</Radio>
+      <Radio value="due">On the due date</Radio>
+    </RadioGroup>
+  </Do>
+  <Dont caption="An optional question without a way back: after the first press one reminder is always set.">
+    <RadioGroup label="Second reminder">
+      <Radio value="7">After 7 days</Radio>
+      <Radio value="14">After 14 days</Radio>
+    </RadioGroup>
+  </Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Vertical" body="The default. All circles sit on one edge, so the options are easy to scan and to compare.">
+<Variants>
+  <Variant title="Vertical" body="The default. All circles sit on one edge, so the options are easy to scan and to compare.">
     <RadioGroup label="Billing interval" defaultValue="monthly">
       <Radio value="monthly">Monthly</Radio>
       <Radio value="quarterly">Quarterly</Radio>
       <Radio value="yearly">Yearly</Radio>
     </RadioGroup>
-  </ExampleRow>
-  <ExampleRow title="With descriptions" body="A second line for what the label can’t say in a few words. Not every option needs one.">
+  </Variant>
+  <Variant title="With descriptions" body="A second line for what the label can’t say in a few words. Not every option needs one.">
     <RadioGroup label="Invoice format" defaultValue="pdf">
       <Radio value="pdf" description="By email on the day of delivery.">PDF</Radio>
       <Radio value="paper" description="By post, 2–3 working days later.">Paper</Radio>
     </RadioGroup>
-  </ExampleRow>
-  <ExampleRow title="Horizontal" body="Options in one row, 24 px apart. It saves height in a dense form, but long labels and descriptions make the row hard to read.">
+  </Variant>
+  <Variant title="Horizontal" body="Options in one row, 24 px apart. It saves height in a dense form, but long labels and descriptions make the row hard to read.">
     <RadioGroup label="Show prices" orientation="horizontal" defaultValue="net">
       <Radio value="net">Net</Radio>
       <Radio value="gross">Gross</Radio>
     </RadioGroup>
-  </ExampleRow>
-  <ExampleRow title="Invalid" body="A required group without a choice when the form is sent. The circles get a red border, and the message says what to do in place of the group description.">
+  </Variant>
+  <Variant title="Invalid" body="A required group without a choice when the form is sent. The circles get a red border, and the message says what to do in place of the group description.">
     <RadioGroup label="Payment term" isRequired isInvalid errorMessage="Choose a payment term.">
       <Radio value="14">14 days</Radio>
       <Radio value="30">30 days</Radio>
     </RadioGroup>
-  </ExampleRow>
-  <ExampleRow title="Disabled group" body="The whole question is not available right now. Keyboard focus skips the group, so say why in its description – it stays readable.">
+  </Variant>
+  <Variant title="Disabled group" body="The whole question is not available right now. Keyboard focus skips the group, so say why in its description – it stays readable.">
     <div style={{ padding: 'var(--medo-space-4)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}>
       <RadioGroup label="Invoice language" description="Set by your account admin." isDisabled defaultValue="de">
         <Radio value="de">German</Radio>
         <Radio value="en">English</Radio>
       </RadioGroup>
     </div>
-  </ExampleRow>
-  <ExampleRow title="Disabled option" body="One option is not available, the others are. The arrow keys skip it. Give the reason in its description.">
+  </Variant>
+  <Variant title="Disabled option" body="One option is not available, the others are. The arrow keys skip it. Give the reason in its description.">
     <div style={{ padding: 'var(--medo-space-4)', borderRadius: 'var(--medo-radius-md)', backgroundColor: 'var(--medo-color-surface-default)' }}>
       <RadioGroup label="Delivery time" defaultValue="morning">
         <Radio value="morning">Morning</Radio>
@@ -144,14 +131,14 @@ Write all options of a group in the same form – all nouns or all short phrases
         <Radio value="evening" isDisabled description="Not available in your area.">Evening</Radio>
       </RadioGroup>
     </div>
-  </ExampleRow>
-  <ExampleRow title="Large" body="A 20 px circle and 16 px text for touch-first layouts. Set it on the group.">
+  </Variant>
+  <Variant title="Large" body="A 20 px circle and 16 px text for touch-first layouts. Set it on the group.">
     <RadioGroup label="Receipt" size="lg" defaultValue="email">
       <Radio value="email">By email</Radio>
       <Radio value="print">Printed</Radio>
     </RadioGroup>
-  </ExampleRow>
-</Stack>
+  </Variant>
+</Variants>
 
 ## Related
 

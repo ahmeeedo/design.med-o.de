@@ -38,13 +38,10 @@ const cover = (name: string) => `/examples/covers/${name}.jpg`;
 /** A row fills its frame; a single slide gets the width of a large card, so a square cover stays in view. */
 export const ROW = { flex: 'auto', minInlineSize: 0 } as const;
 export const SINGLE = { flex: '0 1 var(--medo-size-width-xl)', minInlineSize: 0 } as const;
-/** A white area: the indicator of the aesthetic style has the color of the example frame. */
+/** The width of a single slide with its controls. */
 const PANEL = {
   inlineSize: 'var(--medo-size-width-2xl)',
   maxInlineSize: '100%',
-  padding: 'var(--medo-space-4)',
-  borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
 } as const;
 
 /** One album: the cover and, below it, title and artist. The title names the album, so the cover is decorative. */

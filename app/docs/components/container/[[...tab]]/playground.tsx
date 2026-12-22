@@ -46,7 +46,6 @@ const VIEW: CSSProperties = {
   overflow: 'hidden',
   border: EDGE,
   borderRadius: 'var(--medo-radius-md)',
-  background: 'var(--medo-color-surface-default)',
 };
 
 const AREA: CSSProperties = {

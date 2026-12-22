@@ -20,7 +20,7 @@ An account area is a set of related app pages – settings, orders, invoices –
   <div>
     ### When to use
 
-    <List type="check" size="md">
+    <List type="check" size="md" aria-label="When to use">
       <ListItem>An area of an app with several related pages: account, administration, a customer portal.</ListItem>
       <ListItem>Records people look up again – orders, invoices, tickets – with search, filters and details.</ListItem>
     </List>
@@ -28,8 +28,10 @@ An account area is a set of related app pages – settings, orders, invoices –
   <div>
     ### When not to use
 
-    - A one-off flow such as checkout or sign-up: a focused page without side navigation.
-    - Marketing and content pages: the site header of [Navigation](/docs/components/navigation).
+    <List type="cross" size="md" aria-label="When not to use">
+      <ListItem>A one-off flow such as checkout or sign-up: a focused page without side navigation.</ListItem>
+      <ListItem>Marketing and content pages: the site header of [Navigation](/docs/components/navigation).</ListItem>
+    </List>
   </div>
 </Grid>
 
@@ -153,29 +155,25 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 
 ## Rules
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    <Badge tone="success" size="sm">Do</Badge>
-
-    <List type="check" size="md">
-      <ListItem>Give every task its own page in the navigation – Orders and Invoices, not tabs on one page.</ListItem>
-      <ListItem>Keep search, filters, sort and page in the URL, so a view can be shared and the back button restores it.</ListItem>
-      <ListItem>Put the filters of a list right above that list.</ListItem>
-      <ListItem>Show active filters as Tags with “Clear all”, and the number of results.</ListItem>
-      <ListItem>Open a record in a Drawer, so the list stays in place.</ListItem>
-      <ListItem>Space sections with `section`, fields with `fields` and cards with `items`.</ListItem>
-    </List>
-  </div>
-  <div>
-    <Badge tone="danger" size="sm">Don’t</Badge>
-
-    - Put tasks into tabs of one page – they cannot be linked, and the back button leaves the area.
-    - Put the filters of a list anywhere but above it – people do not connect them.
-    - Hide the result count or reset filters silently – people think records are missing.
-    - Show an empty Table without saying why and what to do.
-    - Add a save button to settings that act at once – people do not know whether they still need to press it.
-  </div>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Give every task its own page in the navigation – Orders and Invoices, not tabs on one page.',
+      'Keep search, filters, sort and page in the URL, so a view can be shared and the back button restores it.',
+      'Put the filters of a list right above that list.',
+      'Show active filters as Tags with “Clear all”, and the number of results.',
+      'Open a record in a Drawer, so the list stays in place.',
+      'Space sections with `section`, fields with `fields` and cards with `items`.',
+    ],
+    dont: [
+      'Put tasks into tabs of one page – they cannot be linked, and the back button leaves the area.',
+      'Put the filters of a list anywhere but above it – people do not connect them.',
+      'Hide the result count or reset filters silently – people think records are missing.',
+      'Show an empty Table without saying why and what to do.',
+      'Add a save button to settings that act at once – people do not know whether they still need to press it.',
+    ],
+  }}
+/>
 
 ## Related
 

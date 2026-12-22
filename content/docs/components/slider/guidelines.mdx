@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-slider--docs
 area: components
 order: 17
+group: Forms
 ---
 
 ## Playground
@@ -73,78 +74,50 @@ The Slider fills the width of its container. Label and value share one row, the 
 
 Choose a step that gives round values. A slider is for approximate values, and a round value is one people can hit on purpose.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example>
-      <SliderPanel>
-        <Slider label="Upload limit" defaultValue={250} minValue={50} maxValue={1000} step={50} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
-      </SliderPanel>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Steps of 50 MB: every position is a value that makes sense.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example>
-      <SliderPanel>
-        <Slider label="Attachment limit" defaultValue={237} maxValue={1000} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
-      </SliderPanel>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Steps of 1 MB on a range of 1,000: the track is too short to hit one value, and nobody needs 237 MB.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Steps of 50 MB: every position is a value that makes sense.">
+    <SliderPanel>
+      <Slider label="Upload limit" defaultValue={250} minValue={50} maxValue={1000} step={50} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
+    </SliderPanel>
+  </Do>
+  <Dont caption="Steps of 1 MB on a range of 1,000: the track is too short to hit one value, and nobody needs 237 MB.">
+    <SliderPanel>
+      <Slider label="Attachment limit" defaultValue={237} maxValue={1000} formatOptions={{ style: 'unit', unit: 'megabyte' }} />
+    </SliderPanel>
+  </Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <ExampleRow title="Single" body="One thumb for one value. The fill runs from the start of the track to the thumb.">
+<Variants>
+  <Variant title="Single" body="One thumb for one value. The fill runs from the start of the track to the thumb.">
       <SliderPanel>
         <Slider label="Image quality" defaultValue={0.8} maxValue={1} step={0.01} formatOptions={{ style: 'percent' }} />
       </SliderPanel>
-    </ExampleRow>
-    <ExampleRow title="Range" body="Two thumbs for from–to, such as a filter. The fill runs between them, and the thumbs stop at each other.">
+    </Variant>
+  <Variant title="Range" body="Two thumbs for from–to, such as a filter. The fill runs between them, and the thumbs stop at each other.">
       <SliderPanel>
         <Slider label="Amount" defaultValue={[120, 480]} maxValue={1000} step={10} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} thumbLabels={['Minimum amount', 'Maximum amount']} />
       </SliderPanel>
-    </ExampleRow>
-    <ExampleRow title="With ticks" body="A mark per step, and the thumb snaps to the marks. Only for 10 steps or fewer – with more the marks would run into each other.">
+    </Variant>
+  <Variant title="With ticks" body="A mark per step, and the thumb snaps to the marks. Only for 10 steps or fewer – with more the marks would run into each other.">
       <SliderPanel>
         <Slider label="Columns" defaultValue={4} minValue={2} maxValue={6} showTicks />
       </SliderPanel>
-    </ExampleRow>
-    <ExampleRow title="With limits" body="The minimum and the maximum below the track. Use them when the label doesn’t say where the range starts and ends.">
+    </Variant>
+  <Variant title="With limits" body="The minimum and the maximum below the track. Use them when the label doesn’t say where the range starts and ends.">
       <SliderPanel>
         <Slider label="Preview zoom" defaultValue={1} minValue={0.5} maxValue={2} step={0.1} formatOptions={{ style: 'percent' }} showMinMax />
       </SliderPanel>
-    </ExampleRow>
-    <ExampleRow title="Disabled" body="Not available right now. The whole slider fades and keyboard focus skips it, so say why in the text next to it.">
+    </Variant>
+  <Variant title="Disabled" body="Not available right now. The whole slider fades and keyboard focus skips it, so say why in the text next to it.">
       <SliderPanel>
         <Slider label="Notification volume" defaultValue={0.4} maxValue={1} step={0.01} formatOptions={{ style: 'percent' }} isDisabled />
       </SliderPanel>
-    </ExampleRow>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">SliderField</h3>
-      <p className="medo-text-body-md medo-text-secondary">A slider with a number input for the exact value. Drag for a rough value, type for an exact one – both stay in sync. The input takes the place of the value in the label row.</p>
-    </Stack>
-    <Example><SliderFieldSingle /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">SliderField, range</h3>
-      <p className="medo-text-body-md medo-text-secondary">Two inputs below the track, one per thumb. Use it for filters where people know their limits, such as a price or a file size. An input can’t go past the value of the other one.</p>
-    </Stack>
-    <Example><SliderFieldRange /></Example>
-  </Stack>
-</Stack>
+    </Variant>
+  <Variant title="SliderField" body="A slider with a number input for the exact value. Drag for a rough value, type for an exact one – both stay in sync. The input takes the place of the value in the label row."><SliderFieldSingle /></Variant>
+  <Variant title="SliderField, range" body="Two inputs below the track, one per thumb. Use it for filters where people know their limits, such as a price or a file size. An input can’t go past the value of the other one."><SliderFieldRange /></Variant>
+</Variants>
 
 ## Related
 

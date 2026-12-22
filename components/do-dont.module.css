@@ -1,0 +1,49 @@
+/*
+ * Do and don't (components/do-dont.tsx): two columns, each a subgrid over the rows of the block – example, label,
+ * rules – so the frames are equally high and labels and lists start on one line. Below 640 px one column, each side
+ * in one piece. Tokens only.
+ */
+.block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--medo-layout-gap-items);
+  row-gap: var(--medo-layout-gap-content);
+}
+
+.side {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span var(--_rows);
+  min-inline-size: 0;
+}
+
+/* The frame fills the row; its content stays in the middle of the higher one. */
+.example {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.example > * {
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.label {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--medo-layout-gap-inline);
+}
+
+@media (max-width: 639.98px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--medo-layout-gap-group);
+  }
+
+  .side {
+    grid-template-rows: none;
+    grid-row: auto;
+    row-gap: var(--medo-layout-gap-content);
+  }
+}

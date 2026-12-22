@@ -27,6 +27,9 @@ type AreaId = (typeof AREAS)[number]['id'];
 
 const AREA_IDS = AREAS.map((a) => a.id) as [AreaId, ...AreaId[]];
 
+/** The groups of the Components area in sidebar order. A component page names its group; the pages of a group follow each other in `order`. */
+export const COMPONENT_GROUPS = ['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display'] as const;
+
 const STATUSES = ['experimental', 'beta', 'stable', 'deprecated'] as const;
 
 export type Status = (typeof STATUSES)[number];
@@ -59,6 +62,8 @@ const PageFrontMatter = z.discriminatedUnion('type', [
     type: z.literal('component'),
     /** The component's name in the package manifest. */
     component: z.string().min(1),
+    /** The title the page stands under in the sidebar. */
+    group: z.enum(COMPONENT_GROUPS),
     status: z.enum(STATUSES).optional(),
     /** The Storybook story id, the target of the hero link and the Code tab. */
     storybookId: z.string().min(1),
@@ -82,6 +87,8 @@ export interface DocPage {
   order: number;
   related: string[];
   status?: Status;
+  /** Component pages: the sidebar group. */
+  group?: (typeof COMPONENT_GROUPS)[number];
   storybookId?: string;
   figma?: string;
   component?: string;
@@ -222,7 +229,15 @@ async function load(): Promise<DocPage[]> {
     }
   }
 
-  return pages.sort((a, b) => AREA_IDS.indexOf(a.area) - AREA_IDS.indexOf(b.area) || a.order - b.order);
+  const sorted = pages.sort((a, b) => AREA_IDS.indexOf(a.area) - AREA_IDS.indexOf(b.area) || a.order - b.order);
+  // The sidebar shows each group once: its pages follow each other, and the groups keep their order.
+  let last = 0;
+  for (const page of sorted.filter((p) => p.group && p.href === p.pageHref)) {
+    const index = COMPONENT_GROUPS.indexOf(page.group!);
+    if (index < last) fail(page.file.path, [`group – "${page.group}" comes after "${COMPONENT_GROUPS[last]}" by its order ${page.order}; give the page an order among its group`]);
+    last = index;
+  }
+  return sorted;
 }
 
 let cache: Promise<DocPage[]> | undefined;
@@ -250,6 +265,6 @@ export async function getDocsTree(): Promise<DocsArea[]> {
     label: area.label,
     pages: pages
       .filter((p) => p.area === area.id && p.href === p.pageHref)
-      .map((p) => ({ label: p.title, href: p.href, status: p.status })),
+      .map((p) => ({ label: p.title, href: p.href, status: p.status, group: p.group })),
   })).filter((area) => area.pages.length > 0);
 }

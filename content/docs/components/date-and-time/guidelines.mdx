@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-date-time--docs
 area: components
 order: 11
+group: Forms
 ---
 
 ## Playground
@@ -74,73 +75,27 @@ A field fills the width of its container, so the column of the form decides how 
 
 An error message says which dates work, so the next try can succeed. The built-in messages do this for the earliest date, the latest date and a range that ends before it starts.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><DatePickerExample label="Start date" value="2026-10-01" isInvalid errorMessage="Choose a date from 10/12/2026 on." /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the rule and the first date that works.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><DatePickerExample label="End date" value="2026-10-02" isInvalid errorMessage="Invalid date." /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A message that leaves people guessing which date is allowed.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the rule and the first date that works."><DatePickerExample label="Start date" value="2026-10-01" isInvalid errorMessage="Choose a date from 10/12/2026 on." /></Do>
+  <Dont caption="A message that leaves people guessing which date is allowed."><DatePickerExample label="End date" value="2026-10-02" isInvalid errorMessage="Invalid date." /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="group">
-  <Stack gap="content">
-    <ExampleRow title="Date field" body="DateField: a date you type, without a calendar. Use it for a date people know by heart, such as a date of birth – a calendar would mean many steps back."><DateFieldExample label="Date of birth" value="1990-05-17" /></ExampleRow>
-    <ExampleRow title="Date picker" body="DatePicker: the same field with a calendar behind its button. Use it for a date near today, or when the weekday matters. Picking a day closes the calendar."><DatePickerExample label="Follow-up date" value="2026-10-12" /></ExampleRow>
-    <ExampleRow title="Time field" body="TimeField: hours and minutes to type, in 12 or 24 hours as the locale has it. The times on this page are set to 24 hours. Use it for any time that is free to choose."><TimeFieldExample label="Opening time" value="08:00" /></ExampleRow>
-    <ExampleRow title="Time slots" body="A TimeField with fixed times behind a clock button, for bookings. A time that is taken stays in the list, disabled, with the reason."><TimeFieldExample label="Appointment time" value="09:30" slots /></ExampleRow>
-    <ExampleRow title="Invalid" body="A date outside the allowed days: before the earliest, after the latest or on a day that is not available. The message replaces the description and names the rule."><DatePickerExample label="Appointment day" description="Monday to Friday." value="2026-10-17" closedOnWeekends="We are closed on weekends. Choose a weekday." /></ExampleRow>
-    <ExampleRow title="Disabled" body="A date that can’t be changed right now. Keyboard focus skips it, so say why in the description – it stays readable."><DatePickerExample label="Last appointment" description="Set from the booking history." value="2026-09-28" isDisabled /></ExampleRow>
-    <ExampleRow title="Large" body="48 px high with 16 px text, for touch-first layouts. Use it for every field of the form, not for a single one."><DatePickerExample label="Preferred date" value="2026-10-21" size="lg" /></ExampleRow>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Date range</h3>
-      <p className="medo-text-body-md medo-text-secondary">DateRangePicker: start and end in one field. The calendar shows two months from 640 px; the first click sets the start, the second the end, and hovering previews the range.</p>
-    </Stack>
-    <Example><DateRangeExample label="Vacation" start="2026-10-05" end="2026-10-16" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Date range with periods</h3>
-      <p className="medo-text-body-md medo-text-secondary">With `presets` a list of periods opens next to the calendar, from “Today” to “Last month”, or your own list. Use it in dashboards and filters, where most people want one of a few periods.</p>
-    </Stack>
-    <Example><DateRangeExample label="Report period" start="2026-09-01" end="2026-09-30" presets /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Date and time</h3>
-      <p className="medo-text-body-md medo-text-secondary">A DatePicker with `granularity="minute"`: date and time in one field, and a time field below the calendar. Use it when both belong to one moment, such as a reminder. For a time on its own, use a TimeField.</p>
-    </Stack>
-    <Example><DatePickerExample label="Reminder" value="2026-10-11T18:00" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Calendar</h3>
-      <p className="medo-text-body-md medo-text-secondary">Calendar: the month on the page, without a field. Use it where picking a day is the main task and the days themselves carry information, such as free days in a booking. Today has a ring, and the selected day is filled.</p>
-    </Stack>
-    <Example><CalendarExample label="Free days" value="2026-10-12" /></Example>
-  </Stack>
-  <Stack gap="content">
-    <Stack gap="inline">
-      <h3 className="medo-text-heading-sm">Range calendar</h3>
-      <p className="medo-text-body-md medo-text-secondary">RangeCalendar: start and end on the page. Start and end are filled, and a band joins the days between them. It shows two months from 640 px and one below; this example is set to one.</p>
-    </Stack>
-    <Example><RangeCalendarExample label="Vacation days" start="2026-10-05" end="2026-10-16" /></Example>
-  </Stack>
-</Stack>
+<Variants layout="full">
+  <Variant title="Date field" body="DateField: a date you type, without a calendar. Use it for a date people know by heart, such as a date of birth – a calendar would mean many steps back."><DateFieldExample label="Date of birth" value="1990-05-17" /></Variant>
+  <Variant title="Date picker" body="DatePicker: the same field with a calendar behind its button. Use it for a date near today, or when the weekday matters. Picking a day closes the calendar."><DatePickerExample label="Follow-up date" value="2026-10-12" /></Variant>
+  <Variant title="Time field" body="TimeField: hours and minutes to type, in 12 or 24 hours as the locale has it. The times on this page are set to 24 hours. Use it for any time that is free to choose."><TimeFieldExample label="Opening time" value="08:00" /></Variant>
+  <Variant title="Time slots" body="A TimeField with fixed times behind a clock button, for bookings. A time that is taken stays in the list, disabled, with the reason."><TimeFieldExample label="Appointment time" value="09:30" slots /></Variant>
+  <Variant title="Invalid" body="A date outside the allowed days: before the earliest, after the latest or on a day that is not available. The message replaces the description and names the rule."><DatePickerExample label="Appointment day" description="Monday to Friday." value="2026-10-17" closedOnWeekends="We are closed on weekends. Choose a weekday." /></Variant>
+  <Variant title="Disabled" body="A date that can’t be changed right now. Keyboard focus skips it, so say why in the description – it stays readable."><DatePickerExample label="Last appointment" description="Set from the booking history." value="2026-09-28" isDisabled /></Variant>
+  <Variant title="Large" body="48 px high with 16 px text, for touch-first layouts. Use it for every field of the form, not for a single one."><DatePickerExample label="Preferred date" value="2026-10-21" size="lg" /></Variant>
+  <Variant title="Date range" body="DateRangePicker: start and end in one field. The calendar shows two months from 640 px; the first click sets the start, the second the end, and hovering previews the range."><DateRangeExample label="Vacation" start="2026-10-05" end="2026-10-16" /></Variant>
+  <Variant title="Date range with periods" body="With `presets` a list of periods opens next to the calendar, from “Today” to “Last month”, or your own list. Use it in dashboards and filters, where most people want one of a few periods."><DateRangeExample label="Report period" start="2026-09-01" end="2026-09-30" presets /></Variant>
+  <Variant title="Date and time" body={'A DatePicker with `granularity="minute"`: date and time in one field, and a time field below the calendar. Use it when both belong to one moment, such as a reminder. For a time on its own, use a TimeField.'}><DatePickerExample label="Reminder" value="2026-10-11T18:00" /></Variant>
+  <Variant title="Calendar" body="Calendar: the month on the page, without a field. Use it where picking a day is the main task and the days themselves carry information, such as free days in a booking. Today has a ring, and the selected day is filled."><CalendarExample label="Free days" value="2026-10-12" /></Variant>
+  <Variant title="Range calendar" body="RangeCalendar: start and end on the page. Start and end are filled, and a band joins the days between them. It shows two months from 640 px and one below; this example is set to one."><RangeCalendarExample label="Vacation days" start="2026-10-05" end="2026-10-16" /></Variant>
+</Variants>
 
 ## Related
 

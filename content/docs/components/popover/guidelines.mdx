@@ -7,6 +7,7 @@ status: beta
 storybookId: components-overlays-popover--docs
 area: components
 order: 25
+group: Overlays
 ---
 
 ## Playground
@@ -71,35 +72,21 @@ A Popover opens below its trigger, with the start edges in line and 8 px between
 | Toggletip link | `label-md` | Names where it goes: “Billing help”. |
 | Sheet title | `heading-sm` | The title, or the `aria-label` without one. |
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><ToggletipSpecimen>Invoices and payment reminders are sent to this address.</ToggletipSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Explain the label in one or two short sentences.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><ToggletipSpecimen>Enter a valid address. It must belong to your company domain. Invoices are not sent without it. You can change it once a month.</ToggletipSpecimen></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Rules people need to fill in the field. Hidden behind a button, they are missed – put them in the field’s description.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Explain the label in one or two short sentences."><ToggletipSpecimen>Invoices and payment reminders are sent to this address.</ToggletipSpecimen></Do>
+  <Dont caption="Rules people need to fill in the field. Hidden behind a button, they are missed – put them in the field’s description."><ToggletipSpecimen>Enter a valid address. It must belong to your company domain. Invoices are not sent without it. You can change it once a month.</ToggletipSpecimen></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Body only" body="A few controls that apply right away, such as a filter. It has no header, so it closes with Esc or a press outside."><PopoverFilter label="Status" options={['Open', 'Overdue', 'Paid']} /></ExampleRow>
-  <ExampleRow title="With header" body="Content that needs a title, such as details. The header adds a close button."><PopoverDetails label="Payment details">Paid by bank transfer on March 14. The payment reference is INV-2041.</PopoverDetails></ExampleRow>
-  <ExampleRow title="With footer" body="Changes that must be confirmed, such as a short form. The main action submits it, Cancel closes without saving."><PopoverForm label="Rename invoice" field="Name" defaultValue="Invoice 2041" action="Save" /></ExampleRow>
-  <ExampleRow title="Fit" body="As wide as its content, up to 400 px. For a short list of links, where sm leaves empty space."><PopoverLinks label="Help" links={['Billing guide', 'Keyboard shortcuts', 'Contact support']} /></ExampleRow>
-  <ExampleRow title="Toggletip" body="A short explanation behind an info button, with an optional link. It opens on press, so it also works on touch and with a keyboard."><PopoverToggletip field="Billing email" link={{ label: 'Billing help', href: 'https://example.com', external: true }}>Invoices and payment reminders are sent to this address.</PopoverToggletip></ExampleRow>
-  <ExampleRow title="Bottom Sheet" body="How a Popover opens below 640 px. It does so on its own; this example forces the sheet at every width."><PopoverFilter label="Due date" title="Due date" options={['Overdue', 'This week', 'This month']} overlay="sheet" /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Body only" body="A few controls that apply right away, such as a filter. It has no header, so it closes with Esc or a press outside."><PopoverFilter label="Status" options={['Open', 'Overdue', 'Paid']} /></Variant>
+  <Variant title="With header" body="Content that needs a title, such as details. The header adds a close button."><PopoverDetails label="Payment details">Paid by bank transfer on March 14. The payment reference is INV-2041.</PopoverDetails></Variant>
+  <Variant title="With footer" body="Changes that must be confirmed, such as a short form. The main action submits it, Cancel closes without saving."><PopoverForm label="Rename invoice" field="Name" defaultValue="Invoice 2041" action="Save" /></Variant>
+  <Variant title="Fit" body="As wide as its content, up to 400 px. For a short list of links, where sm leaves empty space."><PopoverLinks label="Help" links={['Billing guide', 'Keyboard shortcuts', 'Contact support']} /></Variant>
+  <Variant title="Toggletip" body="A short explanation behind an info button, with an optional link. It opens on press, so it also works on touch and with a keyboard."><PopoverToggletip field="Billing email" link={{ label: 'Billing help', href: 'https://example.com', external: true }}>Invoices and payment reminders are sent to this address.</PopoverToggletip></Variant>
+  <Variant title="Bottom Sheet" body="How a Popover opens below 640 px. It does so on its own; this example forces the sheet at every width."><PopoverFilter label="Due date" title="Due date" options={['Overdue', 'This week', 'This month']} overlay="sheet" /></Variant>
+</Variants>
 
 ## Related
 

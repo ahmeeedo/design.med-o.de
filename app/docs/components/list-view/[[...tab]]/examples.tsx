@@ -1,8 +1,8 @@
 /**
  * The examples of the List View page. Rows take their leading and trailing parts as elements, and a list with
  * `items` renders its rows with a function, so the compositions live here on the client. A plain list has no surface
- * and the neutral icon tile has the color of the example frame: those examples sit on a panel in the default
- * surface, as on a page. All lists are on one page, so each one gets its name from the MDX (`label`).
+ * of its own: it sits on the example frame, as on a page. All lists are on one page, so each one gets its name from
+ * the MDX (`label`).
  */
 'use client';
 
@@ -22,13 +22,8 @@ interface ExampleProps {
   label: string;
 }
 
-/** The page below a plain list: the default surface, as wide as the list. */
-const PANEL = {
-  ...LIST_WIDTH,
-  overflow: 'hidden',
-  borderRadius: 'var(--medo-radius-lg)',
-  background: 'var(--medo-color-surface-default)',
-} as const;
+/** The area of a plain list: as wide as the list. */
+const PANEL = LIST_WIDTH;
 
 /** Cards are the mobile form of a table: as wide as a phone column. */
 const CARDS_WIDTH = { ...LIST_WIDTH, maxInlineSize: 'var(--medo-size-width-2xl)' } as const;
@@ -396,13 +391,10 @@ function Tile({ caption, children }: { caption: string; children: ReactNode }) {
   );
 }
 
-/** The two sizes of the icon tile outside a list, on the default surface so the neutral tile shows. */
+/** The two sizes of the icon tile outside a list. */
 export function ListViewTileSizes() {
   return (
-    <div
-      className="medo-stack medo-stack--horizontal medo-stack--align-end medo-gap-group"
-      style={{ padding: 'var(--medo-space-6)', borderRadius: 'var(--medo-radius-lg)', background: 'var(--medo-color-surface-default)' }}
-    >
+    <div className="medo-stack medo-stack--horizontal medo-stack--align-end medo-gap-group">
       <Tile caption="md">
         <ListRowIcon size="md">
           <Mail />
@@ -425,10 +417,7 @@ const FEATURES = [
 /** The tile above a title, as in a feature list: brand for the feature to notice, neutral for the rest. */
 export function ListViewIconTiles() {
   return (
-    <div
-      className="medo-stack medo-stack--horizontal medo-stack--wrap medo-gap-group"
-      style={{ ...LIST_WIDTH, padding: 'var(--medo-space-6)', borderRadius: 'var(--medo-radius-lg)', background: 'var(--medo-color-surface-default)' }}
-    >
+    <div className="medo-stack medo-stack--horizontal medo-stack--wrap medo-gap-group" style={LIST_WIDTH}>
       {FEATURES.map((feature) => (
         <div key={feature.title} className="medo-stack medo-stack--align-start medo-gap-inline" style={{ flex: '1 1 var(--medo-size-width-sm)' }}>
           <ListRowIcon size="lg" tone={feature.tone}>

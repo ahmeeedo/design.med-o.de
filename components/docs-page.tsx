@@ -23,6 +23,7 @@ import { DocsOutline } from './docs-outline';
 import { DocsTabs } from './docs-tabs';
 import { FEEDBACK_ID, FeedbackSection } from './feedback-section';
 import { getUpdated } from './page-dates';
+import { PageNav } from './page-nav';
 import { rehypeCodeMeta } from './rehype-code-meta';
 import { rehypeSections } from './rehype-sections';
 import { storybookDocsUrl } from './site-data';
@@ -87,7 +88,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
       {/* Only the hero and the body are indexed for search; the area comes from the hero's category line. */}
       <div className={styles.column} data-pagefind-body data-pagefind-meta={doc.tab ? `title:${docTitle(doc)}` : undefined}>
         <DocsTabs tabs={doc.tabs} current={doc.href} header={hero}>
-          <Stack gap="group">
+          <Stack gap="group" className={styles.sections}>
             {onThisPage && (
               <div className={styles.disclosure} data-pagefind-ignore="all">
                 <DocsOutline items={sections} variant="disclosure" />
@@ -95,6 +96,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
             )}
             <Content components={components} />
             <FeedbackSection title={docTitle(doc)} route={doc.href} text={doc.feedback} />
+            <PageNav doc={doc} />
           </Stack>
         </DocsTabs>
       </div>

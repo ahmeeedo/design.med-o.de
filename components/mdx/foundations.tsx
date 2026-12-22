@@ -5,6 +5,13 @@
  *
  * Authoring, for copying into new pages:
  *
+ *   Do and don't on the Guidelines tab (do-dont.tsx): <DoDont rules={{ do: ['…'], dont: ['…'] }}> with
+ *   <Do caption="…" frame={false}> and <Dont …> around the two samples; frame={false} for a sample that draws its
+ *   own surface.
+ *
+ *   The principles of a foundation, first on the Overview tab (principles.tsx): <Principles> with one
+ *   <Principle title="Styles, not values">One or two sentences.</Principle> each.
+ *
  *   A token table, one per section on the Tokens tab: <TokenTable groups={['surface', 'overlay']} label="Surface
  *   tokens" />. Groups are the token docs groups (surface, text, border, focus, action, state, feedback, avatar,
  *   code, shadow, or a palette family such as slate) list their color tokens with swatches; every other group (space,
@@ -47,6 +54,8 @@
 import type { MDXComponents } from 'mdx/types';
 import { Badge, Figure, List, ListItem, Stack } from '@med-o/ui';
 import { ColorFlow, ColorSample, LayeringModel, PaletteRamp } from '../color-samples';
+import { Do, DoDont, Dont } from '../do-dont';
+import { Principle, Principles } from '../principles';
 import { TokenTable } from '../token-tables';
 import { TypeSample, TypeScale, TypefaceSpecimen } from '../foundation-samples/typography';
 import { GapRow, LayoutGrid, LayoutModes, RadiusScale, SizeScale, SpaceScale, SpacingNesting, SpacingRules } from '../foundation-samples/spacing-and-sizes';
@@ -85,4 +94,9 @@ export const foundationsComponents: MDXComponents = {
   IconSizes,
   IconMeanings,
   IconExample,
+  DoDont,
+  Do,
+  Dont,
+  Principles,
+  Principle,
 };

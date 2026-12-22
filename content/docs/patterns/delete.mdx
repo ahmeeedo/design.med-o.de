@@ -20,7 +20,7 @@ Delete what can be restored at once and offer Undo; ask first only when the resu
   <div>
     ### When to use
 
-    <List type="check" size="md">
+    <List type="check" size="md" aria-label="When to use">
       <ListItem>Remove one object or several: a file, a message, a project, an account.</ListItem>
       <ListItem>Take a row out of a list for good, from its “…” menu, the Bulk Action Bar or a swipe.</ListItem>
     </List>
@@ -28,9 +28,11 @@ Delete what can be restored at once and offer Undo; ask first only when the resu
   <div>
     ### When not to use
 
-    - Hide an object that stays: archive it, with the same Undo.
-    - Take an object out of a group it still exists in: “Remove” a member from a project, not “Delete”.
-    - Throw away unsaved input: the Dialog asks “Discard changes?” itself.
+    <List type="cross" size="md" aria-label="When not to use">
+      <ListItem>Hide an object that stays: archive it, with the same Undo.</ListItem>
+      <ListItem>Take an object out of a group it still exists in: “Remove” a member from a project, not “Delete”.</ListItem>
+      <ListItem>Throw away unsaved input: the Dialog asks “Discard changes?” itself.</ListItem>
+    </List>
   </div>
 </Grid>
 
@@ -222,30 +224,26 @@ After a row is gone, move the focus to the next row, to the previous one when it
 
 ## Rules
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    <Badge tone="success" size="sm">Do</Badge>
-
-    <List type="check" size="md">
-      <ListItem>Delete what can be restored at once and offer Undo in a Toast.</ListItem>
-      <ListItem>Confirm only what cannot be restored or affects other people.</ListItem>
-      <ListItem>Name the object in the question, the button and the toast.</ListItem>
-      <ListItem>Answer a swipe with Undo.</ListItem>
-      <ListItem>Keep a second way back, such as “Restore” in the trash.</ListItem>
-      <ListItem>Delete on the server at once and restore it on Undo.</ListItem>
-    </List>
-  </div>
-  <div>
-    <Badge tone="danger" size="sm">Don’t</Badge>
-
-    - Ask before every deletion – people learn to confirm without reading.
-    - Ask for an object that can be restored – Undo stops only those who need it.
-    - Label the buttons “OK” or “Yes” – they need the title to make sense.
-    - Confirm a swipe with a dialog – it interrupts every time, and Undo works with a keyboard too.
-    - Rely on the toast alone – it leaves after 8 s.
-    - Delete in the toast’s `onClose` – it runs for Undo as well.
-  </div>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Delete what can be restored at once and offer Undo in a Toast.',
+      'Confirm only what cannot be restored or affects other people.',
+      'Name the object in the question, the button and the toast.',
+      'Answer a swipe with Undo.',
+      'Keep a second way back, such as “Restore” in the trash.',
+      'Delete on the server at once and restore it on Undo.',
+    ],
+    dont: [
+      'Ask before every deletion – people learn to confirm without reading.',
+      'Ask for an object that can be restored – Undo stops only those who need it.',
+      'Label the buttons “OK” or “Yes” – they need the title to make sense.',
+      'Confirm a swipe with a dialog – it interrupts every time, and Undo works with a keyboard too.',
+      'Rely on the toast alone – it leaves after 8 s.',
+      'Delete in the toast’s `onClose` – it runs for Undo as well.',
+    ],
+  }}
+/>
 
 ## Related
 

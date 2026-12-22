@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-search--docs
 area: components
 order: 15
+group: Forms
 ---
 
 ## Playground
@@ -71,42 +72,27 @@ The label is sentence case without a period and says what the field searches: �
 
 The clear button has no visible text. Its name for screen readers is “Clear search”; change it with `clearLabel` when a page has several searches.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><SearchExample label="Search payments" placeholder="Reference or amount" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name the field with a label, and use the placeholder for a hint on what to type.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><SearchExample aria-label="Payment search" placeholder="Search payments" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A placeholder as the only name on a page. It is gone with the first letter, and nothing else says what the field searches.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name the field with a label, and use the placeholder for a hint on what to type."><SearchExample label="Search payments" placeholder="Reference or amount" /></Do>
+  <Dont caption="A placeholder as the only name on a page. It is gone with the first letter, and nothing else says what the field searches."><SearchExample aria-label="Payment search" placeholder="Search payments" /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="With label" body="The default: a visible label above the field. Use it on pages and in forms, wherever there is room for it."><SearchExample label="Search products" placeholder="Name or item number" /></ExampleRow>
-  <ExampleRow title="Without visible label" body="For a toolbar or a header, where the surroundings say what is searched. The placeholder carries the hint, and the field gets its name from aria-label."><SearchExample aria-label="Search orders" placeholder="Search orders" /></ExampleRow>
-  <ExampleRow title="With description" body="One line of help below the field. Use it when it is not obvious what the search covers."><SearchExample label="Search reports" description="Searches titles and the text inside PDFs." /></ExampleRow>
-  <ExampleRow title="With a term" body="The clear button appears with the first letter. The button and Esc empty the field; the term stays in the field after a search."><SearchExample label="Search contracts" defaultValue="Maintenance 2026" clearLabel="Clear contract search" /></ExampleRow>
-  <ExampleRow title="Filter" body="A funnel in place of the magnifying glass, for a field that narrows a list on the page while you type, such as the filter above a long navigation. It opens no results page."><SearchExample filter aria-label="Filter projects" placeholder="Filter projects" /></ExampleRow>
-  <ExampleRow title="Small" body="32 px high, for toolbars. It lines up with small buttons and selects."><SearchExample size="sm" aria-label="Search receipts" placeholder="Search receipts" /></ExampleRow>
-  <ExampleRow title="Large" body="48 px high with 16 px text, for the search page, Quick search and touch-first layouts."><SearchExample size="lg" aria-label="Search all content" placeholder="Search files and people" /></ExampleRow>
-  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SearchExample panel isDisabled label="Search archive" description="Your plan has no archive." /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="With label" body="The default: a visible label above the field. Use it on pages and in forms, wherever there is room for it."><SearchExample label="Search products" placeholder="Name or item number" /></Variant>
+  <Variant title="Without visible label" body="For a toolbar or a header, where the surroundings say what is searched. The placeholder carries the hint, and the field gets its name from aria-label."><SearchExample aria-label="Search orders" placeholder="Search orders" /></Variant>
+  <Variant title="With description" body="One line of help below the field. Use it when it is not obvious what the search covers."><SearchExample label="Search reports" description="Searches titles and the text inside PDFs." /></Variant>
+  <Variant title="With a term" body="The clear button appears with the first letter. The button and Esc empty the field; the term stays in the field after a search."><SearchExample label="Search contracts" defaultValue="Maintenance 2026" clearLabel="Clear contract search" /></Variant>
+  <Variant title="Filter" body="A funnel in place of the magnifying glass, for a field that narrows a list on the page while you type, such as the filter above a long navigation. It opens no results page."><SearchExample filter aria-label="Filter projects" placeholder="Filter projects" /></Variant>
+  <Variant title="Small" body="32 px high, for toolbars. It lines up with small buttons and selects."><SearchExample size="sm" aria-label="Search receipts" placeholder="Search receipts" /></Variant>
+  <Variant title="Large" body="48 px high with 16 px text, for the search page, Quick search and touch-first layouts."><SearchExample size="lg" aria-label="Search all content" placeholder="Search files and people" /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SearchExample isDisabled label="Search archive" description="Your plan has no archive." /></Variant>
+</Variants>
 
-<Stack gap="inline">
-  <h3 className="medo-text-heading-sm">Quick search</h3>
-  <p className="medo-text-body-md medo-text-secondary">Quick search is a dialog around a large Search field that finds and opens pages, files and people from anywhere. Cmd / Ctrl + K opens it, the arrow keys move through the hits while the focus stays in the field, and Enter opens one. Its trigger is a button in the look of the field, with the shortcut as a hint; on narrow screens an Icon Button takes its place. The search in the header of this site is a Quick search. Its props and examples are in Storybook.</p>
-</Stack>
+### Quick search
+
+Quick search is a dialog around a large Search field that finds and opens pages, files and people from anywhere. Cmd / Ctrl + K opens it, the arrow keys move through the hits while the focus stays in the field, and Enter opens one. Its trigger is a button in the look of the field, with the shortcut as a hint; on narrow screens an Icon Button takes its place. The search in the header of this site is a Quick search. Its props and examples are in Storybook.
 
 ## Related
 

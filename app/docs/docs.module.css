@@ -7,6 +7,8 @@
  * one column of up to container/lg. From 1280 px "On this page" is a rail (240 px, size/width/md) right of the
  * column, one group gap away and sticky below the header, and the page gives up its right margin, so at 1440 px the
  * column is 824 px as in Figma; below 1280 px it is a disclosure under the hero.
+ * Reading: text – paragraphs, lists, headings – ends at container/prose (680 px), the longest line that still reads
+ * well; blocks (examples, tables, code, images) keep the column. Sections stand space/16 apart, space/12 below 640 px.
  */
 .docs {
   display: grid;
@@ -50,6 +52,20 @@
 
 .column {
   min-inline-size: 0;
+}
+
+.column :global(.medo-prose) > :is(p, ul, ol, h2, h3, h4) {
+  max-inline-size: var(--medo-container-prose);
+}
+
+.column .sections {
+  gap: var(--medo-space-16);
+}
+
+@media (max-width: 639.98px) {
+  .column .sections {
+    gap: var(--medo-space-12);
+  }
 }
 
 .rail {

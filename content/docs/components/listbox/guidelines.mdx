@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-listbox--docs
 area: components
 order: 13
+group: Forms
 ---
 
 ## Playground
@@ -69,38 +70,24 @@ The list fills the width of its container, and the options fill the list. Put it
 
 Write labels that differ in their first word, because people scan the start of each line and typing a letter jumps to the label that starts with it.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><ListBoxRoles label="Role" /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Keep the label short and put the difference into the description.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><ListBoxRoles label="Role with long labels" long /></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A label that holds everything is hard to scan and to compare.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Keep the label short and put the difference into the description."><ListBoxRoles label="Role" /></Do>
+  <Dont caption="A label that holds everything is hard to scan and to compare."><ListBoxRoles label="Role with long labels" long /></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Single selection" body="One value. The selected option shows a check at its end; choosing another one moves the check."><ListBoxStatus label="Document status" /></ExampleRow>
-  <ExampleRow title="Multiple selection" body="Any number of values. Every option has a checkbox at its start, so you see at once that you can choose several."><ListBoxFileTypes label="File type" /></ExampleRow>
-  <ExampleRow title="With icons" body="An icon before each label helps to scan when the options differ in kind. Give every option of a list an icon, or none, so the labels line up."><ListBoxAccess label="Access" /></ExampleRow>
-  <ExampleRow title="With descriptions" body="A second line for what the label can’t say in three words. Use it when the options are similar."><ListBoxRoles label="Role of new members" /></ExampleRow>
-  <ExampleRow title="Groups" body="Related options under a header, with a line between the groups. Use headers only with two or more groups: a single header adds words and no structure."><ListBoxRegions label="Storage region" /></ExampleRow>
-  <ExampleRow title="Disabled option" body="An option that is not available right now. The arrow keys skip it. Its description keeps its color, so it can say why."><ListBoxFormats label="Export format" /></ExampleRow>
-  <ExampleRow title="Empty" body="A message in place of the options, so the list is never blank. Say what was not found."><ListBoxNotice label="Folders that match Q5">No folders match “Q5”</ListBoxNotice></ExampleRow>
-  <ExampleRow title="Loading" body="The same row with a Spinner while the options load. Replace it with the options or with the empty message."><ListBoxNotice label="Folders in Finance" loading>Loading folders…</ListBoxNotice></ExampleRow>
-  <ExampleRow title="Large" body="48 px options with 16 px text for touch. Select and Combobox use this size in the Bottom Sheet."><ListBoxStatus label="Invoice status" size="lg" /></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Single selection" body="One value. The selected option shows a check at its end; choosing another one moves the check."><ListBoxStatus label="Document status" /></Variant>
+  <Variant title="Multiple selection" body="Any number of values. Every option has a checkbox at its start, so you see at once that you can choose several."><ListBoxFileTypes label="File type" /></Variant>
+  <Variant title="With icons" body="An icon before each label helps to scan when the options differ in kind. Give every option of a list an icon, or none, so the labels line up."><ListBoxAccess label="Access" /></Variant>
+  <Variant title="With descriptions" body="A second line for what the label can’t say in three words. Use it when the options are similar."><ListBoxRoles label="Role of new members" /></Variant>
+  <Variant title="Groups" body="Related options under a header, with a line between the groups. Use headers only with two or more groups: a single header adds words and no structure."><ListBoxRegions label="Storage region" /></Variant>
+  <Variant title="Disabled option" body="An option that is not available right now. The arrow keys skip it. Its description keeps its color, so it can say why."><ListBoxFormats label="Export format" /></Variant>
+  <Variant title="Empty" body="A message in place of the options, so the list is never blank. Say what was not found."><ListBoxNotice label="Folders that match Q5">No folders match “Q5”</ListBoxNotice></Variant>
+  <Variant title="Loading" body="The same row with a Spinner while the options load. Replace it with the options or with the empty message."><ListBoxNotice label="Folders in Finance" loading>Loading folders…</ListBoxNotice></Variant>
+  <Variant title="Large" body="48 px options with 16 px text for touch. Select and Combobox use this size in the Bottom Sheet."><ListBoxStatus label="Invoice status" size="lg" /></Variant>
+</Variants>
 
 ## Related
 

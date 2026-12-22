@@ -81,37 +81,25 @@ Spacing and sizes are the same in Light and Dark: no space, size, radius or layo
 
 ## Do and don't
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <GapRow gaps={['items', 'items']} label="Three cards in a row, the same gap between each." />
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">One rule for one kind of thing: the cards are `items` apart.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <GapRow gaps={['inline', 'group']} label="Three cards in a row with two different gaps." />
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don’t</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Two gaps for the same cards: the row looks broken, and the closer pair seems to belong together.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <List type="check" size="md">
-    <ListItem>Take every gap between elements from a spacing rule.</ListItem>
-    <ListItem>Set the gap on the parent with Stack, Grid or `medo-gap-*`.</ListItem>
-    <ListItem>Take padding inside your own components from the 4 px scale.</ListItem>
-    <ListItem>Take widths of floating layers from `size/width`.</ListItem>
-  </List>
-  <List type="bullet" size="md">
-    <ListItem>Pick a value from the scale or a free number for a gap.</ListItem>
-    <ListItem>Add a margin to a child to fix a gap.</ListItem>
-    <ListItem>Use Tailwind steps outside the scale, such as `p-7`.</ListItem>
-    <ListItem>Give a component in the page a fixed width.</ListItem>
-  </List>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'Take every gap between elements from a spacing rule.',
+      'Set the gap on the parent with Stack, Grid or `medo-gap-*`.',
+      'Take padding inside your own components from the 4 px scale.',
+      'Take widths of floating layers from `size/width`.',
+    ],
+    dont: [
+      'Pick a value from the scale or a free number for a gap.',
+      'Add a margin to a child to fix a gap.',
+      'Use Tailwind steps outside the scale, such as `p-7`.',
+      'Give a component in the page a fixed width.',
+    ],
+  }}
+>
+  <Do caption="One rule for one kind of thing: the cards are `items` apart." frame={false}><GapRow gaps={['items', 'items']} label="Three cards in a row, the same gap between each." /></Do>
+  <Dont caption="Two gaps for the same cards: the row looks broken, and the closer pair seems to belong together." frame={false}><GapRow gaps={['inline', 'group']} label="Three cards in a row with two different gaps." /></Dont>
+</DoDont>
 
 ## Related
 

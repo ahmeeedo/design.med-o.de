@@ -7,6 +7,7 @@ status: beta
 storybookId: components-forms-switch--docs
 area: components
 order: 18
+group: Forms
 ---
 
 ## Playground
@@ -61,35 +62,21 @@ By default the track sits before the label, 8 px apart (`space-2`), and lines up
 
 A label reads the same on and off, because the thumb shows the state. Word it so that on means that something happens.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example><Switch defaultSelected>File previews</Switch></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Name what is there when the switch is on.</p>
-    </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example><Switch defaultSelected>Disable file previews</Switch></Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">A negated label: on turns something off, and people have to read it twice.</p>
-    </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+<DoDont>
+  <Do caption="Name what is there when the switch is on."><Switch defaultSelected>File previews</Switch></Do>
+  <Dont caption="A negated label: on turns something off, and people have to read it twice."><Switch defaultSelected>Disable file previews</Switch></Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Label at the end" body="The default: the track first, then the label. Use it for a switch on its own, such as one setting above a list or in a panel."><Switch defaultSelected>Link sharing</Switch></ExampleRow>
-  <ExampleRow title="Label at the start" body="The label first and the track on the end edge of the row. Use it in settings lists, where all tracks line up in one column."><SwitchSettingsList /></ExampleRow>
-  <ExampleRow title="With description" body="A second line for what the label can’t say in a few words: what changes when the switch is on. Keep it to one sentence."><Switch description="Deleted files stay in the trash for 30 days.">Keep deleted files</Switch></ExampleRow>
-  <ExampleRow title="While saving" body="When the change takes a moment to save, the thumb shows a spinner and the switch can’t be toggled until the answer is there. Try it: this one takes a second to save."><SwitchSaving /></ExampleRow>
-  <ExampleRow title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SwitchDisabled /></ExampleRow>
-  <ExampleRow title="Large" body="A 44 × 24 px track and 16 px text for touch-first layouts."><Switch size="lg" defaultSelected>Camera uploads</Switch></ExampleRow>
-</Stack>
+<Variants>
+  <Variant title="Label at the end" body="The default: the track first, then the label. Use it for a switch on its own, such as one setting above a list or in a panel."><Switch defaultSelected>Link sharing</Switch></Variant>
+  <Variant title="Label at the start" body="The label first and the track on the end edge of the row. Use it in settings lists, where all tracks line up in one column."><SwitchSettingsList /></Variant>
+  <Variant title="With description" body="A second line for what the label can’t say in a few words: what changes when the switch is on. Keep it to one sentence."><Switch description="Deleted files stay in the trash for 30 days.">Keep deleted files</Switch></Variant>
+  <Variant title="While saving" body="When the change takes a moment to save, the thumb shows a spinner and the switch can’t be toggled until the answer is there. Try it: this one takes a second to save."><SwitchSaving /></Variant>
+  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description – it stays readable."><SwitchDisabled /></Variant>
+  <Variant title="Large" body="A 44 × 24 px track and 16 px text for touch-first layouts."><Switch size="lg" defaultSelected>Camera uploads</Switch></Variant>
+</Variants>
 
 ## Related
 

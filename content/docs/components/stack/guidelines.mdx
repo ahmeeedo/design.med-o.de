@@ -7,6 +7,7 @@ status: beta
 storybookId: components-layout-stack--docs
 area: components
 order: 3
+group: Layout
 ---
 
 ## Playground
@@ -72,52 +73,38 @@ A Stack has no text of its own. These rules are for what you put inside it.
 - Form fields – one field per item, with `gap="fields"`. A field fills the Stack, so set the width once on the Stack, not on each field.
 - Optional items – leave out an item that has no content. An empty element still counts as an item and gets a gap on both sides.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Stack gap="content">
-    <Example>
-      <Stack direction="horizontal" align="center">
-        <Button variant="secondary">Filter</Button>
-        <Badge>3 active</Badge>
-      </Stack>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="success" size="sm">Do</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Center items of different heights with `align="center"`.</p>
+<DoDont>
+  <Do caption={'Center items of different heights with `align="center"`.'}>
+    <Stack direction="horizontal" align="center">
+      <Button variant="secondary">Filter</Button>
+      <Badge>3 active</Badge>
     </Stack>
-  </Stack>
-  <Stack gap="content">
-    <Example>
-      <Stack direction="horizontal">
-        <Button variant="secondary">Sort</Button>
-        <Badge>By date</Badge>
-      </Stack>
-    </Example>
-    <Stack gap="content" align="start">
-      <Badge tone="danger" size="sm">Don't</Badge>
-      <p className="medo-text-body-sm medo-text-secondary">Without `align`, the badge sticks to the top edge of the row.</p>
+  </Do>
+  <Dont caption="Without `align`, the badge sticks to the top edge of the row.">
+    <Stack direction="horizontal">
+      <Button variant="secondary">Sort</Button>
+      <Badge>By date</Badge>
     </Stack>
-  </Stack>
-</Grid>
-
-<UsageRules />
+  </Dont>
+</DoDont>
 
 ## Variants
 
-<Stack gap="content">
-  <ExampleRow title="Vertical" body="The default: items below each other, 16 px apart (content). Use it for the parts of one block, such as a title, a text and an action.">
+<Variants>
+  <Variant title="Vertical" body="The default: items below each other, 16 px apart (content). Use it for the parts of one block, such as a title, a text and an action.">
     <Stack>
       <p className="medo-text-label-md-strong">Q3-Report.pdf</p>
       <p className="medo-text-body-sm medo-text-secondary">PDF · 2.4 MB · edited today</p>
       <Button variant="secondary" size="sm">Download</Button>
     </Stack>
-  </ExampleRow>
-  <ExampleRow title="Horizontal" body="Items next to each other, 8 px apart (inline). Use it for a few buttons, tags or filters that belong to one group.">
+  </Variant>
+  <Variant title="Horizontal" body="Items next to each other, 8 px apart (inline). Use it for a few buttons, tags or filters that belong to one group.">
     <Stack direction="horizontal">
       <Button variant="secondary">Share</Button>
       <Button variant="ghost">Export</Button>
     </Stack>
-  </ExampleRow>
-  <ExampleRow title="Wrap" body="A horizontal Stack that continues on the next line when the space runs out. Use it when the number of items or the width is not fixed, as with tags.">
+  </Variant>
+  <Variant title="Wrap" body="A horizontal Stack that continues on the next line when the space runs out. Use it when the number of items or the width is not fixed, as with tags.">
     <Stack direction="horizontal" wrap>
       <Badge>Design</Badge>
       <Badge>Research</Badge>
@@ -126,20 +113,20 @@ A Stack has no text of its own. These rules are for what you put inside it.
       <Badge>Engineering</Badge>
       <Badge>Marketing</Badge>
     </Stack>
-  </ExampleRow>
-  <ExampleRow title="Space between" body="The first item at the start, the last at the end, with justify set to between. Use it for a title with its action in the same row.">
+  </Variant>
+  <Variant title="Space between" body="The first item at the start, the last at the end, with justify set to between. Use it for a title with its action in the same row.">
     <Stack direction="horizontal" justify="between" align="center" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
       <p className="medo-text-label-md-strong">Team members</p>
       <Button variant="secondary" size="sm">Add member</Button>
     </Stack>
-  </ExampleRow>
-  <ExampleRow title="Form fields" body="Fields below each other with the rule fields: 16 px on phones, 24 px from 640 px. The Stack can be the form element itself.">
+  </Variant>
+  <Variant title="Form fields" body="Fields below each other with the rule fields: 16 px on phones, 24 px from 640 px. The Stack can be the form element itself.">
     <Stack as="form" gap="fields" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
       <TextField label="Project name" />
       <TextField label="Client" />
     </Stack>
-  </ExampleRow>
-  <ExampleRow title="Nested" body="A Stack inside a Stack, the wider rule outside: here group between the two blocks and inline inside each. Use it to build a page from sections, groups and content.">
+  </Variant>
+  <Variant title="Nested" body="A Stack inside a Stack, the wider rule outside: here group between the two blocks and inline inside each. Use it to build a page from sections, groups and content.">
     <Stack gap="group">
       <Stack gap="inline">
         <p className="medo-text-label-md-strong">Profile</p>
@@ -150,8 +137,8 @@ A Stack has no text of its own. These rules are for what you put inside it.
         <p className="medo-text-body-sm medo-text-secondary">Email and push messages.</p>
       </Stack>
     </Stack>
-  </ExampleRow>
-</Stack>
+  </Variant>
+</Variants>
 
 ## Related
 

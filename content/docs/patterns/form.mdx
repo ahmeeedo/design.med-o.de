@@ -16,15 +16,17 @@ Collect data the user types or chooses – contact, sign-up, settings, checkout 
   <div>
     ### When to use
 
-    <List type="check" size="md">
+    <List type="check" size="md" aria-label="When to use">
       <ListItem>Collect data the user types or chooses: contact, sign-up, settings, checkout.</ListItem>
     </List>
   </div>
   <div>
     ### When not to use
 
-    - One setting with an immediate effect: a Switch on its own, no form.
-    - Filters that apply live: no submit button.
+    <List type="cross" size="md" aria-label="When not to use">
+      <ListItem>One setting with an immediate effect: a Switch on its own, no form.</ListItem>
+      <ListItem>Filters that apply live: no submit button.</ListItem>
+    </List>
   </div>
 </Grid>
 
@@ -96,25 +98,21 @@ Put the buttons in a Button group in the footer context, primary on the right, a
 
 ## Rules
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    <Badge tone="success" size="sm">Do</Badge>
-
-    <List type="check" size="md">
-      <ListItem>One column, in the order people think about the data.</ListItem>
-      <ListItem>Use `autoComplete` and the right `type` (`email`, `tel`).</ListItem>
-      <ListItem>Group related choices with their own label.</ListItem>
-    </List>
-  </div>
-  <div>
-    <Badge tone="danger" size="sm">Don't</Badge>
-
-    - Disable submit until the form is valid – let people submit and show what is missing.
-    - Validate while someone is still typing.
-    - Clear what the user entered after an error.
-    - Collect errors in a summary above a long form – show them at the fields.
-  </div>
-</Grid>
+<DoDont
+  rules={{
+    do: [
+      'One column, in the order people think about the data.',
+      'Use `autoComplete` and the right `type` (`email`, `tel`).',
+      'Group related choices with their own label.',
+    ],
+    dont: [
+      'Disable submit until the form is valid – let people submit and show what is missing.',
+      'Validate while someone is still typing.',
+      'Clear what the user entered after an error.',
+      'Collect errors in a summary above a long form – show them at the fields.',
+    ],
+  }}
+/>
 
 ## Related
 

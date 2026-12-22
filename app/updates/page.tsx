@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { Card, Container, Grid, Link, Stack } from '@med-o/ui';
 import { getVersions } from '../../components/changelog';
 import { PageMain } from '../../components/page-main';
+import { PageTitle } from '../../components/page-title';
 import { RESOURCES, STORYBOOK_URL, storybookDocsUrl } from '../../components/site-data';
 import { pageMetadata } from '../../components/site-metadata';
 import { UpdatesReleases } from '../../components/updates-releases';
@@ -111,7 +112,7 @@ export default async function Updates() {
       <Container className={styles.page}>
         <Stack gap="group" data-pagefind-body data-pagefind-meta="area:Pages">
           <Stack gap="content">
-            <h1 className="medo-text-display-lg">Updates</h1>
+            <PageTitle>Updates</PageTitle>
             <p className="medo-text-body-lg medo-text-secondary">
               Every release of <span translate="no">@med-o/design-tokens</span> and <span translate="no">@med-o/ui</span>.
               Breaking changes come first, with how to update.
