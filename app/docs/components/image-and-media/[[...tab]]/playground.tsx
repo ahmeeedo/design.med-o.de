@@ -11,7 +11,7 @@ import { Image, type ImageProps } from '@med-o/ui/image';
 /** As wide as an image in a content column, and narrower when the stage is. */
 const WIDTH = { flexBasis: 'var(--medo-size-width-3xl)' } as const;
 
-const OVERLAY = { title: 'Ridge trail at sunrise', meta: 'Tour · 4 h 30 min' } as const;
+const OVERLAY = { title: 'Ridge trail at sunrise', meta: 'Tour, 4 h 30 min' } as const;
 
 /** One photo of a tour, with the overlay, the badge and the play button on request. */
 export function ImagePlayground({

@@ -1,6 +1,6 @@
 ---
 tab: styling
-excerpt: The tokens behind every part of the upload – color, type, structure and sizes.
+excerpt: "The tokens behind every part of the upload: color, type, structure and sizes."
 ---
 
 ## Color
@@ -119,7 +119,7 @@ A file tile:
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Tile | Width | 136 / 8.5 | 2 × `space-16` + `space-2` |
-| Image | Aspect ratio | 1:1 | – |
+| Image | Aspect ratio | 1:1 | None |
 | Image | Border radius | 8 / 0.5 | `radius-md` |
 | Image, caption | Gap | 8 / 0.5 | `space-2` |
 | Tile: error | Border width | 2 / 0.125 | `border-width-thick` |
@@ -136,8 +136,8 @@ Upload has no size prop. The layout sets the measures, and below 640 px the acti
 
 | Layout | Button | File | Actions |
 | --- | --- | --- | --- |
-| `auto`, `list` | 32 · `size-control-sm` | Row, 40 · `size-control-md` icon | 32 · `size-control-sm` |
-| `compact` | 40 · `size-control-md` | Row, 40 · `size-control-md` icon | 32 · `size-control-sm` |
-| `grid` | 32 · `size-control-sm` | Tile, 136 | 28 on the image |
+| `auto`, `list` | 32 px (`size-control-sm`) | Row, 40 px (`size-control-md`) icon | 32 px (`size-control-sm`) |
+| `compact` | 40 px (`size-control-md`) | Row, 40 px (`size-control-md`) icon | 32 px (`size-control-sm`) |
+| `grid` | 32 px (`size-control-sm`) | Tile, 136 | 28 on the image |
 
 Below 640 px `auto` and `grid` show the File trigger with its 40 px button, and the actions of a row are 44 px (`space-10` + `space-1`). The 28 px button on a tile has a hit area of 44 px at every width.

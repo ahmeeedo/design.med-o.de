@@ -24,7 +24,7 @@ Only a card with `href` takes focus: its title link is one tab stop. A card with
 ## Development recommendations
 
 - Set `headingLevel` to match the page outline: 3 under a section with an `h2` (the default), 2 for cards that are sections of the page themselves. A skipped level breaks navigation by headings.
-- Pass `href` instead of wrapping the Card in a link. The card then has one link named by the title, and the screen reader reads it once – not the whole card as link text.
+- Pass `href` instead of wrapping the Card in a link. The card then has one link named by the title, and the screen reader reads it once, not the whole card as link text.
 - Give a decorative image `alt=""`. The title already names the topic, so an alt text would say it twice.
 - Name the object in the label of a header action: `aria-label="More actions for Soil report"`. Several cards on a page then have buttons with different names.
 - Don’t put a link card inside a link card, and keep links in the body rare: every control inside is one more tab stop above the stretched link.

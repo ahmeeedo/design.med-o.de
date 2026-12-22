@@ -1,6 +1,6 @@
 ---
 title: Stack
-excerpt: Places elements below or next to each other – always with one of the six spacing rules.
+excerpt: Places elements below or next to each other, always with one of the six spacing rules.
 type: component
 component: Stack
 status: beta
@@ -35,10 +35,10 @@ A Stack places its children below or next to each other and sets the space betwe
   </Stack>
 </Example>
 
-- Stack – the container. It has no background, border or padding, so you only see what it does to its items.
-- Item – every direct child: here the title, the text and the row of buttons.
-- Gap – the space between two items. Here 16 px, the rule `content`.
-- Nested Stack – a Stack as an item of another one. Here the two buttons, side by side and 8 px apart, the rule `inline`.
+- Stack: the container. It has no background, border or padding, so you only see what it does to its items.
+- Item: every direct child: here the title, the text and the row of buttons.
+- Gap: the space between two items. Here 16 px, the rule `content`.
+- Nested Stack: a Stack as an item of another one. Here the two buttons, side by side and 8 px apart, the rule `inline`.
 
 ### Sizes
 
@@ -48,10 +48,10 @@ A Stack has no size of its own: it fills the width of its parent and is as high 
 | --- | --- | --- |
 | `inline` | 8 px | Items side by side in one group: buttons, tags, filters. |
 | `content` | 16 px | The parts of one block: heading, text, actions. |
-| `fields` | 16 · 24 · 24 px | Form fields below each other. |
-| `items` | 16 · 24 · 24 px | Cards and tiles in a list. The same as the gutter of the layout grid. |
-| `group` | 32 · 40 · 48 px | Groups inside a section: subsections, fieldsets. |
-| `section` | 48 · 64 · 96 px | The sections of a page. |
+| `fields` | 16, 24, 24 px | Form fields below each other. |
+| `items` | 16, 24, 24 px | Cards and tiles in a list. The same as the gutter of the layout grid. |
+| `group` | 32, 40, 48 px | Groups inside a section: subsections, fieldsets. |
+| `section` | 48, 64, 96 px | The sections of a page. |
 
 ### Alignment and spacing
 
@@ -67,11 +67,11 @@ A Stack adds space only between its items: it has no padding and no margin. The 
 
 A Stack has no text of its own. These rules are for what you put inside it.
 
-- Any item – every direct child is one item. Put parts that belong together into a nested Stack, so they stay together when the row wraps.
-- Headings and text – they keep their own text style and wrap inside the width of the Stack. In a horizontal Stack, text gets narrower before buttons and badges do.
-- Buttons and badges – side by side they keep their width. Below each other they stretch to the full width unless you set `align="start"`.
-- Form fields – one field per item, with `gap="fields"`. A field fills the Stack, so set the width once on the Stack, not on each field.
-- Optional items – leave out an item that has no content. An empty element still counts as an item and gets a gap on both sides.
+- Any item: every direct child is one item. Put parts that belong together into a nested Stack, so they stay together when the row wraps.
+- Headings and text: they keep their own text style and wrap inside the width of the Stack. In a horizontal Stack, text gets narrower before buttons and badges do.
+- Buttons and badges: side by side they keep their width. Below each other they stretch to the full width unless you set `align="start"`.
+- Form fields: one field per item, with `gap="fields"`. A field fills the Stack, so set the width once on the Stack, not on each field.
+- Optional items: leave out an item that has no content. An empty element still counts as an item and gets a gap on both sides.
 
 <DoDont>
   <Do caption={'Center items of different heights with `align="center"`.'}>
@@ -94,7 +94,7 @@ A Stack has no text of its own. These rules are for what you put inside it.
   <Variant title="Vertical" body="The default: items below each other, 16 px apart (content). Use it for the parts of one block, such as a title, a text and an action.">
     <Stack>
       <p className="medo-text-label-md-strong">Q3-Report.pdf</p>
-      <p className="medo-text-body-sm medo-text-secondary">PDF · 2.4 MB · edited today</p>
+      <p className="medo-text-body-sm medo-text-secondary">PDF, 2.4 MB, edited today</p>
       <Button variant="secondary" size="sm">Download</Button>
     </Stack>
   </Variant>

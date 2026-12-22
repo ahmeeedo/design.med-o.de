@@ -31,6 +31,6 @@ export function pageMetadata({ title, description = SITE_DESCRIPTION, path }: { 
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
-    ...shareMetadata(title ? `${title} · ${SITE_NAME}` : SITE_NAME, description, path),
+    ...shareMetadata(title ? `${title} | ${SITE_NAME}` : SITE_NAME, description, path),
   };
 }

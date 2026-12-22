@@ -109,7 +109,7 @@ export function checkSections(file: string, type: PageType, tab: string | undefi
   }
 
   const required = rule.sections.filter((s) => !s.fromData).map((s) => s.heading);
-  const order = `expected order: ${required.join(' · ')}; found: ${found.join(' · ') || 'no sections'}`;
+  const order = `expected order: ${required.join(', ')}; found: ${found.join(', ') || 'no sections'}`;
 
   const missing = required.filter((heading) => !found.includes(heading));
   if (missing.length) {

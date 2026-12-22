@@ -10,7 +10,7 @@ import styles from './storybook-card.module.css';
 export function StorybookCard({ entry }: { entry: ManifestComponent }) {
   return (
     <div className={styles.card}>
-      <Card title="React" subtitle="@med-o/ui · Props, examples and source">
+      <Card title="React" subtitle="@med-o/ui, Props, examples and source">
         <Link href={storybookUrl(entry.storybookId)} variant="standalone" size="md" external target="_blank">
           Open in Storybook
         </Link>

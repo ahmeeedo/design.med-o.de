@@ -24,14 +24,14 @@ Type is calm and built for reading. One family carries every text, a fixed set o
 
 ## Typefaces
 
-DM Sans is the typeface for all text, and DM Mono is only for code: code samples, token and class names, prop types. Both are under the SIL Open Font License, and you host them yourself (Code › CSS).
+DM Sans is the typeface for all text, and DM Mono is only for code: code samples, token and class names, prop types. Both are under the SIL Open Font License, and you host them yourself (see “CSS” on the Code tab).
 
 <TypefaceSpecimen family="sans" label="DM Sans" weights={['regular', 'medium', 'semibold', 'bold']} />
 
 <TypefaceSpecimen family="mono" label="DM Mono" weights={['regular']} />
 
 - DM Sans comes in four weights: regular 400 for reading, medium 500 for labels, semibold 600 for headings, bold 700 for strong labels.
-- DM Mono comes in regular only, because both code styles use 400 – a page loads one mono file.
+- DM Mono comes in regular only, because both code styles use 400: a page loads one mono file.
 - Until a font has loaded, or where it fails, text falls back to the system font (`system-ui`, `ui-monospace`).
 
 ## Text styles
@@ -64,7 +64,7 @@ Labels sit on and next to controls: buttons, field labels, tabs, badges, navigat
 
 ### Caption and overline
 
-Caption is for short metadata: a tooltip, a timestamp, a shortcut in a menu. Overline names a group of options in Listbox and Navigation – in sentence case like every other text.
+Caption is for short metadata: a tooltip, a timestamp, a shortcut in a menu. Overline names a group of options in Listbox and Navigation, in sentence case like every other text.
 
 <TypeScale only={['caption', 'overline']} />
 
@@ -76,7 +76,7 @@ Code styles set DM Mono. Code block and code cells in tables use code/sm; inline
 
 ## Sizes and line heights
 
-Every size is in rem and every line height is a ratio, so text and its spacing scale together. A person who sets 20 px as the browser’s text size gets body/md at 20 / 30 px – the layout follows, nothing is cut.
+Every size is in rem and every line height is a ratio, so text and its spacing scale together. A person who sets 20 px as the browser’s text size gets body/md at 20 / 30 px: the layout follows, nothing is cut.
 
 | Part | How it is built |
 | --- | --- |
@@ -91,7 +91,7 @@ Every size is in rem and every line height is a ratio, so text and its spacing s
 <List type="check" size="md">
   <ListItem>Text follows the browser’s text size, because every size is in rem. Leave heights to the content, so text at 200 % (WCAG 1.4.4) is never cut.</ListItem>
   <ListItem>Text people read to act is at least 14 px (body/sm). The 11 and 12 px styles are for short metadata only.</ListItem>
-  <ListItem>Every text color reaches 4.5 : 1 on the surfaces it is made for – see Colors › Text on backgrounds.</ListItem>
+  <ListItem>Every text color reaches 4.5 : 1 on the surfaces it is made for. See “Text on backgrounds” on the Colors page.</ListItem>
   <ListItem>The heading element follows the page outline, and the style follows the visual rank. One h1 per page, levels in order.</ListItem>
   <ListItem>No text is set in capitals: they are harder to read and look like shouting.</ListItem>
 </List>

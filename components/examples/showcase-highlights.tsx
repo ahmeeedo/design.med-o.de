@@ -12,12 +12,12 @@ import { CheckoutExample, TrackingExample } from './home-commerce';
 import { PlayerExample } from './home-lifestyle';
 
 const HIGHLIGHTS: { title: string; components: string; body: ReactNode }[] = [
-  { title: 'Sign-in form', components: 'Field · Button · Link', body: <SignInExample /> },
-  { title: 'Audio player', components: 'Image · Slider · Icon Button', body: <PlayerExample /> },
-  { title: 'Checkout', components: 'Radio group · Button', body: <CheckoutExample /> },
-  { title: 'Settings', components: 'Select · Switch', body: <SettingsExample /> },
-  { title: 'Package tracking', components: 'Badge · Stepper · Link', body: <TrackingExample /> },
-  { title: 'Team', components: 'Input · List row · Avatar', body: <TeamExample /> },
+  { title: 'Sign-in form', components: 'Field, Button, Link', body: <SignInExample /> },
+  { title: 'Audio player', components: 'Image, Slider, Icon Button', body: <PlayerExample /> },
+  { title: 'Checkout', components: 'Radio group, Button', body: <CheckoutExample /> },
+  { title: 'Settings', components: 'Select, Switch', body: <SettingsExample /> },
+  { title: 'Package tracking', components: 'Badge, Stepper, Link', body: <TrackingExample /> },
+  { title: 'Team', components: 'Input, List row, Avatar', body: <TeamExample /> },
 ];
 
 export function ShowcaseHighlights() {

@@ -123,7 +123,7 @@ export function DialogTerms() {
       <Button variant="secondary">Read terms of use</Button>
       <Dialog
         title="Terms of use"
-        description="Version 3 · valid from November 1, 2026"
+        description="Version 3, valid from November 1, 2026"
         primaryAction={{ label: 'Accept terms' }}
       >
         <List type="number">

@@ -16,7 +16,7 @@ group: Forms
 
 ## Overview
 
-A Slider sets a number by moving a thumb along a track – with a pointer, a finger or the arrow keys. One thumb sets a value, two thumbs set a range from–to. The value is shown next to the label in its format, such as “80%” or “€120 – €480”, and a SliderField adds number inputs to type it. It is built on React Aria, so keyboard, touch and screen readers work without extra code.
+A Slider sets a number by moving a thumb along a track, with a pointer, a finger or the arrow keys. One thumb sets a value, two thumbs set a range from–to. The value is shown next to the label in its format, such as “80%” or “€120 – €480”, and a SliderField adds number inputs to type it. It is built on React Aria, so keyboard, touch and screen readers work without extra code.
 
 <UsageWhen />
 
@@ -30,14 +30,14 @@ A Slider sets a number by moving a thumb along a track – with a pointer, a fin
   </SliderPanel>
 </Example>
 
-- Label – names what the value sets. It is also the name of the thumb for screen readers.
-- Value – the current value in its format, at the end of the label row. A range shows both values: “€120 – €480”.
-- Track – the line the thumb moves on. A click on it moves the nearest thumb there.
-- Fill – the colored part of the track: from the start to the thumb, or between the two thumbs of a range.
-- Thumb – the handle you drag. A range has two, and they never cross.
-- Bubble – repeats the value above the thumb while you drag, because a finger covers the thumb.
-- Ticks (optional) – a mark per step below the track, for 10 steps or fewer.
-- Limits (optional) – the minimum and the maximum below the track.
+- Label: names what the value sets. It is also the name of the thumb for screen readers.
+- Value: the current value in its format, at the end of the label row. A range shows both values: “€120 – €480”.
+- Track: the line the thumb moves on. A click on it moves the nearest thumb there.
+- Fill: the colored part of the track: from the start to the thumb, or between the two thumbs of a range.
+- Thumb: the handle you drag. A range has two, and they never cross.
+- Bubble: repeats the value above the thumb while you drag, because a finger covers the thumb.
+- Ticks (optional): a mark per step below the track, for 10 steps or fewer.
+- Limits (optional): the minimum and the maximum below the track.
 
 ### Sizes
 
@@ -100,7 +100,7 @@ Choose a step that gives round values. A slider is for approximate values, and a
         <Slider label="Amount" defaultValue={[120, 480]} maxValue={1000} step={10} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} thumbLabels={['Minimum amount', 'Maximum amount']} />
       </SliderPanel>
     </Variant>
-  <Variant title="With ticks" body="A mark per step, and the thumb snaps to the marks. Only for 10 steps or fewer – with more the marks would run into each other.">
+  <Variant title="With ticks" body="A mark per step, and the thumb snaps to the marks. Only for 10 steps or fewer. With more, the marks would run into each other.">
       <SliderPanel>
         <Slider label="Columns" defaultValue={4} minValue={2} maxValue={6} showTicks />
       </SliderPanel>
@@ -115,7 +115,7 @@ Choose a step that gives round values. A slider is for approximate values, and a
         <Slider label="Notification volume" defaultValue={0.4} maxValue={1} step={0.01} formatOptions={{ style: 'percent' }} isDisabled />
       </SliderPanel>
     </Variant>
-  <Variant title="SliderField" body="A slider with a number input for the exact value. Drag for a rough value, type for an exact one – both stay in sync. The input takes the place of the value in the label row."><SliderFieldSingle /></Variant>
+  <Variant title="SliderField" body="A slider with a number input for the exact value. Drag for a rough value, type for an exact one. Both stay in sync. The input takes the place of the value in the label row."><SliderFieldSingle /></Variant>
   <Variant title="SliderField, range" body="Two inputs below the track, one per thumb. Use it for filters where people know their limits, such as a price or a file size. An input can’t go past the value of the other one."><SliderFieldRange /></Variant>
 </Variants>
 

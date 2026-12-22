@@ -119,7 +119,7 @@ const colorName = (ref: string) => ref.replace(/^\{color\.|\}$/g, '').replaceAll
 
 /** One layer as x, y, blur, spread and its color token: "0 4px 8px -2px · shadow/key". */
 const layerText = (layer: ShadowLayer) =>
-  `${layer.inset ? 'inset ' : ''}${[layer.offsetX, layer.offsetY, layer.blur, layer.spread].map(dimension).join(' ')} · ${colorName(layer.color)}`;
+  `${layer.inset ? 'inset ' : ''}${[layer.offsetX, layer.offsetY, layer.blur, layer.spread].map(dimension).join(' ')}, ${colorName(layer.color)}`;
 
 /** The shadow tokens under a prefix (shadow/elevation, shadow/focus): Token · Layers, one line per layer. */
 export async function ShadowTokens({ prefix, label }: { prefix: string; label: string }) {
@@ -131,7 +131,7 @@ export async function ShadowTokens({ prefix, label }: { prefix: string; label: s
       <thead>
         <tr>
           <th scope="col">Token</th>
-          <th scope="col">Layers: x, y, blur, spread · color</th>
+          <th scope="col">Layers: x, y, blur, spread, color</th>
         </tr>
       </thead>
       <tbody>
@@ -158,7 +158,7 @@ const usage = (description = '') => /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?
 /** A spring curve as its kind and size; the CSS variable holds the full curve. Durations as they are. */
 const springValue = (value: string | number) => {
   const text = String(value);
-  return text.startsWith('linear(') ? `linear() · ${text.split(',').length} points` : text;
+  return text.startsWith('linear(') ? `linear(), ${text.split(',').length} points` : text;
 };
 
 /** The spring tokens (curves and settle times): Token · Value · Usage. */

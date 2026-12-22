@@ -34,7 +34,7 @@ const REASONS = [
   {
     icon: <SunMoon />,
     title: 'Your brand, Light and Dark',
-    text: 'Override a few color tokens – every component follows, in both themes.',
+    text: 'Override a few color tokens and every component follows, in both themes.',
   },
   {
     icon: <LayoutGrid />,
@@ -74,7 +74,7 @@ export default function Showcase() {
                   Why med.o
                 </h2>
                 <p className="medo-text-body-lg medo-text-secondary">
-                  Built for teams that ship accessible products – from the first design to production code.
+                  Built for teams that ship accessible products, from the first design to production code.
                 </p>
               </Stack>
               <Grid as="ul" minItemSize="var(--medo-size-width-xl)" gap="items" className={styles.reasons}>
@@ -95,7 +95,7 @@ export default function Showcase() {
                   Light and Dark, built in
                 </h2>
                 <p className="medo-text-body-lg medo-text-secondary">
-                  Every token has a value for both themes. Drag the handle to compare – the markup stays the same.
+                  Every token has a value for both themes. Drag the handle to compare. The markup stays the same.
                 </p>
               </Stack>
               <ShowcaseThemeCompare />

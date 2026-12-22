@@ -1,6 +1,6 @@
 ---
 title: Getting started
-excerpt: From an empty React project to a first screen – install the packages, import styles and fonts, set the language and build a form.
+excerpt: "From an empty React project to a first screen: install the packages, import styles and fonts, set the language and build a form."
 type: overview
 area: overview
 order: 2
@@ -64,7 +64,7 @@ DM Mono loads in 400 only, because the code text styles use the regular weight.
 
 ## Set the language
 
-Wrap the app in one `I18nProvider` and pin the locale, even when your app has one language. Without it, the built-in texts of the components – close buttons, screen reader names, validation messages – follow the browser, so a German browser shows German texts next to your English content.
+Wrap the app in one `I18nProvider` and pin the locale, even when your app has one language. Without it, the built-in texts of the components (close buttons, screen reader names, validation messages) follow the browser, so a German browser shows German texts next to your English content.
 
 ```tsx title="app/providers.tsx" lineNumbers
 'use client';
@@ -116,7 +116,7 @@ export default function SignUpPage() {
 }
 ```
 
-- `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule – `content` by default, `fields` between form fields – so you choose no pixel value.
+- `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule (`content` by default, `fields` between form fields) so you choose no pixel value.
 - `Form` checks the fields on submit, shows each error at its field and moves the focus to the first one. `onSave` runs only when every field is valid, and the form stays pending while its promise runs.
 - The props follow React Aria: `onPress` instead of `onClick`, `isRequired` and `isDisabled` instead of `required` and `disabled`.
 - `'use client'` is needed in the Next.js App Router, because the page passes a function to `Form`. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript. In Vite, leave the line out and use the component as your `App`.

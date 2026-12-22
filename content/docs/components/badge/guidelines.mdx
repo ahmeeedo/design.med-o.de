@@ -1,6 +1,6 @@
 ---
 title: Badge
-excerpt: Shows the status of an object in one or two words – plus a count and a dot for unread or presence.
+excerpt: Shows the status of an object in one or two words, plus a count and a dot for unread or presence.
 type: component
 component: Badge
 status: beta
@@ -26,9 +26,9 @@ A Badge is a short status label next to an object: Paid, Draft, Overdue. It is p
 
 <Example><Badge tone="success" dot>Paid</Badge></Example>
 
-- Container – the colored area behind the label. Its color comes from the tone.
-- Dot or icon (optional) – before the label, in the text color. It is decorative and gives the status a second cue besides its color.
-- Label – the status in one or two words, on one line.
+- Container: the colored area behind the label. Its color comes from the tone.
+- Dot or icon (optional): before the label, in the text color. It is decorative and gives the status a second cue besides its color.
+- Label: the status in one or two words, on one line.
 
 ### Sizes
 
@@ -51,7 +51,7 @@ The count has its own two sizes, and the dot has one.
 
 A Badge sits on the same line as the object it describes, right after its name and 8 px away (`space-2`, the spacing rule `inline`).
 
-- The width follows the label. The label never wraps, so a long label makes the whole row wider – one more reason for one or two words.
+- The width follows the label. The label never wraps, so a long label makes the whole row wider: one more reason for one or two words.
 - In a table, give the status its own column and align it to the start. The badges then form one line you can scan.
 - In running text, a Badge centers itself on the line of text. Use sm there, because md is higher than a line of 14 px text.
 - A count on an Icon Button sits in the top end corner, 2 px (`space-0-5`) in from both edges.
@@ -63,7 +63,7 @@ A Badge sits on the same line as the object it describes, right after its name a
 | --- | --- | --- |
 | Label | `label-sm` | Sentence case, 1–2 words, names a state: “Paid”, “Due soon”. |
 | Count | `label-sm` | A whole number. Above 99 it shows “99+”. |
-| Count (sm) | `label-xs` | Same rules – sm only changes the size. |
+| Count (sm) | `label-xs` | Same rules: sm only changes the size. |
 | Screen reader text of a count or dot | Not visible | Says what the number or the dot means: “3 unread messages”, “Online”. |
 
 <DoDont>

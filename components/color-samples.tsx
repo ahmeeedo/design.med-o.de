@@ -5,6 +5,7 @@
  * renamed token never shows an empty sample. Colors come only from the token variables; see color-samples.module.css.
  */
 import { Children, type CSSProperties, type ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { getTokenDocs, type DocToken } from './tokens';
 import styles from './color-samples.module.css';
 
@@ -139,8 +140,8 @@ export function ColorFlow({ children }: { children: ReactNode }) {
       {blocks.flatMap((block, index) => [
         ...(index > 0
           ? [
-              <span key={`arrow-${index}`} className={`medo-text-heading-sm medo-text-secondary ${styles.arrow}`} aria-hidden="true">
-                →
+              <span key={`arrow-${index}`} className={`medo-text-secondary ${styles.arrow}`} aria-hidden="true">
+                <ArrowRight />
               </span>,
             ]
           : []),

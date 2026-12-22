@@ -19,21 +19,21 @@ const step = (ref: string) => ref.replaceAll('/', '-');
 
 function lightToDark(token: DocToken) {
   if (!token.ref) return String(token.light);
-  return `${step(token.ref)} → ${step(token.darkRef ?? token.ref)}`;
+  return `${step(token.ref)} / ${step(token.darkRef ?? token.ref)}`;
 }
 
 /** The first sentence of a description: the rest explains details the token table does not need. */
 const usage = (description = '') => /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?? description;
 
-/** "1.5rem" → "1.5rem · 24 px"; other values as they are. */
+/** "1.5rem" becomes "1.5rem (24 px)"; other values as they are. */
 function displayValue(value: string | number) {
   const text = String(value);
   const rem = /^(-?\d*\.?\d+)rem$/.exec(text);
-  return rem ? `${text} · ${Number(rem[1]) * 16} px` : text;
+  return rem ? `${text} (${Number(rem[1]) * 16} px)` : text;
 }
 
 const valueOf = (token: DocToken) =>
-  token.dark === token.light ? displayValue(token.light) : `${displayValue(token.light)} → ${displayValue(token.dark)}`;
+  token.dark === token.light ? displayValue(token.light) : `${displayValue(token.light)} / ${displayValue(token.dark)}`;
 
 export interface TokenTableProps {
   /**
@@ -63,7 +63,7 @@ export async function TokenTable({ groups, label, only }: TokenTableProps) {
           <th scope="col">Light</th>
           <th scope="col">Dark</th>
           <th scope="col">Token</th>
-          <th scope="col">Light → Dark</th>
+          <th scope="col">Light / Dark</th>
           <th scope="col">Usage</th>
         </tr>
       </thead>

@@ -29,7 +29,7 @@ npm install @fontsource/dm-sans @fontsource/dm-mono
 <p class="medo-text-body-sm medo-text-secondary">Updated Nov 9, 2026</p>
 ```
 
-In your own CSS, the composite token sets weight, size, line height and family in one `font` shorthand. The shorthand has no letter spacing, so add it where the style has one – or use the class.
+In your own CSS, the composite token sets weight, size, line height and family in one `font` shorthand. The shorthand has no letter spacing, so add it where the style has one, or use the class.
 
 ```css title="styles/summary.css" lineNumbers
 .summary-title {
@@ -66,7 +66,7 @@ The theme removes Tailwind’s own sizes: `text-sm` or `text-lg` create no CSS. 
 
 ## JavaScript
 
-For canvas and charts – places without CSS classes. Each text style is a `font` shorthand in rem, which `ctx.font` accepts; canvas ignores the line height, so space the lines yourself.
+For canvas and charts: places without CSS classes. Each text style is a `font` shorthand in rem, which `ctx.font` accepts; canvas ignores the line height, so space the lines yourself.
 
 ```ts title="chart-label.ts" lineNumbers
 import { tokens } from '@med-o/design-tokens/js';

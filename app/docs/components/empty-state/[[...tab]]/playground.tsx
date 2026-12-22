@@ -23,7 +23,7 @@ const COPY: Record<EmptyStateType, { title: string; description: string; action?
   },
   error: {
     title: 'Couldn’t load projects',
-    description: 'Something went wrong on our side. Your data is safe – try again in a moment.',
+    description: 'Something went wrong on our side. Your data is safe. Try again in a moment.',
     action: 'Try again',
   },
   'no-access': {

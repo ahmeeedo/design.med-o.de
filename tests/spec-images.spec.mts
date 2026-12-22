@@ -96,9 +96,9 @@ test('measure: the value is what the browser measures, with the token that sets 
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
   const md = page.locator(MEASURE).first();
-  await expect(md.locator('[data-spec-value="1"]')).toHaveText('48 · space-12');
+  await expect(md.locator('[data-spec-value="1"]')).toHaveText('48 px (space-12)');
   expect(await md.locator('[data-spec-specimen] .medo-accordion__trigger').first().evaluate((el) => el.getBoundingClientRect().height)).toBe(48);
-  await expect(md.locator('[data-spec-value="2"]')).toHaveText('20 · size-icon-md');
+  await expect(md.locator('[data-spec-value="2"]')).toHaveText('20 px (size-icon-md)');
   // The line of the header height is as long as the header is high.
   const [line, header] = await md.evaluate((frame) => {
     const line = frame.querySelectorAll('[data-spec-line="1"] line')[2];
@@ -116,7 +116,7 @@ test('a token with another value than the measured one is reported', async ({ pa
   // The header gets higher, as after a change in the design system: the image still says space-12.
   await md.locator('[data-spec-specimen] .medo-accordion__trigger').first().evaluate((el: HTMLElement) => (el.style.minBlockSize = '60px'));
   await expect(md).toHaveAttribute('data-spec-problem', /"space-12" is 48 px, measured 60 px/);
-  await expect(md.locator('[data-spec-value="1"]')).toHaveText('60 · space-12');
+  await expect(md.locator('[data-spec-value="1"]')).toHaveText('60 px (space-12)');
 });
 
 test('a narrow column scrolls the image; the example keeps its size', async ({ page }) => {

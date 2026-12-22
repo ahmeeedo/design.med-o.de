@@ -96,10 +96,10 @@ export function CardActions() {
 export function CardList() {
   return (
     <div style={ROW}>
-      <Card layout="horizontal" headingLevel={4} href="#" media={photo('day')} title="North slope" subtitle="Survey · 24 photos">
+      <Card layout="horizontal" headingLevel={4} href="#" media={photo('day')} title="North slope" subtitle="Survey, 24 photos">
         Soil samples along the access road.
       </Card>
-      <Card layout="horizontal" density="compact" headingLevel={4} href="#" media={photo('night')} title="Lighting check" subtitle="Field note · 4 min read">
+      <Card layout="horizontal" density="compact" headingLevel={4} href="#" media={photo('night')} title="Lighting check" subtitle="Field note, 4 min read">
         What the new lamps change after dark.
       </Card>
     </div>

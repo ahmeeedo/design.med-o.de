@@ -32,7 +32,7 @@ passes('component', 'styling', ['Color', 'Typography', 'Dark mode', 'Structure',
 passes('guide', undefined, ['Goal', 'Steps', 'Examples', 'Pitfalls', 'Related']);
 
 // Missing and misplaced sections name the section and the expected order.
-fails('component', 'styling', ['Color', 'Typography', 'Sizes'], 'missing section "Structure"', 'Color · Typography · Structure · Sizes');
+fails('component', 'styling', ['Color', 'Typography', 'Sizes'], 'missing section "Structure"', 'Color, Typography, Structure, Sizes');
 fails('component', 'styling', ['Color', 'Structure', 'Typography', 'Sizes'], 'out of order', '"Structure"');
 fails('component', 'styling', ['Color', 'typography', 'Structure', 'Sizes'], 'missing section "Typography"');
 fails('guide', undefined, [], 'missing sections "Goal", "Steps"', 'no sections');
@@ -67,7 +67,7 @@ const kinds = [
   [['Prop', 'Type', 'Default'], undefined],
   [['Token', 'Value'], undefined],
 ];
-for (const [headers, kind] of kinds) assert.equal(tableKind(headers), kind, `table kind of ${headers.join(' · ')}`);
+for (const [headers, kind] of kinds) assert.equal(tableKind(headers), kind, `table kind of ${headers.join(', ')}`);
 for (const [kind, widths] of Object.entries(TABLE_COLUMNS)) {
   assert.equal(widths.reduce((sum, width) => sum + width, 0), 100, `the columns of "${kind}" add up to 100 %`);
 }

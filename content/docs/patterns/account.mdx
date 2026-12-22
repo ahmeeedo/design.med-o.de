@@ -1,6 +1,6 @@
 ---
 title: Account
-excerpt: Account and settings screens from the components – side navigation, app header, settings, and records to search, filter and open.
+excerpt: "Account and settings screens from the components: side navigation, app header, settings, and records to search, filter and open."
 type: pattern
 area: patterns
 order: 1
@@ -14,7 +14,7 @@ related:
 
 ## Overview
 
-An account area is a set of related app pages – settings, orders, invoices – in one frame of side navigation and app header. Each task gets its own page, so it can be linked and the back button works.
+An account area is a set of related app pages (settings, orders, invoices) in one frame of side navigation and app header. Each task gets its own page, so it can be linked and the back button works.
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <div>
@@ -22,7 +22,7 @@ An account area is a set of related app pages – settings, orders, invoices –
 
     <List type="check" size="md" aria-label="When to use">
       <ListItem>An area of an app with several related pages: account, administration, a customer portal.</ListItem>
-      <ListItem>Records people look up again – orders, invoices, tickets – with search, filters and details.</ListItem>
+      <ListItem>Records people look up again (orders, invoices, tickets) with search, filters and details.</ListItem>
     </List>
   </div>
   <div>
@@ -49,11 +49,11 @@ An account area is a set of related app pages – settings, orders, invoices –
 
 The page has a frame that stays and a content area that changes with each page.
 
-1. Skip link – `SkipLink`, the first focusable element. It jumps over the navigation to the content.
-2. Side navigation – `SideNav` with one `NavItem` per page; the account pages sit in a `NavGroup`. An item that needs attention shows a count (“2 open”). Below 640 px the `BottomTabBar` takes its place.
-3. App header – `AppHeader` with the page title, which is the h1 and the same name as the current item, and the page actions: notifications as an Icon Button and the user’s Avatar.
-4. Content – a `Container` with the page’s sections, `section` apart.
-5. Records – a Table with search and filters in its toolbar, the result count and active filters above it, and Pagination in its footer. A record opens in a Drawer.
+1. Skip link: `SkipLink`, the first focusable element. It jumps over the navigation to the content.
+2. Side navigation: `SideNav` with one `NavItem` per page; the account pages sit in a `NavGroup`. An item that needs attention shows a count (“2 open”). Below 640 px the `BottomTabBar` takes its place.
+3. App header: `AppHeader` with the page title, which is the h1 and the same name as the current item, and the page actions: notifications as an Icon Button and the user’s Avatar.
+4. Content: a `Container` with the page’s sections, `section` apart.
+5. Records: a Table with search and filters in its toolbar, the result count and active filters above it, and Pagination in its footer. A record opens in a Drawer.
 
 ## Building it
 
@@ -83,7 +83,7 @@ Settings is one page with sections 48 to 96 px apart (`section`); each section h
 
 ### Records
 
-A page of records – orders, invoices – is a Table with everything that narrows it right above it.
+A page of records (orders, invoices) is a Table with everything that narrows it right above it.
 
 | Part | Built with |
 | --- | --- |
@@ -131,7 +131,7 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 - Give every section one line on what it affects: “Changes apply at once.”
 - Write the count with its noun, singular for one: “1 order”, “28 orders”.
 - Name the filter and its value in each Tag: “Status: Shipped”, “Last 3 months”.
-- Say what is missing and how to get out of it: “No orders match your filters” · “Clear filters”.
+- Say what is missing and how to get out of it: “No orders match your filters”, “Clear filters”.
 - In an error, say what happened and that nothing is lost: “The connection to the server was lost. Your invoices are safe.”
 - Write the result in a Toast, not the process: “3 invoices archived”.
 - Before deleting the account, say what goes and what stays: “Removes your profile and saved addresses. Invoices are kept for 10 years, as required by law.”
@@ -158,7 +158,7 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 <DoDont
   rules={{
     do: [
-      'Give every task its own page in the navigation – Orders and Invoices, not tabs on one page.',
+      'Give every task its own page in the navigation: Orders and Invoices, not tabs on one page.',
       'Keep search, filters, sort and page in the URL, so a view can be shared and the back button restores it.',
       'Put the filters of a list right above that list.',
       'Show active filters as Tags with “Clear all”, and the number of results.',
@@ -166,11 +166,11 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
       'Space sections with `section`, fields with `fields` and cards with `items`.',
     ],
     dont: [
-      'Put tasks into tabs of one page – they cannot be linked, and the back button leaves the area.',
-      'Put the filters of a list anywhere but above it – people do not connect them.',
-      'Hide the result count or reset filters silently – people think records are missing.',
+      'Put tasks into tabs of one page. They cannot be linked, and the back button leaves the area.',
+      'Put the filters of a list anywhere but above it. People do not connect them.',
+      'Hide the result count or reset filters silently. People think records are missing.',
       'Show an empty Table without saying why and what to do.',
-      'Add a save button to settings that act at once – people do not know whether they still need to press it.',
+      'Add a save button to settings that act at once. People do not know whether they still need to press it.',
     ],
   }}
 />
@@ -192,9 +192,9 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 ## References
 
 <Stack gap="inline">
-  <Link href="https://storybook.med-o.de/?path=/docs/patterns-account--docs" variant="standalone" size="md" external target="_blank">Account in Storybook · the complete app page</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.1 Bypass blocks</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 2.4.3 Focus order</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2 · 4.1.3 Status messages</Link>
-  <Link href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/" variant="standalone" size="md" external target="_blank">WAI-ARIA Authoring Practices · Landmark regions</Link>
+  <Link href="https://storybook.med-o.de/?path=/docs/patterns-account--docs" variant="standalone" size="md" external target="_blank">Account in Storybook: the complete app page</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.4.1 Bypass blocks</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.4.3 Focus order</Link>
+  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 4.1.3 Status messages</Link>
+  <Link href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/" variant="standalone" size="md" external target="_blank">WAI-ARIA Authoring Practices: Landmark regions</Link>
 </Stack>

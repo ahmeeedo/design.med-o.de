@@ -28,9 +28,9 @@ function ProductExample() {
 function OrdersExample() {
   return (
     <ListView aria-label="Orders" variant="plain">
-      <ListRow id="1042" title="Order #1042" description="2 items · Delivered Nov 3" meta="€84.90" />
-      <ListRow id="1038" title="Order #1038" description="1 item · Delivered Oct 28" meta="€29.00" />
-      <ListRow id="1031" title="Order #1031" description="3 items · Returned" meta="€112.50" />
+      <ListRow id="1042" title="Order #1042" description="2 items, Delivered Nov 3" meta="€84.90" />
+      <ListRow id="1038" title="Order #1038" description="1 item, Delivered Oct 28" meta="€29.00" />
+      <ListRow id="1031" title="Order #1031" description="3 items, Returned" meta="€112.50" />
     </ListView>
   );
 }
@@ -58,10 +58,10 @@ export function CheckoutExample() {
   return (
     <Stack gap="content">
       <RadioGroup label="Delivery" defaultValue="standard">
-        <Radio value="standard" description="Free · 3–5 days">
+        <Radio value="standard" description="Free, 3–5 days">
           Standard
         </Radio>
-        <Radio value="express" description="€9.90 · Tomorrow">
+        <Radio value="express" description="€9.90, Tomorrow">
           Express
         </Radio>
       </RadioGroup>
@@ -93,7 +93,7 @@ function WalletExample() {
   );
 }
 
-const PRODUCT: ExampleCard = { title: 'Linen shirt', subtitle: 'Organic cotton · 4 colors', body: <ProductExample /> };
+const PRODUCT: ExampleCard = { title: 'Linen shirt', subtitle: 'Organic cotton, 4 colors', body: <ProductExample /> };
 const ORDERS: ExampleCard = { title: 'Orders', subtitle: 'Last 3 months', body: <OrdersExample /> };
 const TRACKING: ExampleCard = { title: 'Your package', subtitle: 'Order #1042', body: <TrackingExample /> };
 const CHECKOUT: ExampleCard = { title: 'Checkout', subtitle: '2 items', body: <CheckoutExample /> };

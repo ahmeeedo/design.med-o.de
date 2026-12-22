@@ -14,7 +14,7 @@ related:
 
 ## Spacing in med.o
 
-Space shows how things belong together. The closer two elements are related, the smaller the gap between them, so a page shows its structure without lines or boxes – and the same kind of thing is the same distance apart on every screen.
+Space shows how things belong together. The closer two elements are related, the smaller the gap between them, so a page shows its structure without lines or boxes, and the same kind of thing is the same distance apart on every screen.
 
 <Principles>
   <Principle title="Rules between elements">The gap between two elements comes from one of six rules, never from a free number.</Principle>
@@ -25,7 +25,7 @@ Space shows how things belong together. The closer two elements are related, the
 
 ## Spacing rules
 
-The space between elements always comes from one of six rules. Pick the rule by meaning – how closely do the elements belong together – not by the number you would like to see.
+The space between elements always comes from one of six rules. Pick the rule by meaning (how closely the elements belong together), not by the number you would like to see.
 
 <SpacingRules />
 
@@ -35,16 +35,16 @@ The values grow with the layout mode: Mobile, Tablet from 640 px, Desktop from 1
 
 Rules nest from the page inwards: a page holds sections, a section holds groups, a group holds blocks. Each level has a larger gap than the level inside it, so the outline of a page is clear at a glance.
 
-<Figure caption="The blocks sit on a brand surface, so every gap shows as a stripe of its own width – at the values of your window.">
+<Figure caption="The blocks sit on a brand surface, so every gap shows as a stripe of its own width, at the values of your window.">
   <SpacingNesting label="A mock page in two sections. The second section holds two groups: two fields and three cards. The gaps grow from the buttons to the sections." />
 </Figure>
 
-- `inline` – between the two buttons.
-- `content` – between heading, text and buttons, and below each heading.
-- `fields` – between the two fields.
-- `items` – between the three cards.
-- `group` – between the two groups of the second section.
-- `section` – between the two sections.
+- `inline`: between the two buttons.
+- `content`: between heading, text and buttons, and below each heading.
+- `fields`: between the two fields.
+- `items`: between the three cards.
+- `group`: between the two groups of the second section.
+- `section`: between the two sections.
 
 ## The 4 px scale
 
@@ -74,7 +74,7 @@ The twelve steps run from `size/width/3xs` to `size/width/6xl`; Tokens lists eac
 
 ## Radius
 
-The larger the element, the larger its radius: small parts inside a component take `radius/sm`, controls `radius/md`, containers `radius/lg`. Guidelines › Radius by element has the whole list.
+The larger the element, the larger its radius: small parts inside a component take `radius/sm`, controls `radius/md`, containers `radius/lg`. The Guidelines tab has the whole list under “Radius by element”.
 
 <RadiusScale />
 
@@ -92,7 +92,7 @@ Five breakpoints, three layout modes. The layout tokens switch at `breakpoint/sm
 
 <LayoutModes only={['layout/columns', 'layout/gutter', 'layout/margin', 'layout/section']} label="Layout values per mode" />
 
-Below 640 px several components change their form – Dialog, Popover, Select and Pagination among them – with the same query as the mobile layout mode, `MOBILE_QUERY` in `@med-o/ui`.
+Below 640 px several components change their form (Dialog, Popover, Select and Pagination among them) with the same query as the mobile layout mode, `MOBILE_QUERY` in `@med-o/ui`.
 
 ## Containers
 
@@ -104,13 +104,13 @@ A Container centers the content, limits its width and adds the page margin on bo
 | md | `container/md` | Narrow pages: a single form, settings. |
 | lg | `container/lg` | Pages with a sidebar or a two-column layout. |
 | xl | `container/xl` | The default: dashboards, lists, landing pages. |
-| full | – | The whole width, for maps, boards and wide tables. |
+| full | None | The whole width, for maps, boards and wide tables. |
 
 ## Accessibility
 
 <List type="check" size="md">
-  <ListItem>The smallest control, `size/control/sm`, is 32 px high – above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
+  <ListItem>The smallest control, `size/control/sm`, is 32 px high: above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
   <ListItem>Space, sizes and the layout values are in rem, so they grow with the text size people set in their browser. Radius, border widths, breakpoints and containers stay in px.</ListItem>
   <ListItem>At 400 % zoom a 1280 px window is 320 px wide: the mobile mode applies and content reflows into one column without sideways scrolling (WCAG 1.4.10).</ListItem>
-  <ListItem>Space groups content only for the eye. Give the groups real structure too – headings, lists and fieldsets, with the `as` prop of Stack and Grid.</ListItem>
+  <ListItem>Space groups content only for the eye. Give the groups real structure too: headings, lists and fieldsets, with the `as` prop of Stack and Grid.</ListItem>
 </List>

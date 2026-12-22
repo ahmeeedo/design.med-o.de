@@ -1,6 +1,6 @@
 ---
 title: Carousel
-excerpt: Shows a set of slides or cards in one row – browse by swipe, arrows or dots.
+excerpt: "Shows a set of slides or cards in one row: browse by swipe, arrows or dots."
 type: component
 component: Carousel
 status: experimental
@@ -28,11 +28,11 @@ The Carousel is Experimental: its API can still change in a minor release. See [
 
 <Example><CarouselAlbums title="Recently played" viewAll="View all recently played" headingLevel={4} /></Example>
 
-- Header – the title, an optional View all link and, for a base row, Previous and Next. It names the carousel for screen readers.
-- Viewport – the scrolling row. It snaps to the start of an item and cuts the next one, so people see there is more.
-- Item – one slide or card. Items that are not fully in view are skipped by Tab.
-- Footer – the indicator and the arrows below the items, for single slides and the aesthetic style. It hides when everything fits.
-- Indicator (single slides) – dots up to 7 slides, a counter “3 / 12” above.
+- Header: the title, an optional View all link and, for a base row, Previous and Next. It names the carousel for screen readers.
+- Viewport: the scrolling row. It snaps to the start of an item and cuts the next one, so people see there is more.
+- Item: one slide or card. Items that are not fully in view are skipped by Tab.
+- Footer: the indicator and the arrows below the items, for single slides and the aesthetic style. It hides when everything fits.
+- Indicator (single slides): dots up to 7 slides, a counter “3 / 12” above.
 
 ### Sizes
 
@@ -60,9 +60,9 @@ The Carousel fills the width of its container and takes the height of its talles
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Title | `heading-md` | Sentence case, names the set: “New releases”. |
-| Title (aesthetic) | `heading-xl` | Same rules – only larger. |
+| Title (aesthetic) | `heading-xl` | Same rules: only larger. |
 | View all | `label-md` | Says where it leads when it stands alone: “View all new releases”. |
-| Label | – | Without a visible title, `aria-label` names the set the same way. |
+| Label | None | Without a visible title, `aria-label` names the set the same way. |
 | Counter | `label-sm` | Numbers only, set by the carousel: “3 / 12”. |
 
 <DoDont>

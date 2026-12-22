@@ -1,6 +1,6 @@
 ---
 tab: styling
-excerpt: The tokens behind every part of the avatar and its group – color, type, structure and sizes.
+excerpt: "The tokens behind every part of the avatar and its group: color, type, structure and sizes."
 ---
 
 ## Color
@@ -60,13 +60,13 @@ Size md. Width and height are the same and fixed; an Avatar has no padding and n
 | Container | Width, height | 32 / 2 | `space-8` |
 | Container: circle | Border radius | Full | `radius-full` |
 | Container: square | Border radius | 8 / 0.5 | `radius-md` |
-| Icon | Size | 16 / 1 | None – 50 % of the container |
+| Icon | Size | 16 / 1 | None, 50 % of the container |
 | Image | Inner border width | 1 / 0.0625 | `border-width-thin` |
 | Status | Size | 10 / 0.625 | `space-2` + `space-0-5` |
 | Status | Border radius | Full | `radius-full` |
 | Status | Ring width | 2 / 0.125 | `border-width-thick` |
 | Avatar in a group | Ring width | 2 / 0.125 | `border-width-thick` |
-| Avatar in a group | Overlap | 8 / 0.5 | None – 25 % of the container |
+| Avatar in a group | Overlap | 8 / 0.5 | None, 25 % of the container |
 | Container: high contrast mode | Border width | 1 / 0.0625 | `border-width-thin` |
 
 The focus ring of the “+N” button lies outside the 2 px ring of the group: a 2 px halo and a 2 px ring from `shadow-focus-ring`.
@@ -77,11 +77,11 @@ Six sizes. The size sets the container, the radius of the square, the initials, 
 
 | Size | Container | Radius, square | Initials | Icon | Status |
 | --- | --- | --- | --- | --- | --- |
-| `xs` | 20 · `space-5` | 4 · `radius-sm` | `avatar-xs` | 12 | 8 · `space-2` |
-| `sm` | 24 · `space-6` | 4 · `radius-sm` | `avatar-sm` | 14 | 8 · `space-2` |
-| `md` | 32 · `space-8` | 8 · `radius-md` | `avatar-md` | 16 | 10 · `space-2` + `space-0-5` |
-| `lg` | 40 · `space-10` | 8 · `radius-md` | `avatar-lg` | 20 | 10 · `space-2` + `space-0-5` |
-| `xl` | 56 · `space-12` + `space-2` | 12 · `radius-lg` | `avatar-xl` | 28 | 14 · `space-3` + `space-0-5` |
-| `2xl` | 80 · `space-20` | 12 · `radius-lg` | `avatar-2xl` | 40 | 14 · `space-3` + `space-0-5` |
+| `xs` | 20 px (`space-5`) | 4 px (`radius-sm`) | `avatar-xs` | 12 | 8 px (`space-2`) |
+| `sm` | 24 px (`space-6`) | 4 px (`radius-sm`) | `avatar-sm` | 14 | 8 px (`space-2`) |
+| `md` | 32 px (`space-8`) | 8 px (`radius-md`) | `avatar-md` | 16 | 10 px (`space-2`) + `space-0-5` |
+| `lg` | 40 px (`space-10`) | 8 px (`radius-md`) | `avatar-lg` | 20 | 10 px (`space-2`) + `space-0-5` |
+| `xl` | 56 px (`space-12`) + `space-2` | 12 px (`radius-lg`) | `avatar-xl` | 28 | 14 px (`space-3`) + `space-0-5` |
+| `2xl` | 80 px (`space-20`) | 12 px (`radius-lg`) | `avatar-2xl` | 40 | 14 px (`space-3`) + `space-0-5` |
 
 The icon is 60 % of the container at `xs`, 58 % at `sm` and 50 % from `md` on; these values have no token. A group takes `xs` to `lg`, and its overlap is 5, 6, 8 and 10 px.

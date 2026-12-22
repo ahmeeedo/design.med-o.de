@@ -1,6 +1,6 @@
 ---
 title: Form
-excerpt: Sends the input of its fields once – with errors at the field, problems of the whole form above it and the input always kept.
+excerpt: Sends the input of its fields once, with errors at the field, problems of the whole form above it and the input always kept.
 type: component
 component: Form
 status: experimental
@@ -30,11 +30,11 @@ Try the Playground: the email `taken@example.com` is already registered, the inv
 
 <Example><FormAnatomy /></Example>
 
-- Form – the element around the fields. It sets no layout of its own and holds the pending state while it saves.
-- Form error (only after a failed save) – a danger Alert above the first field for a problem that belongs to no field. It takes the focus.
-- Fields – Text Fields and other fields, each with a `name`. Their own error text appears below them.
-- Submit button – a Button with `type="submit"`. It shows the pending state while the form saves.
-- Error count (not visible) – a polite announcement for screen readers after a submit with errors: “2 fields need attention”.
+- Form: the element around the fields. It sets no layout of its own and holds the pending state while it saves.
+- Form error (only after a failed save): a danger Alert above the first field for a problem that belongs to no field. It takes the focus.
+- Fields: Text Fields and other fields, each with a `name`. Their own error text appears below them.
+- Submit button: a Button with `type="submit"`. It shows the pending state while the form saves.
+- Error count (not visible): a polite announcement for screen readers after a submit with errors: “2 fields need attention”.
 
 ### Sizes
 
@@ -63,7 +63,7 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 | Server error | `body-sm` | The problem and the way out: “Already registered. Sign in instead.” |
 | Form error | `label-md` | One sentence with what to do: “This invite has expired. Ask for a new one.” |
 | Save failed | `label-md` | Built in. Set your own with `saveErrorMessage`. |
-| Error count | – | Built in, read by screen readers only: “2 fields need attention”. |
+| Error count | None | Built in, read by screen readers only: “2 fields need attention”. |
 | Label | `label-md` | Of the submit button, the result: “Create account”. Pending: “Creating account…”. |
 
 <DoDont>
@@ -73,7 +73,7 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 
 ## Variants
 
-The Form has no visual variants. What you choose is how a problem reaches the reader – press the button in each example to see it.
+The Form has no visual variants. What you choose is how a problem reaches the reader: press the button in each example to see it.
 
 <Variants>
   <Variant title="Errors at the fields" body="The browser checks: required, type, pattern. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></Variant>

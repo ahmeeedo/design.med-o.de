@@ -95,6 +95,16 @@
   gap: var(--medo-layout-gap-content);
 }
 
+/* The arrow between two layers is an icon in the icon size, centered in its column. */
+.arrow {
+  display: flex;
+}
+
+.arrow svg {
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+}
+
 /*
  * Below 640 px a ramp wraps into rows of wider steps, so the hex values fit on one line; the steps then stand apart
  * with the inline gap and round corners each, as a strip would break at every row end. The three layers stack;

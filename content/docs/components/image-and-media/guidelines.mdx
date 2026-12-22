@@ -1,6 +1,6 @@
 ---
 title: Image & Media
-excerpt: Shows images, figures and embeds from other providers – with reserved space, calm loading and consent before anything loads.
+excerpt: Shows images, figures and embeds from other providers, with reserved space, calm loading and consent before anything loads.
 type: component
 component: Image & Media
 status: beta
@@ -26,13 +26,13 @@ Image & Media shows pictures and embedded content in three parts: `Image` for on
 
 <Example><MediaAnatomy /></Example>
 
-- Frame – reserves the space in the chosen ratio and clips the image to its radius. While the file loads, it holds a Skeleton or a blurred preview.
-- Image – the file. It fills the frame or fits into it.
-- Badge (optional) – one Badge at the top left.
-- Overlay (optional) – a title and a meta line on a gradient, at the bottom or at the top.
-- Play button (optional) – marks a video thumbnail, in the center of the image.
-- Caption (optional) – the text of a Figure below the image. It says what matters in the image.
-- Credit (optional) – the source of the image, below the caption.
+- Frame: reserves the space in the chosen ratio and clips the image to its radius. While the file loads, it holds a Skeleton or a blurred preview.
+- Image: the file. It fills the frame or fits into it.
+- Badge (optional): one Badge at the top left.
+- Overlay (optional): a title and a meta line on a gradient, at the bottom or at the top.
+- Play button (optional): marks a video thumbnail, in the center of the image.
+- Caption (optional): the text of a Figure below the image. It says what matters in the image.
+- Credit (optional): the source of the image, below the caption.
 
 ### Sizes
 
@@ -73,7 +73,7 @@ An Image fills the width of its container, so the column, card or grid cell deci
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Alt text | – | Says what the image is for. Empty for a decorative image. |
+| Alt text | None | Says what the image is for. Empty for a decorative image. |
 | Overlay title | `heading-sm` | Sentence case, no period: “Ridge trail at sunrise”. |
 | Overlay meta | `caption` | Type and length: “Tour · 4 h 30 min”. |
 | Badge | Badge `sm` | One or two words: “New”. One Badge per image. |
@@ -81,7 +81,7 @@ An Image fills the width of its container, so the column, card or grid cell deci
 | Credit | `caption` | Names the source: “© Photographer”. |
 | Embed title | `label-lg` | Set by the type: “Load external video”, “Load map”. |
 | Embed text | `body-sm` | Names the provider and what loading sends to it. |
-| Frame title | – | Names the embed for screen readers: “Video: Trail preview”. |
+| Frame title | None | Names the embed for screen readers: “Video: Trail preview”. |
 
 The alt text and the frame title are not visible; screen readers read them. The title and the text of an embed come with its type: you name the provider, and the company when another one gets the data. A compact embed sets its title in `label-md`.
 
@@ -96,7 +96,7 @@ The alt text and the frame title are not visible; screen readers read them. The 
   <Variant title="Cover" body="The default for photos. The image fills the frame, and what does not fit is cropped at the edges."><ImageExample image="day" alt="Sun above green hills on a clear morning" ratio="3:2" /></Variant>
   <Variant title="Contain" body="Shows the whole image and fills the free space with the subtle surface. For logos, screenshots, product shots and charts."><ImageExample image="card" alt="The med.o logo on a green card" ratio="4:3" fit="contain" /></Variant>
   <Variant title="Bordered" body="A 1 px line inside the frame. Use it when the image and the background behind it are close in color, so the edge of the image stays visible."><ImageExample image="card" alt="The med.o logo in a frame with a border" ratio="4:3" fit="contain" bordered /></Variant>
-  <Variant title="Overlay" body="A title and a meta line on a gradient, at the bottom or at the top. The text stays real text: it can be translated, searched and read aloud."><ImageExample image="night" alt="" ratio="4:3" title="Night hike to the summit hut" meta="Tour · 3 h 10 min" /></Variant>
+  <Variant title="Overlay" body="A title and a meta line on a gradient, at the bottom or at the top. The text stays real text: it can be translated, searched and read aloud."><ImageExample image="night" alt="" ratio="4:3" title="Night hike to the summit hut" meta="Tour, 3 h 10 min" /></Variant>
   <Variant title="Badge" body="One Badge at the top left for a status or a category, such as New. A second one would compete with it and cover the image."><ImageExample image="day" alt="Green hills below a low sun" ratio="4:3" badge="New" /></Variant>
   <Variant title="Play" body="Marks a video thumbnail, in md (48 px) or lg (64 px). The whole thumbnail is the link; the play button shows its hover, pressed and focus states."><VideoThumbnail label="Play video: Ridge trail preview, 2:14" /></Variant>
   <Variant title="Loading" body="A Skeleton or a blurred preview holds the space, then the image fades in. If the file fails, the frame stays and shows an image-off icon in its place."><ImageExample alt="Trail map of the eastern ridge" ratio="4:3" /></Variant>

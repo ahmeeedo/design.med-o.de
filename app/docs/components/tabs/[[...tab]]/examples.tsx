@@ -53,7 +53,7 @@ export function TabsAnatomy() {
     <TabSet
       label="Task"
       views={[
-        { id: 'details', label: 'Details', icon: <FileText />, panel: 'Update the pricing page · due Friday · assigned to Anna Keller.' },
+        { id: 'details', label: 'Details', icon: <FileText />, panel: 'Update the pricing page, due Friday, assigned to Anna Keller.' },
         { id: 'comments', label: 'Comments', icon: <MessageSquare />, count: 4, countLabel: '4 new', panel: '4 new comments since your last visit.' },
         { id: 'files', label: 'Files', icon: <Paperclip />, panel: 'Pricing-table.fig and 2 more files.' },
       ]}
@@ -69,7 +69,7 @@ export function TabsNouns() {
       views={[
         { id: 'projects', label: 'Projects', panel: '8 active projects, 3 archived.' },
         { id: 'people', label: 'People', panel: '27 people in 4 teams.' },
-        { id: 'billing', label: 'Billing', panel: 'Team plan · next invoice on January 1.' },
+        { id: 'billing', label: 'Billing', panel: 'Team plan, next invoice on January 1.' },
       ]}
     />
   );
@@ -83,7 +83,7 @@ export function TabsSentences() {
       views={[
         { id: 'projects', label: 'See all projects', panel: '8 active projects, 3 archived.' },
         { id: 'people', label: 'Manage people', panel: '27 people in 4 teams.' },
-        { id: 'billing', label: 'Change billing', panel: 'Team plan · next invoice on January 1.' },
+        { id: 'billing', label: 'Change billing', panel: 'Team plan, next invoice on January 1.' },
       ]}
     />
   );
@@ -110,7 +110,7 @@ export function TabsIcons() {
       label="Project, with icons"
       defaultSelectedKey="activity"
       views={[
-        { id: 'overview', label: 'Overview', icon: <LayoutGrid />, panel: '24 open tasks · 7 due this week.' },
+        { id: 'overview', label: 'Overview', icon: <LayoutGrid />, panel: '24 open tasks, 7 due this week.' },
         { id: 'activity', label: 'Activity', icon: <Activity />, panel: 'Anna Keller closed 3 tasks today.' },
         { id: 'members', label: 'Members', icon: <Users />, panel: '12 members, 2 pending invites.' },
         { id: 'settings', label: 'Settings', icon: <Settings />, panel: 'Name, members and access.' },

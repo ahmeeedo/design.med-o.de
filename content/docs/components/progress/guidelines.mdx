@@ -24,13 +24,13 @@ Progress shows that the product is working and, where it can, how far the work i
 
 ### Anatomy
 
-<Example><ProgressPanel><ProgressBar label="Exporting 500 invoices" value={42} description="210 of 500 invoices · about 20 s left" /></ProgressPanel></Example>
+<Example><ProgressPanel><ProgressBar label="Exporting 500 invoices" value={42} description="210 of 500 invoices, about 20 s left" /></ProgressPanel></Example>
 
-- Label – says which work is running. It sits above the track at the start.
-- Value – the percentage, at the end of the same line. It is hidden while the length is unknown.
-- Track – the full length of the work.
-- Fill – the part that is done. Its color shows the status.
-- Description (optional) – what the percentage does not say: how many items, how much time, or what to do after an error.
+- Label: says which work is running. It sits above the track at the start.
+- Value: the percentage, at the end of the same line. It is hidden while the length is unknown.
+- Track: the full length of the work.
+- Fill: the part that is done. Its color shows the status.
+- Description (optional): what the percentage does not say: how many items, how much time, or what to do after an error.
 
 A Spinner is a ring with an arc that turns. A Skeleton is a single gray shape; several lines of text make one block.
 
@@ -92,14 +92,14 @@ A Progress bar fills the width of its container and has no margin of its own. La
 | Spinner name | Not visible | What is loading: “Loading invoices”. Without a name it is “Loading”. |
 
 <DoDont>
-  <Do caption="Give numbers people can follow: items done and time left."><ProgressPanel><ProgressBar label="Importing contacts" value={30} description="74 of 248 contacts · about 40 s left" /></ProgressPanel></Do>
+  <Do caption="Give numbers people can follow: items done and time left."><ProgressPanel><ProgressBar label="Importing contacts" value={30} description="74 of 248 contacts, about 40 s left" /></ProgressPanel></Do>
   <Dont caption="A description that says nothing new."><ProgressPanel><ProgressBar label="Importing products" value={30} description="Please wait…" /></ProgressPanel></Dont>
 </DoDont>
 
 ## Variants
 
 <Variants>
-  <Variant title="Progress bar" body="Work you can measure, such as an upload or an export. The fill and the percentage show how far it is."><ProgressPanel><ProgressBar label="Uploading Q3-Report.pdf" value={64} description="7.7 of 12 MB · about 8 s left" /></ProgressPanel></Variant>
+  <Variant title="Progress bar" body="Work you can measure, such as an upload or an export. The fill and the percentage show how far it is."><ProgressPanel><ProgressBar label="Uploading Q3-Report.pdf" value={64} description="7.7 of 12 MB, about 8 s left" /></ProgressPanel></Variant>
   <Variant title="Indeterminate" body="Long work of unknown length. A segment moves along the track and no value is shown. Switch to a value as soon as you have one."><ProgressPanel><ProgressBar label="Preparing export" isIndeterminate description="This can take a minute." /></ProgressPanel></Variant>
   <Variant title="Success" body="The work is done. The fill turns green and the label says the result. The description is announced politely."><ProgressPanel><ProgressBar label="Backup complete" value={100} status="success" description="1,204 files saved." /></ProgressPanel></Variant>
   <Variant title="Error" body="The work failed. The fill stops where it was and turns red, and the description says what to do next."><ProgressPanel><ProgressBar label="Backup failed" value={37} status="error" description="Connection lost. Check your network and try again." /></ProgressPanel></Variant>
