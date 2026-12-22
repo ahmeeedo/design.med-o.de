@@ -67,9 +67,9 @@ The field fills the width of its container, so the column it sits in sets its wi
 | Label | `label-md` | A noun, 1–3 words: “Site photos”. |
 | Title | `label-md` | Built in: “Drag and drop files here”. |
 | Button | `label-md` | Built in: “Choose files”. |
-| Hint | `caption` | “PDF or JPG · max. 10 MB each”. |
+| Hint | `caption` | “PDF or JPG, max. 10 MB each”. |
 | File name | `label-md` | One line, cut in the middle. |
-| Meta line | `caption` | “1.6 of 2.4 MB · 67%”. Never cut. |
+| Meta line | `caption` | “1.6 of 2.4 MB (67%)”. Never cut. |
 | File error | `caption` | A sentence. No error codes. |
 | Field error | `body-sm` | “Add at least one file.” |
 | Caption | `caption` | The file name, or the problem. |
@@ -78,7 +78,7 @@ The label names what to add. Replace the title through `texts` when only one kin
 
 The hint gives the types, then the size. It is built from `typesLabel` and `maxSize`; below the File trigger it is `body-sm`, like the helper text of a field. The field error says what to do.
 
-A long file name is cut in the middle, so its start and its extension stay visible. The meta line shows the size, and the progress while the file uploads. A file error says what happened and how to fix it. Below a tile the caption is the file name; after an error it names the problem in a few words: “Too large · 14 MB”.
+A long file name is cut in the middle, so its start and its extension stay visible. The meta line shows the size, and the progress while the file uploads. A file error says what happened and how to fix it. Below a tile the caption is the file name; after an error it names the problem in a few words: “Too large, 14 MB”.
 
 <DoDont>
   <Do caption="Say what happened and what to do next, at the file."><UploadExample label="Signed contract" layout="compact" files="errorSentence" /></Do>

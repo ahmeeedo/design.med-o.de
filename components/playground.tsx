@@ -1,9 +1,25 @@
 /**
  * The Playground of a component page (Figma Component · Guidelines 106:3998): the live component from @med-o/ui on a
- * stage, and below it the controls the package manifest lists for it, each with a visible label. The control kind
- * decides the field: a choice of five or more options is a Select, a smaller choice a segmented Toggle button group,
- * an on/off value a Switch. The server (components/mdx/components.tsx) turns the manifest into these controls and
- * shows the choices and switches; free text, numbers and objects stay in Storybook.
+ * stage, a bar with its settings below, and under the Playground the code for what the stage shows.
+ *
+ * The bar is compact. From 640 px it shows the main choice of the component (its `variant`, or else its first
+ * choice) and a button "More settings" for the rest, which opens them in a Popover next to the stage, so every change
+ * shows at once; the button counts the settings that differ from the default. The Popover opens below the bar, so
+ * it never lies on the stage: when the window has no room below, the Playground first moves up to the top of the
+ * window, and then the settings open; the sheet on a phone does the same, so the stage stands above it. Below 640 px
+ * the bar is one button
+ * "Settings", and the library's Popover opens as a Bottom Sheet with every setting: there a choice is a Select, as a
+ * row of segments does not fit a phone, and an on/off value stays a Switch.
+ * The control kind decides the field: a choice of five or more options (or one too wide for the Popover) is a Select,
+ * a smaller choice a segmented Toggle button group, an on/off value a Switch. The server
+ * (components/mdx/components.tsx) turns the manifest into these controls and shows the choices and switches; free
+ * text, numbers and objects stay in Storybook.
+ *
+ * The code block is the library's CodeBlock with the JSX for the current values: the props that differ from the
+ * default, in the order of the controls. It is written here, token by token, in the roles the library's highlighter
+ * gives to JSX, so no highlighting code reaches the browser. A composition (a stage) shows the component with its
+ * props and "…" for its content; the Code tab has the whole examples.
+ *
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
  * imports none and a page ships only its own component. The state lives here only; nothing goes to the URL.
  *
@@ -27,9 +43,24 @@
  */
 'use client';
 
-import { useId, useState, type ComponentType, type ReactNode } from 'react';
-import { ArrowRight, Plus } from 'lucide-react';
-import { FieldLabel, Option, Select, Switch, ToggleButton, ToggleButtonGroup } from '@med-o/ui';
+import { useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { ArrowRight, Plus, SlidersHorizontal } from 'lucide-react';
+import {
+  Button,
+  CodeBlock,
+  FieldLabel,
+  MOBILE_QUERY,
+  Option,
+  Popover,
+  PopoverTrigger,
+  Select,
+  Switch,
+  ToggleButton,
+  ToggleButtonGroup,
+  useMediaQuery,
+  type CodeToken,
+  type CodeTokens,
+} from '@med-o/ui';
 import styles from './playground.module.css';
 
 /**
@@ -58,11 +89,12 @@ export type PlaygroundControl = (
     }
 ) & { when?: PlaygroundCondition };
 
-/** What a mapped option passes to the prop it maps to (icon: start → startIcon). */
+/** What a mapped option passes to the prop it maps to (icon: start → startIcon), and how the code names it. */
 const MAPPED: Record<string, ReactNode> = {
   startIcon: <Plus />,
   endIcon: <ArrowRight />,
 };
+const MAPPED_NAME: Record<string, string> = { startIcon: 'Plus', endIcon: 'ArrowRight' };
 
 /** "isPending" → "Pending", "variant" → "Variant". */
 const labelOf = (name: string) => {
@@ -95,12 +127,37 @@ function applies(control: PlaygroundControl, values: Values) {
   return value !== condition.neq;
 }
 
-function ChoiceField({ control, value, onChange }: { control: Extract<PlaygroundControl, { kind: 'choice' }>; value: string; onChange: (value: string) => void }) {
+/** About 8 px a letter and 24 px of padding per segment: how wide a segmented group gets. */
+const segmentsWidth = (options: string[]) => options.reduce((width, option) => width + option.length * 8 + 24, 0);
+/** What fits beside the label in the bar and inside the Popover (size lg, 400 wide, with its padding). */
+const SEGMENTS_FIT = 340;
+
+function ChoiceField({
+  control,
+  value,
+  onChange,
+  as,
+  inline,
+}: {
+  control: Extract<PlaygroundControl, { kind: 'choice' }>;
+  value: string;
+  onChange: (value: string) => void;
+  /** select: always a Select (the sheet on a phone). auto: by the number and width of the options. */
+  as: 'auto' | 'select';
+  /** In the bar: the label stands before the field, not above it. */
+  inline?: boolean;
+}) {
   const labelId = useId();
-  if (control.options.length >= 5) {
+  if (as === 'select' || control.options.length >= 5 || segmentsWidth(control.options) > SEGMENTS_FIT) {
     return (
-      <div className={styles.select}>
-        <Select label={labelOf(control.name)} selectedKey={value} onSelectionChange={(key) => key !== null && onChange(String(key))}>
+      <div className={inline ? styles.select : undefined}>
+        <Select
+          label={labelOf(control.name)}
+          labelPosition={inline ? 'start' : 'top'}
+          size={as === 'select' ? 'lg' : 'md'}
+          selectedKey={value}
+          onSelectionChange={(key) => key !== null && onChange(String(key))}
+        >
           {control.options.map((option) => (
             <Option key={option} id={option}>
               {optionLabel(option)}
@@ -110,11 +167,8 @@ function ChoiceField({ control, value, onChange }: { control: Extract<Playground
       </div>
     );
   }
-  // A segmented group does not wrap or shrink. One that may be wider than a column of the control grid takes two:
-  // per option about 8 px a letter and 24 px of padding, against the 200 px a column has at least.
-  const wide = control.options.reduce((width, option) => width + option.length * 8 + 24, 0) > 190;
   return (
-    <div className={`medo-stack medo-stack--align-start medo-gap-inline${wide ? ` ${styles.wide}` : ''}`}>
+    <div className={inline ? 'medo-stack medo-stack--horizontal medo-stack--align-center medo-gap-inline' : 'medo-stack medo-stack--align-start medo-gap-inline'}>
       {/* The library field label, so a segmented group is labeled like the Select next to it. */}
       <span id={labelId}>
         <FieldLabel>{labelOf(control.name)}</FieldLabel>
@@ -140,10 +194,54 @@ function ChoiceField({ control, value, onChange }: { control: Extract<Playground
   );
 }
 
+/** Room the Popover needs below the bar, in px: its title, a field per choice, a row per switch, Reset and its padding. */
+const roomFor = (choices: number, switches: number) => 152 + choices * 76 + switches * 40;
+/** The Playground counts as standing at the top of the window within this many px. */
+const AT_TOP = 24;
+/** Longer than the page takes to move the Playground to the top of the window. */
+const SETTLED = 600;
+
+/** One line up to this length; longer code puts each prop on its own line. */
+const LINE = 72;
+
+/**
+ * The JSX for the current values, as text and as tokens in the roles the library's highlighter gives to JSX (tag
+ * names constant, prop names function, "=" keyword, text values string, numbers and true/false constant).
+ */
+function codeFor(tag: string, content: string, controls: PlaygroundControl[], values: Values): { code: string; tokens: CodeTokens } {
+  const props: CodeToken[][] = [];
+  for (const control of controls) {
+    const value = values[control.name];
+    if (value === control.default) continue;
+    const name = (prop: string): CodeToken => ({ content: prop, role: 'function' });
+    const equals: CodeToken = { content: '=', role: 'keyword' };
+    if (control.kind === 'boolean') {
+      props.push(value ? [name(control.name)] : [name(control.name), equals, { content: '{' }, { content: 'false', role: 'constant' }, { content: '}' }]);
+    } else if (control.mapping) {
+      const prop = control.mapping[String(value)];
+      if (prop) props.push([name(prop), equals, { content: '{<' }, { content: MAPPED_NAME[prop] ?? 'Icon', role: 'constant' }, { content: ' />}' }]);
+    } else if (control.numeric) {
+      props.push([name(control.name), equals, { content: '{' }, { content: String(value), role: 'constant' }, { content: '}' }]);
+    } else {
+      props.push([name(control.name), equals, { content: `"${value}"`, role: 'string' }]);
+    }
+  }
+  const open: CodeToken[] = [{ content: '<' }, { content: tag, role: 'constant' }];
+  const close: CodeToken[] = [{ content: '</' }, { content: tag, role: 'constant' }, { content: '>' }];
+  const text = (line: CodeToken[]) => line.map((token) => token.content).join('');
+  const oneLine = [...open, ...props.flatMap((prop) => [{ content: ' ' }, ...prop]), { content: '>' }, { content: content }, ...close];
+  const tokens =
+    text(oneLine).length <= LINE
+      ? [oneLine]
+      : [open, ...props.map((prop) => [{ content: '  ' }, ...prop]), [{ content: '>' }], [{ content: `  ${content}` }], close];
+  return { code: tokens.map(text).join('\n'), tokens };
+}
+
 export function Playground({
   component: Component,
   stage: Stage,
   label,
+  tag,
   controls,
 }: {
   component?: ComponentType<Record<string, unknown>>;
@@ -151,10 +249,17 @@ export function Playground({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each stage types the values it reads
   stage?: ComponentType<any>;
   label: string;
+  /** The component as the code names it ("IconButton"). */
+  tag: string;
   controls: PlaygroundControl[];
 }) {
   const [values, setValues] = useState<Values>(() => Object.fromEntries(controls.map((c) => [c.name, c.default])));
   const set = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));
+  // The sheet on a phone holds every setting; false on the server and until hydration, when only the bar shows.
+  const phone = useMediaQuery(MOBILE_QUERY);
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   const shown = controls.filter((control) => applies(control, values));
   const props: Record<string, unknown> = {};
@@ -175,34 +280,87 @@ export function Playground({
     }
   }
 
+  // The main choice stands in the bar: the variant, or else the first choice. The rest opens from the button.
   const choices = shown.filter((control) => control.kind === 'choice');
-  const switches = shown.filter((control) => control.kind === 'boolean');
+  const main = choices.find((control) => control.name === 'variant') ?? choices[0];
+  const more = shown.filter((control) => control !== main);
+  const inSheet = phone ? shown : more;
+  const changed = inSheet.filter((control) => values[control.name] !== control.default).length;
+  const reset = () => setValues((current) => ({ ...current, ...Object.fromEntries(inSheet.map((c) => [c.name, c.default])) }));
+  const { code, tokens } = codeFor(tag, Stage ? '…' : label, shown, values);
+
+  /**
+   * Opens the settings where the stage stays in view. From 640 px the Popover needs room below the bar; on a phone
+   * the sheet covers the lower part of the window, so the stage has to stand at its top. Where it does not, the
+   * Playground moves there first.
+   */
+  const openSettings = (next: boolean) => {
+    const [box, bar] = [boxRef.current, barRef.current];
+    if (!next || !box || !bar) return setOpen(next);
+    const room = roomFor(more.filter((c) => c.kind === 'choice').length, more.filter((c) => c.kind === 'boolean').length);
+    const top = box.getBoundingClientRect().top - parseFloat(getComputedStyle(box).scrollMarginTop);
+    const inPlace = phone ? Math.abs(top) < AT_TOP : window.innerHeight - bar.getBoundingClientRect().bottom >= room;
+    if (inPlace) return setOpen(true);
+    boxRef.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    let opened = false;
+    const settle = () => {
+      if (opened) return;
+      opened = true;
+      window.removeEventListener('scrollend', settle);
+      setOpen(true);
+    };
+    window.addEventListener('scrollend', settle);
+    setTimeout(settle, SETTLED);
+  };
 
   return (
-    <div className={styles.playground}>
-      <div className={styles.stage}>
-        {Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}
+    <div className="medo-stack medo-gap-content">
+      <div ref={boxRef} className={styles.playground}>
+        <div className={styles.stage}>{Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}</div>
+        {shown.length > 0 && (
+          <div ref={barRef} className={styles.bar} data-block="playground-controls">
+            {main && (
+              <div className={styles.main}>
+                <ChoiceField control={main} value={String(values[main.name])} onChange={(v) => set(main.name, v)} as="auto" inline />
+              </div>
+            )}
+            {/* Below 640 px the main choice is in the sheet too, so the button is there even when it is the only setting. */}
+            <div className={more.length > 0 ? styles.more : `${styles.more} ${styles.phoneOnly}`}>
+              <PopoverTrigger isOpen={open} onOpenChange={openSettings}>
+                <Button variant="secondary" size="sm" startIcon={<SlidersHorizontal />} className={styles.button}>
+                  <span className={styles.wideLabel}>More settings</span>
+                  <span className={styles.phoneLabel}>Settings</span>
+                  {changed > 0 && ` (${changed})`}
+                </Button>
+                <Popover title={phone ? 'Settings' : 'More settings'} size="lg" placement="bottom end">
+                  <div className={styles.panel}>
+                    {inSheet
+                      .filter((control) => control.kind === 'choice')
+                      .map((control) => (
+                        <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(v) => set(control.name, v)} as={phone ? 'select' : 'auto'} />
+                      ))}
+                    {inSheet
+                      .filter((control) => control.kind === 'boolean')
+                      .map((control) => (
+                        <Switch key={control.name} size={phone ? 'lg' : 'md'} isSelected={values[control.name] === true} onChange={(on) => set(control.name, on)}>
+                          {labelOf(control.name)}
+                        </Switch>
+                      ))}
+                    <div className={styles.reset}>
+                      <Button variant="text" size="sm" isDisabled={changed === 0} onPress={reset}>
+                        Reset
+                      </Button>
+                    </div>
+                  </div>
+                </Popover>
+              </PopoverTrigger>
+            </div>
+          </div>
+        )}
       </div>
-      {shown.length > 0 && (
-        <div className={styles.controls} data-block="playground-controls">
-          {choices.length > 0 && (
-            <div className={styles.fields}>
-              {choices.map((control) => (
-                <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(v) => set(control.name, v)} />
-              ))}
-            </div>
-          )}
-          {switches.length > 0 && (
-            <div className={styles.switches}>
-              {switches.map((control) => (
-                <Switch key={control.name} isSelected={values[control.name] === true} onChange={(on) => set(control.name, on)}>
-                  {labelOf(control.name)}
-                </Switch>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      <div translate="no">
+        <CodeBlock code={code} tokens={tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
+      </div>
     </div>
   );
 }

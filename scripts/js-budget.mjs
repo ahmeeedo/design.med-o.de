@@ -18,9 +18,11 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  * Maximum gzip kB of JavaScript per page, or null to report only. 300 since phase 2: the site shell loads about 250,
  * a docs page about 270, and with every component on the site (each on its own route) a component page measured
  * 290 plus its own component. Turbopack merges modules into blocks all routes share, so each component on the site
- * adds a little to every page; 300 leaves room for that, nothing more.
+ * adds a little to every page; 300 left room for that, nothing more. 306 since the Playground shows its code and
+ * opens its settings in a Popover, and phones have the bar at the bottom: the heaviest page (Table) measures 305.6,
+ * the shell itself went down to 257, as the sheets of the bar load with the first press.
  */
-const BUDGET_KB = 300;
+const BUDGET_KB = 306;
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {

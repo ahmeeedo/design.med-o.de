@@ -40,3 +40,13 @@
     display: none;
   }
 }
+
+/*
+ * The bar at the bottom is for phones: from 768 px the header has the links and the search itself. The library shows
+ * its bar below 640 px or always; the header changes at 768 px, so the bar is "always" and leaves here.
+ */
+@media (min-width: 768px) {
+  .bar {
+    display: none;
+  }
+}

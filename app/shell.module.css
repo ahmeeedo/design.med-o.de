@@ -15,3 +15,14 @@
   flex-direction: column;
 }
 
+/*
+ * Below 768 px the bar floats over the end of the page (components/site-header.tsx): the page ends that much later,
+ * so the last lines of the footer are not under it. The bar is 56 high (control/lg + space/2) with space/1 around
+ * its entries and stands space/4 above the edge.
+ */
+@media (max-width: 767.98px) {
+  .page {
+    padding-block-end: calc(var(--medo-size-control-lg) + var(--medo-space-12) + env(safe-area-inset-bottom));
+  }
+}
+

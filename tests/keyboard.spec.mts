@@ -36,6 +36,9 @@ const inHeader = (page: Page, role: 'link' | 'button', name: string) =>
   page.getByRole('banner').getByRole(role, { name, exact: true });
 /** The theme select: React Aria names its button with the value first (“System Theme”). */
 const themeSelect = (page: Page) => page.getByRole('banner').getByRole('button', { name: /Theme$/ });
+/** The bar at the bottom of a phone: Menu, Search and, on docs pages, On this page. */
+const bar = (page: Page) => page.getByRole('navigation', { name: 'Quick access' });
+const inBar = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true });
 const searchDialog = (page: Page) => page.getByRole('dialog', { name: 'Search the docs' });
 /** The desktop trigger is the field-like button “Search…”; on phones it is the icon button “Search”. */
 const searchTrigger = (page: Page, width: 'desktop' | 'phone') => inHeader(page, 'button', width === 'desktop' ? 'Search…' : 'Search');
@@ -203,14 +206,43 @@ test.describe('phone', () => {
     await expect(page.getByRole('main')).toBeFocused();
   });
 
-  test('Tab reaches logo, search and menu', async ({ page }) => {
+  test('Tab reaches the logo and the theme select, then the bar with Menu and Search', async ({ page }) => {
     await open(page, '/');
-    await expectTabOrder(page, [
-      skipLink(page),
-      inHeader(page, 'link', 'med.o Design System home'),
-      searchTrigger(page, 'phone'),
-      inHeader(page, 'button', 'Menu'),
-    ]);
+    // On a phone the theme select is the system's own picker.
+    const theme = page.getByRole('banner').getByRole('combobox', { name: 'Theme' });
+    await expectTabOrder(page, [skipLink(page), inHeader(page, 'link', 'med.o Design System home'), theme, inBar(page, 'Menu'), inBar(page, 'Search')]);
+    // Outside the docs there are no sections to open, so the bar has two entries; the header has no menu button.
+    await expect(bar(page).getByRole('button')).toHaveCount(2);
+    await expect(inHeader(page, 'button', 'Menu')).toHaveCount(0);
+  });
+
+  test('the bar opens the search', async ({ page }) => {
+    await open(page, '/');
+    await inBar(page, 'Search').click();
+    await expect(searchDialog(page)).toBeVisible();
+  });
+
+  test('the bar leaves while the page scrolls down and returns when it scrolls up', async ({ page }) => {
+    await open(page, DOCS_PAGE);
+    await expect(bar(page)).toBeInViewport();
+    await page.mouse.wheel(0, 600);
+    await expect(bar(page)).toHaveAttribute('data-hidden', '');
+    await expect(bar(page)).not.toBeInViewport();
+    await page.mouse.wheel(0, -100);
+    await expect(bar(page)).not.toHaveAttribute('data-hidden', '');
+    await expect(bar(page)).toBeInViewport();
+  });
+
+  test('"On this page" opens the sections in a sheet and a link moves focus to its section', async ({ page }) => {
+    await open(page, DOCS_PAGE);
+    // The disclosure under the hero is for wider screens; here the bar has the sections.
+    await expect(page.getByRole('main').getByRole('button', { name: 'On this page' })).toBeHidden();
+    await inBar(page, 'On this page').click();
+    const sheet = page.getByRole('dialog', { name: 'On this page' });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole('link', { name: 'Feedback' }).click();
+    await expect(sheet).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Feedback', level: 2 })).toBeFocused();
   });
 
   test('Control+K opens the search and Esc closes it', async ({ page }) => {
@@ -224,12 +256,15 @@ test.describe('phone', () => {
   for (const how of ['Escape', 'Close'] as const) {
     test(`menu opens with Enter and ${how} returns focus to the menu button`, async ({ page }) => {
       await open(page, '/docs/overview/introduction');
-      const button = inHeader(page, 'button', 'Menu');
+      const button = inBar(page, 'Menu');
       await button.focus();
       await page.keyboard.press('Enter');
       const menu = page.getByRole('dialog', { name: 'Menu' });
       await expect(menu).toBeVisible();
+      // What the menu held before: the page links, the docs tree and Give feedback.
       await expect(menu.getByRole('link', { name: 'Showcase' })).toBeVisible();
+      await expect(menu.getByRole('searchbox', { name: 'Filter this menu' })).toBeVisible();
+      await expect(menu.getByRole('link', { name: /Give feedback/ })).toBeVisible();
       if (how === 'Escape') await page.keyboard.press('Escape');
       else await menu.getByRole('button', { name: 'Close' }).press('Enter');
       await expect(menu).toBeHidden();
@@ -275,18 +310,57 @@ test.describe('tablet', () => {
 test.describe('docs sidebar groups', () => {
   test.use({ viewport: DESKTOP });
 
-  test('the components stand under seven group titles; the filter hides a group without a match', async ({ page }) => {
+  test('the components stand in seven groups that open; the filter hides a group without a match', async ({ page }) => {
     await open(page, '/docs/components/button');
     const tree = page.getByRole('navigation', { name: 'Docs' });
-    const titles = tree.locator('.medo-nav-section__title');
-    await expect(titles).toHaveText(['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display']);
-    // Each title names the list of its pages.
-    await expect(tree.getByRole('list', { name: 'Actions' }).getByRole('link')).toHaveText([/^Button/, /^Icon Button/, /^Link/, /^Menu/, /^Toggle Button/]);
-    // "tab": Tabs and Table, each under its group; the other groups are gone.
+    const group = (name: string) => tree.getByRole('button', { name, exact: true });
+    // Only the group of the current page is open, so the tree shows seven rows and five pages.
+    for (const name of ['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display']) {
+      await expect(group(name)).toHaveAttribute('aria-expanded', String(name === 'Actions'));
+    }
+    await expect(tree.getByRole('link', { name: /^(Button|Icon Button|Link|Menu|Toggle Button)/ })).toHaveText([/^Button/, /^Icon Button/, /^Link/, /^Menu/, /^Toggle Button/]);
+    await expect(tree.getByRole('link', { name: /^Checkbox/ })).toHaveCount(0);
+    await group('Forms').click();
+    await expect(tree.getByRole('link', { name: /^Checkbox/ })).toBeVisible();
+    // "tab": Tabs and Table, each in its group, which opens; the other groups are gone.
     await tree.getByRole('searchbox', { name: 'Filter this menu' }).fill('tab');
-    await expect(titles).toHaveText(['Navigation', 'Data display']);
+    await expect(group('Navigation')).toHaveAttribute('aria-expanded', 'true');
+    await expect(group('Data display')).toHaveAttribute('aria-expanded', 'true');
+    await expect(group('Actions')).toHaveCount(0);
     await expect(tree.getByRole('link', { name: /^Tabs/ })).toBeVisible();
     await expect(tree.getByRole('link', { name: /^Table/ })).toBeVisible();
     await expect(tree.getByRole('link', { name: /^Button/ })).toHaveCount(0);
+  });
+});
+
+test.describe('page tabs', () => {
+  test.use({ viewport: DESKTOP });
+
+  test('the marker slides to the chosen tab instead of jumping', async ({ page }) => {
+    await open(page, '/docs/components/accordion');
+    const left = () => page.locator('.medo-tab__thumb').evaluate((thumb) => Math.round(thumb.getBoundingClientRect().left));
+    const from = await left();
+    // Every tab is a page of its own, so the tab list is built anew: note where the marker is in each frame.
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      (window as unknown as { seen: number[] }).seen = seen;
+      const start = performance.now();
+      const frame = () => {
+        const thumb = document.querySelector('.medo-tab__thumb');
+        if (thumb) seen.push(Math.round(thumb.getBoundingClientRect().left));
+        if (performance.now() - start < 1500) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await page.getByRole('tab', { name: 'Styling' }).click();
+    await page.waitForURL('**/docs/components/accordion/styling');
+    await page.waitForTimeout(1600);
+    const to = await left();
+    expect(to).toBeGreaterThan(from);
+    const between = new Set((await page.evaluate(() => (window as unknown as { seen: number[] }).seen)).filter((x) => x > from + 1 && x < to - 1));
+    expect(between.size, 'positions between the two tabs').toBeGreaterThan(3);
+    // It ends on the chosen tab.
+    const tab = await page.getByRole('tab', { name: 'Styling' }).evaluate((el) => Math.round(el.getBoundingClientRect().left));
+    expect(Math.abs(to - tab)).toBeLessThanOrEqual(1);
   });
 });
