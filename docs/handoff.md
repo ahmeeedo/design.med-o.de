@@ -7,7 +7,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Phase 0: done.** The site shell builds, deploys a preview per pull request and passes every check.
 - **Phase 1: done in code.** Every template is on `main` (pull requests #12 to #29), and the screenshot and Lighthouse checks follow with the pull request from `ci/visual-and-lighthouse`. The phase 1 gate waits for your approval of the templates on the preview.
 - **Phase 2: content written.** Guides, Foundations, Patterns, Getting started and all 41 Beta component pages are on the site. See "Phase 2: content".
-- **Phase 3: Experimental pages written.** Carousel, Code block, Form, Inline code, On this page and Stepper have their four tabs. On design system 0.26 ("Design system 0.26").
+- **Phase 3: Experimental pages written.** Carousel, Code Block, Form, Inline Code, On This Page and Stepper have their four tabs. On design system 0.26 ("Design system 0.26").
 - **Readability rework, package 1: done.** Text column, heading scale, section spacing and the content blocks Do and don’t, Variants, Anatomy and Measure. Accordion is the model page. See "Readability and content blocks".
 - **Design system:** `@med-o/ui` and `@med-o/design-tokens` 0.28.0, installed from npm.
 - **Repos:**
@@ -45,7 +45,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 |---|---|
 | Guide | Goal · Steps · Examples · Pitfalls · Related |
 | Pattern | Overview · Anatomy · Building it · Behavior · Content · Accessibility · Rules · Related · References |
-| Foundation | Overview: free, at least one · Guidelines: free sections, then Light and Dark · Do and don't · Related · Tokens: from data · Code: CSS · Tailwind · JavaScript |
+| Foundation | Overview: free, at least one · Guidelines: free sections, then Light and Dark · Do and don’t · Related · Tokens: from data · Code: CSS · Tailwind · JavaScript |
 | Component | Guidelines: Overview · Formatting · Content · Variants · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: What med.o provides · Keyboard · Design recommendations · Development recommendations · Testing status |
 | Overview | Free, at least one section |
 
@@ -80,11 +80,12 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 |---|---|---|
 | `lint` | `npm run lint`, `npm run check:content` | ESLint, types, front matter, required sections, one route per component page |
 | `samples` | `npm run check:samples` | `ts` and `tsx` code samples in MDX type-check |
+| `getting-started` | `npm run check:getting-started` | The code of Getting started builds in a new Next.js and a new Vite app |
 | `spelling` | `npm run check:spelling` | US English with `cspell-words.txt` |
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
 | `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) and the spec images (`tests/spec-images.spec.mts`) |
-| `budget` | `npm run check:js-budget` | JavaScript per page, at most 300 kB gzip |
+| `budget` | `npm run check:js-budget` | JavaScript per page, at most 307 kB gzip |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
 | `screenshots` | `npm run test:screenshots` | Every template page against its reference in `tests/screenshots/` |
@@ -170,7 +171,10 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Tables** (`components/table-kind.ts`): a table whose header row is a known kind (Element · Text style · Rule; Size · … · Use for; Element · Property · Token; Element · Distance · Token; Key · Action) has fixed column widths, the same on every page. Inline code in a table cell shows in code type without the chip (design system 0.28), so every token name in a table looks alike.
 - **Motion of elements** (design system 0.30): only the element itself moves, never the content. On the site the one own piece is the marker of the page tabs (`components/docs-tabs.tsx`): every tab is a route and the tab list is built anew, so the list notes where its marker was and the next one starts there and slides to its place with the library's spring.
 - **Phone: the bar at the bottom** (`components/site-header.tsx`, `components/site-sheets.tsx`, `components/outline-store.ts`): below 768 px the header keeps the logo and the theme select (`compactMenu={false}`), and the library's floating Bottom tab bar holds Menu, Search and, on docs pages, On this page. It leaves while the page scrolls down. Menu opens a sheet with what the mobile menu held (page links, Contents | Resources, Give feedback); On this page opens the sections that the page's outline publishes, and is disabled on a page without sections. The sheets load with the first press. The disclosure under the hero shows from 768 to 1279 px only.
-- **Playground** (`components/playground.tsx`): the bar shows the main choice (the `variant`, or else the first choice) and "More settings", which opens the other controls in a Popover below the bar; without room below, the Playground first moves to the top of the window. Below 640 px there is one button "Settings" and the Popover is a Bottom Sheet with every choice as a Select. The code for the current values follows as a CodeBlock of its own; its tokens are written by hand in the highlighter's roles. The JavaScript budget is 306 kB since then (`scripts/js-budget.mjs`).
+- **Playground** (`components/playground.tsx`): the bar shows the main choice (the `variant`, or else the first choice) and "More settings", which opens the other controls in a Popover below the bar; without room below, the Playground first moves to the top of the window. Below 640 px there is one button "Settings" and the Popover is a Bottom Sheet with every choice as a Select. The code for the current values follows as a CodeBlock of its own; its tokens are written by hand in the highlighter's roles. The JavaScript budget rose to 306 kB then and to 307 kB with the field error texts of 0.31 (`scripts/js-budget.mjs`).
+- **Facts about the packages** (`scripts/facts.mjs`, `components/facts.ts`): version, components per status, built-in texts, text classes, tokens and releases are never typed by hand. A page writes `{facts.version}`, also in inline code and code blocks; the build puts the value in. The script lists every name. `npm run check:content` fails on a typed 0.x.y version.
+- **Install command** (`components/install.tsx`): `<Install packages="@med-o/ui" />` shows npm, pnpm and yarn in tabs, the same on every page.
+- **One home per rule:** the position and order of buttons is a table on the Button page; Form, Multi-step form, Alert, Empty State and Card link to it or repeat it in the same words. Select says what opens on a phone, Listbox follows it.
 - **Plain punctuation** (`scripts/check-blocks.mjs`, rule on the Content page under Punctuation): the text of the pages uses no middle dot as a separator, no dash as a pause, and no arrow, check mark or emoji characters. A measure with its token reads “48 px (`space-12`)”, a key is named in words (“Left arrow”). `npm run check:content` fails on these marks outside code samples, inline code and texts in “…” that quote an interface as it is; a range between numbers keeps its en dash. The check reads the MDX pages only. Texts in `app/` and `components/` follow the same rule by hand, and the texts that come from the design system (prop descriptions, usage rules, accessibility notes) follow it from the release after 0.28.
 - **Sidebar groups:** a component page names its `group` in the front matter (Layout, Actions, Forms, Overlays, Feedback, Navigation, Data display). The pages of a group follow each other in `order`. In the sidebar each group is a `NavGroup` on the second level of Components (`components/docs-nav.tsx`): the group of the current page is open, the others open on a click, and the filter opens the groups with a match. Known gap until the next design system release: a page reached from outside the sidebar (Previous and next, search) marks its group but does not open it.
 - **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.

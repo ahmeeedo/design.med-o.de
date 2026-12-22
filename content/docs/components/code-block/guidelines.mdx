@@ -1,8 +1,8 @@
 ---
-title: Code block
+title: Code Block
 excerpt: "Shows code to read and copy: plain, with a file name or with tabs for variants."
 type: component
-component: Code block
+component: Code Block
 status: experimental
 storybookId: components-data-display-code-block--docs
 area: components
@@ -16,9 +16,9 @@ group: Data display
 
 ## Overview
 
-A Code block shows code that people read and copy: an install command, a setup step, the usage of a component. It is a `<figure>` with real text in `<pre><code>` and a copy button with a visible label, and long lines scroll instead of wrapping. Syntax colors come from `highlight()` in `@med-o/ui/highlight`: you call it at build time or in a server component and pass the result as `tokens`, so the highlighter never reaches the browser. `CodeBlockTabs` shows the same code in variants, one tab each.
+A Code Block shows code that people read and copy: an install command, a setup step, the usage of a component. It is a `<figure>` with real text in `<pre><code>` and a copy button with a visible label, and long lines scroll instead of wrapping. Syntax colors come from `highlight()` in `@med-o/ui/highlight`: you call it at build time or in a server component and pass the result as `tokens`, so the highlighter never reaches the browser. `CodeBlockTabs` shows the same code in variants, one tab each.
 
-The Code block is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+The Code Block is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
 
 <UsageWhen />
 
@@ -37,7 +37,7 @@ The Code block is Experimental: its API can still change in a minor release. See
 
 ### Sizes
 
-The Code block has one size: code in `code-sm` (12 px) and a 32 px copy button. You don’t set it: the header follows from the title or the tabs.
+The Code Block has one size: code in `code-sm` (12 px) and a 32 px copy button. You don’t set it: the header follows from the title or the tabs.
 
 | Form | Header | Code area | Use for |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ The block takes the full width of its container; its height follows the lines. I
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Inline code" subtitle="A name or value inside a sentence, not a block to copy." />
-  <RelatedComponent component="Tabs" subtitle="Switches between views of content. Code block tabs switch variants of one piece of code." />
+  <RelatedComponent component="Inline Code" subtitle="A name or value inside a sentence, not a block to copy." />
+  <RelatedComponent component="Tabs" subtitle="Switches between views of content. Code Block tabs switch variants of one piece of code." />
   <RelatedComponent component="Button" subtitle="The copy button is a small ghost Button with a visible label." />
 </Grid>

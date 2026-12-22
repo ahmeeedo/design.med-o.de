@@ -44,7 +44,7 @@ const REASONS = [
   {
     icon: <Globe />,
     title: 'Open source',
-    text: 'MIT licensed and documented, with a Figma link on every component page.',
+    text: 'MIT licensed and documented. The source, the changelog and the Figma library are public.',
   },
 ];
 
@@ -95,7 +95,7 @@ export default function Showcase() {
                   Light and Dark, built in
                 </h2>
                 <p className="medo-text-body-lg medo-text-secondary">
-                  Every token has a value for both themes. Drag the handle to compare. The markup stays the same.
+                  Every color token has a value for both themes. Drag the handle to compare. The markup stays the same.
                 </p>
               </Stack>
               <ShowcaseThemeCompare />

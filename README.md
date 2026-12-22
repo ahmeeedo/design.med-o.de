@@ -26,7 +26,7 @@ Run:
 - `dev` – the dev server at http://localhost:3000.
 - `build` – the static site in `out/` and its search index (Pagefind).
 
-`predev` and `prebuild` run first on their own: they write each page's last update from git (`scripts/page-dates.mjs`).
+`predev` and `prebuild` run first on their own: they write each page's last update from git (`scripts/page-dates.mjs`) and the numbers about the installed packages (`scripts/facts.mjs`).
 
 Checks (each one is a job in `.github/workflows/ci.yml`):
 
@@ -38,6 +38,7 @@ Checks (each one is a job in `.github/workflows/ci.yml`):
 - `check:links` – every internal link reaches a file.
 - `check:content` – the content schema (required sections per page type) and one route per component page.
 - `check:samples` – `ts` and `tsx` code samples in MDX type-check against the installed packages.
+- `check:getting-started` – follows Getting started in a new Next.js and a new Vite app and builds both. Needs network access.
 - `check:spelling` – US English with the project's word list (`cspell-words.txt`).
 - `check:sitemap` – the sitemap lists every page and nothing else.
 - `check:lighthouse` – Lighthouse on mobile for one page per template, with a summary (`lighthouserc.json`).

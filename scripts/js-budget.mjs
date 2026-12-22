@@ -20,9 +20,10 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  * 290 plus its own component. Turbopack merges modules into blocks all routes share, so each component on the site
  * adds a little to every page; 300 left room for that, nothing more. 306 since the Playground shows its code and
  * opens its settings in a Popover, and phones have the bar at the bottom: the heaviest page (Table) measures 305.6,
- * the shell itself went down to 257, as the sheets of the bar load with the first press.
+ * the shell itself went down to 257, as the sheets of the bar load with the first press. 307 since the
+ * design system brings the error texts of the fields in two languages (0.31).
  */
-const BUDGET_KB = 306;
+const BUDGET_KB = 307;
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {

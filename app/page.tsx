@@ -6,11 +6,11 @@
  * The install command is highlighted here at build time; no highlighting code reaches the browser.
  */
 import type { Metadata } from 'next';
-import { Button, CodeBlockTabs, Link, Stack } from '@med-o/ui';
-import { highlight } from '@med-o/ui/highlight';
+import { Button, Link, Stack } from '@med-o/ui';
 import ui from '@med-o/ui/package.json';
 import { ArrowRight } from 'lucide-react';
 import { HomeExamples } from '../components/examples/lazy';
+import { Install } from '../components/install';
 import { PageMain } from '../components/page-main';
 import { pageMetadata } from '../components/site-metadata';
 import { STORYBOOK_URL } from '../components/site-data';
@@ -18,21 +18,10 @@ import styles from './home.module.css';
 
 export const metadata: Metadata = pageMetadata({ path: '/' });
 
-const PACKAGES = '@med-o/ui @med-o/design-tokens';
-const INSTALL = [
-  { id: 'npm', label: 'npm', code: `npm install ${PACKAGES}` },
-  { id: 'pnpm', label: 'pnpm', code: `pnpm add ${PACKAGES}` },
-  { id: 'yarn', label: 'yarn', code: `yarn add ${PACKAGES}` },
-];
-
 /** "0.19" for 0.19.0: the release line the link announces. */
 const RELEASE = ui.version.split('.').slice(0, 2).join('.');
 
-export default async function Home() {
-  const install = await Promise.all(
-    INSTALL.map(async (item) => ({ ...item, language: 'bash', tokens: await highlight(item.code, 'bash') })),
-  );
-
+export default function Home() {
   return (
     <PageMain className={styles.main}>
       <div className={styles.hero}>
@@ -45,11 +34,9 @@ export default async function Home() {
             Tokens, styles and React components for software and websites. WCAG 2.2 AA, Light and Dark, ready for your
             brand.
           </p>
-          <div translate="no">
-            <CodeBlockTabs aria-label="Package manager" items={install} copyable />
-          </div>
+          <Install packages="@med-o/ui @med-o/design-tokens" />
           <div className={styles.actions} data-pagefind-ignore="all">
-            <Button href="/docs/overview/introduction" size="lg" endIcon={<ArrowRight />}>
+            <Button href="/docs/overview/getting-started" size="lg" endIcon={<ArrowRight />}>
               Get started
             </Button>
             <Button href={STORYBOOK_URL} variant="secondary" size="lg">

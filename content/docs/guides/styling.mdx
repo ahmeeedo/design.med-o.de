@@ -12,34 +12,19 @@ related:
 
 Your own screens look like the components: same colors, spacing and type. Plain CSS and Tailwind read the same `--medo-*` variables, so Light, Dark and your brand apply without extra work.
 
-The tokens package holds 423 tokens, 22 text style classes and 18 text color classes. Use plain CSS when your app has its own stylesheets, and the Tailwind theme when your app already runs on Tailwind CSS v4.
+The tokens package holds {facts.tokens} tokens, {facts.textStyles} text style classes and {facts.textColors} text color classes. Use plain CSS when your app has its own stylesheets, and the Tailwind theme when your app already runs on Tailwind CSS v4.
 
 ## Steps
 
 ### Install the packages
 
-<CodeTabs label="Package manager">
-
-```bash title="npm"
-npm install @med-o/ui @med-o/design-tokens
-```
-
-```bash title="pnpm"
-pnpm add @med-o/ui @med-o/design-tokens
-```
-
-```bash title="yarn"
-yarn add @med-o/ui @med-o/design-tokens
-```
-
-</CodeTabs>
+<Install packages="@med-o/ui @med-o/design-tokens" />
 
 ### Import the styles
 
 Import them once, at the root of the app, before your own styles.
 
-```css title="main.css" lineNumbers
-/* main.css */
+```css title="globals.css" lineNumbers
 @import "@med-o/design-tokens/css/tokens.css";
 @import "@med-o/ui/styles.css";  /* with the React components */
 ```
@@ -61,7 +46,7 @@ Every token is a CSS variable, and every text style is a class such as `medo-tex
 
 The theme needs Tailwind CSS v4, because it uses `@theme`. It replaces Tailwind’s defaults with the tokens.
 
-```css title="main.css" lineNumbers
+```css title="globals.css" lineNumbers
 @import "tailwindcss";
 @import "@med-o/design-tokens/css/tokens.css";
 @import "@med-o/design-tokens/tailwind/theme.css";

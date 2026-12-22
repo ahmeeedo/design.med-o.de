@@ -66,7 +66,7 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
   ),
   'foundation/overview': free,
   // The combinations come first under their own headings (Surfaces, Text on backgrounds …), as in Figma 132:4909.
-  'foundation/guidelines': sections('Light and Dark', "Do and don't", 'Related'),
+  'foundation/guidelines': sections('Light and Dark', "Do and don’t", 'Related'),
   'foundation/tokens': { sections: [fromData('One section per token group')] },
   'foundation/code': sections('CSS', 'Tailwind', 'JavaScript'),
   'component/guidelines': {

@@ -7,11 +7,9 @@ excerpt: The fonts, the text style classes and tokens in CSS, the Tailwind class
 
 Host the fonts yourself, then import the tokens and the text styles once, at the root of the app. DM Sans needs four weights; DM Mono only regular, the weight of the code styles.
 
-```bash title="Terminal"
-npm install @fontsource/dm-sans @fontsource/dm-mono
-```
+<Install packages="@fontsource/dm-sans @fontsource/dm-mono" />
 
-```css title="main.css" lineNumbers
+```css title="globals.css" lineNumbers
 @import "@fontsource/dm-sans/400.css";
 @import "@fontsource/dm-sans/500.css";
 @import "@fontsource/dm-sans/600.css";

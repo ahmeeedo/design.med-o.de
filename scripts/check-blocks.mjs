@@ -7,6 +7,9 @@
  * Plain punctuation: the text does without the marks nobody types. No middle dot as a separator, no dash as a pause, no
  * arrows, check marks or emoji; a comma, a colon, a period or a word says the same. Code and quoted interface texts are
  * left alone, and so is a range between numbers (Oct 1 – 14). The rule is on the Content page, under Punctuation.
+ * Curly apostrophes: don’t, not don't. Quotation marks and apostrophes in code stay straight.
+ * No version typed by hand: a version of the packages is a fact, `{facts.version}` (scripts/facts.mjs), also in code.
+ * The one exception is the release that Versioning & support quotes as an example.
  * And a note, not an error: list items that are hard to scan – more than 25 words, or more than two code terms. A
  * list is for short points; measures and token names belong in a table. The count per file shows where to edit.
  */
@@ -38,6 +41,12 @@ const MARKS = [
 /** The line without what the marks rule leaves alone: inline code and texts in “…”, which quote an interface as it is. */
 const plain = (line) => line.replace(/`[^`]*`/g, '').replace(/“[^”]*”/g, '');
 
+/** A straight apostrophe inside a word. The Content page shows one as the wrong example. */
+const STRAIGHT = /(?<=\p{L})'(?=\p{L})/u;
+const SHOWS_STRAIGHT = /\| don’t \| don't \|/;
+/** A version of the packages (0.x.y), except the quoted release. */
+const VERSION = /(?<![\d.])0\.(?!9\.0(?!\d))\d+\.\d+(?![\d.])/;
+
 /** Blocks the Guidelines tab of a component has exactly once. */
 const ONCE = [[/<DoDont\b/g, '<DoDont>']];
 
@@ -67,11 +76,15 @@ function check(file, source) {
     for (const [pattern, message] of BANNED) if (pattern.test(line)) problems.push(`${file}:${i + 1}: ${message}`);
     const prose = plain(line);
     for (const [pattern, message] of MARKS) if (pattern.test(prose)) problems.push(`${file}:${i + 1}: ${message}`);
+    if (STRAIGHT.test(prose) && !SHOWS_STRAIGHT.test(line)) problems.push(`${file}:${i + 1}: a straight apostrophe: write ’`);
     const item = listItem(line);
     if (!item) return;
     const code = item.match(/`[^`]+`/g)?.length ?? 0;
     const words = item.replace(/`[^`]+`/g, 'code').split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
     if (words > MAX_WORDS || code > MAX_CODE) long++;
+  });
+  source.split('\n').forEach((line, i) => {
+    if (VERSION.test(line)) problems.push(`${file}:${i + 1}: a version typed by hand: use a fact, such as {facts.version}`);
   });
   if (/^content\/docs\/components\/[^/]+\/guidelines\.mdx$/.test(file)) {
     if (!/<Variants\b/.test(text)) problems.push(`${file}: no <Variants>, a component's Guidelines tab shows its variants in one`);
@@ -117,6 +130,12 @@ function check(file, source) {
   finds(PAGE, 'A range of 81–100, on Oct 1 – 14, shown as “2 of 3 files · about 12 s left” or `a · b`.');
   finds(PAGE, 'Write “Monday – Friday”, with “›” between the levels, and ⌘ K or 24 × 24 as they are.');
   finds(PAGE, '```tsx\n// first → second – third\n```');
+  finds(PAGE, "The label's color.", 'straight apostrophe');
+  finds(PAGE, '| Apostrophe | The curly one. | don’t | don\'t |');
+  finds(PAGE, 'Write `it\'s` in code.');
+  finds(PAGE, 'Version 0.23.0 lists 49 components.', 'typed by hand');
+  finds(PAGE, '```json\n"@med-o/ui": "^0.23.0"\n```', 'typed by hand');
+  finds(PAGE, 'Version {facts.version}, from 0.9.0, takes 0.25 s and 4 / 0.25, on iOS 27.0.1.');
   const words = (count) => Array.from({ length: count }, () => 'word').join(' ');
   assert.equal(check(GUIDELINES, `- ${words(25)}\n- A \`one\` and \`two\`.\n1. ${words(25)}`).long, 0);
   assert.equal(check(GUIDELINES, `- ${words(26)}\n- \`one\`, \`two\`, \`three\`\n<ListItem>${words(26)}</ListItem>`).long, 3);

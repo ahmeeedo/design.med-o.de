@@ -107,10 +107,9 @@ Offer the same way back outside the toast, such as “Restore” in the trash. T
 
 ### Confirm with an Alert Dialog
 
-Use an `AlertDialog` with the default `danger` tone: a question that names the object, the consequence as its text and the verb as `actionLabel`. Return the request’s promise from `onAction`: the Delete button shows the pending state, a second press is ignored, and the dialog closes when the promise resolves. When it rejects, the dialog stays open, so say what failed in its text.
+Use an `AlertDialog` with the default `danger` tone: a question that names the object, the consequence as its text and the verb as `actionLabel`. Return the request’s promise from `onAction`: the Delete button shows the pending state, a second press is ignored, and the dialog closes when the promise resolves. When it rejects, the dialog stays open and shows `errorMessage` below the text. Screen readers hear it, and the focus stays on Delete, to try again.
 
 ```tsx title="DeleteProjectDialog.tsx" lineNumbers
-import { useState } from 'react';
 import { AlertDialog } from '@med-o/ui/alert-dialog';
 import { toast } from '@med-o/ui/toast';
 
@@ -123,36 +122,21 @@ interface DeleteProjectDialogProps {
 }
 
 export function DeleteProjectDialog({ project, isOpen, onOpenChange }: DeleteProjectDialogProps) {
-  const [failed, setFailed] = useState(false);
-
   const remove = async () => {
-    try {
-      await deleteProject(project.id);
-      toast(`${project.name} deleted`);
-    } catch (error) {
-      setFailed(true);
-      throw error;
-    }
+    await deleteProject(project.id);
+    toast(`${project.name} deleted`);
   };
 
   return (
     <AlertDialog
       isOpen={isOpen}
-      onOpenChange={(open) => {
-        setFailed(false);
-        onOpenChange(open);
-      }}
+      onOpenChange={onOpenChange}
       title={`Delete ${project.name}?`}
       actionLabel="Delete"
       onAction={remove}
+      errorMessage={`${project.name} could not be deleted. Check your connection and try again.`}
     >
-      {failed ? (
-        <span role="alert">
-          {project.name} could not be deleted. Check your connection and press Delete again.
-        </span>
-      ) : (
-        'All files, members and settings are removed for everyone. This cannot be undone.'
-      )}
+      All files, members and settings are removed for everyone. This cannot be undone.
     </AlertDialog>
   );
 }
@@ -180,7 +164,7 @@ Give a List View row a swipe action with `swipeActions.end`: swiping toward the 
 | Delete, cannot be restored | The Alert Dialog opens with the focus on Cancel. A click on the scrim does nothing. |
 | Deleting | The Delete button is pending; a second press is ignored. The dialog closes when the request is done. |
 | Deleted | A Toast without Undo confirms it for 5 s: “Website relaunch deleted”. |
-| Error | In the dialog: it stays open and its text says what failed. Deleted at once: the object comes back, and a Toast “Could not delete Q3-Report.pdf” stays until it is closed, with Retry. |
+| Error | In the dialog: it stays open and an error text below the message says what failed. Deleted at once: the object comes back, and a Toast “Could not delete Q3-Report.pdf” stays until it is closed, with Retry. |
 | Several, some fail | What worked leaves the list with one Toast and Undo; what failed stays selected, with the reason. |
 | Last row deleted | An Empty State takes the place of the list. |
 | Swipe | From 88 px the action stays open for a tap; past half the row it runs at once. The row slides out in 250 ms, then it is removed and the Toast appears. |

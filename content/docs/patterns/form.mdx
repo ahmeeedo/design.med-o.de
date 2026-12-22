@@ -62,7 +62,7 @@ Group related choices in a Radio group or Checkbox group with its own label. Wit
 
 ### Submit
 
-Put the buttons in a Button group in the footer context, primary on the right, and name it with the result: “Send message”, “Create account”. Never disable it while the form is incomplete, because people then cannot tell what is missing.
+Put the submit button below the last field, in line with the fields, and name it with the result: “Send message”, “Create account”. A second button, such as Cancel, stands after it in a Button group with the context `content`. A form in a Dialog follows the order of its footer; [Button](/docs/components/button) lists every place. Never disable it while the form is incomplete, because people then cannot tell what is missing.
 
 ## Behavior
 
@@ -72,7 +72,7 @@ Put the buttons in a Button group in the footer context, primary on the right, a
 | Leaving a field | The field is checked; an error appears below it. |
 | Submit with errors | The focus moves to the first invalid field and its message is read. Screen readers hear how many fields need attention. |
 | Errors from the server | Shown at their field, like the ones found in the browser. |
-| Sending | The submit button is pending and says what happens: “Sending…”. |
+| Sending | The submit button is pending by itself. Change its label too, so it says what happens: “Sending…”. |
 | Sent | A success Alert takes the place of the form: what happens next, and a way to send another one. |
 
 ## Content

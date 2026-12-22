@@ -24,7 +24,7 @@ Every component handles these topics the same way, so a screen built from them s
 - **Names:** roles, states and names reach screen readers. An icon-only control needs a label.
 - **Announcements:** results, removals, uploads, counts and page changes are announced politely, without moving the focus. Toasts are announced as they appear; an Alert with `announce` speaks danger and warning at once.
 - **Contrast:** text reaches 4.5 : 1, control boundaries and the focus ring 3 : 1, in Light and Dark.
-- **Targets:** every target is at least 24 × 24 px (WCAG 2.5.8). Controls come in 32, 40 and 48 px; on touch screens, fields use 48 px.
+- **Targets:** every target is at least 24 × 24 px (WCAG 2.5.8), and in size `lg` at least 44 × 44 px. Use `lg` wherever people touch the screen.
 - **Alternatives:** every drag has a second way. Upload has a button, and `SliderField` adds number inputs to the Slider. Swipe actions in List View are a shortcut on touch; the same actions belong in the row’s menu.
 
 ## What you provide
@@ -69,7 +69,7 @@ The tokens and components follow these settings of the system and the browser wi
 | Setting | Effect |
 | --- | --- |
 | `prefers-color-scheme` | Light or Dark, unless `data-theme` is set. |
-| `prefers-reduced-motion` | Movement becomes a short fade (`motion/duration-fast`); spinners slow down, skeletons stand still. |
+| `prefers-reduced-motion` | Movement becomes a short fade (`motion/duration/fast`); spinners slow down, skeletons stand still. |
 | `prefers-contrast: more` | Stronger secondary text and borders. The numbers are in [Theming](/docs/guides/theming). |
 | `forced-colors` | The high contrast mode of the system: focus, selection and borders use system colors. |
 | Text size | Sizes are in rem, so text and controls grow with the text size set in the browser. |
@@ -95,7 +95,7 @@ Automatic checks find only part of all accessibility problems, so a passing chec
 
 - They do not judge whether texts, labels and the order of content make sense.
 - No manual audit by people with disabilities has taken place yet.
-- A component becomes Stable only after the manual screen reader test. In 0.24.0, Button is the one Stable component.
+- A component becomes Stable only after the manual screen reader test. In version {facts.version} that is {facts.stable} of {facts.components}: {facts.stableNames}.
 
 Found a problem? Report it as an issue in the design system repository on GitHub. It is treated as a bug.
 

@@ -45,14 +45,14 @@ A RadioGroup asks one question and takes exactly one answer: selecting an option
 | Size | Circle and text | Use for |
 | --- | --- | --- |
 | `md` | 16 px circle, 14 px text | The default, for pointer and keyboard. |
-| `lg` | 20 px circle, 16 px text | Touch-first layouts. A row is 24 px high, not 20 px. |
+| `lg` | 20 px circle, 16 px text | Touch-first layouts. The hit area is 44 px high. |
 
 ### Alignment and spacing
 
 The circle sits before the label, 8 px apart (`space-2`), and lines up with the first line of the label. A long label wraps next to the circle, not under it.
 
 - The description starts where the label starts: 24 px from the edge in `md`, 28 px in `lg`.
-- The options sit 8 px apart (`space-2`), with 8 px to the group label above and to the group description below.
+- The options sit 8 px apart (`space-2`), in `lg` 20 px (`space-5`), so their hit areas do not overlap. The group label above and the group description below stay 8 px away.
 - A horizontal group puts 24 px between the options (`space-6`) and wraps to the next row when they don’t fit. Rows are 8 px apart.
 - The area you can press is as wide as the circle and the label. The space after a short label does nothing, so a press there can’t change the answer by accident.
 - In a form the group is one field: align the circles with the start edge of the other fields and keep the field distance, 24 px (`layout-gap-fields`).

@@ -3,6 +3,8 @@
 #            error, or a content rule that no longer holds (scripts/check-content.mjs).
 #   samples  the ts and tsx code blocks in content/ type-check against the installed packages. Red = a sample does not
 #            compile: the log names the MDX file and line (scripts/check-samples.mjs).
+#   getting-started  the page Getting started, followed word for word in a new Next.js app and a new Vite app. Red = a step
+#            or a code block no longer works, or a template changed (scripts/check-getting-started.mjs).
 #   spelling cspell on the content, docs/ and README.md in US English. Red = an unknown word: fix it, or add a real
 #            project word to cspell-words.txt.
 #   build    the static export builds (out/) and is passed on to the checks below. Red = a page does not build.
@@ -71,6 +73,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check:samples
+
+  getting-started:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # Reads the page and installs the published packages itself: no npm ci needed.
+      - run: npm run check:getting-started
 
   spelling:
     runs-on: ubuntu-24.04

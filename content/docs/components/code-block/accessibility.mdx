@@ -1,6 +1,6 @@
 ---
 tab: accessibility
-excerpt: What the Code block does for accessibility, the keys it uses and how it is tested.
+excerpt: What the Code Block does for accessibility, the keys it uses and how it is tested.
 ---
 
 ## What med.o provides
@@ -24,7 +24,7 @@ excerpt: What the Code block does for accessibility, the keys it uses and how it
 
 - Call `highlight()` at build time or in a server component and pass the result as `tokens`. Shiki is large, and the page shows the code before any script runs.
 - Pass the code once, as `code`. The copy button copies exactly this string, so it must be the complete, working code.
-- Set `aria-label` on a Code block without a title, where it names the code, and always on `CodeBlockTabs`, where it names the tab list.
+- Set `aria-label` on a Code Block without a title, where it names the code, and always on `CodeBlockTabs`, where it names the tab list.
 - Don’t set `tabIndex` or a role on the block. When a line is wider than the block, the code area becomes a focusable, named region by itself.
 - Don’t add line numbers or prompts (`$`) to the code string. Use `lineNumbers`: CSS numbers are not copied and not read.
 

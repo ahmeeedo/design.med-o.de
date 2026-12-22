@@ -38,7 +38,7 @@ A Listbox is a list of options, and you choose one or several of them as a value
 
 ### Sizes
 
-`md` is the default. Select and Combobox set the size for you: an `lg` field opens an `lg` list, and so does every Bottom Sheet.
+`md` is the default. Select and Combobox set the size for you: an `lg` field opens an `lg` list, and a list in a Bottom Sheet is always `lg`.
 
 | Size | Option | Use for |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The list fills the width of its container, and the options fill the list. Put it
 - A line divides two groups, with 8 px above it and 4 px below. Each header is inset by 8 px (`space-2`), in line with the option text or icon below it.
 - The list grows with its options up to 320 px (`size-width-xl`), then it scrolls.
 - In Select and Combobox the popover is at least as wide as the field, and it stays 16 px (`space-4`) away from the edges of the viewport.
-- Below 640 px the list does not change on its own. Select and Combobox move it into a Bottom Sheet and set `lg` there; in your own layout set `size="lg"` for touch.
+- Below 640 px the list does not change on its own. A multiple Select and a Combobox move it into a Bottom Sheet and set `lg` there; a single Select opens the picker of the system instead. In your own layout set `size="lg"` for touch.
 
 ## Content
 
