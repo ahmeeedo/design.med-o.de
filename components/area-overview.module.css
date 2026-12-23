@@ -1,0 +1,104 @@
+/*
+ * The pictures on the cards of the area overviews. A component picture is the component itself, scaled down so that
+ * it fits the card's 16:9 media, in the middle; what is wider or taller than the picture is cut at its edge. Overlays
+ * lose their place on the screen here and stand in the picture like any other element. The grid has three columns at
+ * the width of the docs. On a phone the components stand in two columns, with the picture, the name and the status:
+ * a gallery to scan, because one card per row made the page more than twenty screens long.
+ */
+.components {
+  --card: var(--medo-size-width-md);
+}
+
+.preview,
+.sample {
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: 100%;
+  inline-size: 100%;
+  overflow: hidden;
+}
+
+.preview {
+  padding: var(--medo-space-5);
+  zoom: 0.75;
+  user-select: none;
+}
+
+.wide > * {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* An overlay fills the screen's height or sits at its edge by itself; in the picture it is as large as its content. */
+.preview > :global(:is(.medo-dialog, .medo-drawer, .medo-sheet, .medo-popover, .medo-toast, .medo-bulk-bar, .medo-tooltip)) {
+  position: relative;
+  inset: auto;
+  max-inline-size: 100%;
+  max-block-size: none;
+  block-size: auto;
+  min-block-size: 0;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+.sample {
+  gap: var(--medo-space-3);
+  padding: var(--medo-space-4);
+  color: var(--medo-color-text-primary);
+}
+
+.swatch {
+  flex: 0 1 var(--medo-space-10);
+  aspect-ratio: 1;
+  border-radius: var(--medo-radius-full);
+}
+
+.bar {
+  block-size: var(--medo-space-12);
+  border-radius: var(--medo-radius-sm);
+  background: var(--medo-color-surface-brand-bold);
+}
+
+.level {
+  flex: 0 1 var(--medo-space-16);
+  aspect-ratio: 1;
+  border-radius: var(--medo-radius-md);
+  background: var(--medo-color-surface-raised);
+}
+
+.focus {
+  display: flex;
+  padding: var(--medo-space-2);
+  border-radius: var(--medo-radius-md);
+  background: var(--medo-color-surface-default);
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+.bubble {
+  padding: var(--medo-space-2) var(--medo-space-4);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-default);
+}
+
+.clamp {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (max-width: 639.98px) {
+  .components {
+    --card: var(--medo-size-width-2xs);
+  }
+
+  .components .excerpt {
+    display: none;
+  }
+
+  .components .preview {
+    padding: var(--medo-space-8);
+    zoom: 0.5;
+  }
+}

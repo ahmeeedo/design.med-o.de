@@ -1,0 +1,33 @@
+---
+title: Component status
+excerpt: "How ready every component is, whether it has been tested with real screen readers, and its latest entry in the changelog."
+type: overview
+area: overview
+order: 4
+related:
+  - /docs/guides/versioning-and-support
+  - /docs/guides/screen-reader-testing
+---
+
+## What the status means
+
+The packages hold {facts.components} components. Stable: {facts.stable}, Beta: {facts.beta}, Experimental: {facts.experimental}. Use Stable and Beta components in products.
+
+| Status | What it means for you |
+| --- | --- |
+| Experimental | New. Try it and tell us what you think. It can still change in a minor release. |
+| Beta | Complete, and every automatic test passes. The test with real screen readers is still open. |
+| Stable | Passes every check, with real screen readers as well. It changes only by the rules for breaking changes. |
+| Deprecated | Will be removed. Its page names what to use instead. |
+
+[Versioning & support](/docs/guides/versioning-and-support) has the full checklist for Stable.
+
+## All components
+
+“Screen readers” names those a person has tested the component with. “Latest entry” is the newest release whose changelog names the component; changes to all components at once are not counted. The table comes from the installed packages, version {facts.version}.
+
+<StatusTable />
+
+## Help a component become Stable
+
+The test with a screen reader is the only check that nobody can automate. [Screen reader testing](/docs/guides/screen-reader-testing) has the steps for each component, and one test takes about 10 minutes. Report the result from the Accessibility tab of the component.

@@ -1,10 +1,10 @@
 /**
  * Serves out/ locally the way nginx serves it in production: clean URLs (/docs/a → docs/a.html), the 404 page with
- * status 404 for unknown paths, and gzip as in nginx.conf (level 6, files from 1 KB, HTML and the text types listed
+ * status 404 for unknown paths, the redirects of nginx.conf, and gzip as in nginx.conf (level 6, files from 1 KB, HTML and the text types listed
  * there), so Lighthouse measures the bytes a visitor downloads. No caching headers. The Playwright tests and
  * Lighthouse start it; run it by hand with `node scripts/serve-out.mjs`. Port: PORT, default 4173.
  */
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { createGzip } from 'node:zlib';
@@ -49,8 +49,18 @@ function send(request, response, status, file) {
   createReadStream(file).pipe(createGzip({ level: 6 })).pipe(response);
 }
 
+/** The `rewrite <pattern> <target> permanent;` lines of nginx.conf, in order; the first match wins, as in nginx. */
+const REDIRECTS = [...readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8').matchAll(/^\s*rewrite (\S+) (\S+) permanent;$/gm)].map(
+  ([, pattern, target]) => [new RegExp(pattern), target],
+);
+
 const server = createServer((request, response) => {
-  const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+  const path = new URL(request.url ?? '/', 'http://localhost').pathname.replace(/\/{2,}/g, '/');
+  const redirect = REDIRECTS.find(([pattern]) => pattern.test(path));
+  if (redirect) {
+    response.writeHead(301, { Location: path.replace(...redirect) }).end();
+    return;
+  }
   const file = resolveUrlPath(path);
   if (file) send(request, response, 200, file);
   else send(request, response, 404, join(OUT, '404.html'));

@@ -77,6 +77,7 @@ test.describe('desktop', () => {
       searchTrigger(page, 'desktop'),
       inHeader(page, 'link', 'Give feedback (opens in a new tab)'),
       themeSelect(page),
+      inHeader(page, 'link', 'GitHub (opens in a new tab)'),
       inHeader(page, 'button', 'Resources'),
     ]);
   });
@@ -89,6 +90,20 @@ test.describe('desktop', () => {
     await page.getByRole('option', { name: 'Dark' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(theme).toHaveText(/Dark/);
+  });
+
+  test('the header controls keep their size and never overlap, at every width', async ({ page }) => {
+    await open(page, '/docs/components');
+    for (const width of [768, 1023, 1024, 1279, 1280, 1440, 1535, 1536, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const boxes = await page.getByRole('banner').locator('a:visible, button:visible').evaluateAll((controls) =>
+        controls.map((control) => control.getBoundingClientRect()).map(({ left, right }) => ({ left, right })).sort((a, b) => a.left - b.left),
+      );
+      for (const [index, box] of boxes.entries()) {
+        expect(box.right - box.left, `width of control ${index} at ${width} px`).toBeGreaterThanOrEqual(40);
+        if (index) expect(box.left, `control ${index} at ${width} px`).toBeGreaterThanOrEqual(boxes[index - 1].right);
+      }
+    }
   });
 
   test('Give feedback opens a new tab safely', async ({ page }) => {
@@ -240,9 +255,9 @@ test.describe('phone', () => {
     await inBar(page, 'On this page').click();
     const sheet = page.getByRole('dialog', { name: 'On this page' });
     await expect(sheet).toBeVisible();
-    await sheet.getByRole('link', { name: 'Feedback' }).click();
+    await sheet.getByRole('link', { name: 'Give feedback' }).click();
     await expect(sheet).toBeHidden();
-    await expect(page.getByRole('heading', { name: 'Feedback', level: 2 })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Give feedback', level: 2 })).toBeFocused();
   });
 
   test('Control+K opens the search and Esc closes it', async ({ page }) => {
@@ -282,11 +297,11 @@ test.describe('laptop', () => {
     await toggle.focus();
     await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    const feedback = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Feedback' });
+    const feedback = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Give feedback' });
     await feedback.focus();
     await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByRole('heading', { name: 'Feedback', level: 2 })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Give feedback', level: 2 })).toBeFocused();
   });
 });
 

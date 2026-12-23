@@ -1,0 +1,27 @@
+---
+title: Migration
+excerpt: "Every breaking change with what to do, newest version first. Read from the top down to the version you have."
+type: overview
+area: overview
+order: 6
+related:
+  - /docs/overview/changelog
+  - /docs/guides/versioning-and-support
+feedback:
+  title: Did a step not work?
+  text: Open an issue on GitHub, with the version you came from and the message you saw.
+---
+
+## How to update
+
+Find the version you have with `npm ls @med-o/ui`. Then do these three steps.
+
+1. Read every version below that is newer than yours. If a version is missing, it changed nothing you need to act on.
+2. Install both packages in one command, because they always share one version.
+3. Run your type check. A renamed prop or a missing built-in text is a TypeScript error, so the compiler finds the places for you.
+
+<Install packages="@med-o/ui@latest @med-o/design-tokens@latest" />
+
+Many entries are about new built-in texts. They only concern you if you pass your own language to `MessagesProvider`, as [Languages](/docs/guides/languages) describes.
+
+<MigrationSteps />

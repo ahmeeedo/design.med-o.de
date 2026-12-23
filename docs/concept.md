@@ -111,7 +111,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 
 | Area | Pages, in sidebar order |
 |---|---|
-| Overview | Introduction, Getting started, Changelog |
+| Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap |
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content |
 | Patterns | Account, Form, Multi-step form, Search, Delete |
@@ -119,13 +119,15 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 
 Foundations, Patterns and Components follow the Storybook order; a page added there is added here.
 
+Guides, Foundations, Patterns and Components start with their overview at `/docs/<area>`: one card per page, on Components with a picture and the status. `/docs` leads to the Introduction.
+
 - [x] Styling: one guide for CSS classes and the Tailwind theme, replaces today's Tailwind page (decided)
-- [x] Component status: a section in Versioning & support, no own guide (decided)
+- [x] Component status: a generated table under Overview; Versioning & support explains the levels (changed in package 4, 2026-12-23)
 - [x] Changelog: the complete archive of all releases of both packages, with search and filters (decided)
 
 Changelog page: every release newest first, grouped by version with its date. Search finds words in entries, component names and token names; filters for type (Breaking, New, Improved, Fixed), package (`@med-o/ui`, `@med-o/design-tokens`), component and version range. Filters and search live in the URL, so a filtered view can be shared; the result count is announced. Breaking changes keep their "Before you update" note. Built from the CHANGELOG files at build time, searched in the browser without a server.
 
-On every docs page: the hero (category line, title, excerpt, status where it applies, last updated date, one external link), the "On this page" rail and a Feedback section at the end. No breadcrumbs – sidebar groups are not pages. Component pages link to Storybook, foundation pages to Figma.
+On every docs page: the hero (category line, title, excerpt, status where it applies, last updated date, the links out), the "On this page" rail and a Feedback section at the end. No breadcrumbs – sidebar groups are not pages. Component pages link to Figma, Storybook, the source and npm, foundation pages to Figma.
 
 ## Header, menu and page layout
 
@@ -138,9 +140,9 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Region | Content | Component |
 |---|---|---|
 | Skip link | "Skip to content", first focusable element | SkipLink |
-| Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · resources menu | SiteHeader, QuickSearch trigger |
+| Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · theme · GitHub · resources menu | SiteHeader, QuickSearch trigger |
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
-| Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and Storybook link; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
+| Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container/prose` for text, examples up to `container/lg` | Container, Stack |
 | On this page | The page's sections, current one marked; a rail from 1280 px, a disclosure under the hero below | OnThisPage |
 | Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
@@ -150,6 +152,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 - **Links:** Showcase, Docs, Updates, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
 - **Search:** a field-like trigger "Search … ⌘K" from 1280 px, an icon button below; both open QuickSearch.
 - **Give feedback:** secondary button with the external icon, opens a GitHub issue.
+- **GitHub:** the logo from GitHub's kit as an icon button, never recolored (`components/brand-logo.tsx`).
 - **Resources menu:** 9-dot icon button with a popover: Storybook, Figma library, GitHub, npm.
 - **Theme and language:** Selects at the bottom of the docs sidebar and in the mobile menu (System, Light, Dark · English, German).
 - **Height and behavior:** sticky, one line, a bottom border; no hide on scroll, so search stays one step away.
@@ -158,9 +161,9 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 | Width | Header | Sidebar | On this page |
 |---|---|---|---|
-| ≥ 1280 px | Logo, 3 page links, search field, Give feedback, resources menu | Fixed left column, scrolls on its own | Right rail, sticky |
-| 1024–1279 px | Same | Fixed left column | Disclosure "On this page" under the page title |
-| 768–1023 px | Logo, 3 page links, search icon, Give feedback, resources menu | Hidden; "Menu" button above the title opens it in a Drawer | Disclosure under the title |
+| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own | Right rail, sticky |
+| 1024–1279 px | Same, search and Give feedback as icons | Fixed left column | Disclosure "On this page" under the page title |
+| 768–1023 px | Logo, 3 page links, search icon, theme, resources menu | Hidden; "Menu" button above the title opens it in a Drawer | Disclosure under the title |
 | < 768 px | Logo, search icon, menu button | Part of the fullscreen menu | Disclosure under the title |
 
 ### Mobile menu (< 768 px)

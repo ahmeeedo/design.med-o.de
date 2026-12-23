@@ -170,6 +170,9 @@ export interface Version {
   entries: VersionEntry[];
 }
 
+/** True when a version holds a breaking change. */
+export const isBreaking = (version: Version) => version.entries.some((entry) => entry.breaking);
+
 /** Every version with at least one entry, newest first. Versions where no package changed are left out. */
 export async function getVersions(): Promise<Version[]> {
   const versions = new Map<string, Version>();

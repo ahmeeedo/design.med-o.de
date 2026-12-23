@@ -5,6 +5,7 @@
       "startServerReadyPattern": "Serving",
       "url": [
         "http://127.0.0.1:4173/docs/overview/introduction",
+        "http://127.0.0.1:4173/docs/components",
         "http://127.0.0.1:4173/docs/guides/styling",
         "http://127.0.0.1:4173/docs/patterns/form",
         "http://127.0.0.1:4173/docs/foundations/colors",

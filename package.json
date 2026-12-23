@@ -5,9 +5,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "predev": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
+    "predev": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
+    "prebuild": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
     "build": "next build && pagefind --site out --exclude-selectors \".medo-code-block__copy\"",
     "lint": "eslint . --max-warnings 0 && next typegen && tsc --noEmit",
     "test:a11y": "playwright test a11y.spec hydration.spec",
@@ -54,6 +54,7 @@
     "cspell": "^10.7.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "jsdom": "^31.3.0",
     "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "sharp": "^0.35.5",

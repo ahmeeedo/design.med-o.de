@@ -1,11 +1,30 @@
 /*
- * Search trigger of the header (Figma 10:2250): the field-like trigger from 1280 px, 280 wide (size/width/lg), the
- * icon button below. The library switches to the compact header at 768 px itself; the 1280 px step is the one rule
- * it does not cover. The theme select hugs its value (a Select fills its row by default). Between 768 and 1023 px
- * "Give feedback" is an icon button, so the actions fit next to the page links.
+ * The actions of the header (Figma 10:2250). The links stand in the middle, so the actions have half of what is left
+ * beside them, and nothing but the search field may give way: a control never gets smaller than its size. What is
+ * shown follows from that:
+ *   from 1536 px  the search field, Give feedback with its text, theme, GitHub, resources.
+ *   from 1280 px  the same with Give feedback as an icon.
+ *   from 1024 px  the search as an icon as well.
+ *   from 768 px   search, theme and resources. GitHub is one of the resources, and every docs page ends with feedback.
+ * The library switches to the compact header at 768 px itself. The theme select hugs its value (a Select fills its
+ * row by default).
  */
 .field {
-  inline-size: var(--medo-size-width-lg);
+  flex: 0 1 var(--medo-size-width-lg);
+  min-inline-size: 0;
+}
+
+.icon,
+.narrow,
+.wide,
+.github,
+.resources,
+.theme {
+  flex: none;
+}
+
+.theme {
+  inline-size: max-content;
 }
 
 @media (max-width: 1279.98px) {
@@ -20,23 +39,21 @@
   }
 }
 
-.theme {
-  flex: none;
-  inline-size: max-content;
-}
-
-.narrow {
-  flex: none;
-}
-
-@media (max-width: 1023.98px) {
+@media (max-width: 1535.98px) {
   .wide {
     display: none;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1536px) {
   .narrow {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .narrow,
+  .github {
     display: none;
   }
 }

@@ -30,7 +30,7 @@ export function FeedbackSection({
 }) {
   return (
     <section className="medo-prose" data-pagefind-ignore="all">
-      <h2 id={FEEDBACK_ID}>Feedback</h2>
+      <h2 id={FEEDBACK_ID}>Give feedback</h2>
       <Stack direction="horizontal" gap="items" align="center" className={styles.box}>
         <Stack gap="inline" className={styles.text}>
           <p className="medo-text-label-md-strong">{text.title}</p>

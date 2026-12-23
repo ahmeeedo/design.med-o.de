@@ -5,48 +5,15 @@
  * `section`; the page starts one section below the header.
  */
 import type { Metadata } from 'next';
-import { Container, Grid, ListRowIcon, Stack } from '@med-o/ui';
-import { Eye, Globe, LayoutGrid, Link as LinkIcon, ListChecks, SunMoon } from 'lucide-react';
+import { Container, Stack } from '@med-o/ui';
 import { ShowcaseHighlights, ShowcaseThemeCompare } from '../../components/examples/lazy';
 import { PageMain } from '../../components/page-main';
 import { PageTitle } from '../../components/page-title';
+import { Reasons } from '../../components/reasons';
 import { pageMetadata } from '../../components/site-metadata';
 import styles from './showcase.module.css';
 
 export const metadata: Metadata = pageMetadata({ title: 'Showcase', path: '/showcase' });
-
-const REASONS = [
-  {
-    icon: <Eye />,
-    title: 'Accessible by default',
-    text: 'WCAG 2.2 AA in Light and Dark. Keyboard, focus and screen reader behavior come from React Aria.',
-  },
-  {
-    icon: <ListChecks />,
-    title: 'Tested on every change',
-    text: 'Every story runs axe and interaction tests in Chromium, WebKit and Firefox.',
-  },
-  {
-    icon: <LinkIcon />,
-    title: 'Figma and code in sync',
-    text: 'Tokens come from the Figma library. Design and code use the same names.',
-  },
-  {
-    icon: <SunMoon />,
-    title: 'Your brand, Light and Dark',
-    text: 'Override a few color tokens and every component follows, in both themes.',
-  },
-  {
-    icon: <LayoutGrid />,
-    title: 'Any framework',
-    text: 'Tokens and CSS work everywhere. React components on top, a Tailwind v4 theme included.',
-  },
-  {
-    icon: <Globe />,
-    title: 'Open source',
-    text: 'MIT licensed and documented. The source, the changelog and the Figma library are public.',
-  },
-];
 
 export default function Showcase() {
   return (
@@ -77,17 +44,7 @@ export default function Showcase() {
                   Built for teams that ship accessible products, from the first design to production code.
                 </p>
               </Stack>
-              <Grid as="ul" minItemSize="var(--medo-size-width-xl)" gap="items" className={styles.reasons}>
-                {REASONS.map((reason) => (
-                  <Stack as="li" key={reason.title} gap="content" align="start">
-                    <ListRowIcon size="lg" tone="brand">
-                      {reason.icon}
-                    </ListRowIcon>
-                    <h3 className="medo-text-heading-sm">{reason.title}</h3>
-                    <p className="medo-text-body-sm medo-text-secondary">{reason.text}</p>
-                  </Stack>
-                ))}
-              </Grid>
+              <Reasons />
             </Stack>
             <Stack as="section" gap="group" aria-labelledby="themes">
               <Stack gap="inline">

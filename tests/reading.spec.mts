@@ -203,14 +203,77 @@ test('a spec image keeps a readable size on a phone and scrolls', async ({ page 
 test('previous and next: the neighbor pages in sidebar order', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Previous and next page' });
   await page.goto('/docs/overview/getting-started');
-  await expect(nav.getByRole('link')).toHaveText(['Introduction', 'Changelog']);
-  await expect(nav.getByRole('link', { name: 'Changelog' })).toHaveAttribute('href', /\/docs\/overview\/changelog\/?$/);
+  await expect(nav.getByRole('link')).toHaveText(['Introduction', 'For designers']);
+  await expect(nav.getByRole('link', { name: 'For designers' })).toHaveAttribute('href', /\/docs\/overview\/for-designers\/?$/);
   // The first page of the docs has no previous one.
   await page.goto('/docs/overview/introduction');
   await expect(nav.getByRole('link')).toHaveText(['Getting started']);
   // A tab is a part of its page: it links to the neighbor pages, not to the next tab.
   await page.goto('/docs/components/button/styling');
   await expect(nav.getByRole('link')).toHaveText(['Stack', 'Icon Button']);
+});
+
+test('overviews: every page of an area is a card, on the page and in the sidebar', async ({ page }) => {
+  for (const area of ['components', 'foundations', 'guides', 'patterns']) {
+    await page.goto(`/docs/${area}`);
+    const tree = page.getByRole('navigation', { name: 'Docs', exact: true });
+    await expect(tree.locator('[aria-current="page"]')).toHaveText(`All ${area}`);
+    // The closed groups of the sidebar are in the HTML, so it is the list to compare with.
+    const inTree = await tree.locator(`a[href^="/docs/${area}/"]`).evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort());
+    const cards = await page.locator('main .medo-card__link').evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort());
+    expect(cards.length).toBeGreaterThan(4);
+    if (area !== 'components') expect(inTree).toEqual(cards);
+  }
+});
+
+test('component overview: seven groups, a picture and a status per card, nothing in a picture takes focus', async ({ page }) => {
+  await page.goto('/docs/components');
+  await expect(page.locator('main h2')).toHaveText(['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display', 'Give feedback']);
+  const cards = page.locator('main .medo-card:has(> * .medo-card__link)');
+  const count = await cards.count();
+  await expect(page.locator('main .medo-card__media > [inert][aria-hidden="true"]')).toHaveCount(count);
+  await expect(page.locator('main .medo-card__footer .medo-badge')).toHaveCount(count);
+  // Drawn with the installed package: a button is the library's button.
+  await expect(page.locator('main .medo-card__media .medo-button--primary').first()).toBeVisible();
+  // Two columns on a phone, with short cards.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const [first, second] = await cards.evaluateAll((list) => list.slice(0, 2).map((card) => card.getBoundingClientRect().top));
+  expect(first).toBe(second);
+});
+
+test('redirects: the docs, a first tab and a slash at the end lead to the page', async ({ request }) => {
+  for (const [from, to] of [
+    ['/docs', '/docs/overview/introduction'],
+    ['/docs/components/button/guidelines', '/docs/components/button'],
+    ['/docs/foundations/colors/overview', '/docs/foundations/colors'],
+    ['/docs/components/', '/docs/components'],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(response.headers().location, from).toBe(to);
+  }
+});
+
+test('the hero of a component leads to Figma, Storybook, the source and npm', async ({ page }) => {
+  await page.goto('/docs/components/dialog');
+  const links = page.locator('main header a');
+  await expect(links).toHaveText([/^Figma/, /^Storybook/, /^Source/, /^npm/]);
+  await expect(links.nth(2)).toHaveAttribute('href', /\/blob\/main\/packages\/ui\/src\/dialog\/Dialog\.tsx$/);
+});
+
+test('home: the two buttons stay on the site', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Browse components' }).click();
+  await expect(page).toHaveURL(/\/docs\/components$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components');
+});
+
+test('migration: every breaking change says what to do, one section per version', async ({ page }) => {
+  await page.goto('/docs/overview/migration');
+  const versions = page.locator('main h2').filter({ hasText: /^\d/ });
+  expect(await versions.count()).toBeGreaterThan(5);
+  await expect(page.locator('main table')).toHaveCount(await versions.count());
+  for (const cell of await page.locator('main tbody td:last-child').allTextContents()) expect(cell.trim()).not.toBe('');
 });
 
 test('when to use has checks, when not to use has crosses, each list named by its heading', async ({ page }) => {
@@ -272,7 +335,7 @@ test('token names copy their CSS variable', async ({ page, context }) => {
 
 test('code tab: five sections, and a part leads to its props', async ({ page }) => {
   await page.goto('/docs/components/menu/code');
-  await expect(page.locator('main h2')).toHaveText(['Import', 'Parts', 'Usage', 'Props', 'Notes', 'Feedback']);
+  await expect(page.locator('main h2')).toHaveText(['Import', 'Parts', 'Usage', 'Props', 'Notes', 'Give feedback']);
   await page.getByRole('link', { name: 'MenuItem', exact: true }).click();
   await expect(page).toHaveURL(/#props-menu-item$/);
   await expect(page.locator('#props-menu-item')).toBeInViewport();
