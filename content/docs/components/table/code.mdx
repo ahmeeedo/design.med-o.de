@@ -1,10 +1,209 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Table live in Storybook.
+excerpt: "Import, examples and every prop of the Table, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A header with Columns and a body with Rows. `items` and a function render one Row per record.
+
+```tsx
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@med-o/ui/table';
+
+interface Invoice {
+  id: string;
+  customer: string;
+  amount: string;
+}
+
+export function Invoices({ invoices }: { invoices: Invoice[] }) {
+  return (
+    <Table aria-label="Invoices">
+      <TableHeader>
+        <Column isRowHeader>Invoice</Column>
+        <Column>Customer</Column>
+        <Column align="end">Amount</Column>
+      </TableHeader>
+      <TableBody items={invoices}>
+        {(invoice) => (
+          <Row id={invoice.id}>
+            <Cell>{invoice.id}</Cell>
+            <Cell>{invoice.customer}</Cell>
+            <Cell align="end">{invoice.amount}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### With a menu in every row
+
+The last column needs a name for screen readers, and each button names its row.
+
+```tsx
+import { Download, Trash2 } from 'lucide-react';
+import { Menu, MenuButton, MenuItem, MenuTrigger } from '@med-o/ui/menu';
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@med-o/ui/table';
+
+const files = [
+  { id: 'report', name: 'Q3-Report.pdf', size: '2.4 MB' },
+  { id: 'budget', name: 'Budget-2027.xlsx', size: '860 kB' },
+];
+
+export function Files({
+  onAction,
+}: {
+  onAction: (action: string, file: string) => void;
+}) {
+  return (
+    <Table aria-label="Files">
+      <TableHeader>
+        <Column isRowHeader>Name</Column>
+        <Column align="end">Size</Column>
+        <Column align="end">
+          <span className="medo-visually-hidden">Actions</span>
+        </Column>
+      </TableHeader>
+      <TableBody items={files}>
+        {(file) => (
+          <Row id={file.id}>
+            <Cell>{file.name}</Cell>
+            <Cell align="end">{file.size}</Cell>
+            <Cell align="end" textValue="Actions">
+              <MenuTrigger>
+                <MenuButton
+                  aria-label={`More actions for ${file.name}`}
+                  size="sm"
+                />
+                <Menu
+                  title={file.name}
+                  onAction={(action) => onAction(String(action), file.id)}
+                >
+                  <MenuItem id="download" icon={<Download />}>
+                    Download
+                  </MenuItem>
+                  <MenuItem id="delete" icon={<Trash2 />} variant="danger">
+                    Delete
+                  </MenuItem>
+                </Menu>
+              </MenuTrigger>
+            </Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### Sort and select
+
+The Table reports what was pressed. Sorting the rows is up to you, so it also works with data from a server.
+
+```tsx
+import { useMemo, useState } from 'react';
+import type { Selection, SortDescriptor } from 'react-aria-components';
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@med-o/ui/table';
+
+interface Member {
+  id: string;
+  name: string;
+  joined: string;
+}
+
+export function Members({ members }: { members: Member[] }) {
+  const [selected, setSelected] = useState<Selection>(new Set());
+  const [sort, setSort] = useState<SortDescriptor>({
+    column: 'name',
+    direction: 'ascending',
+  });
+
+  const sorted = useMemo(() => {
+    const key = sort.column === 'joined' ? 'joined' : 'name';
+    const list = members.toSorted((a, b) => a[key].localeCompare(b[key]));
+    return sort.direction === 'descending' ? list.reverse() : list;
+  }, [members, sort]);
+
+  return (
+    <Table
+      aria-label="Members"
+      selectionMode="multiple"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+      sortDescriptor={sort}
+      onSortChange={setSort}
+    >
+      <TableHeader>
+        <Column id="name" isRowHeader allowsSorting>
+          Name
+        </Column>
+        <Column id="joined" allowsSorting>
+          Joined
+        </Column>
+      </TableHeader>
+      <TableBody items={sorted}>
+        {(member) => (
+          <Row id={member.id}>
+            <Cell>{member.name}</Cell>
+            <Cell>{member.joined}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### A table to read
+
+`StaticTable` takes plain table elements and renders on the server.
+
+```tsx
+import { StaticTable } from '@med-o/ui/static-table';
+
+export function Plans() {
+  return (
+    <StaticTable caption="Plans">
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Projects</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Starter</th>
+          <td>5</td>
+        </tr>
+        <tr>
+          <th scope="row">Team</th>
+          <td>Unlimited</td>
+        </tr>
+      </tbody>
+    </StaticTable>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every Row an `id`. The selection and `href` work with it.
+- Below 640 px show the records as `ListCard` in a List View. A table keeps its columns and scrolls sideways.
+- Pass `sortDescriptor` and `onSortChange`, and sort the rows in your code. The header sets `aria-sort` from the descriptor, so the announced order is the one you render.
+- Use `StaticTable` when nothing in the table is sorted, selected or opened. A grid adds arrow-key navigation that a table for reading doesn’t need.
 
 <StorybookCard />

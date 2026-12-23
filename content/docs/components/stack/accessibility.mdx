@@ -26,8 +26,6 @@ Inside it, Tab moves through the items in the order they are written.
 - With `as="ul"` or `as="ol"`, make every child an `li`, for example a nested `<Stack as="li">`. Screen readers then announce the number of items.
 - Name a Stack that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. Without a name, a section is no landmark and two `nav` elements cannot be told apart.
 - Put a `legend` first in a Stack with `as="fieldset"`. It names the group for every field inside.
-- Leave out an item that has nothing to show. An empty element still gets a gap, and an empty `li` still counts as a list item.
-- Don’t switch `direction` in JavaScript by the window width. Use `wrap`: it follows the space the Stack really has, and the server renders the same HTML for every screen.
 
 ## Testing status
 

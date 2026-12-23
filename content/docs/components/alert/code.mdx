@@ -1,10 +1,90 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Alert live in Storybook.
+excerpt: "Import, examples and every prop of the Alert, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A title is enough. The details go between the tags.
+
+```tsx
+import { Alert } from '@med-o/ui/alert';
+
+export function Maintenance() {
+  return (
+    <Alert tone="info" title="Maintenance on Sunday">
+      The app is not available from 2 to 4 a.m.
+    </Alert>
+  );
+}
+```
+
+### Dismiss it
+
+The close button appears with `onDismiss`. You decide what happens then.
+
+```tsx
+import { useState } from 'react';
+import { Alert } from '@med-o/ui/alert';
+
+export function StorageWarning() {
+  const [isShown, setShown] = useState(true);
+  if (!isShown) return null;
+  return (
+    <Alert
+      tone="warning"
+      title="Your storage is almost full"
+      dismissLabel="Dismiss storage warning"
+      onDismiss={() => setShown(false)}
+    >
+      You use 9.2 of 10 GB.
+    </Alert>
+  );
+}
+```
+
+### Show an error with a way out
+
+`announce` tells screen readers about an alert that appears after the page has loaded.
+
+```tsx
+import { Alert } from '@med-o/ui/alert';
+import { Button } from '@med-o/ui/button';
+
+export function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Alert
+      tone="danger"
+      announce
+      title="The invoices could not be loaded"
+      actions={
+        <Button variant="text" size="sm" onPress={onRetry}>
+          Try again
+        </Button>
+      }
+    >
+      Check your connection.
+    </Alert>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- The Alert keeps no open state. Remove it from the page in `onDismiss`.
+- Pass text or inline elements as `title`. It renders in a paragraph, so a heading or a list inside it is invalid HTML; paragraphs and lists belong in the description.
+- Pass the actions as `<Button variant="text" size="sm">` and handle them with `onPress`.
 
 <StorybookCard />

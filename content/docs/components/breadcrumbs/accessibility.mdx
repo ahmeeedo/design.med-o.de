@@ -22,12 +22,7 @@ excerpt: What Breadcrumbs do for accessibility, the keys they use and how they a
 
 ## Development recommendations
 
-- Pass the whole path in `items`, the top level first and the current page last, without `href`. The last item is always rendered as the current page, with `aria-current="page"`.
-- Give every level its own `label`. The “…” menu identifies the hidden levels by their label.
-- Leave `layout="auto"` on pages. Set `full` or `back` only when the container decides, not the viewport: `back` in a narrow side panel, for example.
 - Set `aria-label` when a page has a second breadcrumb, such as “Breadcrumb, file browser”. Two navigation regions with the same name can’t be told apart.
-- Don’t set `aria-label` and `moreLabel` on every breadcrumb to translate it. The texts “Breadcrumb” and “Show 2 more levels” are built in for English and German and follow the locale; for another language, set them once in a `MessagesProvider`.
-- Pass the path on every page. With fewer than two items Breadcrumbs render nothing, so the start page needs no special case.
 
 ## Testing status
 

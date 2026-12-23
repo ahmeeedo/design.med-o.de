@@ -1,10 +1,53 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Inline Code live in Storybook.
+excerpt: "Import, examples and every prop of the Inline Code, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Put it into the sentence, around the value.
+
+```tsx
+import { Code } from '@med-o/ui/code';
+
+export function Hint() {
+  return (
+    <p>
+      Set <Code>NODE_ENV</Code> to <Code>production</Code> before you build.
+    </p>
+  );
+}
+```
+
+### In text from a CMS
+
+In a `medo-prose` container a plain `code` element looks the same.
+
+```tsx
+export function Post({ html }: { html: string }) {
+  // Only for HTML you trust, or after you have sanitized it.
+  return <div className="medo-prose" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- It renders on the server and needs no client component around it.
+- Pass a string as `children`: the type allows nothing else, so the code stays one text node.
+- Keep `translate="no"`. Browser translation would otherwise change prop names and values.
+- Without React, write `<code class="medo-code" translate="no">`. In a `medo-prose` container, plain `<code>` looks the same.
+- Don’t set `white-space: nowrap` on a parent: long values must break to stay on screen at 390 px.
 
 <StorybookCard />

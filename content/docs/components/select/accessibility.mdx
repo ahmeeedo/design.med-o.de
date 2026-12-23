@@ -22,13 +22,8 @@ excerpt: What the Select does for accessibility, the keys it uses and how it is 
 
 ## Development recommendations
 
-- Use `value` with `onChange`, or `defaultValue` when you don’t hold the state. `onChange` gets the `id` of the option, an array of ids with `selectionMode="multiple"`, and `null` when a single value is cleared.
 - With several values, the field’s name reads the tags it shows, then the rest: “Design, Code, 2 more: Research, Sales”. Keep option labels short, so more of them fit.
-- Set `name` on the Select. The hidden native select then submits the value with the form, and autofill and native validation work.
-- Pass `errorMessage` together with `isInvalid`, and validate on submit or blur. An error that appears while the list is open interrupts the choice.
 - Without `label`, set `aria-label`. It names the field, and it is also the name of the system picker and the title of the Bottom Sheet below 640 px.
-- For filters, set `commit="onClose"` and load the results in `onApply`. It runs once when the list closes and only if the selection changed, so the page doesn’t reload after every option.
-- Give an Option a `textValue` when its children are not plain text. The field and the system picker show this text, and type-ahead searches it.
 
 ## Testing status
 

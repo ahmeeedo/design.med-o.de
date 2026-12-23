@@ -22,11 +22,7 @@ excerpt: What the Icon Button does for accessibility, the keys it uses and how i
 
 ## Development recommendations
 
-- Use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`.
 - Write `aria-label` in the language of the page. It is the name and the tooltip in one, so you translate one string.
-- Write `shortcut` in `aria-keyshortcuts` syntax, such as `Control+K`, or `Mod+K` for ⌘ on Apple devices and Ctrl elsewhere. It only shows and announces the keys: register the shortcut in your app.
-- To go to another page, pass `href`. The button renders a link, so screen readers announce a link; with `target="_blank"` it adds `rel="noopener noreferrer"` and “(opens in a new tab)” to the name.
-- While the action runs, set `isPending`. A spinner replaces the icon and the button keeps its size, so the layout does not move.
 - If you set your own `tooltip` text, keep `aria-label` as the full name. A screen reader reads the name first; the tooltip only describes the button while it shows.
 
 ## Testing status

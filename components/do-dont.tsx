@@ -17,7 +17,7 @@
  */
 import { Children, cloneElement, isValidElement, useId, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { Badge, List, ListItem } from '@med-o/ui';
-import { Example } from './component-example';
+import { ExampleFrame } from './component-example';
 import { RichText } from './rich-text';
 import styles from './do-dont.module.css';
 
@@ -53,7 +53,7 @@ function Side({ side, caption, frame = true, children, rules = [], rows = { exam
     <div className={styles.side}>
       {rows.example && (
         <div className={styles.example} data-part="example">
-          {children && (frame ? <Example>{children}</Example> : children)}
+          {children && (frame ? <ExampleFrame>{children}</ExampleFrame> : children)}
         </div>
       )}
       <div className={styles.label}>

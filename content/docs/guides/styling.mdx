@@ -60,6 +60,50 @@ The theme needs Tailwind CSS v4, because it uses `@theme`. It replaces Tailwind�
 <div class="bg-white dark:bg-slate-900">…</div>
 ```
 
+### Change one component
+
+Try the first way first. It keeps working with every update, and Dark follows.
+
+**A token on a wrapper** changes everything inside it. Here the cards of one area get smaller corners.
+
+```css title="styles/dashboard.css"
+.dashboard {
+  --medo-radius-lg: var(--medo-radius-sm);
+}
+```
+
+**A class of your own** changes one component. The props on its Code tab say whether it takes `className`; most do.
+
+```tsx title="Total.tsx"
+import { Card } from '@med-o/ui/card';
+
+export function Total() {
+  return (
+    <Card className="total" title="Total">
+      €1,240.00
+    </Card>
+  );
+}
+```
+
+```css title="styles/total.css"
+.total {
+  background: var(--medo-color-surface-brand-subtle);
+}
+```
+
+**A rule for the class of the library** changes that component in the whole app. The names are on the Styling tab of each component, under Classes and states.
+
+```css title="styles/overrides.css"
+.medo-button[data-hovered] {
+  box-shadow: var(--medo-shadow-elevation-1);
+}
+```
+
+Write these rules outside of `@layer`. The library keeps its styles in the layer `components`, and CSS without a layer wins over it, so you need neither `!important` nor a longer selector.
+
+A Dialog, a Menu and every other overlay render at the end of `body`. A token on a wrapper does not reach them: set it on `:root`, or give the overlay a class.
+
 ## Examples
 
 ### What exists in Tailwind
@@ -88,10 +132,11 @@ The theme removes Tailwind’s own colors, text sizes, shadows, radii and widths
 
 ## Pitfalls
 
+- Old global styles for elements, such as `button { padding: 0 }` or `a { color: blue }`: without a layer they win over the components, too. Put them into a layer before `components`: `@layer base { … }`.
 - Class names built from variables, such as `bg-feedback-${tone}-surface`: Tailwind does not find them and creates no CSS. Use a map with the complete names.
 - Raw values such as `p-[13px]` or `bg-[#0b5cad]`: they skip the tokens, so Dark and your brand miss them. A token variable is fine: `max-w-(--medo-size-width-xl)`.
 - `dark:` for colors: the tokens switch already, so the extra class only adds a second place to change.
-- Restyling the inner parts of a component: they can change in a minor release. Use utilities for the layout around it and change a token for its look.
+- Rules for the inner parts of a component, such as `.medo-card__header`: they can change in a minor release. Change a token or the outer class instead.
 
 ## Related
 

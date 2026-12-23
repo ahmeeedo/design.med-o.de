@@ -41,12 +41,7 @@ An Alert Dialog holds only its two buttons:
 
 ## Development recommendations
 
-- Wrap the trigger and the dialog in a `DialogTrigger` when a button opens it. The trigger then controls the open state, and the focus returns to it when the dialog closes.
 - Pass the short explanation as `description`, not as a paragraph in the body. Every form of the dialog, the sheet on phones too, links it with `aria-describedby`, so it is read when the dialog opens.
-- Submit a form with `primaryAction.form` and the `id` of the form, not with a button of your own in the body. The main action then moves into the bar on mobile, and Enter in a field submits.
-- Pass the children as a function to get `close`, and call it after saving. It closes without asking, while Cancel, the X and Esc still ask when `isDirty` is set.
-- Set `isDirty` from the state of your fields and reset it when the dialog closes. A value that stays `true` makes the dialog ask “Discard changes?” the next time, before anything was typed.
-- Return a promise from `onAction`, also in an Alert Dialog, instead of closing the dialog yourself. The button shows the pending state, and a second press is ignored while it runs.
 
 ## Testing status
 

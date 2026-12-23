@@ -21,10 +21,7 @@ excerpt: What the Drawer does for accessibility, the keys it uses and how it is 
 
 ## Development recommendations
 
-- Put the trigger and the Drawer in a `DialogTrigger`. The trigger then opens the drawer and gets the focus back when it closes. Use `isOpen` and `onOpenChange` only when something other than a press opens it.
 - Set `aria-label` when `title` is not text, such as a logo. The title is then no longer the name of the dialog.
-- Set `isDirty` as soon as a field changes. Closing then asks “Discard changes?”, and a click on the scrim no longer closes the drawer.
-- After saving, call the `close` that `children` and `footer` get as a function. It closes without asking; wire `cancel` to the Cancel button, which asks when `isDirty` is set.
 - Don’t move the focus into the body on open. Focus starts on the drawer, so a screen reader reads the title first and Tab reaches the close button next.
 - Give each `NavList` in a drawer its own `aria-label`: “Account”, “Session”. Two lists are two navigation landmarks, and a screen reader tells them apart by name.
 

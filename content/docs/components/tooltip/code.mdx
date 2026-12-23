@@ -1,10 +1,61 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Tooltip live in Storybook.
+excerpt: "Import, examples and every prop of the Tooltip, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`TooltipTrigger` holds the control and its tooltip.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Tooltip, TooltipTrigger } from '@med-o/ui/tooltip';
+
+export function Publish() {
+  return (
+    <TooltipTrigger>
+      <Button>Publish</Button>
+      <Tooltip>Visible for everybody with the link</Tooltip>
+    </TooltipTrigger>
+  );
+}
+```
+
+### With a shortcut
+
+`formatShortcut` writes the keys as the device shows them: ⌘ S on a Mac, Ctrl S elsewhere.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Tooltip, TooltipTrigger, formatShortcut } from '@med-o/ui/tooltip';
+
+export function Save({ onSave }: { onSave: () => void }) {
+  return (
+    <TooltipTrigger>
+      <Button onPress={onSave}>Save</Button>
+      <Tooltip shortcut={formatShortcut('Mod+S')}>Save changes</Tooltip>
+    </TooltipTrigger>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Wrap the trigger and the Tooltip in `TooltipTrigger`. It links the two: while the tooltip is open, the trigger points to it with `aria-describedby`, so a screen reader reads the text after the name.
+- Don’t add a Tooltip to an Icon Button or an icon-only Toggle Button. They show their `aria-label` as a tooltip themselves; change the text with `tooltip` and turn it off with `tooltip={false}` when the name is visible next to the button.
+- A `shortcut` only shows the keys. Register the shortcut in your app, and on an Icon Button pass it as `Mod+C`: the button formats it for the platform and sets `aria-keyshortcuts`.
+- Keep the timing of `TooltipTrigger`: 500 ms `delay` and 100 ms `closeDelay`. The 100 ms let the pointer cross the gap to the tooltip, which stays open while the pointer is on it (WCAG 1.4.13).
 
 <StorybookCard />

@@ -8,16 +8,18 @@
  * layout="rows" (default): the example in a column of 320 px with the text beside it – for small components. Below
  * 640 px the text goes under the example. layout="full": title and text above an example as wide as the column –
  * for components that need the width (a table, a banner, a header). One layout per block, so the variants of a page
- * read as one list. Inline code in the text goes in backticks. Server component.
+ * read as one list. “Show code” opens the code of the example over the whole width (show-code.tsx). Inline code in the text goes in backticks. Server component.
  */
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
-import { Example, type ExampleSurface } from './component-example';
+import { Stack } from '@med-o/ui';
+import { ExampleFrame, type ExampleCodeProps, type ExampleSurface } from './component-example';
 import { RichText } from './rich-text';
+import { ShowCode } from './show-code';
 import styles from './variants.module.css';
 
 type Layout = 'rows' | 'full';
 
-export interface VariantProps {
+export interface VariantProps extends ExampleCodeProps {
   title: string;
   /** What the variant is and when to use it. */
   body: string;
@@ -28,20 +30,41 @@ export interface VariantProps {
   layout?: Layout;
 }
 
-export function Variant({ title, body, surface, children, layout = 'rows' }: VariantProps) {
+export function Variant({ title, body, surface, codeId, children, layout = 'rows' }: VariantProps) {
   const text = (
-    <div className={styles.text}>
+    <>
       <h3 className="medo-text-heading-sm">{title}</h3>
       <p className="medo-text-body-md medo-text-secondary">
         <RichText text={body} />
       </p>
-    </div>
+    </>
   );
-  const example = <Example surface={surface}>{children}</Example>;
+  const example = <ExampleFrame surface={surface}>{children}</ExampleFrame>;
+  if (layout === 'rows') {
+    return (
+      <div className={styles.rows} data-part="variant">
+        {example}
+        {codeId ? (
+          <ShowCode codeId={codeId} name={title} className={styles.text}>
+            {text}
+          </ShowCode>
+        ) : (
+          <div className={styles.text}>{text}</div>
+        )}
+      </div>
+    );
+  }
   return (
-    <div className={styles[layout]} data-part="variant">
-      {layout === 'rows' ? example : text}
-      {layout === 'rows' ? text : example}
+    <div className={styles.full} data-part="variant">
+      <div className={styles.text}>{text}</div>
+      {codeId ? (
+        <Stack gap="inline">
+          {example}
+          <ShowCode codeId={codeId} name={title} />
+        </Stack>
+      ) : (
+        example
+      )}
     </div>
   );
 }

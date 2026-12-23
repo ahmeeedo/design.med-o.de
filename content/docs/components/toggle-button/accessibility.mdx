@@ -23,12 +23,9 @@ A single Toggle Button is one Tab stop. A group is one Tab stop too, and so is a
 
 ## Development recommendations
 
-- Read the state from `onChange`, which gets the new value. Set it with `isSelected`, or with `defaultSelected` when the button keeps its own state.
 - Give an icon-only toggle an `aria-label`. It is also the text of the tooltip, so set `tooltip={false}` only when the name is visible elsewhere.
 - Keep the `aria-label` the same in both states. A screen reader adds “pressed” itself, so a button that changes its name to “Unmute” says the opposite of what it means.
 - Name every group with `aria-label` or `aria-labelledby`. A segmented group, and a Toolbar group with `selectionMode="single"`, is a radio group to screen readers: they read its name first, and its items as radio buttons that are checked, not pressed.
-- Put several groups into a `Toolbar` with its own `aria-label`. It makes them one Tab stop, and the arrow keys move across all groups.
-- A `shortcut` only shows the keys in the tooltip and sets `aria-keyshortcuts`. Register the shortcut in your app, so the keys do something.
 
 ## Testing status
 

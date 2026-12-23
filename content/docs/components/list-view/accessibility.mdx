@@ -23,11 +23,8 @@ excerpt: What the List View does for accessibility, the keys it uses and how it 
 ## Development recommendations
 
 - Set `aria-label` on the List View: “Inbox”, “Team members”. The type lets you leave it out, but a list without a name is announced as an unnamed grid.
-- Leave out `onAction` when you set `selectionMode="multiple"`. With both, React Aria runs the action on a click instead of toggling the row.
 - Name every control in a row after its row: `<MenuButton aria-label="More actions for Lea M." />`. The rows hold the same controls, so the object is the only thing that tells them apart.
 - Pass `decorative` to an Avatar in `leading`. The title already says the name, so it is not read twice.
-- Set `isLoading` while the rows load and pass `emptyState` for the finished, empty result. The skeleton list is marked busy, and “No messages yet” is then only shown when it is true.
-- Use `href` and `chevron` together on a row that goes to another page. The row is then a link for the router, and the chevron shows it.
 - Set `unreadLabel` when your product calls unread rows something else, such as “New”. Screen readers hear this word before the title.
 
 ## Testing status

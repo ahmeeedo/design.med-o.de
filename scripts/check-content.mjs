@@ -27,24 +27,25 @@ for (const [type, tabs] of Object.entries(TABS)) {
 for (const type of ['guide', 'pattern', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
 
 // Complete, with an extra section between required ones.
-passes('component', 'styling', ['Color', 'Typography', 'Structure', 'Sizes']);
-passes('component', 'styling', ['Color', 'Typography', 'Dark mode', 'Structure', 'Sizes']);
+passes('component', 'styling', ['Color', 'Typography', 'Structure', 'Sizes', 'Classes and states']);
+passes('component', 'styling', ['Color', 'Typography', 'Dark mode', 'Structure', 'Sizes', 'Classes and states']);
 passes('guide', undefined, ['Goal', 'Steps', 'Examples', 'Pitfalls', 'Related']);
 
 // Missing and misplaced sections name the section and the expected order.
-fails('component', 'styling', ['Color', 'Typography', 'Sizes'], 'missing section "Structure"', 'Color, Typography, Structure, Sizes');
-fails('component', 'styling', ['Color', 'Structure', 'Typography', 'Sizes'], 'out of order', '"Structure"');
-fails('component', 'styling', ['Color', 'typography', 'Structure', 'Sizes'], 'missing section "Typography"');
+fails('component', 'styling', ['Color', 'Typography', 'Sizes', 'Classes and states'], 'missing section "Structure"', 'Color, Typography, Structure, Sizes, Classes and states');
+fails('component', 'styling', ['Color', 'Structure', 'Typography', 'Sizes', 'Classes and states'], 'out of order', '"Structure"');
+fails('component', 'styling', ['Color', 'typography', 'Structure', 'Sizes', 'Classes and states'], 'missing section "Typography"');
 fails('guide', undefined, [], 'missing sections "Goal", "Steps"', 'no sections');
 
 // Headings are matched trimmed, as written.
-passes('component', 'styling', [' Color ', 'Typography', 'Structure', 'Sizes']);
+passes('component', 'styling', [' Color ', 'Typography', 'Structure', 'Sizes', 'Classes and states']);
 
-// Free pages need one section; data-driven tabs need none in MDX.
+// Free pages need one section; the token tables need none in MDX.
 passes('overview', undefined, ['Who it is for']);
 fails('overview', undefined, [], 'at least one');
 passes('foundation', 'overview', ['Layers']);
-passes('component', 'code', []);
+passes('component', 'code', ['Import', 'Parts', 'Usage', 'Props', 'Notes']);
+fails('component', 'code', ['Import', 'Usage', 'Props', 'Notes'], 'missing section "Parts"');
 passes('component', 'guidelines', ['Overview', 'Formatting', 'Content', 'Variants', 'Related']);
 passes('foundation', 'tokens', []);
 passes('foundation', 'guidelines', ['Surfaces', 'Text on backgrounds', 'Brand surfaces', 'Light and Dark', "Do and don’t", 'Related']);
@@ -64,6 +65,9 @@ const kinds = [
   [['Size', 'Header', 'Use for'], 'sizes'],
   [['Indicator', 'Height', 'Use for'], 'sizes'],
   [['Element', 'Distance', 'Token'], 'spacing'],
+  [['Part', 'What it is', 'Import'], 'parts'],
+  [['Class', 'What it is'], 'classes'],
+  [['Prop', 'Type', 'Description'], 'props'],
   [['Prop', 'Type', 'Default'], undefined],
   [['Token', 'Value'], undefined],
 ];

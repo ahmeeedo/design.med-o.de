@@ -1,10 +1,76 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Tag live in Storybook.
+excerpt: "Import, examples and every prop of the Tag, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A list of values. `onRemove` gets the keys of the tags to take out.
+
+```tsx
+import { useState } from 'react';
+import { Tag, TagGroup } from '@med-o/ui/tag';
+
+export function Labels() {
+  const [labels, setLabels] = useState(['Design', 'Research', 'Print']);
+  return (
+    <TagGroup
+      label="Labels"
+      onRemove={(keys) =>
+        setLabels((current) => current.filter((label) => !keys.has(label)))
+      }
+    >
+      {labels.map((label) => (
+        <Tag key={label} id={label}>
+          {label}
+        </Tag>
+      ))}
+    </TagGroup>
+  );
+}
+```
+
+### As a filter
+
+With `selectionMode` a press turns a tag on and off.
+
+```tsx
+import { useState } from 'react';
+import type { Selection } from 'react-aria-components';
+import { Tag, TagGroup } from '@med-o/ui/tag';
+
+export function TopicFilter() {
+  const [topics, setTopics] = useState<Selection>(new Set(['design']));
+  return (
+    <TagGroup
+      label="Topics"
+      selectionMode="multiple"
+      selectedKeys={topics}
+      onSelectionChange={setTopics}
+    >
+      <Tag id="design">Design</Tag>
+      <Tag id="code">Code</Tag>
+      <Tag id="research">Research</Tag>
+    </TagGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Pass `onRemove` for removable values and take the keys it gets out of your list. Without it the tags have no remove button and Backspace does nothing.
+- Use `selectionMode` with `selectedKeys` and `onSelectionChange` for filters, and never together with `onRemove`. One group has one role, so a key press always means the same.
 
 <StorybookCard />

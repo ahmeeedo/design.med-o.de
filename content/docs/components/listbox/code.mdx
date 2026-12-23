@@ -1,10 +1,90 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Listbox live in Storybook.
+excerpt: "Import, examples and every prop of the Listbox, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Select and Combobox bring their own list. Use the Listbox when the options stay visible.
+
+```tsx
+import { useState } from 'react';
+import type { Selection } from 'react-aria-components';
+import { ListBox, Option } from '@med-o/ui/list-box';
+
+export function Language() {
+  const [selected, setSelected] = useState<Selection>(new Set(['en']));
+  return (
+    <ListBox
+      aria-label="Language"
+      selectionMode="single"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+    >
+      <Option id="en">English</Option>
+      <Option id="de">German</Option>
+      <Option id="fr">French</Option>
+    </ListBox>
+  );
+}
+```
+
+### Groups, and a message when it is empty
+
+Each section names its options.
+
+```tsx
+import {
+  ListBox,
+  ListBoxMessage,
+  ListBoxSection,
+  Option,
+} from '@med-o/ui/list-box';
+
+interface Team {
+  id: string;
+  name: string;
+  members: { id: string; name: string }[];
+}
+
+export function Members({ teams }: { teams: Team[] }) {
+  return (
+    <ListBox
+      aria-label="Members"
+      selectionMode="multiple"
+      renderEmptyState={() => <ListBoxMessage>No members yet</ListBoxMessage>}
+    >
+      {teams.map((team) => (
+        <ListBoxSection key={team.id} title={team.name}>
+          {team.members.map((member) => (
+            <Option key={member.id} id={member.id}>
+              {member.name}
+            </Option>
+          ))}
+        </ListBoxSection>
+      ))}
+    </ListBox>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Set `selectionMode` to `single` or `multiple`. Without it nothing can be selected: the options highlight, but no check and no checkbox appears.
+- Read the selection with `selectedKeys` and `onSelectionChange`, or set `defaultSelectedKeys` when you don’t hold the state. The keys are the `id` values of the options.
+- Pass `textValue` to an Option whose label is not plain text. The Option takes it from a string label only, and type-ahead has nothing to match without it.
+- Render empty and loading states with `renderEmptyState` and a `ListBoxMessage`. The message is announced as a status, and the Spinner of `loading` is hidden, because the text already says that the list loads.
 
 <StorybookCard />

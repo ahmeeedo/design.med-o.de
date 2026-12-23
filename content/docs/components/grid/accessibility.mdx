@@ -27,7 +27,6 @@ Inside it, Tab moves through the controls of the items in the order of the code:
 - For page areas, choose elements that say what an area is: `as="main"` for the content and `as="aside"` for the sidebar on the Grid items. Screen reader users jump between these landmarks.
 - Name a grid that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. The Grid passes HTML attributes on to its element.
 - Don’t move items with CSS `order` or grid placement. A Grid item only spans columns, so what users see keeps the order of the code, and the focus order with it.
-- Set `minItemSize` with a `size-width-*` token, not with a px value. The tokens are in rem, so with a larger browser font size the grid shows fewer columns and the text in the items keeps its room.
 
 ## Testing status
 

@@ -1,10 +1,144 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Dialog live in Storybook.
+excerpt: "Import, examples and every prop of the Dialog, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`DialogTrigger` connects the button with the dialog. `Form` saves, and `primaryAction.form` places its submit button in the footer.
+
+```tsx
+import { useId } from 'react';
+import { Button } from '@med-o/ui/button';
+import { Dialog, DialogTrigger } from '@med-o/ui/dialog';
+import { FieldErrors, Form } from '@med-o/ui/form';
+import { TextField } from '@med-o/ui/text-field';
+
+export function InviteMember({
+  invite,
+}: {
+  invite: (email: string) => Promise<{ error?: string }>;
+}) {
+  const formId = useId();
+  return (
+    <DialogTrigger>
+      <Button>Invite member</Button>
+      <Dialog
+        title="Invite member"
+        description="New members get access to all projects in this workspace."
+        primaryAction={{ label: 'Send invite', form: formId }}
+      >
+        {(close) => (
+          <Form
+            id={formId}
+            onSave={async (data) => {
+              const { error } = await invite(String(data.get('email')));
+              // The message shows at the field, and the dialog stays open.
+              if (error) throw new FieldErrors({ email: error });
+              close();
+            }}
+          >
+            <TextField
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              isRequired
+            />
+          </Form>
+        )}
+      </Dialog>
+    </DialogTrigger>
+  );
+}
+```
+
+### Ask before something is lost
+
+An Alert Dialog for a decision with a consequence. The promise from `onAction` keeps it open until the work is done.
+
+```tsx
+import { AlertDialog } from '@med-o/ui/alert-dialog';
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+
+export function DeleteProject({ remove }: { remove: () => Promise<void> }) {
+  return (
+    <DialogTrigger>
+      <Button variant="danger">Delete project</Button>
+      <AlertDialog
+        tone="danger"
+        title="Delete this project?"
+        actionLabel="Delete project"
+        onAction={remove}
+      >
+        All files and tasks are deleted. You can’t undo this.
+      </AlertDialog>
+    </DialogTrigger>
+  );
+}
+```
+
+### Open it from your code
+
+`isOpen` and `onOpenChange` replace the trigger, for example when a menu item opens the dialog.
+
+```tsx
+import { useState } from 'react';
+import { FileText, Pencil } from 'lucide-react';
+import { Dialog } from '@med-o/ui/dialog';
+import { Menu, MenuButton, MenuItem, MenuTrigger } from '@med-o/ui/menu';
+
+export function FileActions() {
+  const [isOpen, setOpen] = useState(false);
+  return (
+    <>
+      <MenuTrigger>
+        <MenuButton aria-label="More actions for Q3-Report.pdf" />
+        <Menu
+          title="Q3-Report.pdf"
+          onAction={(id) => id === 'details' && setOpen(true)}
+        >
+          <MenuItem id="details" icon={<FileText />}>
+            Details
+          </MenuItem>
+          <MenuItem id="rename" icon={<Pencil />}>
+            Rename
+          </MenuItem>
+        </Menu>
+      </MenuTrigger>
+      <Dialog
+        title="Q3-Report.pdf"
+        size="sm"
+        mobile="sheet"
+        isOpen={isOpen}
+        onOpenChange={setOpen}
+      >
+        2.4 MB, uploaded on October 12 by Lena Schmidt.
+      </Dialog>
+    </>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Wrap the trigger and the dialog in a `DialogTrigger` when a button opens it. The trigger then controls the open state, and the focus returns to it when the dialog closes.
+- Submit a form with `primaryAction.form` and the `id` of the form, not with a button of your own in the body. The main action then moves into the bar on mobile, and Enter in a field submits.
+- Pass the children as a function to get `close`, and call it after saving. It closes without asking, while Cancel, the X and Esc still ask when `isDirty` is set.
+- Set `isDirty` from the state of your fields and reset it when the dialog closes. A value that stays `true` makes the dialog ask “Discard changes?” the next time, before anything was typed.
+- Return a promise from `onAction`, also in an Alert Dialog, instead of closing the dialog yourself. The button shows the pending state, and a second press is ignored while it runs.
 
 <StorybookCard />

@@ -1,10 +1,66 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Stack live in Storybook.
+excerpt: "Import, examples and every prop of the Stack, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Elements below each other. `gap` takes the name of a rule, not a number.
+
+```tsx
+import { Stack } from '@med-o/ui/layout';
+import { TextField } from '@med-o/ui/text-field';
+
+export function Address() {
+  return (
+    <Stack gap="fields">
+      <TextField label="Street" autoComplete="street-address" />
+      <TextField label="City" autoComplete="address-level2" />
+    </Stack>
+  );
+}
+```
+
+### Next to each other
+
+With `wrap` the elements move to the next line when there is no room.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Stack } from '@med-o/ui/layout';
+
+export function Toolbar() {
+  return (
+    <Stack
+      direction="horizontal"
+      gap="content"
+      align="center"
+      justify="between"
+      wrap
+    >
+      <h2 className="medo-text-heading-md">Invoices</h2>
+      <Button size="sm">New invoice</Button>
+    </Stack>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- It renders on the server and needs no client component around it.
+- Leave out an item that has nothing to show. An empty element still gets a gap, and an empty `li` still counts as a list item.
+- Don’t switch `direction` in JavaScript by the window width. Use `wrap`: it follows the space the Stack really has, and the server renders the same HTML for every screen.
 
 <StorybookCard />

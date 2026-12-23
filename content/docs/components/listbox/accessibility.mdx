@@ -25,11 +25,7 @@ The list is one stop in the tab order: Tab moves into it and out of it, the arro
 ## Development recommendations
 
 - Give a Listbox you use on its own a name with `aria-label` or `aria-labelledby`. Select and Combobox name their list from the field label.
-- Set `selectionMode` to `single` or `multiple`. Without it nothing can be selected: the options highlight, but no check and no checkbox appears.
-- Read the selection with `selectedKeys` and `onSelectionChange`, or set `defaultSelectedKeys` when you don’t hold the state. The keys are the `id` values of the options.
-- Pass `textValue` to an Option whose label is not plain text. The Option takes it from a string label only, and type-ahead has nothing to match without it.
 - Give a `ListBoxSection` without `title` an `aria-label`. Without one the group has no name.
-- Render empty and loading states with `renderEmptyState` and a `ListBoxMessage`. The message is announced as a status, and the Spinner of `loading` is hidden, because the text already says that the list loads.
 
 ## Testing status
 

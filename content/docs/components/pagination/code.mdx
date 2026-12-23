@@ -1,10 +1,100 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Pagination live in Storybook.
+excerpt: "Import, examples and every prop of the Pagination, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Hold the page in your state and load its rows.
+
+```tsx
+import { useState } from 'react';
+import { Pagination } from '@med-o/ui/pagination';
+
+export function InvoicePages({ total }: { total: number }) {
+  const [page, setPage] = useState(1);
+  return (
+    <Pagination
+      aria-label="Invoice pages"
+      page={page}
+      onChange={setPage}
+      totalItems={total}
+      pageSize={25}
+    />
+  );
+}
+```
+
+### Rows per page
+
+A new size starts again on page 1.
+
+```tsx
+import { useState } from 'react';
+import { Pagination } from '@med-o/ui/pagination';
+
+export function FilePages({ total }: { total: number }) {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
+  return (
+    <Pagination
+      aria-label="File pages"
+      page={page}
+      onChange={setPage}
+      totalItems={total}
+      pageSize={pageSize}
+      pageSizeOptions={[10, 25, 50]}
+      onPageSizeChange={(size) => {
+        setPageSize(size);
+        setPage(1);
+      }}
+    />
+  );
+}
+```
+
+### Real links on a website
+
+With `getPageHref` every page has its own address.
+
+```tsx
+import { Pagination } from '@med-o/ui/pagination';
+
+export function BlogPages({
+  page,
+  totalPages,
+}: {
+  page: number;
+  totalPages: number;
+}) {
+  return (
+    <Pagination
+      aria-label="Blog pages"
+      page={page}
+      totalPages={totalPages}
+      getPageHref={(target) => (target === 1 ? '/blog' : `/blog?page=${target}`)}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Pass `totalItems`. Without it the full form has no summary, and nothing announces the new page.
+- Use `getPageHref` on websites. Every page, previous and next are then real links, so each page has a URL and the back button works.
+- Set the page to 1 in `onPageSizeChange`. The Pagination only reports the new size; the old page number can point past the end of the list.
+- Replace the built-in texts for other languages: `summary`, `pageSizeLabel`, `previousLabel`, `nextLabel`, `pageLabel` and `compactLabel`. English and German come with the package.
 
 <StorybookCard />

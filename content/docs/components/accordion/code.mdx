@@ -1,10 +1,92 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Accordion live in Storybook.
+excerpt: "Import, examples and every prop of the Accordion, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Each item has an `id` and a title. Everything between the tags is the panel.
+
+```tsx
+import { Accordion, AccordionItem } from '@med-o/ui/accordion';
+
+export function Faq() {
+  return (
+    <Accordion>
+      <AccordionItem id="billing" title="When do I get my invoice?">
+        On the first day of every month, by email.
+      </AccordionItem>
+      <AccordionItem id="cancel" title="Can I cancel at any time?">
+        Yes. Your plan then ends with the month you have paid for.
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+### Open one section at a time
+
+For steps that exclude each other. `defaultExpandedKeys` names the section that is open at the start.
+
+```tsx
+import { Accordion, AccordionItem } from '@med-o/ui/accordion';
+
+export function Setup() {
+  return (
+    <Accordion allowsMultipleExpanded={false} defaultExpandedKeys={['account']}>
+      <AccordionItem id="account" title="Create an account">
+        Use the email address of your company.
+      </AccordionItem>
+      <AccordionItem id="team" title="Invite your team">
+        You can invite up to 20 people at once.
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+### Expand all
+
+`expandAll` adds a button that opens and closes every section. It shows from 7 sections on.
+
+```tsx
+import { Accordion, AccordionItem } from '@med-o/ui/accordion';
+
+interface Question {
+  id: string;
+  title: string;
+  answer: string;
+}
+
+export function HelpCenter({ questions }: { questions: Question[] }) {
+  return (
+    <Accordion expandAll>
+      {questions.map((question) => (
+        <AccordionItem key={question.id} id={question.id} title={question.title}>
+          {question.answer}
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every item an `id` that is unique on the page and reads well in a link, such as `billing`. The link opens the section.
+- Pass every `AccordionItem` as a direct child. Inside a fragment or your own component, links and “Expand all” do not find it.
+- Open sections with `defaultExpandedKeys` and let the component keep the state. If you control it with `expandedKeys`, keep every key the user opened.
 
 <StorybookCard />

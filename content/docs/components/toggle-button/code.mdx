@@ -1,10 +1,109 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Toggle Button live in Storybook.
+excerpt: "Import, examples and every prop of the Toggle Button, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+One button that stays pressed.
+
+```tsx
+import { useState } from 'react';
+import { Star } from 'lucide-react';
+import { ToggleButton } from '@med-o/ui/toggle-button';
+
+export function Favorite() {
+  const [isFavorite, setFavorite] = useState(false);
+  return (
+    <ToggleButton
+      icon={<Star />}
+      aria-label="Favorite"
+      isSelected={isFavorite}
+      onChange={setFavorite}
+    />
+  );
+}
+```
+
+### One of a few views
+
+A segmented group always has one item selected.
+
+```tsx
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { ToggleButton, ToggleButtonGroup } from '@med-o/ui/toggle-button';
+
+export function ViewSwitch() {
+  const [view, setView] = useState<Set<Key>>(new Set(['list']));
+  return (
+    <ToggleButtonGroup
+      aria-label="View"
+      variant="segmented"
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={view}
+      onSelectionChange={setView}
+    >
+      <ToggleButton id="list">List</ToggleButton>
+      <ToggleButton id="board">Board</ToggleButton>
+      <ToggleButton id="calendar">Calendar</ToggleButton>
+    </ToggleButtonGroup>
+  );
+}
+```
+
+### A toolbar
+
+Several groups in one row, with one stop for the Tab key.
+
+```tsx
+import { AlignCenter, AlignLeft, Bold, Italic } from 'lucide-react';
+import {
+  ToggleButton,
+  ToggleButtonGroup,
+  Toolbar,
+  ToolbarSeparator,
+} from '@med-o/ui/toggle-button';
+
+export function Formatting() {
+  return (
+    <Toolbar aria-label="Formatting">
+      <ToggleButtonGroup aria-label="Style" selectionMode="multiple">
+        <ToggleButton id="bold" icon={<Bold />} aria-label="Bold" />
+        <ToggleButton id="italic" icon={<Italic />} aria-label="Italic" />
+      </ToggleButtonGroup>
+      <ToolbarSeparator />
+      <ToggleButtonGroup
+        aria-label="Alignment"
+        selectionMode="single"
+        defaultSelectedKeys={['left']}
+        disallowEmptySelection
+      >
+        <ToggleButton id="left" icon={<AlignLeft />} aria-label="Left" />
+        <ToggleButton id="center" icon={<AlignCenter />} aria-label="Center" />
+      </ToggleButtonGroup>
+    </Toolbar>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Read the state from `onChange`, which gets the new value. Set it with `isSelected`, or with `defaultSelected` when the button keeps its own state.
+- Put several groups into a `Toolbar` with its own `aria-label`. It makes them one Tab stop, and the arrow keys move across all groups.
+- A `shortcut` only shows the keys in the tooltip and sets `aria-keyshortcuts`. Register the shortcut in your app, so the keys do something.
 
 <StorybookCard />

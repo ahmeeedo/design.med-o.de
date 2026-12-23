@@ -79,7 +79,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 | Job | npm script | What it checks |
 |---|---|---|
 | `lint` | `npm run lint`, `npm run check:content` | ESLint, types, front matter, required sections, one route per component page |
-| `samples` | `npm run check:samples` | `ts` and `tsx` code samples in MDX type-check |
+| `samples` | `npm run check:samples` | `ts` and `tsx` code samples in MDX type-check, and the code behind “Show code” |
 | `getting-started` | `npm run check:getting-started` | The code of Getting started builds in a new Next.js and a new Vite app |
 | `spelling` | `npm run check:spelling` | US English with `cspell-words.txt` |
 | `build` | `npm run build` | The static export and the search index |
@@ -156,7 +156,7 @@ Open, found while writing the pages:
 
 Design system 0.26 is in, and the texts follow it: the sheet form of Dialog links its description, the upload percent follows the language ("67%"), English placeholders have no space before the ellipsis and German ones do, content tables stack below 640 px, List View, Slider, Upload and Accordion use the disabled colors instead of 50 % opacity, an image shows before hydration with a blurred preview behind it, and Carousel autoplay waits for Play under reduced motion. The a11y spec no longer needs the code block as its example for waiting on hydration.
 
-Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. None of the three shows on a Code tab either: `formatShortcut` is a function, Alert Dialog has no page of its own yet, and `aria-busy` is behavior, not a prop.
+Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. `formatShortcut` and `errorMessage` are on the Code tabs of Tooltip and Dialog now.
 
 ### Readability and content blocks
 
@@ -172,6 +172,11 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Motion of elements** (design system 0.30): only the element itself moves, never the content. On the site the one own piece is the marker of the page tabs (`components/docs-tabs.tsx`): every tab is a route and the tab list is built anew, so the list notes where its marker was and the next one starts there and slides to its place with the library's spring.
 - **Phone: the bar at the bottom** (`components/site-header.tsx`, `components/site-sheets.tsx`, `components/outline-store.ts`): below 768 px the header keeps the logo and the theme select (`compactMenu={false}`), and the library's floating Bottom tab bar holds Menu, Search and, on docs pages, On this page. It leaves while the page scrolls down. Menu opens a sheet with what the mobile menu held (page links, Contents | Resources, Give feedback); On this page opens the sections that the page's outline publishes, and is disabled on a page without sections. The sheets load with the first press. The disclosure under the hero shows from 768 to 1279 px only.
 - **Playground** (`components/playground.tsx`): the bar shows the main choice (the `variant`, or else the first choice) and "More settings", which opens the other controls in a Popover below the bar; without room below, the Playground first moves to the top of the window. Below 640 px there is one button "Settings" and the Popover is a Bottom Sheet with every choice as a Select. The code for the current values follows as a CodeBlock of its own; its tokens are written by hand in the highlighter's roles. The JavaScript budget rose to 306 kB then and to 307 kB with the field error texts of 0.31 (`scripts/js-budget.mjs`).
+- **Playground settings and URL:** labels and option names come from the manifest. The settings that differ from the default are in the query (`?size=lg&isPending=true`), so a link opens the same state; Reset clears all of them. The Popover with the settings is a file of its own (`components/playground-settings.tsx`) and loads with the first press.
+- **Code tab** (`components/api-blocks.tsx`, design system 0.32): `<ImportCode />`, `<PartsTable />` and `<PropsTables />` render the manifest's `parts`, which the package reads from its types. Usage and Notes are written per page in `code.mdx`: the smallest working example first, then the typical cases. Notes hold what a developer needs beyond accessibility; “Development recommendations” on the Accessibility tab keeps the accessibility points only.
+- **Show code** (`scripts/example-code.mjs`, `components/example-frames.ts`, `components/show-code.tsx`): every `<Example>` and `<Variant>` of a Guidelines tab has a button that opens its code. The script collects the code before each build from the MDX and the route's files, with the imports, constants and helpers it uses, and writes `public/example-code/<page>.json` (not in git). The page loads the file with the first press. `noCode` on a block leaves the button out, for a drawing such as the page models of Container.
+- **Token cells** (`components/token-cell.tsx`, `components/token-name.tsx`): on component pages a table cell with only a token name shows the color of a color token and copies `var(--medo-…)` on click.
+- **Bundle sizes** on Getting started are facts (`{facts.sizeButton}`) from the size check of the package.
 - **Facts about the packages** (`scripts/facts.mjs`, `components/facts.ts`): version, components per status, built-in texts, text classes, tokens and releases are never typed by hand. A page writes `{facts.version}`, also in inline code and code blocks; the build puts the value in. The script lists every name. `npm run check:content` fails on a typed 0.x.y version.
 - **Install command** (`components/install.tsx`): `<Install packages="@med-o/ui" />` shows npm, pnpm and yarn in tabs, the same on every page.
 - **One home per rule:** the position and order of buttons is a table on the Button page; Form, Multi-step form, Alert, Empty State and Card link to it or repeat it in the same words. Select says what opens on a phone, Listbox follows it.
@@ -181,7 +186,7 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Playground controls** stand on a grid and stack on a phone. A drawn spec image (`<SpecImage>`) keeps at least 640 px and scrolls in a narrower column.
 - **Content rule for lists:** at most 25 words and two code terms per item. The check prints how many items are longer and in which files; the Accordion pages have none. Shortening them is the content pass over all component pages.
 - **When to use and when not to use** show checks and crosses, on component pages (`UsageWhen`) and on patterns.
-- **Open:** a better way to switch the options in the Playground (the owner wants a new idea for its controls); the content pass over the other 47 component pages, with Button as the second model page; pairs for the six pages without one; section names on the Accessibility tab.
+- **Open:** the content pass over the other 47 component pages, with Button as the second model page; pairs for the six pages without one; section names on the Accessibility tab.
 
 ### The plan from phase 1
 
@@ -213,7 +218,7 @@ Nothing is written twice. Data that Storybook shows as well stays in the stories
 | Playground | The component from `@med-o/ui` with the docs controls from the manifest |
 | When, when not, do, don't | `medo.usage` in the stories → manifest |
 | Keyboard, notes, screen reader steps and results | `medo.a11y` in the stories → manifest |
-| Classes and states (Styling tab) | `medo.styling` in the stories → manifest; not on the page until Figma shows where |
+| Classes and states (Styling tab) | `medo.styling` in the stories → manifest, shown by `<ClassesAndStates />`; what a state means is written once in `components/styling-blocks.tsx` |
 | Tokens per element (Styling tab: color, typography, structure) | MDX today; later read from the component CSS at build of the manifest (each `var(--medo-…)` per class) |
 | Anatomy and spacing images | Exported as SVG from the component's documentation frame in the Figma library, under `public/spec/<page>/` |
 | Formatting, content rules, variants in detail, pattern and guide text | MDX in this repo |
@@ -334,7 +339,7 @@ Open a node with `?node-id=` and the id with `-` instead of `:` (e.g. `106-3625`
 
 - **Hero** on every docs page: category line (plain text, no links), title, excerpt, status (components only), "Updated …" from git, one external link (Storybook on component pages, Figma on foundation pages). No breadcrumbs.
 - **Tabs:** components Guidelines · Styling · Code · Accessibility; foundations Overview · Guidelines · Tokens · Code; patterns and guides have none. Every tab ends with Feedback. No count badges. The tab labels show an underline today; that is a known library bug, not the design.
-- **Code tab** of a component: only a card that opens Storybook. Props live in Storybook, never twice.
+- **Code tab** of a component: Import, Parts, Usage, Props, Notes, then the card that opens Storybook. Import, Parts and Props come from the manifest, so nobody writes a prop twice.
 - **Changelog:** one framed box per version; groups New · Improved · Fixed; per change the text and on the right "Breaking" plus the package. Category and "Breaking" come from the changeset text ("New: …", "**Breaking:**"), read by `components/changelog.ts`.
 - **Mobile (< 640 px):** tables stack, one block per row (the library does not do this yet; see the open issues). "On this page" becomes a disclosure button under the hero, the tab list scrolls sideways, `Site/Page header` and `Site/Feedback` use their Mobile layout.
 - **Screen reader steps** on the Accessibility tab lead through the Playground (Icon, Pending, Disabled), so the same steps work for every component.

@@ -1,10 +1,81 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Breadcrumbs live in Storybook.
+excerpt: "Import, examples and every prop of the Breadcrumbs, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Pass the path from the top level to the current page. The last level has no `href`.
+
+```tsx
+import { Breadcrumbs } from '@med-o/ui/breadcrumbs';
+
+export function ProjectPath() {
+  return (
+    <Breadcrumbs
+      items={[
+        { label: 'Projects', href: '/projects' },
+        { label: 'Website relaunch', href: '/projects/website' },
+        { label: 'Files' },
+      ]}
+    />
+  );
+}
+```
+
+### From the data of a page
+
+Long paths collapse their middle into a menu, so you can always pass all levels.
+
+```tsx
+import { Breadcrumbs } from '@med-o/ui/breadcrumbs';
+
+interface Folder {
+  id: string;
+  name: string;
+}
+
+export function FolderPath({
+  parents,
+  current,
+}: {
+  parents: Folder[];
+  current: Folder;
+}) {
+  return (
+    <Breadcrumbs
+      aria-label="Breadcrumb, file browser"
+      size="sm"
+      items={[
+        ...parents.map((folder) => ({
+          label: folder.name,
+          href: `/files/${folder.id}`,
+        })),
+        { label: current.name },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Pass the whole path in `items`, the top level first and the current page last, without `href`. The last item is always rendered as the current page, with `aria-current="page"`.
+- Give every level its own `label`. The “…” menu identifies the hidden levels by their label.
+- Leave `layout="auto"` on pages. Set `full` or `back` only when the container decides, not the viewport: `back` in a narrow side panel, for example.
+- Don’t set `aria-label` and `moreLabel` on every breadcrumb to translate it. The texts “Breadcrumb” and “Show 2 more levels” are built in for English and German and follow the locale; for another language, set them once in a `MessagesProvider`.
+- Pass the path on every page. With fewer than two items Breadcrumbs render nothing, so the start page needs no special case.
 
 <StorybookCard />

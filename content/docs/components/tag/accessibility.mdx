@@ -25,8 +25,6 @@ Tab moves into the group and lands on one tag, and from a removable tag on to it
 ## Development recommendations
 
 - Set `label` on the Tag group, or `aria-label` when the context already shows a visible label. The group is announced by this name.
-- Pass `onRemove` for removable values and take the keys it gets out of your list. Without it the tags have no remove button and Backspace does nothing.
-- Use `selectionMode` with `selectedKeys` and `onSelectionChange` for filters, and never together with `onRemove`. One group has one role, so a key press always means the same.
 - Don’t set `aria-label` on a tag to shorten or change its name. The remove button is named after the text of its tag, “Remove Design”, so both must say the same.
 - Set `removedMessage` when the announcement after a removal needs its own wording. The default is “Design removed”, in English or German by the language of the page.
 - Set `renderEmptyState` on a removable group. When the last tag is removed, focus moves to the group, and its text, “No labels”, is what a screen reader then reads.

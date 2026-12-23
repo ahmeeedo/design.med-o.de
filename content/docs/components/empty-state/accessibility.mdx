@@ -25,11 +25,8 @@ An Empty State takes no focus itself. Tab moves past the text to its actions, wh
 ## Development recommendations
 
 - Set `headingLevel` to match the page outline. The default is `h2` for `page` and `h3` for `section`, which is wrong inside a Card whose title is already an `h3`.
-- Use `size="inline"` inside a list or table. It renders a plain block with the title as a paragraph, so it adds no landmark and no heading there.
 - Keep the focus in the search field when “no results” appears. `type="no-results"` puts the text in a polite status region, so moving the focus would interrupt typing.
 - Move the focus yourself when an action removes the empty state, for example back into the search field after “Clear filters”. The button disappears with the empty state, and the focus would be lost.
-- Pass `href` to `secondaryAction` when it goes to another page. It then renders a Link, which screen readers announce as a link; without `href` it is a text button.
-- Don’t render an Empty State while content loads. Show a Skeleton first, so “No projects yet” isn’t announced and then replaced.
 
 ## Testing status
 

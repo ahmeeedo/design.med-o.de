@@ -25,10 +25,8 @@ The same is true for the count and the dot.
 ## Development recommendations
 
 - A Badge renders a `span` and takes its attributes. For a status that changes while the page is open, pass `role="status"`, so screen readers announce the new label.
-- Pass an icon as `icon`, not as a child. The Badge hides `icon` from screen readers and sizes it to 12 px; `dot` wins when both are set.
 - Give `BadgeCount` a `label` (“3 unread messages”) when nothing else says the number. Without `label` the number is hidden from screen readers.
 - A count on an Icon Button needs no `label`: put the number into the button’s name instead, `aria-label="Notifications, 3 unread"`. The name is then read once, not twice.
-- `BadgeCount` renders nothing at 0, so you don’t need a condition around it. Update the name of its parent in the same step.
 - Give `BadgeDot` a `label` (“Unread”, “Online”) when no text next to it says the same. With a `label` it is an image with that name; without one it is hidden.
 
 ## Testing status

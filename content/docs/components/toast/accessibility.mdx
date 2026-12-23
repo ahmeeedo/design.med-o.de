@@ -24,11 +24,7 @@ A new toast is announced without taking the focus, so the keyboard stays where t
 
 ## Development recommendations
 
-- Call `toast()` in the handler of the action, once its result is known. A toast that shows on render or on page load is announced before the user has done anything.
 - Don’t move the focus into a toast from code. The region is a landmark that F6 reaches, and the focus returns to where it was when the toast closes.
-- Pass the action as `{ label, onAction }` and don’t close the toast in `onAction`. Pressing the action runs it and closes the toast.
-- Don’t read `onClose` as “dismissed by the user”. It runs for every way of closing: the timeout, the close button, Esc and the action.
-- Keep the key that `toast()` returns and call `toast.close(key)` when the message no longer applies, such as an error after a retry that worked. A persistent toast stays and is read as current until something closes it.
 - Set `aria-label` and `closeLabel` on `ToastRegion` only when you need other words. The built-in names of the region and the close button are localized.
 
 ## Testing status

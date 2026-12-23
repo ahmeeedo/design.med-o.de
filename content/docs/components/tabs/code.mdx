@@ -1,10 +1,78 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Tabs live in Storybook.
+excerpt: "Import, examples and every prop of the Tabs, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A Tab and its TabPanel share the same `id`.
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from '@med-o/ui/tabs';
+
+export function Project() {
+  return (
+    <Tabs>
+      <TabList aria-label="Project">
+        <Tab id="files">Files</Tab>
+        <Tab id="members">Members</Tab>
+      </TabList>
+      <TabPanel id="files">12 files</TabPanel>
+      <TabPanel id="members">4 members</TabPanel>
+    </Tabs>
+  );
+}
+```
+
+### The open tab in the address
+
+A reload and a shared link then open the same tab. This is the version for Next.js.
+
+```tsx
+'use client';
+
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Tab, TabList, TabPanel, Tabs } from '@med-o/ui/tabs';
+
+export function Settings() {
+  const router = useRouter();
+  const path = usePathname();
+  const tab = useSearchParams().get('tab') ?? 'profile';
+  return (
+    <Tabs
+      selectedKey={tab}
+      onSelectionChange={(key) =>
+        router.replace(`${path}?tab=${key}`, { scroll: false })
+      }
+    >
+      <TabList aria-label="Settings">
+        <Tab id="profile">Profile</Tab>
+        <Tab id="billing">Billing</Tab>
+      </TabList>
+      <TabPanel id="profile">Your name and photo</TabPanel>
+      <TabPanel id="billing">Your plan and invoices</TabPanel>
+    </Tabs>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every Tab a TabPanel with the same `id`. The selected tab points to its panel, and a missing panel leaves that reference empty.
+- Set `keyboardActivation="manual"` when a panel loads data or a tab is a link (`href`). The arrow keys then only move the focus, and Enter or Space selects: no load per key press.
+- Keep the selected tab in the URL with `selectedKey` and `onSelectionChange`. Reload, shared links and the back button then open the same view.
+- Leave `keepMounted` on for panels with fields, so input survives a switch. Set it to `false` only for heavy panels, such as large tables or charts.
 
 <StorybookCard />

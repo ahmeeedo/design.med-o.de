@@ -1,10 +1,79 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Badge live in Storybook.
+excerpt: "Import, examples and every prop of the Badge, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The label is one or two words. `tone` gives it a meaning.
+
+```tsx
+import { Badge } from '@med-o/ui/badge';
+
+export function InvoiceStatus() {
+  return <Badge tone="success">Paid</Badge>;
+}
+```
+
+### A status from your data
+
+Keep the tones in one place, so a status looks the same everywhere.
+
+```tsx
+import { Badge, type BadgeProps } from '@med-o/ui/badge';
+
+type Status = 'paid' | 'open' | 'overdue';
+
+const STATUS: Record<Status, { label: string; tone: BadgeProps['tone'] }> = {
+  paid: { label: 'Paid', tone: 'success' },
+  open: { label: 'Open', tone: 'info' },
+  overdue: { label: 'Overdue', tone: 'danger' },
+};
+
+export function StatusBadge({ status }: { status: Status }) {
+  const { label, tone } = STATUS[status];
+  return (
+    <Badge tone={tone} size="sm" dot>
+      {label}
+    </Badge>
+  );
+}
+```
+
+### A count next to a label
+
+`BadgeCount` shows nothing at 0 and “99+” above 99.
+
+```tsx
+import { BadgeCount } from '@med-o/ui/badge';
+import { Stack } from '@med-o/ui/layout';
+
+export function Inbox({ unread }: { unread: number }) {
+  return (
+    <Stack direction="horizontal" gap="inline" align="center">
+      <span>Inbox</span>
+      <BadgeCount count={unread} label={`${unread} unread messages`} />
+    </Stack>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- All three render on the server. They need no client component around them.
+- Pass an icon as `icon`, not as a child. The Badge hides `icon` from screen readers and sizes it to 12 px; `dot` wins when both are set.
+- `BadgeCount` renders nothing at 0, so you don’t need a condition around it. Update the name of its parent in the same step.
 
 <StorybookCard />

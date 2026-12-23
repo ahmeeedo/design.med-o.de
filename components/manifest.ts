@@ -24,12 +24,32 @@ const Prop = z.looseObject({
   description: z.string(),
 });
 
+/** An object type that a prop takes, with its fields (`DialogAction`). */
+const ObjectType = z.looseObject({ name: z.string(), description: z.string().optional(), fields: z.array(Prop) });
+
+/** What a developer imports for the component: components, functions (`toast()`) and classes (`FieldErrors`). */
+const Part = z.looseObject({
+  kind: z.enum(['component', 'function', 'class']),
+  name: z.string(),
+  description: z.string(),
+  /** The path it is imported from, such as @med-o/ui/dialog. */
+  import: z.string(),
+  props: z.array(Prop),
+  /** The part passes HTML attributes on to its element. */
+  htmlAttributes: z.boolean().optional(),
+  types: z.array(ObjectType).optional(),
+});
+
 const Control = z.looseObject({
   name: z.string(),
+  /** The name for people: “Unsaved changes” for isDirty. */
+  label: z.string(),
   /** Storybook control kind: inline-radio, select, boolean, text, number, range, check, object. */
   control: z.string(),
   default: z.union([z.string(), z.boolean(), z.number()]).optional(),
   options: z.array(z.union([z.string(), z.number(), z.null()])).optional(),
+  /** The names of the options, in the same order. */
+  optionLabels: strings.optional(),
   /** Plain-value mapping of an option to a prop (icon → startIcon); mappings with elements are left out. */
   mapping: z.record(z.string(), z.string()).optional(),
   description: z.string().optional(),
@@ -55,6 +75,7 @@ const Component = z.looseObject({
   subtitle: z.string().optional(),
   description: z.string().optional(),
   props: z.array(Prop),
+  parts: z.array(Part).min(1),
   /** Missing when no story has a control (Form). */
   playground: z.looseObject({ controls: z.array(Control) }).optional(),
   usage: z.looseObject({ when: strings.optional(), whenNot: strings.optional(), do: strings.optional(), dont: strings.optional() }),
@@ -69,11 +90,14 @@ const Component = z.looseObject({
 const Manifest = z.looseObject({
   package: z.literal('@med-o/ui'),
   version: z.string(),
+  /** Bundle sizes of a few typical imports in bytes, minified and gzip. */
+  sizes: z.array(z.object({ name: z.string(), size: z.number() })),
   components: z.array(Component),
 });
 
 export type ManifestComponent = z.infer<typeof Component>;
 export type ManifestProp = z.infer<typeof Prop>;
+export type ManifestPart = z.infer<typeof Part>;
 export type PlaygroundControl = z.infer<typeof Control>;
 export type ComponentStatus = ManifestComponent['status'];
 export type Manifest = z.infer<typeof Manifest>;

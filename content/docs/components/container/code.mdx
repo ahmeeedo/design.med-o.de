@@ -1,10 +1,56 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Container live in Storybook.
+excerpt: "Import, examples and every prop of the Container, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+One Container per page, around the content.
+
+```tsx
+import { Container } from '@med-o/ui/layout';
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <Container as="main" id="main">
+      {children}
+    </Container>
+  );
+}
+```
+
+### A narrow column to read
+
+`size` limits the width.
+
+```tsx
+import { Container } from '@med-o/ui/layout';
+
+export function Article({ children }: { children: React.ReactNode }) {
+  return (
+    <Container as="article" size="prose">
+      {children}
+    </Container>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- It renders on the server and needs no client component around it.
+- HTML attributes such as `id` pass through to the element.
+- Don’t put a Container into a Container. The page margin would be there twice.
 
 <StorybookCard />

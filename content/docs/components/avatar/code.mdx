@@ -1,10 +1,93 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Avatar live in Storybook.
+excerpt: "Import, examples and every prop of the Avatar, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The full name is enough. Without an image the Avatar shows the initials.
+
+```tsx
+import { Avatar } from '@med-o/ui/avatar';
+
+export function Author() {
+  return <Avatar name="Lena Schmidt" src="/people/lena.jpg" size="md" />;
+}
+```
+
+### Next to the name
+
+`decorative` keeps screen readers from reading the name twice.
+
+```tsx
+import { Avatar } from '@med-o/ui/avatar';
+import { Stack } from '@med-o/ui/layout';
+
+export function Member() {
+  return (
+    <Stack direction="horizontal" gap="inline" align="center">
+      <Avatar name="Lena Schmidt" decorative />
+      <span>Lena Schmidt</span>
+    </Stack>
+  );
+}
+```
+
+### A group with a list of everybody
+
+`max` limits the avatars, and `onMorePress` turns “+N” into a button.
+
+```tsx
+import { useState } from 'react';
+import { Avatar, AvatarGroup } from '@med-o/ui/avatar';
+import { Dialog } from '@med-o/ui/dialog';
+import { List, ListItem } from '@med-o/ui/list';
+
+const people = [
+  'Lena Schmidt',
+  'Paul Wagner',
+  'Jonas Bauer',
+  'Anna Keller',
+  'Mia Becker',
+];
+
+export function Assignees() {
+  const [isOpen, setOpen] = useState(false);
+  return (
+    <>
+      <AvatarGroup aria-label="Assignees" max={3} onMorePress={() => setOpen(true)}>
+        {people.map((name) => (
+          <Avatar key={name} name={name} />
+        ))}
+      </AvatarGroup>
+      <Dialog title="Assignees" size="sm" isOpen={isOpen} onOpenChange={setOpen}>
+        <List>
+          {people.map((name) => (
+            <ListItem key={name}>{name}</ListItem>
+          ))}
+        </List>
+      </Dialog>
+    </>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Pass `onMorePress` when people need to know who is behind “+N”, and open the full list in a Popover or a Dialog. Without it “+N” is text, read as “2 more”, and the hidden names can’t be reached.
+- An Avatar has no press event. To open a profile, put it into a link or a button; the name of the Avatar then names that control.
+- Use photos without transparent areas. The initials stay below the image, so they show through wherever the photo is transparent.
 
 <StorybookCard />

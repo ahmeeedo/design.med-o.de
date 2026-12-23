@@ -28,8 +28,6 @@ The Alert itself takes no focus. Only its actions and the close button do.
 - Don’t set `role` next to `announce`. `announce` picks the role from the tone and wins over your own.
 - Remove the alert yourself in `onDismiss` and move the focus to a sensible place, such as the next heading or the control that brings it back. The Alert keeps no open state, and the close button that had the focus is gone.
 - Set `dismissLabel` when a page has more than one dismissible alert: “Dismiss storage warning”. The built-in name is “Dismiss” for every one of them.
-- Pass text or inline elements as `title`. It renders in a paragraph, so a heading or a list inside it is invalid HTML; paragraphs and lists belong in the description.
-- Pass the actions as `<Button variant="text" size="sm">` and handle them with `onPress`.
 
 ## Testing status
 

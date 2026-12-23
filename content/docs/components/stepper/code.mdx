@@ -1,10 +1,70 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Stepper live in Storybook.
+excerpt: "Import, examples and every prop of the Stepper, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`current` counts from 0. Done steps lead back when they have an `onPress`.
+
+```tsx
+import { useState } from 'react';
+import { Step, Stepper } from '@med-o/ui/stepper';
+
+const steps = ['Address', 'Payment', 'Review'];
+
+export function CheckoutSteps() {
+  const [current, setCurrent] = useState(1);
+  return (
+    <Stepper aria-label="Checkout" current={current}>
+      {steps.map((step, index) => (
+        <Step key={step} onPress={() => setCurrent(index)}>
+          {step}
+        </Step>
+      ))}
+    </Stepper>
+  );
+}
+```
+
+### One page per step
+
+Pass an `href` when every step has its own address.
+
+```tsx
+import { Step, Stepper } from '@med-o/ui/stepper';
+
+export function SignUpSteps({ current }: { current: number }) {
+  return (
+    <Stepper aria-label="Sign-up" current={current}>
+      <Step href="/signup/account" description="Email and password">
+        Account
+      </Step>
+      <Step href="/signup/team" description="Name and size">
+        Team
+      </Step>
+      <Step href="/signup/plan">Plan</Step>
+    </Stepper>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every Step an `onPress` (steps on one page) or an `href` (one URL per step). Only done steps use it, so people can go back but not skip ahead.
+- Keep `layout="auto"`, so phones get the compact form. Set `compact` only for a narrow container on a wide screen.
+- Keep the answers of every step in state above the Stepper, so going back loses nothing.
 
 <StorybookCard />
