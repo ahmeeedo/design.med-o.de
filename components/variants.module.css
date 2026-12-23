@@ -50,7 +50,7 @@
  * Below 640 px the text goes under the example, as on the phone frames. Everything stands below each other there, so
  * only the distance says what belongs together: example, text and “Show code” stay close, the next variant is far.
  */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .listOfRows,
   .listOfFull {
     gap: var(--medo-layout-gap-section);

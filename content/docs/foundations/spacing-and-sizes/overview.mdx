@@ -111,7 +111,8 @@ A Container centers the content, limits its width and adds the page margin on bo
 
 <List type="check" size="md">
   <ListItem>The smallest control, `size/control/sm`, is 32 px high: above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
-  <ListItem>Space, sizes and the layout values are in rem, so they grow with the text size people set in their browser. Radius, border widths, breakpoints and containers stay in px.</ListItem>
+  <ListItem>Space, sizes and the layout values are in rem, so they grow with the text size people set in their browser. Radius, border widths and containers stay in px.</ListItem>
+  <ListItem>Breakpoints count in em inside the media queries. With a font size of 24 px in the browser, the mobile mode applies below 960 px instead of 640 px, so larger text gets the layout that has room for it.</ListItem>
   <ListItem>At 400 % zoom a 1280 px window is 320 px wide: the mobile mode applies and content reflows into one column without sideways scrolling (WCAG 1.4.10).</ListItem>
   <ListItem>Space groups content only for the eye. Give the groups real structure too: headings, lists and fieldsets, with the `as` prop of Stack and Grid.</ListItem>
 </List>

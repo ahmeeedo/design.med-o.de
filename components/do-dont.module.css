@@ -35,7 +35,7 @@
   gap: var(--medo-layout-gap-inline);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .block {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--medo-layout-gap-group);

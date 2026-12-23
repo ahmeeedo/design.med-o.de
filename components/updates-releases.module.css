@@ -14,7 +14,7 @@
   align-self: stretch;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .release {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--medo-layout-gap-content);

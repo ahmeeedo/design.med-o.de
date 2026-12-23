@@ -19,7 +19,7 @@
   zoom: 0.75;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .sm {
     padding: var(--medo-space-8);
     zoom: 0.5;

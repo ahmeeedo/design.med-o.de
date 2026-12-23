@@ -31,7 +31,7 @@
   text-wrap: balance;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .hero .title {
     font: var(--medo-typography-display-md);
   }
@@ -43,13 +43,13 @@
   gap: var(--medo-layout-gap-content);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .actions {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .main {
     padding-block-end: 0;
   }

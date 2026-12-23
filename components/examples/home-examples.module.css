@@ -17,7 +17,7 @@
   min-inline-size: 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .switch {
     grid-column: 1;
   }

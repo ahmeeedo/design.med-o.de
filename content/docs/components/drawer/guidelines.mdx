@@ -53,8 +53,8 @@ A Drawer sits at the right edge of the viewport and fills its height. Set `side=
 
 - The width is the size, but never more than the viewport minus 56 px (`space-12` + `space-2`). The strip of scrim that stays visible shows that a tap outside closes the drawer.
 - The title starts 24 px (`space-6`) from the edge of the panel. The close button sits 12 px (`space-3`) from the other edge, at least 8 px (`space-2`) after the title.
-- The body has 16 px (`space-4`) of padding at the sides and below, and 8 px (`space-2`) under the header. List items with 8 px of padding of their own then line up with the title.
-- Give other content, such as a form or a text, 8 px (`space-2`) of padding of its own, so it lines up with the title too.
+- The body has 24 px (`space-6`) of padding at the sides and below, and 8 px (`space-2`) under the header. Its content starts on one line with the title and the footer.
+- A `NavList` directly in the body starts 12 px (`space-3`) earlier by itself: the icons stand on the line of the title, and the surface of a hovered link reaches past it.
 - The footer has 24 px (`space-6`) of padding at the sides and below and 16 px (`space-4`) above, under a line. On a phone it adds the safe area of the device, and its Button group stacks with the main action on top.
 - Below 640 px the drawer keeps its side and does not turn into a Bottom Sheet. At 390 px `md` and `lg` are 334 px wide and `sm` keeps its 320 px. A swipe toward the edge closes it.
 

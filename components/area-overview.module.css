@@ -59,7 +59,7 @@
   text-align: center;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .components {
     --card: var(--medo-size-width-2xs);
   }
