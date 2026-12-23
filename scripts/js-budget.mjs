@@ -21,9 +21,10 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  * adds a little to every page; 300 left room for that, nothing more. 306 since the Playground shows its code and
  * opens its settings in a Popover, and phones have the bar at the bottom: the heaviest page (Table) measures 305.6,
  * the shell itself went down to 257, as the sheets of the bar load with the first press. 307 since the
- * design system brings the error texts of the fields in two languages (0.31).
+ * design system brings the error texts of the fields in two languages (0.31). 304 since the search dialog is a module
+ * of its own that the browser fetches in its idle time, and the logos are plain images (Table 302.3, the shell 254).
  */
-const BUDGET_KB = 307;
+const BUDGET_KB = 304;
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {

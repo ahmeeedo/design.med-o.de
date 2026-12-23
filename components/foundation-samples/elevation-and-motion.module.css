@@ -12,7 +12,7 @@
   gap: var(--medo-layout-gap-items);
 }
 
-/* A Light or Dark scope on the page background, so the shadows show as they do on a real page. */
+/* A Light or Dark scope on the default surface: in Dark a black shadow does not show on the canvas, which is almost black. */
 .stage {
   display: flex;
   flex-direction: column;
@@ -20,7 +20,7 @@
   padding: var(--medo-space-6);
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-lg);
-  background: var(--medo-color-surface-canvas);
+  background: var(--medo-color-surface-default);
   color: var(--medo-color-text-primary);
   /* The level 4 shadow reaches 60 px below its tile; the stage ends it at its own edge, as a page section would. */
   overflow: hidden;

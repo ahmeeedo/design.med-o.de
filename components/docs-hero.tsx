@@ -27,12 +27,12 @@ export function DocsHero({ category, title, excerpt, status, updated, links = []
     <header className={styles.hero}>
       <Stack gap="content">
         <Stack gap="inline">
-          <p className="medo-text-label-sm medo-text-secondary" data-pagefind-meta="area">
+          <p className="medo-text-label-sm medo-text-secondary" data-pagefind-meta="area" data-pagefind-ignore="index">
             {category}
           </p>
           <PageTitle>{title}</PageTitle>
         </Stack>
-        <p className={`medo-text-body-lg medo-text-secondary ${styles.excerpt}`}>{excerpt}</p>
+        <p className={`medo-text-body-lg medo-text-secondary ${styles.excerpt}`} data-pagefind-meta="description">{excerpt}</p>
         <Stack direction="horizontal" gap="content" align="center" wrap data-pagefind-ignore="all">
           {status && <Badge tone={STATUS[status].tone}>{STATUS[status].label}</Badge>}
           <p className="medo-text-caption medo-text-secondary">

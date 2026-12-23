@@ -25,6 +25,11 @@
   .panel {
     grid-column: 2;
     grid-row: 1 / span 2;
+    /* The wall gives the hero no height: it fills what the intro leaves and is cut at the end. */
+    align-self: stretch;
+    block-size: 0;
+    min-block-size: 100%;
     padding-block-start: var(--medo-space-2);
+    overflow: hidden;
   }
 }

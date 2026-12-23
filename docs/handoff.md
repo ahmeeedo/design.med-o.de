@@ -31,7 +31,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Showcase | `/showcase` | `app/showcase/page.tsx` |
 | Updates | `/updates` | `app/updates/page.tsx` |
 
-- **Docs layout** (`components/docs-page.tsx`): the hero, the tab list on tabbed pages, "On this page" (rail from 1280 px, disclosure below) and the Feedback section at the end of every page and tab.
+- **Docs layout** (`components/docs-page.tsx`): the hero, the tab list on tabbed pages, "On this page" (rail from 1440 px, disclosure below) and the Feedback section at the end of every page and tab.
 - **Search** (`components/site-search.tsx`): Pagefind results grouped by area.
 - **Page dates:** "Updated …" in the hero comes from git (`scripts/page-dates.mjs`, run before `dev` and `build`).
 
@@ -189,7 +189,14 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Tables from the packages:** Component status (`components/status-table.tsx`) and Migration (`components/migration-steps.tsx`) are generated from the manifest and the changelogs. A breaking change without an “Update:” sentence shows up on Migration at once.
 - **Redirects** are the `rewrite` lines in `nginx.conf`. `scripts/serve-out.mjs` reads them from there, so the tests follow the same rules. Links on the site go to the page itself, never to a redirect (`check:links`).
 - **Positioning:** one sentence everywhere, “An open-source design system for digital products: tokens, styles and React components.” It stands on Home, on the Introduction and in `components/site-metadata.ts`.
+- **Pictures of open overlays** (`scripts/overlay-pictures.mjs`, `components/component-picture.tsx`): the examples of Dialog, Drawer, Bottom Sheet, Menu, Popover, Toast and Tooltip are triggers, so before every build the script mounts each example in jsdom, presses its trigger and keeps the HTML of what opens. The example frame shows it above the live trigger. The Playground has a picture for every setting that changes the look (`public/playground-pictures/`, loaded with the first change). A new overlay page is one line in `PAGES`; an example that opens nothing fails the build.
+- **Examples lead nowhere** (`components/example-sandbox.tsx`): a link in an example, or in what it opens, is cancelled.
+- **Headings are links** (`components/heading.tsx`, `components/heading-links.tsx`): every `##` and `###` has an id, and a click copies its address. A block that renders a heading uses `<Heading level id>`.
+- **Search** (`components/site-search.tsx`): results keep the order of Pagefind, one per page, with the area as a label. `keywords` in the front matter are the other names of a page (“dropdown” for Select). A result opens at the section that matches. The dialog loads in the browser's idle time, not with the page.
+- **Focus and position** (`components/route-focus.tsx`, `components/docs-nav.tsx`, `app/providers.tsx`): after a page change the focus goes to the title, after a tab change it stays on the tab and the page does not move. The sidebar keeps its place and brings a hidden current page into view.
+- **Print** (`app/print.css`): text and examples without the frame of the site, always in Light.
 - **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.
+- **Generated files:** `npm run generate` writes everything in `generated/`, `public/example-code/` and `public/playground-pictures/`; it runs before `dev` and `build`.
 - **Playground controls** stand on a grid and stack on a phone. A drawn spec image (`<SpecImage>`) keeps at least 640 px and scrolls in a narrower column.
 - **Content rule for lists:** at most 25 words and two code terms per item. The check prints how many items are longer and in which files; the Accordion pages have none. Shortening them is the content pass over all component pages.
 - **When to use and when not to use** show checks and crosses, on component pages (`UsageWhen`) and on patterns.

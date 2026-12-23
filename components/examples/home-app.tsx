@@ -50,9 +50,9 @@ export function TeamExample() {
         <Button variant="secondary">Invite</Button>
       </Stack>
       <ListView aria-label="Team members" variant="plain">
-        <ListRow id="lea" title="Lea Meyer" description="lea.meyer@example.com" leading={<Avatar name="Lea Meyer" decorative />} meta="Admin" />
-        <ListRow id="sam" title="Sam Klein" description="sam.klein@example.com" leading={<Avatar name="Sam Klein" decorative />} meta="Editor" />
-        <ListRow id="jonas" title="Jonas Becker" description="jonas.becker@example.com" leading={<Avatar name="Jonas Becker" decorative />} meta="Viewer" />
+        <ListRow id="lea" title="Lea Meyer" description="lea@example.com" leading={<Avatar name="Lea Meyer" decorative />} meta="Admin" />
+        <ListRow id="sam" title="Sam Klein" description="sam@example.com" leading={<Avatar name="Sam Klein" decorative />} meta="Editor" />
+        <ListRow id="jonas" title="Jonas Becker" description="jonas@example.com" leading={<Avatar name="Jonas Becker" decorative />} meta="Viewer" />
       </ListView>
     </Stack>
   );

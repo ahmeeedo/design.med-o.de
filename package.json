@@ -5,10 +5,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "predev": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
+    "generate": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs && node scripts/overlay-pictures.mjs",
+    "predev": "npm run generate",
     "dev": "next dev",
-    "prebuild": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs",
-    "build": "next build && pagefind --site out --exclude-selectors \".medo-code-block__copy\"",
+    "prebuild": "npm run generate",
+    "build": "next build && pagefind --site out --exclude-selectors \".medo-code-block\"",
     "lint": "eslint . --max-warnings 0 && next typegen && tsc --noEmit",
     "test:a11y": "playwright test a11y.spec hydration.spec",
     "test:keyboard": "playwright test keyboard.spec reading.spec spec-images.spec",

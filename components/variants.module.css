@@ -24,6 +24,11 @@
   gap: var(--medo-layout-gap-content);
 }
 
+/* Beside the picture of an open overlay, which can be high, the text starts at the top. */
+.rows:has([data-opened]) {
+  align-items: start;
+}
+
 .full {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

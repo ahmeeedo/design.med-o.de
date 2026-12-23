@@ -10,11 +10,12 @@
  * at the bottom. On this page opens the sections of the page (components/outline-store.ts) and is disabled on a page
  * without sections, so the entries keep their place. The sheets are a module of their own (components/site-sheets.tsx)
  * that loads with the first press, so no page carries them before.
- * The search dialog is rendered once here; every trigger opens the same one.
+ * The search dialog is rendered once here; every trigger opens the same one. It is a module of its own as well: the
+ * browser fetches it in its idle time, and Cmd/Ctrl + K works from the start.
  */
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { BottomTabBar, IconButton, NavItem, QuickSearchTrigger, SiteHeader as MedoSiteHeader, TabBarButton } from '@med-o/ui';
@@ -23,12 +24,14 @@ import { BrandLogo } from './brand-logo';
 import { FeedbackLink } from './feedback-link';
 import { useOutline } from './outline-store';
 import { ResourcesMenu } from './resources';
+import { OPEN_SEARCH } from './search-opener';
 import { PAGES, REPO_URL, isWithin, type DocsArea } from './site-data';
 import { SiteLogo } from './site-logo';
-import { SiteSearch } from './site-search';
 import { ThemeSelect } from './theme-select';
 import styles from './site-header.module.css';
 
+const loadSearch = () => import('./site-search');
+const SiteSearch = dynamic(() => loadSearch().then((module) => module.SiteSearch), { ssr: false });
 const SiteSheets = dynamic(() => import('./site-sheets').then((module) => module.SiteSheets), { ssr: false });
 
 export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
@@ -36,9 +39,45 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
   const inDocs = isWithin(pathname, '/docs');
   const sections = useOutline();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchUsed, setSearchUsed] = useState(false);
   const [sheet, setSheet] = useState<'menu' | 'sections' | null>(null);
   const [sheetsUsed, setSheetsUsed] = useState(false);
-  const openSearch = () => setSearchOpen(true);
+  const openSearch = () => {
+    setSearchUsed(true);
+    setSearchOpen(true);
+  };
+
+  // A page can ask for the search (components/search-opener.ts).
+  useEffect(() => {
+    const open = () => {
+      setSearchUsed(true);
+      setSearchOpen(true);
+    };
+    window.addEventListener(OPEN_SEARCH, open);
+    return () => window.removeEventListener(OPEN_SEARCH, open);
+  }, []);
+
+  // Until the dialog is there it cannot listen for its shortcut, so the header does.
+  useEffect(() => {
+    if (searchUsed) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? '')) return;
+      event.preventDefault();
+      setSearchUsed(true);
+      setSearchOpen(true);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => void loadSearch());
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      cancel(id);
+    };
+  }, [searchUsed]);
+
   const openSheet = (which: 'menu' | 'sections') => {
     setSheetsUsed(true);
     setSheet(which);
@@ -107,7 +146,7 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
       {/* The sheets load when the bar is first used: they are for phones, and a page should not carry them before. */}
       {sheetsUsed && <SiteSheets sheet={sheet} onClose={closeSheet} docsTree={docsTree} sections={sections} />}
 
-      <SiteSearch isOpen={searchOpen} onOpenChange={setSearchOpen} docsTree={docsTree} />
+      {searchUsed && <SiteSearch isOpen={searchOpen} onOpenChange={setSearchOpen} docsTree={docsTree} />}
     </>
   );
 }

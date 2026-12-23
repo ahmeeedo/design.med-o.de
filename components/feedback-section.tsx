@@ -6,6 +6,7 @@
  */
 import { Button, Stack } from '@med-o/ui';
 import { ExternalLink } from 'lucide-react';
+import { Heading } from './heading';
 import { FEEDBACK_URL, issueUrl } from './site-data';
 import styles from './feedback-section.module.css';
 
@@ -29,8 +30,10 @@ export function FeedbackSection({
   text?: { title: string; text: string };
 }) {
   return (
-    <section className="medo-prose" data-pagefind-ignore="all">
-      <h2 id={FEEDBACK_ID}>Give feedback</h2>
+    <section className="medo-prose" data-pagefind-ignore="all" data-print="no">
+      <Heading level={2} id={FEEDBACK_ID}>
+        Give feedback
+      </Heading>
       <Stack direction="horizontal" gap="items" align="center" className={styles.box}>
         <Stack gap="inline" className={styles.text}>
           <p className="medo-text-label-md-strong">{text.title}</p>

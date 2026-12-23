@@ -1,0 +1,4 @@
+/* With a term in the filter only the matches stay, so they stand right below the field and above the keyboard. */
+.menu:has(input:not(:placeholder-shown)) .beside {
+  display: none;
+}

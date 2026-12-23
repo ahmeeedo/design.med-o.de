@@ -64,7 +64,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   link: { render: () => <Link href="#" variant="standalone" arrow>Read the guide</Link> },
   menu: {
-    part: '.medo-popover, .medo-menu',
+    part: '.medo-menu-popover',
     render: () => (
       <MenuTrigger defaultOpen>
         <Button>Actions</Button>

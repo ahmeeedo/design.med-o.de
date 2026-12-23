@@ -208,6 +208,15 @@ for (const page of readdirSync(CONTENT, { withFileTypes: true }).filter((entry) 
   }
   writeFileSync(join(OUT, `${page}.json`), JSON.stringify(examples));
 }
+/* The stages of the Playgrounds that are compositions, as modules of their own, for scripts/overlay-pictures.mjs. */
+const stages = {};
+for (const page of readdirSync(ROUTES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
+  const stage = /stage: (\w+)/.exec(readFileSync(join(ROUTES, page, '[[...tab]]/page.tsx'), 'utf8'))?.[1];
+  if (stage) stages[page] = { stage, code: codeOf(page, `<${stage} />`) };
+}
+mkdirSync(join(ROOT, 'generated'), { recursive: true });
+writeFileSync(join(ROOT, 'generated/playground-stages.json'), JSON.stringify(stages));
+
 if (problems.length) {
   console.error(`example-code: ${problems.length} examples without code:\n  ${problems.join('\n  ')}`);
   process.exit(1);

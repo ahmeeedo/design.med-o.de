@@ -2,9 +2,12 @@
  * Site search: the QuickSearch dialog behind the header's triggers and Cmd/Ctrl + K; results come from the Pagefind
  * index that `npm run build` writes to out/pagefind. Pagefind loads on the first open, never with the page, and the
  * bundler leaves its import alone – it is a file of the export, not a module of the app.
- * With an empty query the dialog lists the docs pages and the site pages, so it is never empty. A result shows the
- * page title and the Pagefind excerpt as its description. Results are grouped by the page's area meta in a fixed
- * order (GROUPS); within a group they keep Pagefind's ranking, which already weights the title (h1 and title meta).
+ * With an empty query the dialog lists the docs pages and the site pages, so it is never empty.
+ *
+ * A page whose name starts with the query comes first. The others keep the order of the search engine, which weights the title and the search words of a page (`keywords` in
+ * the front matter). A page is one result, however many of its tabs match: the best tab stands for it, and a query
+ * that names the page leads to its start. Otherwise the result opens at the section that matches best, and names it.
+ * The engine also returns pages that match only the first letters of a word; those are no results here.
  * `next dev` has no index: the dialog says so and keeps the suggestions. Suggestions and results use different id
  * prefixes: React Aria keeps an item's id for its lifetime.
  */
@@ -12,14 +15,21 @@
 
 import { useRef, useState, type Key } from 'react';
 import { useRouter } from 'next/navigation';
-import { ListBoxSection, Option, QuickSearch } from '@med-o/ui';
+import { Badge, Highlight, ListBoxSection, Option, QuickSearch } from '@med-o/ui';
 import type { DocsArea } from './site-data';
+import styles from './site-search.module.css';
 
 /** The part of the Pagefind browser API this file uses (pagefind.app/docs/api). */
-interface PagefindResult {
+interface PagefindSection {
+  title: string;
   url: string;
   excerpt: string;
-  meta: { title?: string; area?: string };
+  weighted_locations: { balanced_score: number }[];
+}
+interface PagefindResult extends Pick<PagefindSection, 'url' | 'excerpt'> {
+  /** Set in the pages: components/docs-hero.tsx and docs-page.tsx. */
+  meta: { title?: string; area?: string; description?: string; summary?: string; keywords?: string };
+  sub_results: PagefindSection[];
 }
 interface Pagefind {
   init(): Promise<void>;
@@ -33,24 +43,24 @@ interface Pagefind {
 type Status = 'idle' | 'loading' | 'ready' | 'unavailable';
 
 interface Hit {
-  url: string;
+  /** The page, without a tab: one result per page. */
+  page: string;
+  /** Where the result leads: the page, a tab or a section. */
+  href: string;
   title: string;
+  /** The section it opens at. */
+  section?: string;
   excerpt: string;
   area: string;
 }
 
 const PAGEFIND_URL = '/pagefind/pagefind.js';
 const MAX_RESULTS = 10;
+/** Several tabs of a page can match, so more matches are read than shown. */
+const MAX_MATCHES = 24;
 
 /** The area of the site pages (Home, Showcase, Updates), as their data-pagefind-meta names it. */
 const SITE_AREA = 'Pages';
-/** Docs areas in result order; an area not listed follows them, and the site pages come last. */
-const GROUPS = ['Components', 'Foundations', 'Patterns', 'Guides', 'Overview'];
-const groupRank = (area: string) => {
-  if (area === SITE_AREA) return GROUPS.length + 1;
-  const index = GROUPS.indexOf(area);
-  return index === -1 ? GROUPS.length : index;
-};
 
 const SITE_PAGES = [
   { label: 'Home', href: '/' },
@@ -64,6 +74,55 @@ const toHref = (url: string) => url.replace(/\.html$/, '') || '/';
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
 /** The excerpt as plain text: Pagefind wraps matches in <mark> and escapes the rest. */
 const toText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ENTITIES[e]);
+
+/** The text of a section starts with its heading, which the result names already. */
+const withoutTitle = (text: string, title: string) => (text.startsWith(title) ? text.slice(title.length).replace(/^[.:\s]+/, '') : text);
+
+const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/** True when a marked word of the excerpt is a word of the query: the same start for at least 60 % of it (“buttons” finds Button). */
+function isMatch(query: string, excerpts: string[]) {
+  const marked = excerpts.flatMap((excerpt) => [...excerpt.matchAll(/<mark>(.*?)<\/mark>/g)].flatMap(([, text]) => wordsOf(toText(text))));
+  return wordsOf(query).some((word) => {
+    const start = word.slice(0, Math.max(2, Math.ceil(word.length * 0.6)));
+    return marked.some((mark) => mark.startsWith(start) || mark.includes(word));
+  });
+}
+
+const scoreOf = (section: PagefindSection) => Math.max(...section.weighted_locations.map((location) => location.balanced_score));
+const byScore = (sections: PagefindSection[]) =>
+  sections.toSorted((a, b) => scoreOf(b) - scoreOf(a) || b.weighted_locations.length - a.weighted_locations.length);
+
+/** One result of the engine as a hit, or undefined when it only looks similar. */
+function toHit(query: string, { url, excerpt, meta, sub_results: sections }: PagefindResult): Hit | undefined {
+  if (!isMatch(query, [excerpt, ...sections.map((section) => section.excerpt)])) return undefined;
+  const path = toHref(url);
+  const page = path.split('/').slice(0, 4).join('/') || '/';
+  const [name, tab] = (meta.title ?? path).split(/, (?=[^,]*$)/);
+  const isFirstTab = path === page;
+  const hit = { page, area: meta.area ?? SITE_AREA, title: isFirstTab ? name : `${name}, ${tab}` };
+  const words = wordsOf(query);
+  const named = (text = '') => words.every((word) => wordsOf(text).some((part) => part.startsWith(word)));
+  const atStart = { ...hit, title: name, href: page, excerpt: meta.summary ?? meta.description ?? toText(excerpt) };
+  // The query is the name of the page: its start is what people look for.
+  if (named(name)) return atStart;
+  // The text before the first heading has no anchor; an anchor React made up is none to link to.
+  const targets = sections.filter((section) => !section.url.includes('#_'));
+  const best =
+    targets.find((section) => section.url.includes('#') && named(section.title)) ??
+    // Another name of the page (“dropdown” for Select).
+    (meta.keywords?.split(', ').some(named) ? undefined : byScore(targets)[0]);
+  if (!best && meta.keywords) return atStart;
+  if (!best?.url.includes('#')) return { ...hit, href: path, excerpt: meta.description ?? toText(excerpt) };
+  return { ...hit, href: `${path}#${best.url.split('#')[1]}`, section: best.title, excerpt: withoutTitle(toText(best.excerpt), best.title) };
+}
+
+/** Before the order of the engine: the page with this name (“button” is Button), then names that start with it (Button before Toggle Button). */
+function rankOf(query: string, { title }: Hit) {
+  const [name, term] = [title.toLowerCase(), query.toLowerCase()];
+  if (name === term) return 0;
+  return name.startsWith(term) ? 1 : 2;
+}
 
 /** Option ids: the href behind a prefix, so a page is one item in the suggestions and another in the results. */
 const toKey = (prefix: 'page' | 'result', href: string) => `${prefix}:${href}`;
@@ -132,32 +191,20 @@ export function SiteSearch({
     const search = await api.debouncedSearch(term, {}, 300);
     // null: a newer keystroke replaced this search.
     if (!search || latest.current !== term) return;
-    const data = await Promise.all(search.results.slice(0, MAX_RESULTS).map((r) => r.data()));
+    const data = await Promise.all(search.results.slice(0, MAX_MATCHES).map((r) => r.data()));
     if (latest.current !== term) return;
-    setHits(
-      data.map((d) => ({
-        url: toHref(d.url),
-        title: d.meta.title ?? toHref(d.url),
-        excerpt: toText(d.excerpt),
-        area: d.meta.area ?? SITE_AREA,
-      })),
-    );
+    const pages = new Map<string, Hit>();
+    for (const result of data) {
+      const hit = toHit(term, result);
+      if (hit && !pages.has(hit.page)) pages.set(hit.page, hit);
+    }
+    setHits([...pages.values()].toSorted((a, b) => rankOf(term, a) - rankOf(term, b)).slice(0, MAX_RESULTS));
     setPending(false);
   };
 
   const term = query.trim();
   const noResults = (value: string) =>
     status === 'unavailable' ? 'Search works in the built site. Run npm run build and open the exported site.' : `No results for “${value}”`;
-
-  // Results grouped by area in the fixed order; the hits inside a group stay in Pagefind's order.
-  const groups = hits
-    .reduce<{ area: string; hits: Hit[] }[]>((list, hit) => {
-      const group = list.find((g) => g.area === hit.area);
-      if (group) group.hits.push(hit);
-      else list.push({ area: hit.area, hits: [hit] });
-      return list;
-    }, [])
-    .sort((a, b) => groupRank(a.area) - groupRank(b.area));
 
   return (
     <QuickSearch
@@ -173,14 +220,21 @@ export function SiteSearch({
       noResultsLabel={noResults}
     >
       {term
-        ? groups.map((group) => (
-            <ListBoxSection key={`results-${group.area}`} id={`results-${group.area}`} title={group.area}>
-              {group.hits.map((hit) => (
-                <Option key={toKey('result', hit.url)} id={toKey('result', hit.url)} textValue={hit.title} description={hit.excerpt}>
-                  {hit.title}
-                </Option>
-              ))}
-            </ListBoxSection>
+        ? hits.map((hit) => (
+            <Option
+              key={toKey('result', hit.href)}
+              id={toKey('result', hit.href)}
+              textValue={hit.title}
+              description={hit.section ? `${hit.section}: ${hit.excerpt}` : hit.excerpt}
+            >
+              <span className={styles.title}>
+                {/* One element for the title: the row would push its marked parts away from each other. */}
+                <span>
+                  <Highlight text={hit.title} query={term} as="span" className="medo-option__match" />
+                </span>
+                <Badge size="sm">{hit.area}</Badge>
+              </span>
+            </Option>
           ))
         : [
             ...docsTree.map((area) => (

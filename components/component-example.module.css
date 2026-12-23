@@ -16,3 +16,22 @@
 .subtle {
   background: var(--medo-color-surface-subtle);
 }
+
+/* An overlay as it looks when it is open, on the muted surface of a page behind it, and below it the live trigger. */
+.overlay {
+  overflow: hidden;
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-default);
+}
+
+.opened {
+  background: var(--medo-color-surface-subtle);
+}
+
+.trigger {
+  display: flex;
+  justify-content: center;
+  padding: var(--medo-space-4);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}

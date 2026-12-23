@@ -26,7 +26,7 @@ Run:
 - `dev` – the dev server at http://localhost:3000.
 - `build` – the static site in `out/` and its search index (Pagefind).
 
-`predev` and `prebuild` run first on their own: they write each page's last update from git (`scripts/page-dates.mjs`) the numbers about the installed packages (`scripts/facts.mjs`), the pictures of the component overview (`scripts/previews.mjs`) and the code of the examples (`scripts/example-code.mjs`).
+`npm run generate` runs first on its own: it writes each page's last update from git (`scripts/page-dates.mjs`), the numbers about the installed packages (`scripts/facts.mjs`), the pictures of the component overview (`scripts/previews.mjs`), the code of the examples (`scripts/example-code.mjs`) and the pictures of open overlays (`scripts/overlay-pictures.mjs`).
 
 Checks (each one is a job in `.github/workflows/ci.yml`):
 

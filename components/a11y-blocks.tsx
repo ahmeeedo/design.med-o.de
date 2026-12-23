@@ -9,6 +9,7 @@
 import { Badge, Link, List, ListItem, StaticTable } from '@med-o/ui';
 import type { ManifestComponent } from './manifest';
 import { TableColumns } from './mdx/content';
+import { Heading } from './heading';
 import { RichText } from './rich-text';
 import { RESOURCES, storybookDocsUrl } from './site-data';
 
@@ -162,7 +163,9 @@ export function ScreenReaderSteps({ entry }: { entry: ManifestComponent }) {
   if (!steps.length) return null;
   return (
     <div className="medo-stack medo-gap-content">
-      <h3 className="medo-text-heading-sm">How to test with a screen reader</h3>
+      <Heading level={3} id="how-to-test" className="medo-text-heading-sm">
+        How to test with a screen reader
+      </Heading>
       <p className="medo-text-body-md">
         The same steps with NVDA, VoiceOver and TalkBack: what to do and what you must hear. The words may differ, the
         meaning not. Listen only, don’t look at the screen.

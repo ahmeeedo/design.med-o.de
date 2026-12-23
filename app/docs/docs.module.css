@@ -4,9 +4,10 @@
  * 768 to 1023 px a Menu button above the page opens the same tree in a Drawer (panel and tree are shared);
  * below 768 px the tree is part of the mobile menu.
  * Page: the page margin on both sides, from 1024 px space/12 (48) as in Figma. Hero, tabs, text and examples share
- * one column of up to container/lg. From 1280 px "On this page" is a rail (240 px, size/width/md) right of the
+ * one column of up to container/lg. From 1440 px "On this page" is a rail (240 px, size/width/md) right of the
  * column, one group gap away and sticky below the header, and the page gives up its right margin, so at 1440 px the
- * column is 824 px as in Figma; below 1280 px it is a disclosure under the hero.
+ * column is 824 px as in Figma; below 1440 px it is a disclosure under the hero, or the text would get too narrow. On
+ * a wider screen the frame ends where the column has its full width and stands in the middle, as Showcase and Updates do.
  * Reading: text – paragraphs, lists, headings – ends at container/prose (680 px), the longest line that still reads
  * well; blocks (examples, tables, code, images) keep the column. Sections stand space/16 apart, space/12 below 640 px.
  */
@@ -72,6 +73,19 @@
   display: none;
 }
 
+/* The tabs of a page share the row of a phone, so all four show at 320 px too. */
+@media (max-width: 639.98px) {
+  .column [data-page-tabs] :global(.medo-tabs__list) {
+    justify-self: stretch;
+  }
+
+  .column [data-page-tabs] :global(.medo-tab) {
+    flex: 1 1 auto;
+    padding-inline: var(--medo-space-1);
+    font: var(--medo-typography-label-md);
+  }
+}
+
 /* Below 768 px the tree and the sections of the page open from the bar at the bottom (components/site-header.tsx). */
 @media (max-width: 767.98px) {
   .drawer,
@@ -83,6 +97,14 @@
 @media (min-width: 1024px) {
   .docs {
     grid-template-columns: var(--medo-size-width-lg) minmax(0, 1fr);
+    box-sizing: border-box;
+    inline-size: 100%;
+    /* Sidebar, page margin, column, gap, rail, page margin. */
+    max-inline-size: calc(
+      var(--medo-size-width-lg) + var(--medo-space-12) + var(--medo-container-lg) + var(--medo-layout-gap-group) +
+        var(--medo-size-width-md) + var(--medo-space-12)
+    );
+    margin-inline: auto;
   }
 
   .sidebar {
@@ -106,7 +128,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .page {
     padding-inline-end: 0;
   }

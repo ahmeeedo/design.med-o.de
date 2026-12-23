@@ -1,0 +1,40 @@
+/* A heading as a link to itself (heading.tsx): it looks like the heading, the number sign comes with the pointer or the focus. */
+.link {
+  border-radius: var(--medo-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The text after the slash is what a screen reader gets: nothing. */
+.link::after {
+  content: '#' / '';
+  margin-inline-start: var(--medo-space-2);
+  color: var(--medo-color-text-secondary);
+  opacity: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+.link:is(:hover, :focus-visible, [data-copied])::after {
+  opacity: 1;
+}
+
+.link[data-copied]::after {
+  content: 'Link copied' / '';
+  font: var(--medo-typography-label-sm);
+}
+
+@media (hover: none) {
+  .link:not([data-copied])::after {
+    content: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .link:focus-visible {
+    outline: var(--medo-focus-ring-width) solid Highlight;
+  }
+}

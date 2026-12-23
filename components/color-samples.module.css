@@ -190,3 +190,10 @@
   color: var(--medo-color-text-on-action);
   font: var(--medo-typography-label-sm-strong);
 }
+
+/* Forced colors replace every background; a color sample without its color says nothing. */
+.swatch,
+.chip,
+.panel {
+  forced-color-adjust: none;
+}

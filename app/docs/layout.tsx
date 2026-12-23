@@ -24,7 +24,7 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
       <div className={styles.main}>
         <PageMain>
           <Stack gap="group" className={styles.page}>
-            <div className={styles.drawer}>
+            <div className={styles.drawer} data-print="no">
               <DocsDrawer areas={tree} />
             </div>
             {children}

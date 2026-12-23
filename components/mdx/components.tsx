@@ -46,6 +46,7 @@ import { Anatomy } from '../spec/anatomy';
 import { Measure } from '../spec/measure';
 import type { DocPage } from '../docs-content';
 import { getComponent, getComponents, shownWith, type ManifestComponent } from '../manifest';
+import { playgroundPictures } from '../overlay-pictures';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
@@ -149,13 +150,13 @@ function playgroundControls(entry: ManifestComponent, pick?: readonly string[], 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a map of components with unrelated props
 export type RouteComponents = Record<string, ComponentType<any>>;
 
-function PlaygroundBlock({ entry, components, options }: { entry: ManifestComponent; components: RouteComponents; options: PlaygroundOptions }) {
+function PlaygroundBlock({ page, entry, components, options }: { page: string; entry: ManifestComponent; components: RouteComponents; options: PlaygroundOptions }) {
   if (!entry.playground && !options.stage) return null;
   const controls = playgroundControls(entry, options.controls, options.when);
   const name = entry.import.name;
   // The code names the component by its export; a page without one (a composition only) by its page name, as one word.
   const tag = name ?? entry.name.replaceAll(' ', '');
-  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={tag} controls={controls} />;
+  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={tag} controls={controls} pictures={playgroundPictures(page)} />;
   const component = name ? components[name] : undefined;
   if (!component) {
     throw new Error(
@@ -204,7 +205,7 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
     ImportCode: () => <ImportCode entries={entries} />,
     PartsTable: () => <PartsTable entries={entries} />,
     PropsTables: () => <PropsTables entries={entries} />,
-    Playground: () => <PlaygroundBlock entry={entry} components={components} options={playground} />,
+    Playground: () => <PlaygroundBlock page={doc.slug} entry={entry} components={components} options={playground} />,
     UsageWhen: () => <UsageWhen entry={entry} />,
     DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules}>{children}</DoDont>,
     ClassesAndStates: () => <ClassesAndStates entry={entry} />,

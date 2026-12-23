@@ -45,6 +45,8 @@ const common = {
   order: z.number().int().nonnegative(),
   /** Hrefs of related pages. */
   related: z.array(z.string().min(1)).optional(),
+  /** Other words people search for (“dropdown” for Select). The search finds the page by them; nobody sees them on it. */
+  keywords: z.array(z.string().min(1)).optional(),
 };
 
 /** The hero's external link on an overview page, e.g. "Releases on GitHub" on the Changelog. */
@@ -85,9 +87,12 @@ export interface DocPage {
   title: string;
   /** The tab's own excerpt when it has one, else the page's. */
   excerpt: string;
+  /** What the whole page is about: the excerpt of its first file, on every tab. */
+  summary: string;
   area: AreaId;
   order: number;
   related: string[];
+  keywords: string[];
   status?: Status;
   /** Component pages: the sidebar group. */
   group?: (typeof COMPONENT_GROUPS)[number];
@@ -145,7 +150,9 @@ const entry = (
   rest: Pick<DocPage, 'excerpt' | 'slug' | 'href' | 'pageHref' | 'tab' | 'tabs' | 'file'>,
 ): DocPage => ({
   ...data,
+  summary: data.excerpt,
   related: data.related ?? [],
+  keywords: data.keywords ?? [],
   areaLabel: AREAS.find((a) => a.id === data.area)!.label,
   ...rest,
 });

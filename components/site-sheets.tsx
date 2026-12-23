@@ -12,6 +12,7 @@ import { DocsNav } from './docs-nav';
 import { FeedbackLink } from './feedback-link';
 import { ResourcesNav } from './resources';
 import { PAGES, isWithin, type DocsArea } from './site-data';
+import styles from './site-sheets.module.css';
 
 /** Longer than the sheet takes to close and hand the focus back to the bar. */
 const AFTER_SHEET = 400;
@@ -47,9 +48,9 @@ export function SiteSheets({
     <>
       <BottomSheet title="Menu" height="full" isOpen={sheet === 'menu'} onOpenChange={(open) => !open && closeSheet()} footer={<FeedbackLink size="lg" />}>
         {/* The library's inset for navigation in a sheet, as its own "More" sheet has it. */}
-        <div className="medo-nav-sheet">
+        <div className={`medo-nav-sheet ${styles.menu}`}>
           <Stack gap="content">
-            <NavList variant="sheet" aria-label="Pages">
+            <NavList variant="sheet" aria-label="Pages" className={styles.beside}>
               {PAGES.map((page) => (
                 <NavItem key={page.href} href={page.href} isCurrent={isWithin(pathname, page.match)} onPress={closeSheet}>
                   {page.label}
@@ -88,7 +89,7 @@ function DocsMenu({ docsTree, onNavigate }: { docsTree: DocsArea[]; onNavigate: 
 
   return (
     <Stack gap="content">
-      <ToggleButtonGroup aria-label="Menu content" size="lg" fullWidth disallowEmptySelection selectedKeys={view} onSelectionChange={setView}>
+      <ToggleButtonGroup className={styles.beside} aria-label="Menu content" size="lg" fullWidth disallowEmptySelection selectedKeys={view} onSelectionChange={setView}>
         <ToggleButton id="contents">Contents</ToggleButton>
         <ToggleButton id="resources">Resources</ToggleButton>
       </ToggleButtonGroup>
