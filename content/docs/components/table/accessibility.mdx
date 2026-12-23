@@ -26,9 +26,7 @@ The keys apply to the interactive Table. A `StaticTable` takes no focus, unless 
 
 - Name the table: `aria-label` or `aria-labelledby` on Table, `caption` on `StaticTable`. With `captionHidden` the caption stays for screen readers when a heading above already names the table.
 - Set `isRowHeader` on the Column that identifies the record. In a `StaticTable`, write `<th scope="col">` in the header and `<th scope="row">` for the first cell of a row.
-- Pass `sortDescriptor` and `onSortChange`, and sort the rows in your code. The header sets `aria-sort` from the descriptor, so the announced order is the one you render.
 - Give a cell without text a `textValue`: a skeleton, an avatar, a menu. Set `aria-busy="true"` on the Table while its rows load.
-- Use `StaticTable` when nothing in the table is sorted, selected or opened. A grid adds arrow-key navigation that a table for reading doesn’t need.
 - Keep the label of a header that shows no text in a `medo-visually-hidden` span, as for row actions. Don’t leave the Column empty.
 
 ## Testing status

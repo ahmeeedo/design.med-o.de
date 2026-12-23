@@ -1,10 +1,109 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Popover live in Storybook.
+excerpt: "Import, examples and every prop of the Popover, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`PopoverTrigger` connects the button with the panel.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Popover, PopoverTrigger } from '@med-o/ui/popover';
+
+export function StorageDetails() {
+  return (
+    <PopoverTrigger>
+      <Button variant="text">Storage details</Button>
+      <Popover title="Storage">
+        You use 9.2 of 10 GB. Files in the trash count as well.
+      </Popover>
+    </PopoverTrigger>
+  );
+}
+```
+
+### A small form
+
+The footer button submits the form by its `id`, so Enter in the field does the same.
+
+```tsx
+import { useId } from 'react';
+import { Button } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { Popover, PopoverTrigger } from '@med-o/ui/popover';
+import { TextField } from '@med-o/ui/text-field';
+
+export function RenameFile({
+  rename,
+}: {
+  rename: (name: string) => Promise<void>;
+}) {
+  const formId = useId();
+  return (
+    <PopoverTrigger>
+      <Button variant="secondary">Rename</Button>
+      <Popover
+        title="Rename file"
+        primaryAction={{ label: 'Rename', form: formId }}
+      >
+        {(close) => (
+          <Form
+            id={formId}
+            onSave={async (data) => {
+              await rename(String(data.get('name')));
+              close();
+            }}
+          >
+            <TextField
+              label="Name"
+              name="name"
+              defaultValue="Q3-Report.pdf"
+              isRequired
+            />
+          </Form>
+        )}
+      </Popover>
+    </PopoverTrigger>
+  );
+}
+```
+
+### An explanation behind an info button
+
+A `Toggletip` brings its own button.
+
+```tsx
+import { Toggletip } from '@med-o/ui/popover';
+
+export function BillingEmail() {
+  return (
+    <span>
+      Billing email{' '}
+      <Toggletip aria-label="About billing email">
+        Only invoices go to this address.
+      </Toggletip>
+    </span>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Wrap the trigger and the Popover in `PopoverTrigger`. It sets `aria-expanded` on the trigger and returns focus to it when the popover closes.
+- Pass the content as a function to get `close`: `{(close) => …}`. Call it in the `onSubmit` of your form, so the popover closes after saving.
+- Give the form an `id` and pass it as `primaryAction={{ label: 'Save', form: id }}`. The footer button then submits the form, so Enter in a field and the button run the same code.
 
 <StorybookCard />

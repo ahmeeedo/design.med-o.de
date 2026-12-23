@@ -108,6 +108,9 @@ test('variants: rows keep a column for the example, full variants use the width'
   await page.goto('/docs/components/button');
   const [phoneExample, phoneText] = await row.evaluate((el) => [...el.children].map((child) => child.getBoundingClientRect().toJSON() as DOMRect));
   expect(phoneText.top).toBeGreaterThanOrEqual(phoneExample.bottom);
+  // What belongs together stands closer than the next variant, at least three times.
+  const next = await page.locator('[data-block="variants"] [data-part="variant"]').nth(1).boundingBox();
+  expect(next!.y - phoneText.bottom).toBeGreaterThanOrEqual(3 * (phoneText.top - phoneExample.bottom));
 });
 
 test('tables of one kind have the same columns on every page', async ({ page }) => {
@@ -218,4 +221,71 @@ test('when to use has checks, when not to use has crosses, each list named by it
     expect(await not.locator('li:not(:has(svg))').count(), url).toBe(0);
     await expect(page.getByRole('list', { name: 'When to use', exact: true }), url).toHaveClass(/medo-list--check/);
   }
+});
+
+test('show code: the code opens below its example, once loaded it closes and opens without a request', async ({ page }) => {
+  await page.goto('/docs/components/button');
+  const requests: string[] = [];
+  page.on('request', (request) => request.url().includes('/example-code/') && requests.push(request.url()));
+
+  const button = page.getByRole('button', { name: 'Show code for Ghost', exact: true });
+  await button.click();
+  await expect(page.getByText('<Button variant="ghost">Edit</Button>')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Hide code for Ghost', exact: true }).click();
+  await expect(page.getByText('<Button variant="ghost">Edit</Button>')).toHaveCount(0);
+  await button.click();
+  await expect(page.getByText('<Button variant="ghost">Edit</Button>')).toBeVisible();
+  expect(requests).toHaveLength(1);
+});
+
+test('show code: a file that does not load says so, and the next press tries again', async ({ page }) => {
+  await page.route('**/example-code/button.json', (route) => route.abort());
+  await page.goto('/docs/components/button');
+  const button = page.getByRole('button', { name: 'Show code for Ghost', exact: true });
+  await button.click();
+  await expect(page.getByText('The code could not be loaded. Try again.')).toBeVisible();
+  await page.unroute('**/example-code/button.json');
+  await button.click();
+  await expect(page.getByText('<Button variant="ghost">Edit</Button>')).toBeVisible();
+});
+
+test('playground: the settings are in the URL, a link opens them, Reset clears them', async ({ page }) => {
+  await page.goto('/docs/components/button?size=lg&isDisabled=true&variant=unknown');
+  const bar = page.locator('[data-block="playground-controls"]');
+  await expect(page.getByText('<Button size="lg" isDisabled>Button</Button>')).toBeVisible();
+  await bar.getByRole('button', { name: 'More settings (2)' }).click();
+  const settings = page.getByRole('dialog', { name: 'More settings' });
+  await settings.getByRole('radio', { name: 'sm' }).click();
+  await expect(page).toHaveURL(/\?size=sm&isDisabled=true/);
+  await settings.getByRole('button', { name: 'Reset' }).click();
+  await expect(page).toHaveURL(/\/docs\/components\/button(\?variant=unknown)?$/);
+  await expect(settings.getByRole('button', { name: 'Reset' })).toBeDisabled();
+});
+
+test('token names copy their CSS variable', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/docs/components/dialog/styling');
+  await page.getByRole('button', { name: 'surface-raised copy as CSS variable' }).first().click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('var(--medo-color-surface-raised)');
+});
+
+test('code tab: five sections, and a part leads to its props', async ({ page }) => {
+  await page.goto('/docs/components/menu/code');
+  await expect(page.locator('main h2')).toHaveText(['Import', 'Parts', 'Usage', 'Props', 'Notes', 'Feedback']);
+  await page.getByRole('link', { name: 'MenuItem', exact: true }).click();
+  await expect(page).toHaveURL(/#props-menu-item$/);
+  await expect(page.locator('#props-menu-item')).toBeInViewport();
+});
+
+test('code tab: every module has its own import block, and a part copies its own import', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
+  await page.goto('/docs/components/dialog/code');
+  const blocks = page.locator('section', { has: page.locator('#import') }).locator('figure');
+  await expect(blocks).toHaveCount(2);
+  await blocks.nth(1).getByRole('button', { name: /Copy/ }).click();
+  expect((await clipboard()).trim()).toBe("import { AlertDialog } from '@med-o/ui/alert-dialog';");
+  await page.getByRole('button', { name: 'Copy import of DialogTrigger', exact: true }).click();
+  expect(await clipboard()).toBe("import { DialogTrigger } from '@med-o/ui/dialog';");
 });

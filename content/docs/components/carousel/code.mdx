@@ -1,10 +1,77 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Carousel live in Storybook.
+excerpt: "Import, examples and every prop of the Carousel, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Every child becomes one item of the row.
+
+```tsx
+import { Card } from '@med-o/ui/card';
+import { Carousel } from '@med-o/ui/carousel';
+
+const guides = [
+  { href: '/guides/start', title: 'Get started' },
+  { href: '/guides/team', title: 'Invite your team' },
+  { href: '/guides/export', title: 'Export your data' },
+  { href: '/guides/billing', title: 'Understand your invoice' },
+];
+
+export function Guides() {
+  return (
+    <Carousel title="Guides" viewAll={{ href: '/guides', label: 'All guides' }}>
+      {guides.map((guide) => (
+        <Card key={guide.href} title={guide.title} href={guide.href} />
+      ))}
+    </Carousel>
+  );
+}
+```
+
+### One slide at a time
+
+`layout="single"` shows one item over the full width, with dots below.
+
+```tsx
+import { Carousel } from '@med-o/ui/carousel';
+import { Image } from '@med-o/ui/image';
+
+export function Gallery() {
+  return (
+    <Carousel aria-label="Photos of the house" layout="single">
+      <Image src="/house/front.jpg" alt="The house from the street" ratio="16:9" />
+      <Image
+        src="/house/garden.jpg"
+        alt="The garden with an old apple tree"
+        ratio="16:9"
+      />
+      <Image
+        src="/house/kitchen.jpg"
+        alt="The kitchen with a window to the garden"
+        ratio="16:9"
+      />
+    </Carousel>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give each item one link at most, such as a Card with `href`. A drag on the row does not open it, and Tab skips items out of view.
+- Pass one child per item. The carousel wraps each child in a group announced as “3 of 5”.
+- Keep `autoplay` to the default 6 s or set a number of at least 5000 ms. Shorter values are raised to 5000, so the slides stay readable.
 
 <StorybookCard />

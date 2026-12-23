@@ -24,10 +24,6 @@ In a multi-line field Enter adds a line and does not submit the form. A trailing
 
 ## Development recommendations
 
-- Set `type` and `autoComplete` for known kinds of data, such as `type="email"` with `autoComplete="email"`. Touch keyboards then show the right keys, and browsers and password managers can fill in the field.
-- Let the field validate itself with `isRequired`, `type`, `pattern`, `minLength` or `validate`. Errors then appear on blur or on submit and go away as soon as the input is valid; `isInvalid` is for errors you hold yourself.
-- Pass `errorMessage` when you can say more than the built-in text, and always when you set `isInvalid` yourself. The built-in texts cover the rules of the field: required, email, web address, too short, too long. With `isInvalid` alone only the border turns red, and the component warns in the console during development.
-- Treat `characterLimit` as a soft limit: people can type past it, and the form can still be sent. Check the length in `validate` or on the server.
 - Give every `InputAction` an `aria-label` that names what it does now: “Show password”, then “Hide password”. Its icon is its only content, so without the label the button has no name.
 - Add `aria-label` to a field without `label`, and only where the context names the field, such as a table row or a filter bar. Without it the input has no name.
 

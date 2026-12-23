@@ -24,7 +24,7 @@ A Container is the content area of a page. It limits the width of the content an
 
 ### Anatomy
 
-<Example><ContainerAnatomy /></Example>
+<Example noCode><ContainerAnatomy /></Example>
 
 - Page: what the container sits on: the body, or a band with its own background. The container takes its width from it.
 - Page margin: the space between the edge of the page and the content, on the left and on the right. It keeps content off the edge of the screen.
@@ -34,7 +34,7 @@ A Container is the content area of a page. It limits the width of the content an
 
 xl is the default: the content is at most 1280 px wide. A size is an upper limit, so on a narrower page the container fills the width.
 
-<Example><ContainerSizes /></Example>
+<Example noCode><ContainerSizes /></Example>
 
 | Size | Width | Use for |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ xl is the default: the content is at most 1280 px wide. A size is an upper limit
 
 A Container sits in the middle of the page and fills the width until the content reaches its size. The page margin is padding on both sides and comes on top of the size, so running text in prose is 680 px wide on a tablet too.
 
-<Example><ContainerAlignment /></Example>
+<Example noCode><ContainerAlignment /></Example>
 
 - Page margin: 16 px below 640 px, 24 px from 640 px and 32 px from 1024 px (`layout-margin`). It follows the layout mode, so you never set it.
 - Below 640 px every size fills the screen, because the smallest size, prose, is 680 px. Only the 16 px margin stays.
@@ -72,10 +72,10 @@ A Container has no text of its own; these rules say what goes inside it.
 ## Variants
 
 <Variants>
-  <Variant title="Page" body="Size xl, the default. The content area of a page, at most 1280 px wide: overviews, lists and tables."><ContainerPage /></Variant>
-  <Variant title="Running text" body="Size prose. At most 680 px wide, about 70 characters per line: articles, help pages and legal texts."><ContainerProse /></Variant>
-  <Variant title="Full width" body="Size full. No width limit, only the page margin stays: content that uses the whole page, such as a hero or a wide table."><ContainerFull /></Variant>
-  <Variant title="Start" body="Align start. The container sits at the start of the page instead of the middle: pages next to a sidebar, and sites that keep every page left."><ContainerSidebar /></Variant>
+  <Variant noCode title="Page" body="Size xl, the default. The content area of a page, at most 1280 px wide: overviews, lists and tables."><ContainerPage /></Variant>
+  <Variant noCode title="Running text" body="Size prose. At most 680 px wide, about 70 characters per line: articles, help pages and legal texts."><ContainerProse /></Variant>
+  <Variant noCode title="Full width" body="Size full. No width limit, only the page margin stays: content that uses the whole page, such as a hero or a wide table."><ContainerFull /></Variant>
+  <Variant noCode title="Start" body="Align start. The container sits at the start of the page instead of the middle: pages next to a sidebar, and sites that keep every page left."><ContainerSidebar /></Variant>
 </Variants>
 
 ## Related

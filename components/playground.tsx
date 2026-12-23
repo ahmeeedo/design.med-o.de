@@ -21,7 +21,9 @@
  * props and "…" for its content; the Code tab has the whole examples.
  *
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
- * imports none and a page ships only its own component. The state lives here only; nothing goes to the URL.
+ * imports none and a page ships only its own component. The settings live in the query of the URL (`?variant=ghost`),
+ * only the ones that differ from the default: a link shows somebody else the same state, and a reload keeps it. The
+ * page itself is built with the defaults. The names of the settings and their options come from the manifest.
  *
  * Two ways to fill the stage:
  *   - Without a stage component, the Playground renders the manifest's export with the control values as props and
@@ -43,7 +45,9 @@
  */
 'use client';
 
-import { useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useId, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
+import { DialogTrigger } from 'react-aria-components';
 import { ArrowRight, Plus, SlidersHorizontal } from 'lucide-react';
 import {
   Button,
@@ -51,10 +55,7 @@ import {
   FieldLabel,
   MOBILE_QUERY,
   Option,
-  Popover,
-  PopoverTrigger,
   Select,
-  Switch,
   ToggleButton,
   ToggleButtonGroup,
   useMediaQuery,
@@ -62,6 +63,9 @@ import {
   type CodeTokens,
 } from '@med-o/ui';
 import styles from './playground.module.css';
+
+/** Loaded with the first press: the Popover, the Bottom Sheet and the Switch are not on the page before. */
+const PlaygroundSettings = dynamic(() => import('./playground-settings').then((module) => module.PlaygroundSettings), { ssr: false });
 
 /**
  * When a control applies, in the form of Storybook's argTypes `if`, so a route copies it from the story: the value of
@@ -73,8 +77,12 @@ export type PlaygroundCondition = { arg: string } & ({ truthy: boolean } | { eq:
 export type PlaygroundControl = (
   | {
       name: string;
+      /** The name for people: “Unsaved changes” for isDirty. */
+      label: string;
       kind: 'choice';
       options: string[];
+      /** The names of the options, in the same order. */
+      optionLabels: string[];
       default: string;
       mapping?: Record<string, string>;
       /** Every option is a number (page size 10, 25, 50): the prop gets a number, not its text. */
@@ -82,6 +90,7 @@ export type PlaygroundControl = (
     }
   | {
       name: string;
+      label: string;
       kind: 'boolean';
       default: boolean;
       /** A controlled state: the component's handler that reports a change (isSelected → onChange). */
@@ -96,26 +105,44 @@ const MAPPED: Record<string, ReactNode> = {
 };
 const MAPPED_NAME: Record<string, string> = { startIcon: 'Plus', endIcon: 'ArrowRight' };
 
-/** "isPending" → "Pending", "variant" → "Variant". */
-const labelOf = (name: string) => {
-  const words = name.replace(/^is(?=[A-Z])/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
-
-/**
- * "ghost-danger" → "Ghost danger" in a Select; segmented options keep the prop value ("sm", "md"). Size codes and
- * numbers stay as they are in a Select too ("xl", "2xl", "12"): they are names, not words. Language names are written
- * in capitals ("tsx" → "TSX").
- */
-const ACRONYMS = new Set(['css', 'html', 'json', 'jsx', 'ts', 'tsx', 'js']);
-
-const optionLabel = (option: string) => {
-  if (/^(\d+|\d?x?[sl]|\d?xl|sm|md|lg)$/.test(option)) return option;
-  if (ACRONYMS.has(option)) return option.toUpperCase();
-  return (option.charAt(0).toUpperCase() + option.slice(1)).replaceAll('-', ' ');
-};
-
 type Values = Record<string, string | boolean>;
+
+/* ---------- The settings in the URL ---------- */
+
+/** Told by this file when it changes the query; the browser itself only reports back and forward. */
+const QUERY_CHANGED = 'playground-query';
+const subscribe = (onChange: () => void) => {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener(QUERY_CHANGED, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener(QUERY_CHANGED, onChange);
+  };
+};
+
+/** The values of the controls: what the query names, if the control knows it, else the default. */
+function valuesOf(controls: PlaygroundControl[], search: string): Values {
+  const query = new URLSearchParams(search);
+  return Object.fromEntries(
+    controls.map((control) => {
+      const given = query.get(control.name);
+      if (given === null) return [control.name, control.default];
+      if (control.kind === 'boolean') return [control.name, given === 'true'];
+      return [control.name, control.options.includes(given) ? given : control.default];
+    }),
+  );
+}
+
+/** Writes the values that differ from their default into the query, without a new entry in the history. */
+function writeValues(controls: PlaygroundControl[], values: Values) {
+  const url = new URL(window.location.href);
+  for (const control of controls) {
+    if (values[control.name] === control.default) url.searchParams.delete(control.name);
+    else url.searchParams.set(control.name, String(values[control.name]));
+  }
+  window.history.replaceState(window.history.state, '', url);
+  window.dispatchEvent(new Event(QUERY_CHANGED));
+}
 
 /** Whether a control applies to the current values; see the header. */
 function applies(control: PlaygroundControl, values: Values) {
@@ -128,11 +155,11 @@ function applies(control: PlaygroundControl, values: Values) {
 }
 
 /** About 8 px a letter and 24 px of padding per segment: how wide a segmented group gets. */
-const segmentsWidth = (options: string[]) => options.reduce((width, option) => width + option.length * 8 + 24, 0);
+const segmentsWidth = (labels: string[]) => labels.reduce((width, label) => width + label.length * 8 + 24, 0);
 /** What fits beside the label in the bar and inside the Popover (size lg, 400 wide, with its padding). */
 const SEGMENTS_FIT = 340;
 
-function ChoiceField({
+export function ChoiceField({
   control,
   value,
   onChange,
@@ -148,19 +175,19 @@ function ChoiceField({
   inline?: boolean;
 }) {
   const labelId = useId();
-  if (as === 'select' || control.options.length >= 5 || segmentsWidth(control.options) > SEGMENTS_FIT) {
+  if (as === 'select' || control.options.length >= 5 || segmentsWidth(control.optionLabels) > SEGMENTS_FIT) {
     return (
       <div className={inline ? styles.select : undefined}>
         <Select
-          label={labelOf(control.name)}
+          label={control.label}
           labelPosition={inline ? 'start' : 'top'}
           size={as === 'select' ? 'lg' : 'md'}
           selectedKey={value}
           onSelectionChange={(key) => key !== null && onChange(String(key))}
         >
-          {control.options.map((option) => (
+          {control.options.map((option, index) => (
             <Option key={option} id={option}>
-              {optionLabel(option)}
+              {control.optionLabels[index]}
             </Option>
           ))}
         </Select>
@@ -171,7 +198,7 @@ function ChoiceField({
     <div className={inline ? 'medo-stack medo-stack--horizontal medo-stack--align-center medo-gap-inline' : 'medo-stack medo-stack--align-start medo-gap-inline'}>
       {/* The library field label, so a segmented group is labeled like the Select next to it. */}
       <span id={labelId}>
-        <FieldLabel>{labelOf(control.name)}</FieldLabel>
+        <FieldLabel>{control.label}</FieldLabel>
       </span>
       <ToggleButtonGroup
         aria-labelledby={labelId}
@@ -184,9 +211,9 @@ function ChoiceField({
           if (key !== undefined) onChange(String(key));
         }}
       >
-        {control.options.map((option) => (
+        {control.options.map((option, index) => (
           <ToggleButton key={option} id={option}>
-            {option}
+            {control.optionLabels[index]}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
@@ -253,11 +280,14 @@ export function Playground({
   tag: string;
   controls: PlaygroundControl[];
 }) {
-  const [values, setValues] = useState<Values>(() => Object.fromEntries(controls.map((c) => [c.name, c.default])));
-  const set = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));
+  const search = useSyncExternalStore(subscribe, () => window.location.search, () => '');
+  const values = valuesOf(controls, search);
+  const set = (name: string, value: string | boolean) => writeValues(controls, { ...valuesOf(controls, window.location.search), [name]: value });
   // The sheet on a phone holds every setting; false on the server and until hydration, when only the bar shows.
   const phone = useMediaQuery(MOBILE_QUERY);
   const [open, setOpen] = useState(false);
+  // Stays true after the first press, so the Popover can close with its motion.
+  const [wasOpened, setOpened] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -286,7 +316,7 @@ export function Playground({
   const more = shown.filter((control) => control !== main);
   const inSheet = phone ? shown : more;
   const changed = inSheet.filter((control) => values[control.name] !== control.default).length;
-  const reset = () => setValues((current) => ({ ...current, ...Object.fromEntries(inSheet.map((c) => [c.name, c.default])) }));
+  const reset = () => writeValues(controls, Object.fromEntries(controls.map((c) => [c.name, c.default])));
   const { code, tokens } = codeFor(tag, Stage ? '…' : label, shown, values);
 
   /**
@@ -297,6 +327,7 @@ export function Playground({
   const openSettings = (next: boolean) => {
     const [box, bar] = [boxRef.current, barRef.current];
     if (!next || !box || !bar) return setOpen(next);
+    setOpened(true);
     const room = roomFor(more.filter((c) => c.kind === 'choice').length, more.filter((c) => c.kind === 'boolean').length);
     const top = box.getBoundingClientRect().top - parseFloat(getComputedStyle(box).scrollMarginTop);
     const inPlace = phone ? Math.abs(top) < AT_TOP : window.innerHeight - bar.getBoundingClientRect().bottom >= room;
@@ -326,34 +357,22 @@ export function Playground({
             )}
             {/* Below 640 px the main choice is in the sheet too, so the button is there even when it is the only setting. */}
             <div className={more.length > 0 ? styles.more : `${styles.more} ${styles.phoneOnly}`}>
-              <PopoverTrigger isOpen={open} onOpenChange={openSettings}>
+              <DialogTrigger isOpen={open} onOpenChange={openSettings}>
                 <Button variant="secondary" size="sm" startIcon={<SlidersHorizontal />} className={styles.button}>
                   <span className={styles.wideLabel}>More settings</span>
                   <span className={styles.phoneLabel}>Settings</span>
                   {changed > 0 && ` (${changed})`}
                 </Button>
-                <Popover title={phone ? 'Settings' : 'More settings'} size="lg" placement="bottom end">
-                  <div className={styles.panel}>
-                    {inSheet
-                      .filter((control) => control.kind === 'choice')
-                      .map((control) => (
-                        <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(v) => set(control.name, v)} as={phone ? 'select' : 'auto'} />
-                      ))}
-                    {inSheet
-                      .filter((control) => control.kind === 'boolean')
-                      .map((control) => (
-                        <Switch key={control.name} size={phone ? 'lg' : 'md'} isSelected={values[control.name] === true} onChange={(on) => set(control.name, on)}>
-                          {labelOf(control.name)}
-                        </Switch>
-                      ))}
-                    <div className={styles.reset}>
-                      <Button variant="text" size="sm" isDisabled={changed === 0} onPress={reset}>
-                        Reset
-                      </Button>
-                    </div>
-                  </div>
-                </Popover>
-              </PopoverTrigger>
+                {wasOpened && (
+                  <PlaygroundSettings
+                    controls={inSheet}
+                    values={values}
+                    onChange={set}
+                    onReset={controls.every((c) => values[c.name] === c.default) ? undefined : reset}
+                    isPhone={phone}
+                  />
+                )}
+              </DialogTrigger>
             </div>
           </div>
         )}

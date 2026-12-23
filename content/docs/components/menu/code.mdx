@@ -1,10 +1,127 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Menu live in Storybook.
+excerpt: "Import, examples and every prop of the Menu, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`MenuTrigger` connects the button with the menu. `onAction` gets the `id` of the item.
+
+```tsx
+import { Copy, Pencil, Trash2 } from 'lucide-react';
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuSection,
+  MenuTrigger,
+} from '@med-o/ui/menu';
+
+export function FileMenu({ onAction }: { onAction: (action: string) => void }) {
+  return (
+    <MenuTrigger>
+      <MenuButton aria-label="More actions for Q3-Report.pdf" />
+      <Menu title="Q3-Report.pdf" onAction={(id) => onAction(String(id))}>
+        <MenuItem id="rename" icon={<Pencil />}>
+          Rename
+        </MenuItem>
+        <MenuItem id="duplicate" icon={<Copy />}>
+          Duplicate
+        </MenuItem>
+        <MenuSection aria-label="Danger">
+          <MenuItem id="delete" icon={<Trash2 />} variant="danger">
+            Delete
+          </MenuItem>
+        </MenuSection>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+```
+
+### From a button with a label
+
+Any button works as the trigger.
+
+```tsx
+import { ChevronDown, FileText, Table } from 'lucide-react';
+import { Button } from '@med-o/ui/button';
+import { Menu, MenuItem, MenuTrigger } from '@med-o/ui/menu';
+
+export function Export({ onExport }: { onExport: (format: string) => void }) {
+  return (
+    <MenuTrigger>
+      <Button variant="secondary" endIcon={<ChevronDown />}>
+        Export
+      </Button>
+      <Menu title="Export" onAction={(id) => onExport(String(id))}>
+        <MenuItem id="pdf" icon={<FileText />}>
+          PDF
+        </MenuItem>
+        <MenuItem id="csv" icon={<Table />}>
+          CSV
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+```
+
+### A second level
+
+One level at most. On a phone the submenu opens in the same sheet.
+
+```tsx
+import { Folder, FolderInput, Pencil } from 'lucide-react';
+import { Menu, MenuButton, MenuItem, MenuTrigger, Submenu } from '@med-o/ui/menu';
+
+export function MoveMenu({ onMove }: { onMove: (folder: string) => void }) {
+  return (
+    <MenuTrigger>
+      <MenuButton aria-label="More actions for Budget-2027.xlsx" />
+      <Menu title="Budget-2027.xlsx">
+        <MenuItem id="rename" icon={<Pencil />}>
+          Rename
+        </MenuItem>
+        <Submenu label="Move to…" icon={<FolderInput />}>
+          <MenuItem
+            id="reports"
+            icon={<Folder />}
+            onAction={() => onMove('reports')}
+          >
+            Reports
+          </MenuItem>
+          <MenuItem
+            id="finance"
+            icon={<Folder />}
+            onAction={() => onMove('finance')}
+          >
+            Finance
+          </MenuItem>
+        </Submenu>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Handle actions in `onAction` on the Menu. It gets the `id` of the item.
+- A `shortcut` only shows the keys. Register the shortcut in your app, so it also works when the menu is closed.
+- Set `title` on the Menu. Below 640 px it is the heading of the sheet.
+- Open a confirmation dialog from a destructive item, or offer Undo in a Toast.
 
 <StorybookCard />

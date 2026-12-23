@@ -1,10 +1,123 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React List View live in Storybook.
+excerpt: "Import, examples and every prop of the List View, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onAction` gets the `id` of the row that was pressed.
+
+```tsx
+import { Avatar } from '@med-o/ui/avatar';
+import { ListRow, ListView } from '@med-o/ui/list-view';
+
+export function Inbox({ onOpen }: { onOpen: (id: string) => void }) {
+  return (
+    <ListView aria-label="Inbox" onAction={(id) => onOpen(String(id))}>
+      <ListRow
+        id="lena"
+        title="Lena Schmidt"
+        description="The new logo is ready"
+        meta="10:42"
+        unread
+        leading={<Avatar name="Lena Schmidt" decorative />}
+      />
+      <ListRow
+        id="paul"
+        title="Paul Wagner"
+        description="Can we move the meeting?"
+        meta="Yesterday"
+        leading={<Avatar name="Paul Wagner" decorative />}
+      />
+    </ListView>
+  );
+}
+```
+
+### Settings that lead to a page
+
+`href` makes the row a link, `chevron` shows it.
+
+```tsx
+import { Bell, CreditCard } from 'lucide-react';
+import { ListRow, ListRowIcon, ListView } from '@med-o/ui/list-view';
+
+export function Settings() {
+  return (
+    <ListView aria-label="Settings" variant="card">
+      <ListRow
+        id="notifications"
+        title="Notifications"
+        href="/settings/notifications"
+        chevron
+        leading={
+          <ListRowIcon>
+            <Bell />
+          </ListRowIcon>
+        }
+      />
+      <ListRow
+        id="billing"
+        title="Billing"
+        href="/settings/billing"
+        chevron
+        leading={
+          <ListRowIcon>
+            <CreditCard />
+          </ListRowIcon>
+        }
+      />
+    </ListView>
+  );
+}
+```
+
+### Loading and empty
+
+The skeleton rows show while `isLoading` is set. `emptyState` shows once the list is there and has no rows.
+
+```tsx
+import { EmptyState } from '@med-o/ui/empty-state';
+import { ListRow, ListView } from '@med-o/ui/list-view';
+
+interface Message {
+  id: string;
+  from: string;
+  subject: string;
+}
+
+export function Messages({ messages }: { messages?: Message[] }) {
+  return (
+    <ListView
+      aria-label="Messages"
+      isLoading={messages === undefined}
+      items={messages ?? []}
+      emptyState={
+        <EmptyState type="all-done" size="inline" title="No messages yet" />
+      }
+    >
+      {(message) => <ListRow title={message.from} description={message.subject} />}
+    </ListView>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Leave out `onAction` when you set `selectionMode="multiple"`. With both, React Aria runs the action on a click instead of toggling the row.
+- Set `isLoading` while the rows load and pass `emptyState` for the finished, empty result. The skeleton list is marked busy, and “No messages yet” is then only shown when it is true.
+- Use `href` and `chevron` together on a row that goes to another page. The row is then a link for the router, and the chevron shows it.
 
 <StorybookCard />

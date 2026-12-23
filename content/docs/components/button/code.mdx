@@ -1,10 +1,84 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Button live in Storybook.
+excerpt: "Import, examples and every prop of the Button, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onPress` runs on click, tap, Enter and Space.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+
+export function Save() {
+  return <Button onPress={() => console.log('Saved')}>Save changes</Button>;
+}
+```
+
+### While the action runs
+
+`isPending` shows a spinner and ignores further presses. The button keeps the focus.
+
+```tsx
+import { useState } from 'react';
+import { Button } from '@med-o/ui/button';
+
+export function Publish({ publish }: { publish: () => Promise<void> }) {
+  const [isPending, setPending] = useState(false);
+  return (
+    <Button
+      isPending={isPending}
+      onPress={async () => {
+        setPending(true);
+        try {
+          await publish();
+        } finally {
+          setPending(false);
+        }
+      }}
+    >
+      {isPending ? 'Publishing…' : 'Publish'}
+    </Button>
+  );
+}
+```
+
+### Buttons that belong together
+
+`ButtonGroup` sets the order, the gap and how they stack on a phone.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+
+export function FooterActions({ onCancel }: { onCancel: () => void }) {
+  return (
+    <ButtonGroup context="footer">
+      <Button variant="secondary" onPress={onCancel}>
+        Cancel
+      </Button>
+      <Button type="submit">Save changes</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`.
+- While the action runs, set `isPending` and change the label (“Saving…”).
+- In forms, set `type="submit"` on the main button.
+- To go to another page, use a Link, not a button with a click handler.
 
 <StorybookCard />

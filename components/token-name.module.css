@@ -1,0 +1,73 @@
+/*
+ * A token name that copies (components/token-name.tsx). It looks like the code cell it stands in; hover, pressed and
+ * focus are the ones of the library. Tokens only.
+ */
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+  /* The padding lies outside, so the name keeps the edge of its column. */
+  margin: calc(-1 * var(--medo-space-1)) calc(-1 * var(--medo-space-2));
+  padding: var(--medo-space-1) var(--medo-space-2);
+  border: 0;
+  border-radius: var(--medo-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  /* On the text line, so a row with a swatch is as high as one without. */
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.token[data-hovered] {
+  background: var(--medo-color-state-hover);
+}
+
+.token[data-pressed] {
+  background: var(--medo-color-state-pressed);
+}
+
+.token[data-focus-visible] {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+
+.swatch {
+  flex: none;
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-sm);
+  forced-color-adjust: none;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--medo-color-text-secondary);
+  opacity: 0;
+}
+
+.icon svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+.token[data-hovered] .icon,
+.token[data-focus-visible] .icon,
+.icon[data-copied] {
+  opacity: 1;
+}
+
+/* Without a pointer that hovers the icon is always there: nothing else says that the name can be pressed. */
+@media (hover: none) {
+  .icon {
+    opacity: 1;
+  }
+}
+
+/* A small button in a table row: its text stands on the line of the row, and the row stays as high as the others. */
+.inRow {
+  margin-block: calc(-1 * var(--medo-space-1-5));
+}

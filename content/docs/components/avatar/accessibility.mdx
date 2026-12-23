@@ -26,9 +26,6 @@ The one exception is “+N” in an AvatarGroup with `onMorePress`. It is a butt
 - Pass the full name as `name`, not the initials. The Avatar makes the initials itself, and the name is what a screen reader reads.
 - Set `decorative` when the name stands next to the Avatar, so it is not read twice. A decorative Avatar also hides its status: put the status into the visible text then.
 - Give every AvatarGroup an `aria-label` that says what the people have in common, such as “Assignees”. In a list, add the object: “Assignees of Invoice 2041”, so each group has its own name.
-- Pass `onMorePress` when people need to know who is behind “+N”, and open the full list in a Popover or a Dialog. Without it “+N” is text, read as “2 more”, and the hidden names can’t be reached.
-- An Avatar has no press event. To open a profile, put it into a link or a button; the name of the Avatar then names that control.
-- Use photos without transparent areas. The initials stay below the image, so they show through wherever the photo is transparent.
 
 ## Testing status
 

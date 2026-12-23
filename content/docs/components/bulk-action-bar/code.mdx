@@ -1,10 +1,81 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Bulk Action Bar live in Storybook.
+excerpt: "Import, examples and every prop of the Bulk Action Bar, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The bar shows as soon as `count` is above 0. Keep it mounted all the time.
+
+```tsx
+import { useState } from 'react';
+import { Archive, Trash2 } from 'lucide-react';
+import { BulkActionBar } from '@med-o/ui/bulk-action-bar';
+import { ListRow, ListView } from '@med-o/ui/list-view';
+
+const files = [
+  { id: 'report', name: 'Q3-Report.pdf' },
+  { id: 'budget', name: 'Budget-2027.xlsx' },
+];
+
+export function Files() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  return (
+    <>
+      <ListView
+        aria-label="Files"
+        selectionMode="multiple"
+        selectedKeys={selected}
+        onSelectionChange={(keys) =>
+          setSelected(
+            new Set(
+              keys === 'all' ? files.map((file) => file.id) : [...keys].map(String),
+            ),
+          )
+        }
+      >
+        {files.map((file) => (
+          <ListRow key={file.id} id={file.id} title={file.name} />
+        ))}
+      </ListView>
+      <BulkActionBar
+        count={selected.size}
+        onClear={() => setSelected(new Set())}
+        actions={[
+          {
+            label: 'Archive',
+            icon: <Archive />,
+            onAction: () => console.log('Archive', [...selected]),
+          },
+          {
+            label: 'Delete',
+            icon: <Trash2 />,
+            variant: 'danger',
+            onAction: () => console.log('Delete', [...selected]),
+          },
+        ]}
+      />
+    </>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Clear the selection in `onClear`. The × and Esc both call it, and focus goes back to the row the user came from.
+- Open an Alert Dialog from a `danger` action, or run it and offer Undo in a Toast. The bar itself doesn’t ask before it runs an action.
+- Leave the texts to the library where it has your language (English and German). For another language, pass `countLabel`, `clearLabel`, `moreLabel` and `aria-label`; `countLabel` gets the count, so it can handle plural forms.
 
 <StorybookCard />

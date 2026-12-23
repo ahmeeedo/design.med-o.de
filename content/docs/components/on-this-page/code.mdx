@@ -1,10 +1,104 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React On This Page live in Storybook.
+excerpt: "Import, examples and every prop of the On This Page, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The `id` of each item is the `id` of its heading.
+
+```tsx
+import { OnThisPage } from '@med-o/ui/on-this-page';
+
+export function Outline() {
+  return (
+    <OnThisPage
+      items={[
+        { id: 'overview', label: 'Overview' },
+        { id: 'install', label: 'Install' },
+        { id: 'next-steps', label: 'Next steps' },
+      ]}
+    />
+  );
+}
+```
+
+### Beside the text, or above it
+
+The rail needs a column of its own. On narrow screens the disclosure takes its place.
+
+```css title="page.css"
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--medo-size-width-sm);
+  gap: var(--medo-layout-gap-group);
+}
+.page__rail {
+  position: sticky;
+  inset-block-start: var(--medo-space-6);
+  align-self: start;
+}
+.page__disclosure {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page__rail {
+    display: none;
+  }
+  .page__disclosure {
+    display: block;
+  }
+}
+```
+
+```tsx
+import type { ReactNode } from 'react';
+import { OnThisPage } from '@med-o/ui/on-this-page';
+
+const items = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'install', label: 'Install' },
+  { id: 'next-steps', label: 'Next steps' },
+];
+
+export function LongPage({ children }: { children: ReactNode }) {
+  return (
+    <div className="page">
+      <div>
+        <div className="page__disclosure">
+          <OnThisPage items={items} variant="disclosure" />
+        </div>
+        {children}
+      </div>
+      <div className="page__rail">
+        <OnThisPage items={items} variant="rail" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every target the `id` of its item. The links are plain `#id` anchors and work before the page has loaded its scripts.
+- Set `scroll-margin-top` on the targets when the page has a sticky header. The jump puts the target at the top of the viewport, where the header would cover it.
+- Make the rail’s column sticky. The component does not stick by itself.
+- The rail follows the scroll of the window, not of a scroll container. Use it on pages that scroll as a whole.
+- Leave the default title to the package’s translations, which come in English and German. Set `label` only for a different title, and translate it yourself.
 
 <StorybookCard />

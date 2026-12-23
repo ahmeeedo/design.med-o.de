@@ -1,10 +1,76 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Icon Button live in Storybook.
+excerpt: "Import, examples and every prop of the Icon Button, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The `aria-label` is the name for screen readers and the text of the tooltip.
+
+```tsx
+import { Bell } from 'lucide-react';
+import { IconButton } from '@med-o/ui/icon-button';
+
+export function Notifications() {
+  return (
+    <IconButton
+      icon={<Bell />}
+      aria-label="Notifications"
+      onPress={() => console.log('Open')}
+    />
+  );
+}
+```
+
+### With a shortcut
+
+The button shows the keys. Your app listens for them.
+
+```tsx
+import { useEffect } from 'react';
+import { Search } from 'lucide-react';
+import { IconButton } from '@med-o/ui/icon-button';
+
+export function SearchButton({ onOpen }: { onOpen: () => void }) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey))
+        return;
+      event.preventDefault();
+      onOpen();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onOpen]);
+
+  return (
+    <IconButton
+      icon={<Search />}
+      aria-label="Search"
+      shortcut="Mod+K"
+      onPress={onOpen}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`.
+- Write `shortcut` in `aria-keyshortcuts` syntax, such as `Control+K`, or `Mod+K` for ⌘ on Apple devices and Ctrl elsewhere. It only shows and announces the keys: register the shortcut in your app.
+- To go to another page, pass `href`. The button renders a link, so screen readers announce a link; with `target="_blank"` it adds `rel="noopener noreferrer"` and “(opens in a new tab)” to the name.
+- While the action runs, set `isPending`. A spinner replaces the icon and the button keeps its size, so the layout does not move.
 
 <StorybookCard />

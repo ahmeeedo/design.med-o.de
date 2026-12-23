@@ -1,10 +1,75 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Switch live in Storybook.
+excerpt: "Import, examples and every prop of the Switch, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onChange` gets the new state.
+
+```tsx
+import { useState } from 'react';
+import { Switch } from '@med-o/ui/switch';
+
+export function DarkMode() {
+  const [isOn, setOn] = useState(false);
+  return (
+    <Switch isSelected={isOn} onChange={setOn}>
+      Dark mode
+    </Switch>
+  );
+}
+```
+
+### Save it right away
+
+`isLoading` blocks a second press while the request runs. The thumb moves when the setting is saved.
+
+```tsx
+import { useState } from 'react';
+import { Switch } from '@med-o/ui/switch';
+
+export function EmailReports({ save }: { save: (on: boolean) => Promise<void> }) {
+  const [isOn, setOn] = useState(false);
+  const [isSaving, setSaving] = useState(false);
+  return (
+    <Switch
+      isSelected={isOn}
+      isLoading={isSaving}
+      description="Every Monday at 8 a.m."
+      onChange={async (on) => {
+        setSaving(true);
+        try {
+          await save(on);
+          setOn(on);
+        } finally {
+          setSaving(false);
+        }
+      }}
+    >
+      Weekly report by email
+    </Switch>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `isSelected` with `onChange`, or `defaultSelected` when you don’t hold the state. `onChange` gets the new value as a boolean, not an event.
+- Set `isLoading` while the request runs, not `isDisabled`. The switch is then read-only, so a second press can’t start a second request, and it keeps the keyboard focus, which a disabled switch would lose.
+- When you control the switch, set `isSelected` after the request has succeeded. The thumb then moves only when the setting is saved, and a failed request leaves it where it was.
+- Don’t mirror the switch for right-to-left languages yourself. The thumb follows the direction of the page: with `dir="rtl"` it moves to the left when on.
 
 <StorybookCard />

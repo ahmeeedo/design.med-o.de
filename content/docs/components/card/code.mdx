@@ -1,10 +1,100 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Card live in Storybook.
+excerpt: "Import, examples and every prop of the Card, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A title and the content. Nothing else is required.
+
+```tsx
+import { Card } from '@med-o/ui/card';
+
+export function Plan() {
+  return (
+    <Card title="Team plan" subtitle="12 of 20 seats used">
+      The plan renews on March 1.
+    </Card>
+  );
+}
+```
+
+### The whole card as a link
+
+`href` makes the full area clickable. Screen readers hear one link with the title.
+
+```tsx
+import { Card } from '@med-o/ui/card';
+import { Image } from '@med-o/ui/image';
+
+export function Article() {
+  return (
+    <Card
+      href="/blog/soil"
+      title="How healthy is your soil?"
+      subtitle="6 minutes to read"
+      media={<Image src="/blog/soil.jpg" alt="" ratio="16:9" />}
+    >
+      Four signs you can check without a lab.
+    </Card>
+  );
+}
+```
+
+### With actions
+
+`headerActions` sits next to the title, `footer` below the content.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Card } from '@med-o/ui/card';
+import { Menu, MenuButton, MenuItem, MenuTrigger } from '@med-o/ui/menu';
+import { Pencil, Trash2 } from 'lucide-react';
+
+export function Report() {
+  return (
+    <Card
+      title="Soil report"
+      headerActions={
+        <MenuTrigger>
+          <MenuButton aria-label="More actions for Soil report" size="sm" />
+          <Menu title="Soil report">
+            <MenuItem id="rename" icon={<Pencil />}>
+              Rename
+            </MenuItem>
+            <MenuItem id="delete" icon={<Trash2 />} variant="danger">
+              Delete
+            </MenuItem>
+          </Menu>
+        </MenuTrigger>
+      }
+      footer={
+        <Button variant="secondary" size="sm" href="/reports/soil">
+          Open report
+        </Button>
+      }
+    >
+      Last updated on October 12.
+    </Card>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Don’t put a link card inside a link card, and keep links in the body rare: every control inside is one more tab stop above the stretched link.
+- Pass `target` or router options through `linkProps`, not through a click handler on the card. The link then keeps “Open in new tab” and the keyboard.
 
 <StorybookCard />

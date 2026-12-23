@@ -1,10 +1,92 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Empty State live in Storybook.
+excerpt: "Import, examples and every prop of the Empty State, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Say what will be here and offer the first step.
+
+```tsx
+import { EmptyState } from '@med-o/ui/empty-state';
+
+export function NoProjects({ onCreate }: { onCreate: () => void }) {
+  return (
+    <EmptyState
+      type="first-use"
+      title="No projects yet"
+      description="A project holds the files and tasks of one piece of work."
+      action={{ label: 'Create project', onPress: onCreate }}
+    />
+  );
+}
+```
+
+### No results in a table
+
+`renderEmptyState` of the TableBody shows it in place of the rows.
+
+```tsx
+import { EmptyState } from '@med-o/ui/empty-state';
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@med-o/ui/table';
+
+interface Invoice {
+  id: string;
+  customer: string;
+}
+
+export function Invoices({
+  invoices,
+  onReset,
+}: {
+  invoices: Invoice[];
+  onReset: () => void;
+}) {
+  return (
+    <Table aria-label="Invoices">
+      <TableHeader>
+        <Column isRowHeader>Invoice</Column>
+        <Column>Customer</Column>
+      </TableHeader>
+      <TableBody
+        items={invoices}
+        renderEmptyState={() => (
+          <EmptyState
+            type="no-results"
+            size="inline"
+            title="No invoices match your filters"
+            action={{ label: 'Clear filters', onPress: onReset }}
+          />
+        )}
+      >
+        {(invoice) => (
+          <Row>
+            <Cell>{invoice.id}</Cell>
+            <Cell>{invoice.customer}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `size="inline"` inside a list or table. It renders a plain block with the title as a paragraph, so it adds no landmark and no heading there.
+- Pass `href` to `secondaryAction` when it goes to another page. It then renders a Link, which screen readers announce as a link; without `href` it is a text button.
+- Don’t render an Empty State while content loads. Show a Skeleton first, so “No projects yet” isn’t announced and then replaced.
 
 <StorybookCard />

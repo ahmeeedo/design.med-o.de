@@ -1,10 +1,83 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Image & Media components live in Storybook.
+excerpt: "Import, examples and every prop of the Image & Media, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`ratio` keeps the space free until the file has loaded, so nothing jumps.
+
+```tsx
+import { Image } from '@med-o/ui/image';
+
+export function Cover() {
+  return (
+    <Image
+      src="/trail.jpg"
+      alt="A narrow trail along a ridge at sunrise"
+      ratio="16:9"
+    />
+  );
+}
+```
+
+### A video thumbnail
+
+`play` draws the play button. The link or button around the image makes it work.
+
+```tsx
+import { Figure, Image } from '@med-o/ui/image';
+
+export function Video() {
+  return (
+    <Figure caption="The ridge trail in two minutes" credit="Lena Schmidt">
+      <a href="/videos/ridge" aria-label="Play video: Ridge trail, 2:14">
+        <Image src="/trail.jpg" alt="" ratio="16:9" play="lg" badge="2:14" />
+      </a>
+    </Figure>
+  );
+}
+```
+
+### A video from another service
+
+Nothing loads from the service before the person agrees. Store the choice in your consent manager.
+
+```tsx
+import { useState } from 'react';
+import { EmbedConsent } from '@med-o/ui/embed-consent';
+
+export function ProductTour() {
+  const [isAllowed, setAllowed] = useState(false);
+  return (
+    <EmbedConsent
+      type="video"
+      provider="Example Video"
+      title="Video: Product tour"
+      src="https://video.example.com/embed/tour"
+      privacyHref="https://video.example.com/privacy"
+      isConsented={isAllowed}
+      onConsent={(remember) => remember && setAllowed(true)}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Set `ratio`, or `width` and `height` with `ratio="original"`. Without them the frame holds 3:2 while the file loads and jumps to the ratio of the file after it.
+- Store the choice from `onConsent(remember)` per provider in your consent manager and pass it back as `isConsented`. The embed then loads at once for users who agreed, without a second click.
 
 <StorybookCard />

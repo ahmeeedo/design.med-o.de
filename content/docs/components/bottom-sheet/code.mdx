@@ -1,10 +1,89 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Bottom Sheet live in Storybook.
+excerpt: "Import, examples and every prop of the Bottom Sheet, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Put the trigger and the sheet into a `DialogTrigger`. The body has no padding, so a list can use the full width. Text and fields bring their own.
+
+```tsx
+import { BottomSheet } from '@med-o/ui/bottom-sheet';
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+
+export function DeliveryDetails() {
+  return (
+    <DialogTrigger>
+      <Button variant="secondary">Delivery details</Button>
+      <BottomSheet title="Delivery details">
+        <p style={{ margin: 0, padding: 'var(--medo-space-4)' }}>
+          Your order arrives on Friday between 9 and 12.
+        </p>
+      </BottomSheet>
+    </DialogTrigger>
+  );
+}
+```
+
+### With a button that closes it
+
+`footer` as a function gets `close`.
+
+```tsx
+import { useState } from 'react';
+import { BottomSheet } from '@med-o/ui/bottom-sheet';
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+import { Radio, RadioGroup } from '@med-o/ui/radio';
+
+export function SortOrder() {
+  const [order, setOrder] = useState('newest');
+  return (
+    <DialogTrigger>
+      <Button variant="secondary">Sort</Button>
+      <BottomSheet
+        title="Sort by"
+        footer={(close) => (
+          <Button size="lg" onPress={close}>
+            Show results
+          </Button>
+        )}
+      >
+        <div style={{ padding: 'var(--medo-space-4)' }}>
+          <RadioGroup
+            aria-label="Sort by"
+            size="lg"
+            value={order}
+            onChange={setOrder}
+          >
+            <Radio value="newest">Newest first</Radio>
+            <Radio value="price">Lowest price first</Radio>
+          </RadioGroup>
+        </div>
+      </BottomSheet>
+    </DialogTrigger>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Wrap the trigger and the sheet in a `DialogTrigger`, or control it with `isOpen` and `onOpenChange`. Inside a `DialogTrigger` the trigger says whether the sheet is open, and the focus returns to it without code.
+- Pass `footer` as a function when a button closes the sheet: `footer={(close) => <Button onPress={close}>Save</Button>}`. The sheet then closes the same way as with Esc, and the focus returns to the trigger.
+- Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view the next time, and the title matches what the user expects.
+- Save or discard in `onOpenChange`, not only in your footer buttons. With `isDismissable={false}` and `isKeyboardDismissDisabled`, the close button and the swipe still close the sheet.
 
 <StorybookCard />

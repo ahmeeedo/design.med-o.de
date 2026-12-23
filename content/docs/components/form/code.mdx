@@ -1,10 +1,123 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Form live in Storybook.
+excerpt: "Import, examples and every prop of the Form, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onSave` gets the data once every field is valid. While its promise runs, the submit button is pending. The two classes set the distance between the fields.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { TextField } from '@med-o/ui/text-field';
+
+export function Profile({ save }: { save: (data: FormData) => Promise<void> }) {
+  return (
+    <Form className="medo-stack medo-gap-fields" onSave={save}>
+      <TextField label="Name" name="name" autoComplete="name" isRequired />
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        isRequired
+      />
+      <ButtonGroup context="content">
+        <Button type="submit">Save changes</Button>
+      </ButtonGroup>
+    </Form>
+  );
+}
+```
+
+### Errors from the server
+
+Reject with `FieldErrors`. Each message shows at the field with the same `name`, and the focus goes to the first one.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { FieldErrors, Form } from '@med-o/ui/form';
+import { TextField } from '@med-o/ui/text-field';
+
+export function SignUp() {
+  return (
+    <Form
+      className="medo-stack medo-gap-fields"
+      onSave={async (data) => {
+        const response = await fetch('/api/accounts', {
+          method: 'POST',
+          body: data,
+        });
+        if (response.status === 409) {
+          throw new FieldErrors({
+            email: 'This email address is already registered. Sign in instead.',
+          });
+        }
+        // Everything else shows “could not save” above the fields.
+        if (!response.ok) throw new Error('Sign-up failed');
+      }}
+    >
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        isRequired
+      />
+      <ButtonGroup context="content">
+        <Button type="submit">Create account</Button>
+      </ButtonGroup>
+    </Form>
+  );
+}
+```
+
+### A label that follows the saving
+
+Children as a function get `isPending`.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { TextField } from '@med-o/ui/text-field';
+
+export function Feedback({ send }: { send: (data: FormData) => Promise<void> }) {
+  return (
+    <Form className="medo-stack medo-gap-fields" onSave={send}>
+      {({ isPending }) => (
+        <>
+          <TextField label="Your feedback" name="feedback" multiline isRequired />
+          <ButtonGroup context="content">
+            <Button type="submit">
+              {isPending ? 'Sending…' : 'Send feedback'}
+            </Button>
+          </ButtonGroup>
+        </>
+      )}
+    </Form>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Save in `onSave`, not in `onSubmit`. It runs only when every field is valid, and its promise keeps the form pending.
+- Give every field a `name` that matches the keys of `FieldErrors`. The Form finds the field for the message and the focus by that name.
+- Reject with `new FieldErrors({ email: '…' })` for problems of a field. Any other rejection shows the “could not save” Alert, so don’t throw a plain `Error` for a field.
+- Leave `isPending` off the submit Button: it follows the form, and screen readers hear the pending state. Use the children function `({ isPending }) => …` when the label changes too, such as “Saving…”.
+- Pass the result of a server action as `validationErrors`. The Form compares it by content, so a new object with the same messages does not move the focus again.
 
 <StorybookCard />

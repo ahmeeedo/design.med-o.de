@@ -5,11 +5,14 @@
  * title or its block number, with a header comment naming its source. The temp folder gets a node_modules link to this repo's node_modules, so imports
  * and @types resolve exactly as in the site. Errors are reported with the MDX path and line, never the temp path.
  *
+ * The code behind “Show code” is checked the same way, so what the site offers to copy compiles in an app: every entry of
+ * public/example-code/<page>.json, written by scripts/example-code.mjs just before (npm run check:samples).
+ *
  * Skip a block on purpose with the info string `tsx nocheck` or `ts nocheck`, e.g. for a fragment that is not a
  * complete module. Getting started has some: scripts/check-getting-started.mjs builds that page in real projects. Exit 1 on a type error, 0 when every block passes or there is nothing to check.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,6 +84,8 @@ function typeCheck(samples) {
         moduleResolution: 'bundler',
         jsx: 'react-jsx',
         strict: true,
+        // For the collected code of the examples: an import too many means the collecting is wrong.
+        noUnusedLocals: true,
         noEmit: true,
         skipLibCheck: true,
         isolatedModules: true,
@@ -126,10 +131,23 @@ for (const mdx of listMdx('content')) {
   });
 }
 
+const EXAMPLES = 'public/example-code';
+for (const file of existsSync(join(ROOT, EXAMPLES)) ? readdirSync(join(ROOT, EXAMPLES)) : []) {
+  const page = file.replace('.json', '');
+  for (const [id, { code }] of Object.entries(JSON.parse(readFileSync(join(ROOT, EXAMPLES, file), 'utf8')))) {
+    samples.push({ mdx: `content/docs/components/${page}/guidelines.mdx, example ${id}`, line: 1, lang: 'tsx', code, name: `example-code/${page}/${id}.tsx` });
+  }
+}
+
 if (samples.length === 0) {
   console.log('Code samples: no ts or tsx block in content/, nothing to check.');
 } else {
-  const output = typeCheck(samples);
+  // A sample in the text may show a value without using it.
+  const output = typeCheck(samples)
+    .split(/\r?\n/)
+    .filter((line) => !(line.includes('error TS6133') && !/samples[\\/]example-code/.test(line)))
+    .join('\n')
+    .trim();
   if (!output) {
     console.log(`Code samples: ${samples.length} blocks type-check.`);
   } else {

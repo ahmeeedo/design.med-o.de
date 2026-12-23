@@ -79,8 +79,9 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
       { heading: 'Related' },
     ],
   },
-  'component/styling': sections('Color', 'Typography', 'Structure', 'Sizes'),
-  'component/code': { sections: [fromData('React')] },
+  'component/styling': sections('Color', 'Typography', 'Structure', 'Sizes', 'Classes and states'),
+  // The first two and Props are filled from the manifest (api-blocks.tsx); Usage and Notes are written per page.
+  'component/code': sections('Import', 'Parts', 'Usage', 'Props', 'Notes'),
   'component/accessibility': sections(
     'What med.o provides',
     'Keyboard',

@@ -22,10 +22,7 @@ excerpt: What the Stepper does for accessibility, the keys it uses and how it is
 ## Development recommendations
 
 - Name the region after the task: `aria-label="Checkout"`. Without it, every Stepper is called “Progress”, and two of them on a page can’t be told apart.
-- Give every Step an `onPress` (steps on one page) or an `href` (one URL per step). Only done steps use it, so people can go back but not skip ahead.
 - After Next, Back or a Stepper link, move the focus to the heading of the new step (`tabIndex={-1}` on the heading). Otherwise the focus stays on a button or link that has moved on.
-- Keep `layout="auto"`, so phones get the compact form. Set `compact` only for a narrow container on a wide screen.
-- Keep the answers of every step in state above the Stepper, so going back loses nothing.
 
 ## Testing status
 

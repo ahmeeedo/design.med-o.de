@@ -23,11 +23,7 @@ excerpt: What the Date & Time fields do for accessibility, the keys they use and
 ## Development recommendations
 
 - Pass `label` as text. The picker reuses it as the name of the dialog and the title of the sheet; with an element as label, or with no label, set `aria-label` so all three have a name.
-- Keep values as `@internationalized/date` objects: `parseDate('2026-10-12')` in, `toString()` out. A calendar date has no time zone, so it can’t shift by a day on the way to your API.
-- Wrap the app in an `I18nProvider` with the language of the page. It sets the order of the segments, their names for screen readers and the built-in texts such as “Open calendar”.
 - Mark a field in another language with `lang` on an element around it. Screen readers then read its texts with the right voice.
-- Set `minValue`, `maxValue` and `isDateUnavailable` instead of checking the date yourself. The calendar disables these days, a typed date is checked against them, and the built-in message names the rule.
-- Replace `texts.unavailable` with the reason: “We are closed on weekends. Choose a weekday.” The default only says that the day is not available.
 
 ## Testing status
 

@@ -1,10 +1,109 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Select live in Storybook.
+excerpt: "Import, examples and every prop of the Select, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onChange` gets the `id` of the chosen option.
+
+```tsx
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { Option } from '@med-o/ui/list-box';
+import { Select } from '@med-o/ui/select';
+
+export function Country() {
+  const [country, setCountry] = useState<Key | null>(null);
+  return (
+    <Select
+      label="Country"
+      placeholder="Choose a country"
+      value={country}
+      onChange={setCountry}
+    >
+      <Option id="de">Germany</Option>
+      <Option id="at">Austria</Option>
+      <Option id="ch">Switzerland</Option>
+    </Select>
+  );
+}
+```
+
+### In a form
+
+With a `name` the Select sends the `id` along.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { ListBoxSection, Option } from '@med-o/ui/list-box';
+import { Select } from '@med-o/ui/select';
+
+export function Assign({ save }: { save: (data: FormData) => Promise<void> }) {
+  return (
+    <Form className="medo-stack medo-gap-fields" onSave={save}>
+      <Select label="Owner" name="owner" isRequired>
+        <ListBoxSection title="Design">
+          <Option id="lena">Lena Schmidt</Option>
+        </ListBoxSection>
+        <ListBoxSection title="Engineering">
+          <Option id="paul">Paul Wagner</Option>
+          <Option id="jonas">Jonas Bauer</Option>
+        </ListBoxSection>
+      </Select>
+      <ButtonGroup context="content">
+        <Button type="submit">Assign</Button>
+      </ButtonGroup>
+    </Form>
+  );
+}
+```
+
+### A filter with several values
+
+`commit="onClose"` loads the results once, when the list closes.
+
+```tsx
+import { Option } from '@med-o/ui/list-box';
+import { Select } from '@med-o/ui/select';
+
+export function StatusFilter({ onApply }: { onApply: (status: string[]) => void }) {
+  return (
+    <Select
+      aria-label="Status"
+      placeholder="Status"
+      size="sm"
+      selectionMode="multiple"
+      commit="onClose"
+      onApply={(keys) => onApply(keys.map(String))}
+    >
+      <Option id="open">Open</Option>
+      <Option id="paid">Paid</Option>
+      <Option id="overdue">Overdue</Option>
+    </Select>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `value` with `onChange`, or `defaultValue` when you don’t hold the state. `onChange` gets the `id` of the option, an array of ids with `selectionMode="multiple"`, and `null` when a single value is cleared.
+- Set `name` on the Select. The hidden native select then submits the value with the form, and autofill and native validation work.
+- Pass `errorMessage` together with `isInvalid`, and validate on submit or blur. An error that appears while the list is open interrupts the choice.
+- For filters, set `commit="onClose"` and load the results in `onApply`. It runs once when the list closes and only if the selection changed, so the page doesn’t reload after every option.
+- Give an Option a `textValue` when its children are not plain text. The field and the system picker show this text, and type-ahead searches it.
 
 <StorybookCard />

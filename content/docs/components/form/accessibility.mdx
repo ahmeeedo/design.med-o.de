@@ -23,11 +23,6 @@ The Form adds one key: Enter in a single-line field submits it. Tab moves throug
 
 ## Development recommendations
 
-- Save in `onSave`, not in `onSubmit`. It runs only when every field is valid, and its promise keeps the form pending.
-- Give every field a `name` that matches the keys of `FieldErrors`. The Form finds the field for the message and the focus by that name.
-- Reject with `new FieldErrors({ email: '…' })` for problems of a field. Any other rejection shows the “could not save” Alert, so don’t throw a plain `Error` for a field.
-- Leave `isPending` off the submit Button: it follows the form, and screen readers hear the pending state. Use the children function `({ isPending }) => …` when the label changes too, such as “Saving…”.
-- Pass the result of a server action as `validationErrors`. The Form compares it by content, so a new object with the same messages does not move the focus again.
 - Don’t reset the form after an error. The Form keeps the input on purpose, so people only correct what is wrong.
 
 ## Testing status

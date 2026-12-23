@@ -22,12 +22,8 @@ excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how 
 
 ## Development recommendations
 
-- Wrap the trigger and the sheet in a `DialogTrigger`, or control it with `isOpen` and `onOpenChange`. Inside a `DialogTrigger` the trigger says whether the sheet is open, and the focus returns to it without code.
 - Always pass `title`, and don’t add an `aria-label`. The title is the heading of the sheet and names the dialog.
-- Pass `footer` as a function when a button closes the sheet: `footer={(close) => <Button onPress={close}>Save</Button>}`. The sheet then closes the same way as with Esc, and the focus returns to the trigger.
 - Don’t move the focus from code when the sheet opens. Set `autoFocus` on a field only when the sheet is for typing, such as a search.
-- Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view the next time, and the title matches what the user expects.
-- Save or discard in `onOpenChange`, not only in your footer buttons. With `isDismissable={false}` and `isKeyboardDismissDisabled`, the close button and the swipe still close the sheet.
 
 ## Testing status
 

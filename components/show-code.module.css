@@ -1,0 +1,5 @@
+/* The code takes the whole width below its example, also in a grid with two columns. */
+.code {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}

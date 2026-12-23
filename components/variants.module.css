@@ -41,9 +41,18 @@
   max-inline-size: var(--medo-container-prose);
 }
 
-/* Below 640 px the text goes under the example, as on the phone frames. */
+/*
+ * Below 640 px the text goes under the example, as on the phone frames. Everything stands below each other there, so
+ * only the distance says what belongs together: example, text and “Show code” stay close, the next variant is far.
+ */
 @media (max-width: 639.98px) {
+  .listOfRows,
+  .listOfFull {
+    gap: var(--medo-layout-gap-section);
+  }
+
   .rows {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--medo-space-3);
   }
 }

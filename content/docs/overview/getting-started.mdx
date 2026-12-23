@@ -293,6 +293,20 @@ Then this is the whole CSS file:
 
 [Styling](/docs/guides/styling) lists the classes and what replaces each Tailwind default.
 
+## Bundle size
+
+Your app loads only what it imports. These are the sizes in a production build, minified and compressed with gzip, without React.
+
+| What you import | Size |
+| --- | --- |
+| `Stack` and `Container` | {facts.sizeLayout} |
+| One `Button`, with the base that all controls share | {facts.sizeButton} |
+| A form screen: `Form`, `TextField`, `Select`, `Checkbox`, `Button` | {facts.sizeForm} |
+| Every component | {facts.sizeAll} |
+| The stylesheet, `styles.css` | {facts.sizeStyles} |
+
+`@med-o/ui` and a path such as `@med-o/ui/button` give the same size, because your build tool leaves out what you don’t use. This site writes the paths, so you see where a name comes from.
+
 ## Next steps
 
 These pages go deeper, in the order you are likely to need them.

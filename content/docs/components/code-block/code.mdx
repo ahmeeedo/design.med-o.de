@@ -1,10 +1,68 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Code Block live in Storybook.
+excerpt: "Import, examples and every prop of the Code Block, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+In a server component, `highlight()` colors the code at build time. No highlighting code reaches the browser. It needs the package `shiki`.
+
+```tsx
+import { CodeBlock } from '@med-o/ui/code-block';
+import { highlight } from '@med-o/ui/highlight';
+
+const code = `import { Button } from '@med-o/ui/button';`;
+
+export async function Example() {
+  return (
+    <CodeBlock
+      code={code}
+      language="tsx"
+      tokens={await highlight(code, 'tsx')}
+      title="app.tsx"
+      copyable
+    />
+  );
+}
+```
+
+### The same code in variants
+
+`CodeBlockTabs` takes two to four variants.
+
+```tsx
+import { CodeBlockTabs } from '@med-o/ui/code-block';
+
+export function Install() {
+  return (
+    <CodeBlockTabs
+      aria-label="Package manager"
+      copyable
+      items={[
+        { id: 'npm', label: 'npm', code: 'npm install @med-o/ui' },
+        { id: 'pnpm', label: 'pnpm', code: 'pnpm add @med-o/ui' },
+      ]}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Call `highlight()` at build time or in a server component and pass the result as `tokens`. Shiki is large, and the page shows the code before any script runs.
+- Pass the code once, as `code`. The copy button copies exactly this string, so it must be the complete, working code.
+- Don’t add line numbers or prompts (`$`) to the code string. Use `lineNumbers`: CSS numbers are not copied and not read.
 
 <StorybookCard />

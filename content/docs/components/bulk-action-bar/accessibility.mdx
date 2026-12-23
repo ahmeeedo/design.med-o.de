@@ -25,9 +25,6 @@ The bar is one tab stop. Inside it, the left and right arrow keys move between t
 
 - Render the bar right after the Table or List View in the DOM. It is fixed to the viewport, so only the DOM order decides that Tab reaches it next.
 - Keep the component mounted and pass `count={0}` without a selection. Its live region then stays in the page, and the next count is announced reliably.
-- Clear the selection in `onClear`. The × and Esc both call it, and focus goes back to the row the user came from.
-- Open an Alert Dialog from a `danger` action, or run it and offer Undo in a Toast. The bar itself doesn’t ask before it runs an action.
-- Leave the texts to the library where it has your language (English and German). For another language, pass `countLabel`, `clearLabel`, `moreLabel` and `aria-label`; `countLabel` gets the count, so it can handle plural forms.
 - Give each bar its own `aria-label` when a page has more than one. Screen readers list toolbars by name.
 
 ## Testing status

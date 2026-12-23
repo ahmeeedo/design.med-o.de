@@ -1,10 +1,138 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Combobox live in Storybook.
+excerpt: "Import, examples and every prop of the Combobox, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Pass the list as `defaultItems`. Typing filters it.
+
+```tsx
+import { Combobox } from '@med-o/ui/combobox';
+import { Option } from '@med-o/ui/list-box';
+
+const people = [
+  { id: 'anna', name: 'Anna Müller' },
+  { id: 'ben', name: 'Ben Lorenz' },
+  { id: 'can', name: 'Can Çetin' },
+];
+
+export function Owner() {
+  return (
+    <Combobox label="Owner" defaultItems={people}>
+      {(person) => <Option id={person.id}>{person.name}</Option>}
+    </Combobox>
+  );
+}
+```
+
+### Several values and new ones
+
+With `onCreate` the last option adds what the person typed. Return the key of the new item.
+
+```tsx
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { Combobox } from '@med-o/ui/combobox';
+import { Option } from '@med-o/ui/list-box';
+
+export function Labels() {
+  const [labels, setLabels] = useState([
+    { id: 'design', name: 'Design' },
+    { id: 'research', name: 'Research' },
+  ]);
+  const [selected, setSelected] = useState<Key[]>(['design']);
+  return (
+    <Combobox
+      label="Labels"
+      selectionMode="multiple"
+      defaultItems={labels}
+      value={selected}
+      onChange={(keys) => setSelected([...keys])}
+      onCreate={(name) => {
+        const id = name.toLowerCase();
+        setLabels((current) => [...current, { id, name }]);
+        return id;
+      }}
+    >
+      {(label) => <Option id={label.id}>{label.name}</Option>}
+    </Combobox>
+  );
+}
+```
+
+### Search on the server
+
+`items` instead of `defaultItems` turns the filter off: the server decides what matches.
+
+```tsx
+import { useEffect, useState } from 'react';
+import { Combobox } from '@med-o/ui/combobox';
+import { Option } from '@med-o/ui/list-box';
+
+interface City {
+  id: string;
+  name: string;
+}
+
+export function CityField({
+  search,
+}: {
+  search: (term: string, signal: AbortSignal) => Promise<City[]>;
+}) {
+  const [term, setTerm] = useState('');
+  const [cities, setCities] = useState<City[]>([]);
+  const [isLoading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const request = new AbortController();
+    // Waits until the typing pauses, and drops an answer that comes too late.
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      try {
+        setCities(await search(term, request.signal));
+      } finally {
+        if (!request.signal.aborted) setLoading(false);
+      }
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      request.abort();
+    };
+  }, [term, search]);
+
+  return (
+    <Combobox
+      label="City"
+      items={cities}
+      inputValue={term}
+      onInputChange={setTerm}
+      isLoading={isLoading}
+    >
+      {(city) => <Option id={city.id}>{city.name}</Option>}
+    </Combobox>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give an Option a `textValue` when its children are not plain text. Filtering, the value in the field and the tags use it, and the bold match only works on plain text.
+- Pass `defaultItems` for a list you hold in the browser; the Combobox filters it. For a server search pass `items`, `inputValue`, `onInputChange` and `isLoading`, and filter on the server.
+- Pass `errorMessage` together with `isInvalid`. Without a message the field only turns red, and the component warns in the console during development.
+- Return the key of the new item from `onCreate` and add the item to your list in the same handler. The Combobox then selects it and shows it as a tag.
+- Listen to `onChange` also when you use `commit="onClose"`. `onApply` only runs in the Bottom Sheet; in the popover every choice arrives through `onChange`.
 
 <StorybookCard />

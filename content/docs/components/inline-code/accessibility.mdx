@@ -21,11 +21,7 @@ excerpt: What inline code does for accessibility, why it has no keys and how it 
 
 ## Development recommendations
 
-- Pass a string as `children`: the type allows nothing else, so the code stays one text node.
-- Keep `translate="no"`. Browser translation would otherwise change prop names and values.
 - Don’t add `role` or `aria-label`: the text is read as it is, and a label would hide the value.
-- Without React, write `<code class="medo-code" translate="no">`. In a `medo-prose` container, plain `<code>` looks the same.
-- Don’t set `white-space: nowrap` on a parent: long values must break to stay on screen at 390 px.
 
 ## Testing status
 

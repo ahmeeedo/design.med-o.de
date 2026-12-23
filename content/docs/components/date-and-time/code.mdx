@@ -1,10 +1,84 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Date & Time components live in Storybook.
+excerpt: "Import, examples and every prop of the Date & Time, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Values are objects from `@internationalized/date`, not `Date`.
+
+```tsx
+import { useState } from 'react';
+import { parseDate, type CalendarDate } from '@internationalized/date';
+import { DatePicker } from '@med-o/ui/date-picker';
+
+export function DueDate() {
+  const [date, setDate] = useState<CalendarDate | null>(parseDate('2026-10-12'));
+  return <DatePicker label="Due date" value={date} onChange={setDate} />;
+}
+```
+
+### Only the days you allow
+
+The calendar disables the other days, and a typed date gets the message.
+
+```tsx
+import { getLocalTimeZone, isWeekend, today } from '@internationalized/date';
+import { useLocale } from 'react-aria-components';
+import { DatePicker } from '@med-o/ui/date-picker';
+
+export function Appointment() {
+  const { locale } = useLocale();
+  const now = today(getLocalTimeZone());
+  return (
+    <DatePicker
+      label="Appointment"
+      minValue={now}
+      maxValue={now.add({ months: 3 })}
+      isDateUnavailable={(date) => isWeekend(date, locale)}
+      texts={{ unavailable: 'We are closed on weekends. Choose a weekday.' }}
+    />
+  );
+}
+```
+
+### A period with presets
+
+`presets` adds Today, Last 7 days and more next to the calendar.
+
+```tsx
+import { DateRangePicker } from '@med-o/ui/date-picker';
+
+export function ReportPeriod() {
+  return (
+    <DateRangePicker
+      label="Period"
+      presets
+      onChange={(range) =>
+        console.log(range?.start.toString(), range?.end.toString())
+      }
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Keep values as `@internationalized/date` objects: `parseDate('2026-10-12')` in, `toString()` out. A calendar date has no time zone, so it can’t shift by a day on the way to your API.
+- Wrap the app in an `I18nProvider` with the language of the page. It sets the order of the segments, their names for screen readers and the built-in texts such as “Open calendar”.
+- Set `minValue`, `maxValue` and `isDateUnavailable` instead of checking the date yourself. The calendar disables these days, a typed date is checked against them, and the built-in message names the rule.
+- Replace `texts.unavailable` with the reason: “We are closed on weekends. Choose a weekday.” The default only says that the day is not available.
 
 <StorybookCard />

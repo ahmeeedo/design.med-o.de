@@ -18,6 +18,7 @@ import styles from '../app/docs/docs.module.css';
 import { getVersions } from './changelog';
 import { checkSections } from './content-schema';
 import type { DocPage } from './docs-content';
+import { remarkExampleCode } from './example-frames';
 import { DocsHero, type DocsHeroProps } from './docs-hero';
 import { DocsOutline } from './docs-outline';
 import { DocsTabs } from './docs-tabs';
@@ -57,9 +58,11 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   const headings: string[] = [];
   const outline: { id: string; label: string }[] = [];
   const usedBlocks: string[] = [];
+  // The live examples stand on the Guidelines tab of a component; scripts/example-code.mjs has written their code.
+  const withExamples = doc.type === 'component' && doc.tab?.slug === 'guidelines';
   const { default: Content } = await evaluate(doc.file, {
     ...runtime,
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, ...(withExamples ? [[remarkExampleCode, { page: doc.slug }] as [typeof remarkExampleCode, { page: string }]] : [])],
     rehypePlugins: [rehypeCodeMeta, [rehypeSections, { headings, outline, blocks: Object.keys(DATA_BLOCKS), usedBlocks }]],
   });
   // A data block's sections follow the "##" sections; pages put their blocks after the text.

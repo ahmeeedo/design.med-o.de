@@ -1,10 +1,78 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React List live in Storybook.
+excerpt: "Import, examples and every prop of the List, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Bullets are the default.
+
+```tsx
+import { List, ListItem } from '@med-o/ui/list';
+
+export function Requirements() {
+  return (
+    <List>
+      <ListItem>A photo of your ID card</ListItem>
+      <ListItem>Your last invoice</ListItem>
+    </List>
+  );
+}
+```
+
+### What a plan includes
+
+`type="check"` puts a check in front of each item, `excluded` a cross.
+
+```tsx
+import { List, ListItem } from '@med-o/ui/list';
+
+export function StarterPlan() {
+  return (
+    <List type="check">
+      <ListItem>5 projects</ListItem>
+      <ListItem>10 GB of storage</ListItem>
+      <ListItem excluded>Priority support</ListItem>
+    </List>
+  );
+}
+```
+
+### Details of a record
+
+A `DescriptionList` for pairs of a term and a value.
+
+```tsx
+import { DescriptionItem, DescriptionList } from '@med-o/ui/list';
+
+export function Invoice() {
+  return (
+    <DescriptionList>
+      <DescriptionItem term="Customer">Northwind Labs</DescriptionItem>
+      <DescriptionItem term="Due date">October 12, 2026</DescriptionItem>
+      <DescriptionItem term="Amount">€1,240.00</DescriptionItem>
+    </DescriptionList>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Set `type="number"` for steps. It renders an `ol`, and `start` continues the count after a paragraph. Don’t type the numbers into the text.
+- Put a second level inside a ListItem, after its text. A List directly inside a List is invalid HTML, and it gets neither the indent nor the level 2 marker.
+- Use `excluded` only in a List with `type="check"`. In the other types it changes nothing: no cross, no muted text and no hidden prefix.
+- Put only DescriptionItems into a DescriptionList. Each one renders a `div` with a `dt` and a `dd`, the only grouping a `dl` allows.
 
 <StorybookCard />

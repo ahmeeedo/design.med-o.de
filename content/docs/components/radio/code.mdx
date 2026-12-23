@@ -1,10 +1,73 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Radio live in Storybook.
+excerpt: "Import, examples and every prop of the Radio, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The group holds the value, each Radio stands for one.
+
+```tsx
+import { useState } from 'react';
+import { Radio, RadioGroup } from '@med-o/ui/radio';
+
+export function Delivery() {
+  const [speed, setSpeed] = useState('standard');
+  return (
+    <RadioGroup label="Delivery" value={speed} onChange={setSpeed}>
+      <Radio value="standard" description="3 to 5 days, free">
+        Standard
+      </Radio>
+      <Radio value="express" description="Tomorrow, €9.90">
+        Express
+      </Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### In a form
+
+With a `name` the group sends its value along. `isRequired` asks for a choice.
+
+```tsx
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { Radio, RadioGroup } from '@med-o/ui/radio';
+
+export function Contact({ save }: { save: (data: FormData) => Promise<void> }) {
+  return (
+    <Form className="medo-stack medo-gap-fields" onSave={save}>
+      <RadioGroup label="How can we reach you?" name="channel" isRequired>
+        <Radio value="email">Email</Radio>
+        <Radio value="phone">Phone</Radio>
+      </RadioGroup>
+      <ButtonGroup context="content">
+        <Button type="submit">Send</Button>
+      </ButtonGroup>
+    </Form>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `defaultValue` when you don’t hold the state, or `value` with `onChange`. `onChange` gets the `value` of the selected Radio as a string, not an event.
+- Give every Radio its own `value` and set `name` on the RadioGroup. The group sends the selected value with the form under this name.
+- Put `isDisabled`, `isInvalid` and `isRequired` on the RadioGroup. The group passes the state to its options and to screen readers; `isRequired` also shows the asterisk after the label.
+- Pass `errorMessage` together with `isInvalid`. Without a message the circles only turn red, and the component warns in the console during development.
+- Set `isDisabled` on a single Radio when only this option is not available. The arrow keys then skip it and the other options keep working.
 
 <StorybookCard />

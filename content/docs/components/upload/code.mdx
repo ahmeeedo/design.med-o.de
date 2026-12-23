@@ -1,10 +1,93 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Upload live in Storybook.
+excerpt: "Import, examples and every prop of the Upload, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+You hold the list of files and send them. The field shows their state.
+
+```tsx
+import { useState } from 'react';
+import { UploadField, type UploadFile } from '@med-o/ui/upload';
+
+export function Attachments() {
+  const [files, setFiles] = useState<UploadFile[]>([]);
+
+  const update = (id: string, change: Partial<UploadFile>) =>
+    setFiles((current) =>
+      current.map((file) => (file.id === id ? { ...file, ...change } : file)),
+    );
+
+  /** XMLHttpRequest, because fetch does not report the progress of an upload. */
+  const send = (id: string, file: File) => {
+    const request = new XMLHttpRequest();
+    request.upload.onprogress = (event) => update(id, { loaded: event.loaded });
+    request.onload = () =>
+      update(
+        id,
+        request.status < 300
+          ? { status: 'done' }
+          : { status: 'error', error: 'The server did not take the file.' },
+      );
+    request.onerror = () =>
+      update(id, {
+        status: 'error',
+        error: 'Upload interrupted. Check your connection.',
+      });
+    request.open('POST', '/api/files');
+    request.send(file);
+  };
+
+  return (
+    <UploadField
+      label="Attachments"
+      files={files}
+      acceptedFileTypes={['.pdf', 'image/*']}
+      typesLabel="PDF or images"
+      maxSize={10_000_000}
+      onAdd={(added) => {
+        for (const file of added) {
+          const id = crypto.randomUUID();
+          setFiles((current) => [
+            ...current,
+            {
+              id,
+              name: file.name,
+              size: file.size,
+              type: file.type,
+              status: 'uploading',
+            },
+          ]);
+          send(id, file);
+        }
+      }}
+      onRemove={(id) =>
+        setFiles((current) => current.filter((file) => file.id !== id))
+      }
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Give every file a stable `id`, such as `crypto.randomUUID()` when it is added. The field follows each file by its id to announce “uploaded” once and to move the focus after a remove.
+- Update `loaded` from the progress events of your upload. Without it the bar is indeterminate and the meta line shows only the size.
+- Pass `typesLabel` together with `acceptedFileTypes`. The hint and the message for a rejected file use it (“Use PDF, JPG or PNG.”); without it the message can’t say what is allowed.
+- Pass `onRetry`, and set `canRetry: false` on a file that the server rejected. Retry then shows only where a second try can work.
+- Check a required field on submit and pass the result as `errorMessage`: “Add at least one file.” `isRequired` adds the asterisk after the label and tells screen readers that the field is required, but it does not check anything.
 
 <StorybookCard />

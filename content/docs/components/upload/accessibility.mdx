@@ -23,11 +23,6 @@ excerpt: What the Upload does for accessibility, the keys it uses and how it is 
 ## Development recommendations
 
 - Pass `label`, not only `aria-label`. The File trigger builds the name of its button from the label (“Attachments, Choose file”); `aria-label` only names the group around the field, in every layout.
-- Give every file a stable `id`, such as `crypto.randomUUID()` when it is added. The field follows each file by its id to announce “uploaded” once and to move the focus after a remove.
-- Update `loaded` from the progress events of your upload. Without it the bar is indeterminate and the meta line shows only the size.
-- Pass `typesLabel` together with `acceptedFileTypes`. The hint and the message for a rejected file use it (“Use PDF, JPG or PNG.”); without it the message can’t say what is allowed.
-- Pass `onRetry`, and set `canRetry: false` on a file that the server rejected. Retry then shows only where a second try can work.
-- Check a required field on submit and pass the result as `errorMessage`: “Add at least one file.” `isRequired` adds the asterisk after the label and tells screen readers that the field is required, but it does not check anything.
 
 ## Testing status
 

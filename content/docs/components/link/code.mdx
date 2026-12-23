@@ -1,10 +1,79 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Link live in Storybook.
+excerpt: "Import, examples and every prop of the Link, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A link in a sentence takes the size of the text around it.
+
+```tsx
+import { Link } from '@med-o/ui/link';
+
+export function Terms() {
+  return (
+    <p>
+      By signing up you accept our <Link href="/terms">terms of use</Link>.
+    </p>
+  );
+}
+```
+
+### To another website
+
+`external` shows the icon, `target` opens the new tab and says so to screen readers.
+
+```tsx
+import { Link } from '@med-o/ui/link';
+
+export function Source() {
+  return (
+    <Link
+      href="https://www.w3.org/TR/WCAG22/"
+      variant="standalone"
+      external
+      target="_blank"
+    >
+      WCAG 2.2
+    </Link>
+  );
+}
+```
+
+### With the router of your app
+
+Wrap the app once. All links of the library then change the page without loading it again. This is the setup for Next.js.
+
+```tsx
+'use client';
+
+import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import { RouterProvider } from 'react-aria-components';
+
+export function Providers({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  return <RouterProvider navigate={router.push}>{children}</RouterProvider>;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Always set `href`. Without it the Link renders a `<span role="link">`, and opening in a new tab, copying the address and the context menu are gone.
+- Set `external` and `target="_blank"` together for another website. `external` only shows the icon; the hidden text and `rel="noopener noreferrer"` come from `target="_blank"`.
+- Leave `newTabLabel` empty unless your wording differs. The built-in text follows the language of the `I18nProvider`: English and German are built in.
+- Wrap your app in `RouterProvider` once. Internal paths then go through your router; without it every internal link loads the whole page again.
 
 <StorybookCard />

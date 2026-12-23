@@ -1,10 +1,69 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Grid live in Storybook.
+excerpt: "Import, examples and every prop of the Grid, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Without `columns` the Grid places as many items next to each other as fit.
+
+```tsx
+import { Card } from '@med-o/ui/card';
+import { Grid } from '@med-o/ui/layout';
+
+export function Projects() {
+  return (
+    <Grid minItemSize="var(--medo-size-width-lg)">
+      <Card title="Website relaunch" href="/projects/website" />
+      <Card title="Annual report" href="/projects/report" />
+      <Card title="Trade fair" href="/projects/fair" />
+    </Grid>
+  );
+}
+```
+
+### Content and sidebar
+
+`columns="layout"` uses the layout grid: 12 columns on a desktop, 8 on a tablet, 4 on a phone. `span` says how many an area takes, and never takes more than there are.
+
+```tsx
+import { Grid, GridItem } from '@med-o/ui/layout';
+
+export function PageLayout({
+  children,
+  sidebar,
+}: {
+  children: React.ReactNode;
+  sidebar: React.ReactNode;
+}) {
+  return (
+    <Grid columns="layout">
+      <GridItem as="main" span={8}>
+        {children}
+      </GridItem>
+      <GridItem as="aside" span={4}>
+        {sidebar}
+      </GridItem>
+    </Grid>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- It renders on the server and needs no client component around it.
+- Set `minItemSize` with a `size-width-*` token, not with a px value. The tokens are in rem, so with a larger browser font size the grid shows fewer columns and the text in the items keeps its room.
 
 <StorybookCard />

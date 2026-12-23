@@ -1,10 +1,151 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Navigation live in Storybook.
+excerpt: "Import, examples and every prop of the Navigation, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The header of a website: logo, links and up to two actions. Below 768 px the links move into a menu.
+
+```tsx
+import { NavItem, SiteHeader, SkipLink } from '@med-o/ui/navigation';
+
+export function Header({ path }: { path: string }) {
+  return (
+    <>
+      <SkipLink href="#main" />
+      <SiteHeader
+        logo={<a href="/">Harbor</a>}
+        actions={[
+          { label: 'Log in', href: '/login', variant: 'ghost' },
+          { label: 'Get started', href: '/signup', variant: 'primary' },
+        ]}
+      >
+        <NavItem href="/features" isCurrent={path === '/features'}>
+          Features
+        </NavItem>
+        <NavItem href="/pricing" isCurrent={path === '/pricing'}>
+          Pricing
+        </NavItem>
+      </SiteHeader>
+    </>
+  );
+}
+```
+
+### The frame of an app
+
+The side navigation on larger screens, the tab bar on phones, and a header with the title of the page.
+
+```tsx
+import type { ReactNode } from 'react';
+import { FolderClosed, House, Settings, Users } from 'lucide-react';
+import { AppHeader } from '@med-o/ui/app-header';
+import { BottomTabBar, TabBarItem, TabBarMore } from '@med-o/ui/bottom-tab-bar';
+import { NavItem } from '@med-o/ui/navigation';
+import { SideNav } from '@med-o/ui/side-nav';
+
+export function AppShell({
+  path,
+  title,
+  children,
+}: {
+  path: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div style={{ display: 'flex', minBlockSize: '100dvh' }}>
+      <SideNav logo="Harbor" logoMark="H" user={{ name: 'Lena Schmidt' }}>
+        <NavItem href="/" icon={<House />} isCurrent={path === '/'}>
+          Home
+        </NavItem>
+        <NavItem
+          href="/projects"
+          icon={<FolderClosed />}
+          isCurrent={path === '/projects'}
+        >
+          Projects
+        </NavItem>
+        <NavItem href="/team" icon={<Users />} isCurrent={path === '/team'}>
+          Team
+        </NavItem>
+        <NavItem
+          href="/settings"
+          icon={<Settings />}
+          isCurrent={path === '/settings'}
+        >
+          Settings
+        </NavItem>
+      </SideNav>
+      <div style={{ flex: 1, minInlineSize: 0 }}>
+        <AppHeader title={title} />
+        <main id="main">{children}</main>
+      </div>
+      <BottomTabBar>
+        <TabBarItem href="/" icon={<House />} isCurrent={path === '/'}>
+          Home
+        </TabBarItem>
+        <TabBarItem
+          href="/projects"
+          icon={<FolderClosed />}
+          isCurrent={path === '/projects'}
+        >
+          Projects
+        </TabBarItem>
+        <TabBarMore>
+          <NavItem href="/team" icon={<Users />}>
+            Team
+          </NavItem>
+          <NavItem href="/settings" icon={<Settings />}>
+            Settings
+          </NavItem>
+        </TabBarMore>
+      </BottomTabBar>
+    </div>
+  );
+}
+```
+
+### A list of links on its own
+
+`NavList` for a navigation outside of the ready-made bars, such as the pages of a help center.
+
+```tsx
+import { NavGroup, NavItem, NavList } from '@med-o/ui/navigation';
+
+export function HelpPages() {
+  return (
+    <NavList aria-label="Help">
+      <NavItem href="/help" isCurrent>
+        Overview
+      </NavItem>
+      <NavGroup label="Billing" defaultOpen>
+        <NavItem href="/help/invoices">Invoices</NavItem>
+        <NavItem href="/help/plans">Plans</NavItem>
+      </NavGroup>
+    </NavList>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Links change the page through your router when the app has a `RouterProvider`.
+- Render `SideNav` and `BottomTabBar` both. Each one hides where the other takes over, at 640 px.
+- Keep the state of a collapsed `SideNav` per user, with `isCollapsed` and `onCollapsedChange`.
+- Set `isCurrent` on the one `NavItem` of the open page. It sets `aria-current="page"`, and a closed group that holds this item shows the mark in its place.
 
 <StorybookCard />

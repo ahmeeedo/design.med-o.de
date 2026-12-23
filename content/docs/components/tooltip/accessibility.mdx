@@ -23,12 +23,8 @@ The Tooltip never takes focus. The keys act on its trigger.
 
 ## Development recommendations
 
-- Wrap the trigger and the Tooltip in `TooltipTrigger`. It links the two: while the tooltip is open, the trigger points to it with `aria-describedby`, so a screen reader reads the text after the name.
 - Still set `aria-label` on a trigger without a visible label. The tooltip is a description that exists only while it is open, so it cannot be the name.
-- Don’t add a Tooltip to an Icon Button or an icon-only Toggle Button. They show their `aria-label` as a tooltip themselves; change the text with `tooltip` and turn it off with `tooltip={false}` when the name is visible next to the button.
 - Use a control that takes keyboard focus as the trigger: a Button, an Icon Button, a Toggle Button or a Link. `TooltipTrigger` hands hover and focus to that control, so plain text, an icon or a disabled button opens no tooltip.
-- A `shortcut` only shows the keys. Register the shortcut in your app, and on an Icon Button pass it as `Mod+C`: the button formats it for the platform and sets `aria-keyshortcuts`.
-- Keep the timing of `TooltipTrigger`: 500 ms `delay` and 100 ms `closeDelay`. The 100 ms let the pointer cross the gap to the tooltip, which stays open while the pointer is on it (WCAG 1.4.13).
 
 ## Testing status
 

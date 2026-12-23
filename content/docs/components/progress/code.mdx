@@ -1,10 +1,86 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Progress live in Storybook.
+excerpt: "Import, examples and every prop of the Progress, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A bar for work you can measure. `value` goes from 0 to 100.
+
+```tsx
+import { ProgressBar } from '@med-o/ui/progress';
+
+export function Upload({ percent }: { percent: number }) {
+  return <ProgressBar label="Uploading Q3-Report.pdf" value={percent} />;
+}
+```
+
+### Until the work is done
+
+`status` and a new `description` tell people, and screen readers, how it ended.
+
+```tsx
+import { ProgressBar } from '@med-o/ui/progress';
+
+export function Import({ done, total }: { done: number; total: number }) {
+  const isDone = done === total;
+  return (
+    <ProgressBar
+      label="Importing contacts"
+      value={done}
+      maxValue={total}
+      valueLabel={`${done} of ${total}`}
+      status={isDone ? 'success' : undefined}
+      description={
+        isDone ? `${total} contacts imported` : 'This can take a few minutes.'
+      }
+    />
+  );
+}
+```
+
+### While content loads
+
+A `Skeleton` in the shape of what comes, a `Spinner` for a short wait.
+
+```tsx
+import { Stack } from '@med-o/ui/layout';
+import { Skeleton, Spinner } from '@med-o/ui/progress';
+
+export function ProfileLoading() {
+  return (
+    <Stack direction="horizontal" gap="content" align="center" aria-busy="true">
+      <Skeleton shape="circle" />
+      <Skeleton shape="text" lines={2} width="var(--medo-size-width-md)" />
+    </Stack>
+  );
+}
+
+export function Checking() {
+  return (
+    <p role="status">
+      <Spinner size="sm" decorative /> Checking your address…
+    </p>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Pass `value` between `minValue` and `maxValue` (0 and 100 by default). The component works out the percentage, shows it and gives it to screen readers.
+- Use `valueLabel` for a value in words: “64%, 2 of 3 files”. It replaces the percentage next to the label and in the announcement.
+- Set `isIndeterminate` while the length is unknown. The bar then has no value, and the value next to the label is hidden.
 
 <StorybookCard />

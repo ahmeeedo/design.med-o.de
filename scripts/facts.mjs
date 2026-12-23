@@ -1,6 +1,6 @@
 /**
  * Facts about the installed packages, as generated/facts.json: version, components per status, built-in texts, text
- * classes, tokens and releases. The content writes them as `{facts.version}` and docs-content.ts puts the value in,
+ * classes, tokens, bundle sizes and releases. The content writes them as `{facts.version}` and docs-content.ts puts the value in,
  * so a number in a text is never typed by hand and never goes stale (check-blocks.mjs fails on a typed version).
  * Runs before `dev` and `build`, like page-dates.mjs. Reads only the installed packages; without them the build could
  * not run either, so an error here stops it.
@@ -14,7 +14,7 @@ import { getTokenDocs } from '../components/tokens.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const manifest = await getManifest();
-const { components, version } = manifest;
+const { components, version, sizes } = manifest;
 const ui = JSON.parse(readFileSync(`${ROOT}node_modules/@med-o/ui/package.json`, 'utf8'));
 
 /** "Button", "Button and Link", "Button, Link and Tag" */
@@ -55,6 +55,14 @@ const breaking = releases.filter((r) => r.entries.some((e) => e.breaking));
 const withSteps = components.filter((c) => c.a11y.screenReader?.steps?.length);
 const stable = byStatus('stable').map((c) => c.name);
 
+/** A bundle size of the package's size check, as "20 kB" (0.3 kB below 1). */
+const sizeOf = (name) => {
+  const entry = sizes.find((size) => size.name.startsWith(name));
+  if (!entry) throw new Error(`facts: the manifest has no size "${name}" (${sizes.map((size) => size.name).join('; ')})`);
+  const kB = entry.size / 1000;
+  return `${kB < 1 ? kB.toFixed(1) : Math.round(kB)} kB`;
+};
+
 const facts = {
   version,
   minorVersion: `${major}.${minor}`,
@@ -83,6 +91,11 @@ const facts = {
   firstVersion: releases.at(-1).version,
   firstDate: longDate(releases.at(-1).date),
   latestDate: longDate(releases[0].date),
+  sizeLayout: sizeOf('Server layout'),
+  sizeButton: sizeOf('Button'),
+  sizeForm: sizeOf('Form screen'),
+  sizeAll: sizeOf('All components'),
+  sizeStyles: sizeOf('Styles'),
   // The lowest React Aria Components the package allows (^1.22.1 → 1.22.1).
   reactAria: ui.dependencies['react-aria-components'].replace(/^\D+/, ''),
 };

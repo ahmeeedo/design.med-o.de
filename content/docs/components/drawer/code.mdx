@@ -1,10 +1,99 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Drawer live in Storybook.
+excerpt: "Import, examples and every prop of the Drawer, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The Drawer opens from its trigger, as a Dialog does.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+import { Drawer } from '@med-o/ui/drawer';
+
+export function OrderDetails() {
+  return (
+    <DialogTrigger>
+      <Button variant="secondary">Order details</Button>
+      <Drawer title="Order 2041">
+        Shipped on October 12. It arrives on Friday.
+      </Drawer>
+    </DialogTrigger>
+  );
+}
+```
+
+### With unsaved input
+
+`isDirty` asks before the input is lost. `close` closes without a question, `cancel` asks first.
+
+```tsx
+import { useId, useState } from 'react';
+import { Button, ButtonGroup } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+import { Drawer } from '@med-o/ui/drawer';
+import { Form } from '@med-o/ui/form';
+import { TextField } from '@med-o/ui/text-field';
+
+export function EditProfile({ save }: { save: (data: FormData) => Promise<void> }) {
+  const formId = useId();
+  const [isDirty, setDirty] = useState(false);
+  return (
+    <DialogTrigger onOpenChange={() => setDirty(false)}>
+      <Button variant="secondary">Edit profile</Button>
+      <Drawer
+        title="Edit profile"
+        isDirty={isDirty}
+        footer={(_close, cancel) => (
+          <ButtonGroup context="footer">
+            <Button variant="secondary" onPress={cancel}>
+              Cancel
+            </Button>
+            <Button type="submit" form={formId}>
+              Save changes
+            </Button>
+          </ButtonGroup>
+        )}
+      >
+        {(close) => (
+          <Form
+            id={formId}
+            onSave={async (data) => {
+              await save(data);
+              close();
+            }}
+          >
+            <TextField
+              label="Name"
+              name="name"
+              isRequired
+              onChange={() => setDirty(true)}
+            />
+          </Form>
+        )}
+      </Drawer>
+    </DialogTrigger>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Put the trigger and the Drawer in a `DialogTrigger`. The trigger then opens the drawer and gets the focus back when it closes. Use `isOpen` and `onOpenChange` only when something other than a press opens it.
+- Set `isDirty` as soon as a field changes. Closing then asks “Discard changes?”, and a click on the scrim no longer closes the drawer.
+- After saving, call the `close` that `children` and `footer` get as a function. It closes without asking; wire `cancel` to the Cancel button, which asks when `isDirty` is set.
 
 <StorybookCard />

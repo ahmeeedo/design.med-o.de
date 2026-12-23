@@ -13,7 +13,9 @@
  *
  *   Data blocks, each under its own "##" or after the text it belongs to; they render nothing when the manifest has
  *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <A11yNotes /> (what med.o provides) · <KeyboardTable /> (a component that takes no focus:
- *   <KeyboardTable focus={false} />) · <TestingStatus /> · <ScreenReaderSteps /> · <StorybookCard />.
+ *   <KeyboardTable focus={false} />) · <TestingStatus /> · <ScreenReaderSteps />. On the Code tab: <ImportCode /> ·
+ *   <PartsTable /> · <PropsTables /> (api-blocks.tsx) and <StorybookCard /> at the end. On the Styling tab: <ClassesAndStates />; a table
+ *   cell with only a token name copies its CSS variable (token-cell.tsx).
  *
  *   A live example: <Example><Button>Save changes</Button></Example>; with a label below: <ExampleTile label="Primary">.
  *   Several tiles: <Grid>. The variants, under "## Variants" (variants.tsx): <Variants> with one
@@ -36,16 +38,19 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Badge, Button, List, ListItem, Stack } from '@med-o/ui';
+import { ImportCode, PartsTable, PropsTables } from '../api-blocks';
 import { A11yNotes, KeyboardTable, ScreenReaderSteps, TestingStatus } from '../a11y-blocks';
 import { Example, ExampleTile } from '../component-example';
 import { Variant, Variants } from '../variants';
 import { Anatomy } from '../spec/anatomy';
 import { Measure } from '../spec/measure';
 import type { DocPage } from '../docs-content';
-import { getComponent, type ManifestComponent } from '../manifest';
+import { getComponent, getComponents, type ManifestComponent } from '../manifest';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
+import { ClassesAndStates } from '../styling-blocks';
+import { TokenCell } from '../token-cell';
 import { UsageWhen } from '../usage-blocks';
 import { Do, DoDont, Dont, type DoDontRules } from '../do-dont';
 import { contentComponents } from './content';
@@ -79,8 +84,10 @@ function playgroundControl(entry: ManifestComponent, control: ManifestControl): 
     const numeric = control.options.every((option) => typeof option === 'number');
     return {
       name: control.name,
+      label: control.label,
       kind: 'choice',
       options,
+      optionLabels: control.optionLabels ?? options,
       default: String(control.default ?? options[0]),
       mapping: control.mapping,
       ...(numeric && { numeric: true as const }),
@@ -91,7 +98,7 @@ function playgroundControl(entry: ManifestComponent, control: ManifestControl): 
     if (handler && !entry.props.some((prop) => prop.name === handler)) {
       throw new Error(`Playground for ${entry.name}: control "${control.name}" is a controlled state, but the manifest lists no ${handler} to report its change.`);
     }
-    return { name: control.name, kind: 'boolean', default: control.default === true, ...(handler && { handler }) };
+    return { name: control.name, label: control.label, kind: 'boolean', default: control.default === true, ...(handler && { handler }) };
   }
   return undefined;
 }
@@ -162,6 +169,7 @@ export const componentsComponents: MDXComponents = {
   ...contentComponents,
   p: Paragraph,
   img: SpecImage,
+  td: TokenCell,
   List,
   ListItem,
   Badge,
@@ -178,6 +186,9 @@ export const componentsComponents: MDXComponents = {
   RelatedComponent,
 };
 
+/** What the page of another component describes, because it has none of its own. */
+const SHOWN_WITH: Record<string, string> = { 'Alert Dialog': 'Dialog' };
+
 /** The map for one component page: the data blocks bound to its manifest entry. */
 export async function componentsComponentsFor(doc: DocPage, components: RouteComponents, playground: PlaygroundOptions = {}): Promise<MDXComponents> {
   if (!doc.component) throw new Error(`${doc.file.path}: a component page needs \`component\` in its front matter`);
@@ -188,12 +199,18 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
   ].filter(Boolean);
   if (problems.length) throw new Error(`${doc.file.path}: front matter and manifest disagree – ${problems.join('; ')}`);
 
+  const entries = [entry, ...(await getComponents()).filter((component) => SHOWN_WITH[component.name] === entry.name)];
+
   return {
     ...componentsComponents,
     ...components,
+    ImportCode: () => <ImportCode entries={entries} />,
+    PartsTable: () => <PartsTable entries={entries} />,
+    PropsTables: () => <PropsTables entries={entries} />,
     Playground: () => <PlaygroundBlock entry={entry} components={components} options={playground} />,
     UsageWhen: () => <UsageWhen entry={entry} />,
     DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules}>{children}</DoDont>,
+    ClassesAndStates: () => <ClassesAndStates entry={entry} />,
     A11yNotes: () => <A11yNotes entry={entry} />,
     KeyboardTable: ({ focus }: { focus?: boolean }) => <KeyboardTable entry={entry} focus={focus} />,
     TestingStatus: () => <TestingStatus entry={entry} />,

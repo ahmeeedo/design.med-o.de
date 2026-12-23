@@ -21,12 +21,7 @@ excerpt: What On This Page does for accessibility, the keys it uses and how it i
 
 ## Development recommendations
 
-- Give every target the `id` of its item. The links are plain `#id` anchors and work before the page has loaded its scripts.
-- Set `scroll-margin-top` on the targets when the page has a sticky header. The jump puts the target at the top of the viewport, where the header would cover it.
-- Make the rail’s column sticky. The component does not stick by itself.
 - Hide the variant you don’t show with `display: none`, so it also leaves the accessibility tree.
-- The rail follows the scroll of the window, not of a scroll container. Use it on pages that scroll as a whole.
-- Leave the default title to the package’s translations, which come in English and German. Set `label` only for a different title, and translate it yourself.
 
 ## Testing status
 

@@ -25,10 +25,7 @@ The same is true for Spinner and Skeleton.
 ## Development recommendations
 
 - Pass `label`, or `aria-label` when the name is already visible next to the bar, such as the file name in a row. A `progressbar` without a name is announced as “progress bar” only.
-- Pass `value` between `minValue` and `maxValue` (0 and 100 by default). The component works out the percentage, shows it and gives it to screen readers.
-- Use `valueLabel` for a value in words: “64%, 2 of 3 files”. It replaces the percentage next to the label and in the announcement.
 - Set `status` and a new `description` when the work ends. Only then is the description a polite live region, so “3 of 3 files” is announced once and running updates like “12 s left” are not.
-- Set `isIndeterminate` while the length is unknown. The bar then has no value, and the value next to the label is hidden.
 - Pass `decorative` to a Spinner inside a control or a status text that already says what happens. A Button with `isPending` does this for you; every other Spinner gets an `aria-label`, or the built-in name “Loading”.
 
 ## Testing status

@@ -1,10 +1,119 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Text Field live in Storybook.
+excerpt: "Import, examples and every prop of the Text Field, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+In a Form the field needs a `name`. The rules, such as `isRequired`, bring their own messages.
+
+```tsx
+import { TextField } from '@med-o/ui/text-field';
+
+export function Email() {
+  return (
+    <TextField
+      label="Email"
+      name="email"
+      type="email"
+      autoComplete="email"
+      description="We send the invoice to this address."
+      isRequired
+    />
+  );
+}
+```
+
+### Your own rule
+
+`validate` returns a message, or nothing when the value is fine.
+
+```tsx
+import { TextField } from '@med-o/ui/text-field';
+
+export function ProjectKey() {
+  return (
+    <TextField
+      label="Project key"
+      name="key"
+      description="Three capital letters, such as WEB."
+      validate={(value) =>
+        /^[A-Z]{3}$/.test(value) ? null : 'Use exactly three capital letters.'
+      }
+    />
+  );
+}
+```
+
+### With a button inside
+
+`InputAction` stands at the end of the field.
+
+```tsx
+import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { InputAction, TextField } from '@med-o/ui/text-field';
+
+export function Password() {
+  const [isShown, setShown] = useState(false);
+  return (
+    <TextField
+      label="Password"
+      name="password"
+      type={isShown ? 'text' : 'password'}
+      autoComplete="current-password"
+      trailing={
+        <InputAction
+          icon={isShown ? <EyeOff /> : <Eye />}
+          aria-label={isShown ? 'Hide password' : 'Show password'}
+          onPress={() => setShown(!isShown)}
+        />
+      }
+    />
+  );
+}
+```
+
+### A number
+
+`NumberField` formats the value in the language of the person and rounds it to the step.
+
+```tsx
+import { useState } from 'react';
+import { NumberField } from '@med-o/ui/number-field';
+
+export function Budget() {
+  const [budget, setBudget] = useState(1200);
+  return (
+    <NumberField
+      label="Budget"
+      minValue={0}
+      step={100}
+      formatOptions={{ style: 'currency', currency: 'EUR' }}
+      value={budget}
+      onChange={setBudget}
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Set `type` and `autoComplete` for known kinds of data, such as `type="email"` with `autoComplete="email"`. Touch keyboards then show the right keys, and browsers and password managers can fill in the field.
+- Let the field validate itself with `isRequired`, `type`, `pattern`, `minLength` or `validate`. Errors then appear on blur or on submit and go away as soon as the input is valid; `isInvalid` is for errors you hold yourself.
+- Pass `errorMessage` when you can say more than the built-in text, and always when you set `isInvalid` yourself. The built-in texts cover the rules of the field: required, email, web address, too short, too long. With `isInvalid` alone only the border turns red, and the component warns in the console during development.
+- Treat `characterLimit` as a soft limit: people can type past it, and the form can still be sent. Check the length in `validate` or on the server.
 
 <StorybookCard />

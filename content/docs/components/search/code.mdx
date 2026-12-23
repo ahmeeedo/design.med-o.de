@@ -1,10 +1,118 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Search live in Storybook.
+excerpt: "Import, examples and every prop of the Search, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`onChange` runs while the person types, `onSubmit` on Enter.
+
+```tsx
+import { useState } from 'react';
+import { List, ListItem } from '@med-o/ui/list';
+import { SearchField } from '@med-o/ui/search-field';
+
+const customers = ['Northwind Labs', 'Blue Harbor', 'Atlas Studio'];
+
+export function CustomerSearch() {
+  const [term, setTerm] = useState('');
+  const hits = customers.filter((name) =>
+    name.toLowerCase().includes(term.toLowerCase()),
+  );
+  return (
+    <search>
+      <SearchField
+        aria-label="Search customers"
+        placeholder="Search customers…"
+        value={term}
+        onChange={setTerm}
+      />
+      <p role="status">{hits.length} customers</p>
+      <List>
+        {hits.map((name) => (
+          <ListItem key={name}>{name}</ListItem>
+        ))}
+      </List>
+    </search>
+  );
+}
+```
+
+### Quick search for the whole app
+
+It opens with ⌘ K or Ctrl K and from its trigger. `clientFilter` filters the options while the person types, and `onAction` gets the `id` of the hit.
+
+```tsx
+import { useState } from 'react';
+import { ListBoxSection, Option } from '@med-o/ui/list-box';
+import { QuickSearch } from '@med-o/ui/quick-search';
+import { QuickSearchTrigger } from '@med-o/ui/quick-search-trigger';
+
+export function AppSearch({ open }: { open: (path: string) => void }) {
+  const [isOpen, setOpen] = useState(false);
+  return (
+    <>
+      <QuickSearchTrigger onPress={() => setOpen(true)} />
+      <QuickSearch
+        isOpen={isOpen}
+        onOpenChange={setOpen}
+        clientFilter
+        onAction={(path) => open(String(path))}
+        allResultsHref={(query) => `/search?q=${encodeURIComponent(query)}`}
+      >
+        <ListBoxSection title="Pages">
+          <Option id="/projects">Projects</Option>
+          <Option id="/settings">Settings</Option>
+        </ListBoxSection>
+        <ListBoxSection title="People">
+          <Option id="/people/lena">Lena Schmidt</Option>
+        </ListBoxSection>
+      </QuickSearch>
+    </>
+  );
+}
+```
+
+### A results page
+
+`query` marks the search term in the title and the snippet.
+
+```tsx
+import { Stack } from '@med-o/ui/layout';
+import { SearchResult } from '@med-o/ui/search-result';
+
+export function Results({ query }: { query: string }) {
+  return (
+    <Stack gap="content">
+      <SearchResult
+        type="page"
+        title="Invoice settings"
+        href="/settings/invoices"
+        path="Settings › Billing"
+        snippet="Choose who gets your invoices and in which language."
+        query={query}
+      />
+    </Stack>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- For results from your server leave `clientFilter` out, load them in `onInputChange` and pass `isLoading` meanwhile.
+- `QuickSearchTrigger` only opens the search when you set the state in its `onPress`. The shortcut comes with `QuickSearch`.
+- Start the search in `onSubmit`, which gets the term on Enter. Use `onChange` for results that update while you type, and `onClear` to reset them: it runs for Esc and for the clear button.
 
 <StorybookCard />

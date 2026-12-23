@@ -1,10 +1,98 @@
 ---
 tab: code
-excerpt: Props, examples and the source of the React Checkbox live in Storybook.
+excerpt: "Import, examples and every prop of the Checkbox, for the people who build with it."
 ---
 
-## Documentation
+## Import
 
-Props, examples and the source live in Storybook, generated from the code, so they are always current.
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+One checkbox for one yes or no.
+
+```tsx
+import { useState } from 'react';
+import { Checkbox } from '@med-o/ui/checkbox';
+
+export function Newsletter() {
+  const [isSelected, setSelected] = useState(false);
+  return (
+    <Checkbox isSelected={isSelected} onChange={setSelected}>
+      Send me the newsletter
+    </Checkbox>
+  );
+}
+```
+
+### Several choices with one label
+
+The group holds the value: an array with the `value` of every selected checkbox.
+
+```tsx
+import { useState } from 'react';
+import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
+
+export function Notifications() {
+  const [channels, setChannels] = useState(['email']);
+  return (
+    <CheckboxGroup label="Notify me by" value={channels} onChange={setChannels}>
+      <Checkbox value="email">Email</Checkbox>
+      <Checkbox value="push">Push message</Checkbox>
+      <Checkbox value="sms">Text message</Checkbox>
+    </CheckboxGroup>
+  );
+}
+```
+
+### Select all
+
+`isIndeterminate` shows that some of the items below are selected.
+
+```tsx
+import { useState } from 'react';
+import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
+import { Stack } from '@med-o/ui/layout';
+
+const files = ['Q3-Report.pdf', 'Budget-2027.xlsx', 'Contract.docx'];
+
+export function FileSelection() {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <Stack gap="fields">
+      <Checkbox
+        isSelected={selected.length === files.length}
+        isIndeterminate={selected.length > 0 && selected.length < files.length}
+        onChange={(all) => setSelected(all ? files : [])}
+      >
+        All files
+      </Checkbox>
+      <CheckboxGroup aria-label="Files" value={selected} onChange={setSelected}>
+        {files.map((file) => (
+          <Checkbox key={file} value={file}>
+            {file}
+          </Checkbox>
+        ))}
+      </CheckboxGroup>
+    </Stack>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Use `isSelected` with `onChange`, or `defaultSelected` when you don’t hold the state. `onChange` gets the new value as a boolean, not an event.
+- In a CheckboxGroup, give every Checkbox a `value` and read the selection from the group: `value` and `onChange` work with an array of these values.
+- Put `errorMessage` on the CheckboxGroup, not on its checkboxes. Inside a group a checkbox shows no message of its own, so the error appears once.
+- Pass `errorMessage` together with `isInvalid`. Without a message the box only turns red, and the component warns in the console during development.
+- Set `isIndeterminate` from the state of the items below and clear it yourself. It is controlled: a press does not remove it.
 
 <StorybookCard />
