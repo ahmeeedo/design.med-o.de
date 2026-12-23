@@ -52,7 +52,7 @@ export function ShowCode({ codeId, name, className, children }: { codeId: string
     <>
       <div className={className}>
         {children}
-        <div data-print="no">
+        <div data-print="no" data-pagefind-ignore="all">
           <Button variant="text" size="sm" startIcon={<Code2 />} isPending={state === 'loading'} aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} onPress={toggle}>
             {isOpen ? 'Hide code' : 'Show code'}
             <span className="medo-visually-hidden"> for {name}</span>

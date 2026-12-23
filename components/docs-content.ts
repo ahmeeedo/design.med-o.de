@@ -87,6 +87,8 @@ export interface DocPage {
   title: string;
   /** The tab's own excerpt when it has one, else the page's. */
   excerpt: string;
+  /** What the whole page is about: the excerpt of its first file, on every tab. */
+  summary: string;
   area: AreaId;
   order: number;
   related: string[];
@@ -148,6 +150,7 @@ const entry = (
   rest: Pick<DocPage, 'excerpt' | 'slug' | 'href' | 'pageHref' | 'tab' | 'tabs' | 'file'>,
 ): DocPage => ({
   ...data,
+  summary: data.excerpt,
   related: data.related ?? [],
   keywords: data.keywords ?? [],
   areaLabel: AREAS.find((a) => a.id === data.area)!.label,

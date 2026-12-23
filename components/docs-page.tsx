@@ -115,6 +115,10 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
       <div className={styles.column} data-pagefind-body data-pagefind-meta={doc.tab ? `title:${docTitle(doc)}` : undefined}>
         <DocsTabs tabs={doc.tabs} current={doc.href} header={hero}>
           <Stack gap="group" className={styles.sections}>
+            {/* For the search only: what the whole page is about. A result for its name leads to its start, whichever tab matched. */}
+            <p hidden data-pagefind-meta="summary" data-pagefind-ignore="index">
+              {doc.summary}
+            </p>
             {/* For the search only: other names of the page, weighted like a title. Every tab knows them, its first tab is found by them. */}
             {doc.keywords.length > 0 && (
               <p hidden data-pagefind-meta="keywords" data-pagefind-weight="8" data-pagefind-ignore={doc.href === doc.pageHref ? undefined : 'index'}>

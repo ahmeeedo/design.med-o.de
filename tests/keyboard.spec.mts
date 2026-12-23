@@ -268,6 +268,19 @@ test.describe('phone', () => {
     await expect(searchDialog(page)).toBeHidden();
   });
 
+  test('with a term in the filter the menu shows only the matches', async ({ page }) => {
+    await open(page, DOCS_PAGE);
+    await inBar(page, 'Menu').click();
+    const menu = page.getByRole('dialog', { name: 'Menu' });
+    const field = menu.getByRole('searchbox', { name: 'Filter this menu' });
+    await field.fill('badge');
+    await expect(menu.getByRole('link', { name: 'Showcase' })).toBeHidden();
+    await expect(menu.getByRole('radio', { name: 'Resources' })).toBeHidden();
+    await expect(menu.getByRole('link', { name: 'Badge' })).toBeVisible();
+    await field.fill('');
+    await expect(menu.getByRole('link', { name: 'Showcase' })).toBeVisible();
+  });
+
   for (const how of ['Escape', 'Close'] as const) {
     test(`menu opens with Enter and ${how} returns focus to the menu button`, async ({ page }) => {
       await open(page, '/docs/overview/introduction');
@@ -448,6 +461,30 @@ test.describe('search results', () => {
     expect(new Set(pages).size).toBe(pages.length);
     expect(await results(page, 'xyzqwv')).toEqual([]);
     await expect(searchDialog(page).getByText('No results for “xyzqwv”')).toBeVisible();
+  });
+
+  test('a part of a word marks the title without tearing it, and the text describes the page, not its code', async ({ page }) => {
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    await results(page, 'butt');
+    const first = searchResults(page).first();
+    await expect(first).toContainText('Button');
+    await expect(first).toContainText('Starts an action on the current page');
+    // The marked part and the rest of the word touch.
+    const gap = await first.evaluate((option) => {
+      const box = (text: Node) => {
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        return range.getBoundingClientRect();
+      };
+      const walker = document.createTreeWalker(option, NodeFilter.SHOW_TEXT);
+      const texts: Node[] = [];
+      while (texts.length < 2 && walker.nextNode()) texts.push(walker.currentNode);
+      return { words: texts.map((text) => text.textContent), px: box(texts[1]).left - box(texts[0]).right };
+    });
+    expect(gap.words).toEqual(['Butt', 'on']);
+    expect(Math.abs(gap.px)).toBeLessThan(1);
+    for (const text of await searchResults(page).allTextContents()) expect(text).not.toMatch(/import \{|Show code/);
   });
 
   test('a result opens at its section, with the focus there', async ({ page }) => {
