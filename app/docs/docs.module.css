@@ -63,7 +63,7 @@
   gap: var(--medo-space-16);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .column .sections {
     gap: var(--medo-space-12);
   }
@@ -74,7 +74,7 @@
 }
 
 /* The tabs of a page share the row of a phone, so all four show at 320 px too. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .column [data-page-tabs] :global(.medo-tabs__list) {
     justify-self: stretch;
   }
@@ -87,14 +87,14 @@
 }
 
 /* Below 768 px the tree and the sections of the page open from the bar at the bottom (components/site-header.tsx). */
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .drawer,
   .disclosure {
     display: none;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .docs {
     grid-template-columns: var(--medo-size-width-lg) minmax(0, 1fr);
     box-sizing: border-box;
@@ -128,7 +128,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 90em) {
   .page {
     padding-inline-end: 0;
   }

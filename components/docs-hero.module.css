@@ -15,7 +15,7 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .hero {
     padding: var(--medo-space-6);
   }

@@ -17,8 +17,8 @@ Every token is a CSS variable: `--medo-` plus the token name with dashes. `space
   border-radius: var(--medo-radius-lg);
 }
 
-/* Media queries cannot read variables: write the value of breakpoint/sm. */
-@media (min-width: 640px) {
+/* Media queries cannot read variables: write the value of breakpoint/sm in em, 640 / 16. */
+@media (min-width: 40em) {
   .panel {
     flex-direction: row;
   }
@@ -66,12 +66,10 @@ The theme maps the tokens to classes. One spacing step is `space/1`, so the numb
 For layout code that runs in the browser: media queries in JavaScript and measurements. Values are resolved; the layout tokens hold the mobile values.
 
 ```ts title="layout.ts" lineNumbers
-import { tokens } from '@med-o/design-tokens/js';
+// matchMedia cannot read CSS variables: write the value of breakpoint/sm in em, 640 / 16.
+const tablet = window.matchMedia('(min-width: 40em)');
 
-// matchMedia cannot read CSS variables: use the breakpoint value.
-const tablet = window.matchMedia(`(min-width: ${tokens['breakpoint-sm']})`);
-
-// tokens holds the mobile value of each layout token. Read the current one from CSS.
+// The JavaScript tokens hold the mobile values of the layout. Read the current one from CSS.
 const gutter = getComputedStyle(document.documentElement).getPropertyValue('--medo-layout-gutter');
 
 tablet.addEventListener('change', () => console.log(tablet.matches, gutter));

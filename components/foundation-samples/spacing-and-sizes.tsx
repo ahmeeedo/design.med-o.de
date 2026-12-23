@@ -55,7 +55,7 @@ function resolve(file: ModeFile, keys: string[], tokens: Map<string, DocToken>, 
 /** The width where each layout mode starts, from the media queries of tokens.css that set --medo-layout-columns. */
 async function modeStarts(tokens: Map<string, DocToken>): Promise<Record<Mode, DocToken | undefined>> {
   const css = await readPackageFile('dist/css/tokens.css');
-  const widths = [...css.matchAll(/@media \(min-width: (\d+px)\) \{\s*:root \{\s*--medo-layout-columns:/g)].map((m) => m[1]);
+  const widths = [...css.matchAll(/@media \(min-width: ([\d.]+)em\) \{\s*:root \{\s*--medo-layout-columns:/g)].map((m) => `${Number(m[1]) * 16}px`);
   if (widths.length !== 2) throw new Error(`${PACKAGE}/dist/css/tokens.css: expected 2 layout mode queries, found ${widths.length}`);
   const breakpoint = (width: string) => {
     const token = [...tokens.values()].find((t) => t.path[0] === 'breakpoint' && t.light === width);

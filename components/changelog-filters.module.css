@@ -22,7 +22,7 @@
   max-inline-size: var(--medo-size-width-2xl);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .search {
     flex-direction: column;
   }

@@ -80,13 +80,13 @@
   display: none;
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .column:nth-child(n + 5) {
     display: none;
   }
 }
 
-@media (min-width: 640px) and (max-width: 1023.98px) {
+@media (min-width: 40em) and (max-width: 63.99875em) {
   .column:nth-child(n + 9) {
     display: none;
   }
@@ -98,7 +98,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .mobile {
     display: none;
   }

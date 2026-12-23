@@ -1,5 +1,5 @@
 /* Below 640 px the title steps down one size, as the headings in the text do. The element makes the rule win over the text class. */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   h1.title {
     font: var(--medo-typography-display-md);
   }

@@ -110,7 +110,7 @@
  * with the inline gap and round corners each, as a strip would break at every row end. The three layers stack;
  * the arrows would point sideways into nothing.
  */
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .ramp {
     grid-template-columns: repeat(auto-fill, minmax(var(--medo-size-width-3xs), 1fr));
     gap: var(--medo-layout-gap-inline);

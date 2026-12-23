@@ -20,7 +20,7 @@
  * so the last lines of the footer are not under it. The bar is 56 high (control/lg + space/2) with space/1 around
  * its entries and stands space/4 above the edge.
  */
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .page {
     padding-block-end: calc(var(--medo-size-control-lg) + var(--medo-space-12) + env(safe-area-inset-bottom));
   }

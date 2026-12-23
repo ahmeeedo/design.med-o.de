@@ -197,6 +197,7 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Print** (`app/print.css`): text and examples without the frame of the site, always in Light.
 - **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.
 - **Generated files:** `npm run generate` writes everything in `generated/`, `public/example-code/` and `public/playground-pictures/`; it runs before `dev` and `build`.
+- **Breakpoints in em** (from design system 0.33): media queries are written in em (`40em` for 640 px), container queries in rem, in the library and in the CSS of this site. With a larger font in the browser the layout for smaller screens starts earlier. Check it with a default font size of 24 px at 1280, 900 and 390 px: nothing may scroll sideways.
 - **Playground controls** stand on a grid and stack on a phone. A drawn spec image (`<SpecImage>`) keeps at least 640 px and scrolls in a narrower column.
 - **Content rule for lists:** at most 25 words and two code terms per item. The check prints how many items are longer and in which files; the Accordion pages have none. Shortening them is the content pass over all component pages.
 - **When to use and when not to use** show checks and crosses, on component pages (`UsageWhen`) and on patterns.

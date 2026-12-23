@@ -118,7 +118,7 @@
   max-inline-size: var(--medo-size-width-xl);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 39.99875em) {
   .layer {
     padding: var(--medo-space-16) var(--medo-space-4);
   }

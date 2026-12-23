@@ -36,14 +36,14 @@ import { TextField } from '@med-o/ui/text-field';
 /** What the Playground sets on the drawers it shares with the examples. */
 type Shared = Pick<DrawerProps, 'side' | 'size' | 'isDirty'>;
 
-/** The body pads 8 px less than the header, for list items. Other content adds the 8 px itself. */
-const inset: CSSProperties = { padding: 'var(--medo-space-2)' };
+/** Room above and below the content. At the sides the body has the padding of the header. */
+const inset: CSSProperties = { paddingBlock: 'var(--medo-space-2)' };
 const fields: CSSProperties = { ...inset, display: 'grid', gap: 'var(--medo-layout-gap-fields)' };
 const profile: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: 'var(--medo-space-3)',
-  padding: 'var(--medo-space-2) var(--medo-space-2) var(--medo-space-3)',
+  padding: 'var(--medo-space-2) 0 var(--medo-space-3)',
 };
 const divider: CSSProperties = {
   border: 'none',
@@ -91,7 +91,7 @@ export function AccountDrawer(props: Shared) {
             </AppLink>
           </NavList>
           <hr style={divider} />
-          <div style={{ padding: 'var(--medo-space-2) var(--medo-space-3)' }}>
+          <div style={{ paddingBlock: 'var(--medo-space-2)' }}>
             <Switch size="lg" labelPosition="start" defaultSelected>
               Payment reminders
             </Switch>

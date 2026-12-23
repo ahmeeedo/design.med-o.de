@@ -27,31 +27,31 @@
   inline-size: max-content;
 }
 
-@media (max-width: 1279.98px) {
+@media (max-width: 79.99875em) {
   .field {
     display: none;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .icon {
     display: none;
   }
 }
 
-@media (max-width: 1535.98px) {
+@media (max-width: 95.99875em) {
   .wide {
     display: none;
   }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 96em) {
   .narrow {
     display: none;
   }
 }
 
-@media (max-width: 1023.98px) {
+@media (max-width: 63.99875em) {
   .narrow,
   .github {
     display: none;
@@ -62,7 +62,7 @@
  * The bar at the bottom is for phones: from 768 px the header has the links and the search itself. The library shows
  * its bar below 640 px or always; the header changes at 768 px, so the bar is "always" and leaves here.
  */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .bar {
     display: none;
   }
