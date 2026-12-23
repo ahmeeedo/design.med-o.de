@@ -1,0 +1,54 @@
+---
+title: For designers
+excerpt: "The Figma library, the tokens in it, and how to hand your work to development without a list of measures."
+type: overview
+area: overview
+order: 3
+related:
+  - /docs/foundations
+  - /docs/patterns
+link:
+  label: Figma library
+  href: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
+---
+
+## What is in the library
+
+The Figma library holds the same system as the code. Components, variants and tokens have the same names in both, so “Button, secondary, small” means one thing for everybody.
+
+| In Figma | In code |
+| --- | --- |
+| Component with its variants | React component with its props, such as `variant` and `size` |
+| Variable, such as `surface/brand-bold` | CSS variable, such as `--medo-color-surface-brand-bold` |
+| Text style, such as `body/md` | Text class, such as `medo-text-body-md` |
+| Effect style, such as `elevation/2` | CSS variable, such as `--medo-shadow-elevation-2` |
+
+The component pages here link to the component in Figma, at the top of the page.
+
+## Design with tokens
+
+Take colors, spacing and sizes from the variables and text from the text styles. Never type a hex value or a font size: a typed value does not change with the theme, and development has to guess what you meant.
+
+- Choose a color by its job, not by how it looks. `text/secondary` is for supporting text in both themes, even if its gray looks different in each.
+- Check your screen in Light and Dark. The colors have one mode for each, so switch the mode of the frame.
+- The layout variables have the modes Mobile, Tablet and Desktop. Switch them to see the margins and gaps for each width.
+- Use the [spacing rules](/docs/foundations/spacing-and-sizes) for the space between elements. There are six, and each has one purpose.
+
+## Work with components
+
+Look for a component before you draw one. [All components](/docs/components) shows them with a picture, and every page says when to use it and what to take instead.
+
+- Change texts, icons and variants, not the inside. An instance that you take apart gets no updates.
+- Read the Guidelines tab for the limits: how long a label may be, and how many buttons fit in a row.
+- Look at the [patterns](/docs/patterns) for complete tasks, such as a form or a delete flow. They save you from solving the order and the wording again.
+- Use real content. [Long content](/docs/foundations/long-content) shows what happens with long names and German words.
+
+## Hand over to development
+
+Development builds with the same names, so a handover needs no measures. It needs the things a picture cannot show.
+
+- Name the component when an instance does not make it clear, such as a list that is a List View and not a Table.
+- Show the states that the screen can have: empty, loading, an error, and one with a lot of data.
+- Say what happens on a phone, for example that a menu opens as a sheet from the bottom.
+- Write the final texts, with the error messages. [Content](/docs/foundations/content) has the rules for them.
+- Mark what is new. If no component fits, say so early and [open an issue](/docs/overview/contributing), so the system can grow instead of the screen going its own way.

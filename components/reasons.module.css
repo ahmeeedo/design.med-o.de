@@ -1,0 +1,6 @@
+/* The six reasons to use med.o: a plain list in a grid. */
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

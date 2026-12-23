@@ -6,12 +6,12 @@
  * public/brands/README.md. Sections are one `group` gap apart with a line between them.
  */
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { Card, Container, Grid, Link, Stack } from '@med-o/ui';
+import { BrandLogo } from '../../components/brand-logo';
 import { getVersions } from '../../components/changelog';
 import { PageMain } from '../../components/page-main';
 import { PageTitle } from '../../components/page-title';
-import { RESOURCES, STORYBOOK_URL, storybookDocsUrl } from '../../components/site-data';
+import { RESOURCES, STORYBOOK_URL } from '../../components/site-data';
 import { pageMetadata } from '../../components/site-metadata';
 import { UpdatesReleases } from '../../components/updates-releases';
 import styles from './updates.module.css';
@@ -62,30 +62,6 @@ const HELP = [
   { name: 'npm', logo: 'npm', text: '@med-o/ui and @med-o/design-tokens.', links: [{ label: '@med-o/ui on npm', href: href('npm') }] },
 ];
 
-/**
- * Logos that the brands' kits allow here, with their own proportions; a brand without one shows its name only
- * (public/brands/README.md). GitHub may not be recolored, so Dark shows the kit's white file.
- */
-const LOGOS: Record<string, { width: number; height: number; white?: boolean }> = {
-  github: { width: 98, height: 96, white: true },
-  storybook: { width: 52, height: 64 },
-  figma: { width: 400, height: 600 },
-};
-
-function Logo({ logo }: { logo: string }) {
-  const size = LOGOS[logo];
-  if (!size) return null;
-  const { white, ...dimensions } = size;
-  // The name follows as text, so the logo is decorative.
-  if (!white) return <Image src={`/brands/${logo}.svg`} alt="" {...dimensions} className={styles.logo} />;
-  return (
-    <>
-      <Image src={`/brands/${logo}.svg`} alt="" {...dimensions} className={`${styles.logo} ${styles.light}`} />
-      <Image src={`/brands/${logo}-white.svg`} alt="" {...dimensions} className={`${styles.logo} ${styles.dark}`} />
-    </>
-  );
-}
-
 function Section({ id, title, text, children }: { id: string; title: string; text: string; children: React.ReactNode }) {
   return (
     <Stack as="section" gap="content" className={styles.section} aria-labelledby={id}>
@@ -129,7 +105,7 @@ export default async function Updates() {
                 </li>
               ))}
             </Grid>
-            <Link href={storybookDocsUrl('guides-versioning-support--docs')} variant="standalone" arrow>
+            <Link href="/docs/guides/versioning-and-support" variant="standalone" arrow>
               Versioning &amp; support guide
             </Link>
           </Section>
@@ -141,7 +117,7 @@ export default async function Updates() {
             <Grid as="ul" minItemSize="var(--medo-size-width-sm)" className={styles.grid}>
               {BROWSERS.map((browser) => (
                 <Stack as="li" key={browser.name} gap="content" className={styles.tile}>
-                  <Logo logo={browser.logo} />
+                  <BrandLogo logo={browser.logo} />
                   <h3 className="medo-text-heading-sm">{browser.name}</h3>
                   <p className="medo-text-body-sm medo-text-secondary">{browser.versions}</p>
                 </Stack>
@@ -155,7 +131,7 @@ export default async function Updates() {
             <Grid as="ul" minItemSize="var(--medo-size-width-lg)" className={styles.grid}>
               {HELP.map((item) => (
                 <Stack as="li" key={item.name} gap="content" className={styles.tile}>
-                  <Logo logo={item.logo} />
+                  <BrandLogo logo={item.logo} />
                   <h3 className="medo-text-heading-sm">{item.name}</h3>
                   <p className="medo-text-body-sm medo-text-secondary">{item.text}</p>
                   <Stack gap="inline" align="start">

@@ -1,0 +1,37 @@
+/*
+ * Brand logos keep their own proportions: 32 px high (space/8), or as high as an icon in a button (size/icon/md). The
+ * black and the white file switch with the theme, with the same dark rule as the tokens (see site-logo.module.css).
+ */
+.logo {
+  display: block;
+  align-self: flex-start;
+  inline-size: auto;
+  block-size: var(--medo-space-8);
+}
+
+.icon {
+  align-self: center;
+  block-size: var(--medo-size-icon-md);
+}
+
+.dark {
+  display: none;
+}
+
+:global([data-theme='dark']) .light {
+  display: none;
+}
+
+:global([data-theme='dark']) .dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .light {
+    display: none;
+  }
+
+  :global(:root:not([data-theme='light'])) .dark {
+    display: block;
+  }
+}

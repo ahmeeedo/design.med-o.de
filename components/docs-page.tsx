@@ -8,6 +8,8 @@
  * A tab is titled "<Page> · <Tab>", in the document title and in the search index (Pagefind takes the h1 otherwise).
  * The MDX map comes from the route (components/mdx/), so a page carries only the client components of its area.
  */
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import type { MDXComponents } from 'mdx/types';
 import * as runtime from 'react/jsx-runtime';
@@ -15,7 +17,8 @@ import { evaluate } from '@mdx-js/mdx';
 import remarkGfm from 'remark-gfm';
 import { Stack } from '@med-o/ui';
 import styles from '../app/docs/docs.module.css';
-import { getVersions } from './changelog';
+import { componentGroups } from './area-overview';
+import { getVersions, isBreaking } from './changelog';
 import { checkSections } from './content-schema';
 import type { DocPage } from './docs-content';
 import { remarkExampleCode } from './example-frames';
@@ -23,11 +26,12 @@ import { DocsHero, type DocsHeroProps } from './docs-hero';
 import { DocsOutline } from './docs-outline';
 import { DocsTabs } from './docs-tabs';
 import { FEEDBACK_ID, FeedbackSection } from './feedback-section';
+import { getComponent, type ManifestComponent } from './manifest';
 import { getUpdated } from './page-dates';
 import { PageNav } from './page-nav';
 import { rehypeCodeMeta } from './rehype-code-meta';
 import { rehypeSections } from './rehype-sections';
-import { storybookDocsUrl } from './site-data';
+import { NPM_URL, REPO_URL, storybookDocsUrl } from './site-data';
 import { pageMetadata } from './site-metadata';
 
 /** "Introduction" for a flat page, "Button · Styling" for a tab, the first one included. */
@@ -37,17 +41,36 @@ export const docTitle = (doc: DocPage) => (doc.tab ? `${doc.title}, ${doc.tab.la
 export const docMetadata = (doc: DocPage): Metadata =>
   pageMetadata({ title: docTitle(doc), description: doc.excerpt, path: doc.href });
 
-/** The hero's one external link: Storybook for components, Figma for foundations, patterns and guides that have it. */
-function heroLink(doc: DocPage): DocsHeroProps['link'] {
-  if (doc.type === 'component' && doc.storybookId) return { label: 'Storybook', href: storybookDocsUrl(doc.storybookId) };
-  if (doc.link) return doc.link;
-  if (doc.figma) return { label: 'Figma', href: doc.figma };
-  return undefined;
+/** The source file of a component on GitHub, from the exports of the installed package (`@med-o/source`). */
+async function sourceUrl(component: ManifestComponent): Promise<string> {
+  const { exports } = JSON.parse(await readFile(path.join(process.cwd(), 'node_modules/@med-o/ui/package.json'), 'utf8')) as {
+    exports: Record<string, { '@med-o/source'?: string }>;
+  };
+  const source = exports[component.import.path.replace('@med-o/ui', '.')]?.['@med-o/source'];
+  if (!source) throw new Error(`${component.name}: ${component.import.path} names no source file in the exports of @med-o/ui`);
+  return `${REPO_URL}/blob/main/packages/ui/${source.replace(/^\.\//, '')}`;
+}
+
+/** The hero's links out: where a component lives; the one link of an overview page; Figma for the pages that have it. */
+async function heroLinks(doc: DocPage): Promise<DocsHeroProps['links']> {
+  if (doc.type === 'component' && doc.component && doc.storybookId) {
+    const component = await getComponent(doc.component);
+    return [
+      ...(component.figma ? [{ label: 'Figma', href: component.figma }] : []),
+      { label: 'Storybook', href: storybookDocsUrl(doc.storybookId) },
+      { label: 'Source', href: await sourceUrl(component) },
+      { label: 'npm', href: NPM_URL },
+    ];
+  }
+  if (doc.link) return [doc.link];
+  return doc.figma ? [{ label: 'Figma', href: doc.figma }] : [];
 }
 
 /** MDX components that render sections from data, with the outline of those sections. */
 const DATA_BLOCKS: Record<string, () => Promise<{ id: string; label: string }[]>> = {
   ReleaseList: async () => (await getVersions()).map((v) => ({ id: v.id, label: v.version })),
+  MigrationSteps: async () => (await getVersions()).filter(isBreaking).map((v) => ({ id: v.id, label: v.version })),
+  ComponentOverview: componentGroups,
 };
 
 /** "On this page" lists 3 sections or more; with fewer it is left out, as the component's guidelines say. */
@@ -73,7 +96,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   }
   checkSections(doc.file.path, doc.type, doc.tab?.slug, headings);
 
-  const sections = [...outline, { id: FEEDBACK_ID, label: 'Feedback' }];
+  const sections = [...outline, { id: FEEDBACK_ID, label: 'Give feedback' }];
   const onThisPage = sections.length >= MIN_SECTIONS;
   const hero = (
     <DocsHero
@@ -82,7 +105,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
       excerpt={doc.excerpt}
       status={doc.type === 'component' ? doc.status : undefined}
       updated={getUpdated(doc.file.path)}
-      link={heroLink(doc)}
+      links={await heroLinks(doc)}
     />
   );
 

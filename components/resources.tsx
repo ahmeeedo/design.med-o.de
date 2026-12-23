@@ -9,10 +9,10 @@ import { IconButton, NavItem, NavList, NavSection, Popover, PopoverTrigger, type
 import { ExternalLink, Grip } from 'lucide-react';
 import { RESOURCES } from './site-data';
 
-export function ResourcesMenu() {
+export function ResourcesMenu({ className }: { className?: string }) {
   return (
     <PopoverTrigger>
-      <IconButton variant="ghost" size="md" icon={<Grip />} aria-label="Resources" />
+      <IconButton variant="ghost" size="md" icon={<Grip />} aria-label="Resources" className={className} />
       <Popover aria-label="Resources" size="fit" placement="bottom end">
         <ResourcesNav variant="sidebar" />
       </Popover>

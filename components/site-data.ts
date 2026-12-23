@@ -15,9 +15,10 @@ export interface DocsArea {
   label: string;
   /**
    * Pages with their status when the front matter sets one; the sidebar shows a badge for pages that are not stable.
-   * Component pages name their group; the sidebar shows the pages of a group under its title.
+   * Component pages name their group; the sidebar shows the pages of a group under its title. `exact` marks the
+   * overview of the area: it is the current page only on its own URL.
    */
-  pages: (SiteLink & { status?: Status; group?: string })[];
+  pages: (SiteLink & { status?: Status; group?: string; exact?: boolean })[];
 }
 
 /** Page links in the header and the mobile menu. Home has none: the logo leads there. */
@@ -39,6 +40,10 @@ export const RESOURCES: SiteLink[] = [
   { label: 'GitHub', href: 'https://github.com/ahmeeedo/medo-design_system' },
   { label: 'npm', href: 'https://www.npmjs.com/package/@med-o/ui' },
 ];
+
+/** The design system on GitHub: its source, its issues and its releases. */
+export const REPO_URL = RESOURCES.find((resource) => resource.label === 'GitHub')!.href;
+export const NPM_URL = RESOURCES.find((resource) => resource.label === 'npm')!.href;
 
 /** New issue in the docs repo: content feedback on any page. */
 export const FEEDBACK_URL = 'https://github.com/ahmeeedo/design.med-o.de/issues/new';

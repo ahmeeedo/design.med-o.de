@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 
 export const SITE_NAME = 'med.o Design System';
 export const SITE_DESCRIPTION =
-  'Guidelines, components and tokens for building med.o products, with live examples.';
+  'An open-source design system for digital products: tokens, styles and React components.';
 export const SITE_URL = new URL(process.env.SITE_URL || 'https://design.med-o.de');
 
 /** One static image for every page, built by scripts/og-image.mjs. */

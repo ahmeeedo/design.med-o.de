@@ -7,7 +7,7 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Written by scripts/page-dates.mjs, scripts/facts.mjs and scripts/example-code.mjs before every build
+# Written by scripts/page-dates.mjs, scripts/facts.mjs, scripts/previews.mjs and scripts/example-code.mjs before every build
 generated/
 public/example-code/
 

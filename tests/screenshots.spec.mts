@@ -24,6 +24,8 @@ import { expect, test, type Page } from '@playwright/test';
 /** The template pages. full: the whole page up to MAX_HEIGHT; otherwise the first screen. */
 const PAGES = [
   { path: '/docs/overview/introduction', full: true },
+  { path: '/docs/components', full: true },
+  { path: '/docs/foundations', full: true },
   { path: '/docs/guides/styling', full: true },
   { path: '/docs/patterns/form', full: true },
   { path: '/docs/foundations/colors', full: true },

@@ -1,6 +1,6 @@
 /**
  * Site header (Figma Site/Header 10:2250): logo, the page links Showcase, Docs and Updates in the middle, and the
- * actions search, Give feedback, the theme select and resources. The theme select lives here, so every page has it,
+ * actions search, Give feedback, the theme select, GitHub and resources. The theme select lives here, so every page has it,
  * not only the docs pages with a sidebar.
  *
  * Below 768 px the header keeps the logo and the theme select, and a bar floats at the bottom, in thumb reach: Menu,
@@ -19,10 +19,11 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { BottomTabBar, IconButton, NavItem, QuickSearchTrigger, SiteHeader as MedoSiteHeader, TabBarButton } from '@med-o/ui';
 import { List, Menu, Search } from 'lucide-react';
+import { BrandLogo } from './brand-logo';
 import { FeedbackLink } from './feedback-link';
 import { useOutline } from './outline-store';
 import { ResourcesMenu } from './resources';
-import { PAGES, isWithin, type DocsArea } from './site-data';
+import { PAGES, REPO_URL, isWithin, type DocsArea } from './site-data';
 import { SiteLogo } from './site-logo';
 import { SiteSearch } from './site-search';
 import { ThemeSelect } from './theme-select';
@@ -67,7 +68,16 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
             <FeedbackLink className={styles.wide} />
             <FeedbackLink compact className={styles.narrow} />
             <ThemeSelect className={styles.theme} />
-            <ResourcesMenu />
+            <IconButton
+              variant="ghost"
+              size="md"
+              icon={<BrandLogo logo="github" size="icon" />}
+              aria-label="GitHub"
+              href={REPO_URL}
+              target="_blank"
+              className={styles.github}
+            />
+            <ResourcesMenu className={styles.resources} />
           </>
         }
         compactActions={<ThemeSelect className={styles.theme} />}

@@ -13,12 +13,13 @@
  *   3. The MDX map: the area's own components/mdx/<area>.tsx, or base / content when they are enough.
  * A static route next to [page] (such as app/docs/overview/changelog) wins over [page]; list its segment in `skip`,
  * so [page] never generates the same path from a content file.
+ * The overview of an area, /docs/<area>, has its own route too: components/area-route.tsx.
  * Components are the exception: one route per page (components/component-route.tsx), because a component page's
  * live examples are client code that would otherwise ship on every component page.
  */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getDoc, getDocs, type DocPage } from './docs-content';
+import { INDEX, getDoc, getDocs, type DocPage } from './docs-content';
 import { docMetadata } from './docs-page';
 
 type Area = DocPage['area'];
@@ -37,7 +38,7 @@ export async function docsStaticParams(
   area: Area,
   { tabs = false, skip = [] }: { tabs?: boolean; skip?: string[] } = {},
 ) {
-  const entries = (await getDocs()).filter((doc) => doc.area === area && !skip.includes(doc.slug));
+  const entries = (await getDocs()).filter((doc) => doc.area === area && doc.slug !== INDEX && !skip.includes(doc.slug));
   if (!tabs) {
     const tabbed = entries.find((doc) => doc.tabs.length > 0);
     if (tabbed) {

@@ -96,6 +96,9 @@ const facts = {
   sizeForm: sizeOf('Form screen'),
   sizeAll: sizeOf('All components'),
   sizeStyles: sizeOf('Styles'),
+  license: ui.license,
+  // The React version the package needs (^19.0.0 → 19).
+  react: /\d+/.exec(ui.peerDependencies.react)[0],
   // The lowest React Aria Components the package allows (^1.22.1 → 1.22.1).
   reactAria: ui.dependencies['react-aria-components'].replace(/^\D+/, ''),
 };

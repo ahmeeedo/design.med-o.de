@@ -13,7 +13,6 @@ import { HomeExamples } from '../components/examples/lazy';
 import { Install } from '../components/install';
 import { PageMain } from '../components/page-main';
 import { pageMetadata } from '../components/site-metadata';
-import { STORYBOOK_URL } from '../components/site-data';
 import styles from './home.module.css';
 
 export const metadata: Metadata = pageMetadata({ path: '/' });
@@ -31,15 +30,15 @@ export default function Home() {
           </Link>
           <h1 className={`medo-text-display-xl ${styles.title}`} data-pagefind-meta="title:Home">Build accessible products faster.</h1>
           <p className="medo-text-body-lg medo-text-secondary">
-            Tokens, styles and React components for software and websites. WCAG 2.2 AA, Light and Dark, ready for your
-            brand.
+            An open-source design system for digital products: tokens, styles and React components. WCAG 2.2 AA, Light
+            and Dark, ready for your brand.
           </p>
           <Install packages="@med-o/ui @med-o/design-tokens" />
           <div className={styles.actions} data-pagefind-ignore="all">
             <Button href="/docs/overview/getting-started" size="lg" endIcon={<ArrowRight />}>
               Get started
             </Button>
-            <Button href={STORYBOOK_URL} variant="secondary" size="lg">
+            <Button href="/docs/components" variant="secondary" size="lg">
               Browse components
             </Button>
           </div>

@@ -25,6 +25,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Form pattern | `/docs/patterns/form` | `content/docs/patterns/form.mdx` |
 | Colors foundation, 4 tabs | `/docs/foundations/colors`, `…/guidelines`, `…/tokens`, `…/code` | `content/docs/foundations/colors/` |
 | Button component, 4 tabs | `/docs/components/button`, `…/styling`, `…/code`, `…/accessibility` | `content/docs/components/button/` |
+| Overview of an area | `/docs/components`, `/docs/foundations`, `/docs/guides`, `/docs/patterns` | `content/docs/<area>/index.mdx` |
 | Changelog | `/docs/overview/changelog` | Both installed `CHANGELOG.md` files; search and filters in the URL |
 | Home | `/` | `app/page.tsx` |
 | Showcase | `/showcase` | `app/showcase/page.tsx` |
@@ -118,7 +119,8 @@ The site shell (React, Next, header, search, theme select) loads about 250 kB, a
 | Components | All 41 Beta pages (Alert Dialog is a part of Dialog), Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content (one page each) | – |
 | Patterns | Account, Form, Multi-step form, Search, Delete | A live example block (Figma) |
-| Overview | Introduction, Getting started, Changelog | – |
+| Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap | – |
+| Overviews | `/docs/components`, `/docs/foundations`, `/docs/guides`, `/docs/patterns` | – |
 
 `order` in the front matter follows the docs tree of the concept, groups in order and alphabetical inside a group: Container 1, Grid 2, Stack 3, Button 4, Icon Button 5, Link 6, Menu 7, Toggle Button 8, Checkbox 9, Combobox 10, Date & Time 11, Form 12, Listbox 13, Radio 14, Search 15, Select 16, Slider 17, Switch 18, Text Field 19, Upload 20, (Alert Dialog 21, a part of Dialog), Bottom Sheet 22, Dialog 23, Drawer 24, Popover 25, Tooltip 26, Alert 27, Badge 28, Empty State 29, Progress 30, Toast 31, Breadcrumbs 32, Navigation 33, On this page 34, Pagination 35, Stepper 36, Tabs 37, Accordion 38, Avatar 39, Bulk Action Bar 40, Card 41, Carousel 42, Code block 43, Image & Media 44, Inline code 45, List 46, List View 47, Table 48, Tag 49.
 
@@ -182,6 +184,11 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **One home per rule:** the position and order of buttons is a table on the Button page; Form, Multi-step form, Alert, Empty State and Card link to it or repeat it in the same words. Select says what opens on a phone, Listbox follows it.
 - **Plain punctuation** (`scripts/check-blocks.mjs`, rule on the Content page under Punctuation): the text of the pages uses no middle dot as a separator, no dash as a pause, and no arrow, check mark or emoji characters. A measure with its token reads “48 px (`space-12`)”, a key is named in words (“Left arrow”). `npm run check:content` fails on these marks outside code samples, inline code and texts in “…” that quote an interface as it is; a range between numbers keeps its en dash. The check reads the MDX pages only. Texts in `app/` and `components/` follow the same rule by hand, and the texts that come from the design system (prop descriptions, usage rules, accessibility notes) follow it from the release after 0.28.
 - **Sidebar groups:** a component page names its `group` in the front matter (Layout, Actions, Forms, Overlays, Feedback, Navigation, Data display). The pages of a group follow each other in `order`. In the sidebar each group is a `NavGroup` on the second level of Components (`components/docs-nav.tsx`): the group of the current page is open, the others open on a click, and the filter opens the groups with a match. Known gap until the next design system release: a page reached from outside the sidebar (Previous and next, search) marks its group but does not open it.
+- **Overview of an area** (`content/docs/<area>/index.mdx`, `components/area-route.tsx`, `components/area-overview.tsx`): `index.mdx` with `order: 0` is the page at `/docs/<area>` and stands first in the sidebar as “All components”. Its cards come from the content files, so a new page appears by itself.
+- **Pictures of the components** (`components/component-previews.tsx`, `scripts/previews.mjs`): every component page needs one entry; the build fails without it. The script renders it before every build with the installed package in jsdom and keeps only the HTML (`generated/previews.json`), so a picture always shows the current look and costs no JavaScript. Overlays are rendered open, and `part` names the element to keep.
+- **Tables from the packages:** Component status (`components/status-table.tsx`) and Migration (`components/migration-steps.tsx`) are generated from the manifest and the changelogs. A breaking change without an “Update:” sentence shows up on Migration at once.
+- **Redirects** are the `rewrite` lines in `nginx.conf`. `scripts/serve-out.mjs` reads them from there, so the tests follow the same rules. Links on the site go to the page itself, never to a redirect (`check:links`).
+- **Positioning:** one sentence everywhere, “An open-source design system for digital products: tokens, styles and React components.” It stands on Home, on the Introduction and in `components/site-metadata.ts`.
 - **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.
 - **Playground controls** stand on a grid and stack on a phone. A drawn spec image (`<SpecImage>`) keeps at least 640 px and scrolls in a narrower column.
 - **Content rule for lists:** at most 25 words and two code terms per item. The check prints how many items are longer and in which files; the Accordion pages have none. Shortening them is the content pass over all component pages.

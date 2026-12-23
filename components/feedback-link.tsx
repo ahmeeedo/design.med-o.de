@@ -1,7 +1,7 @@
 /**
  * "Give feedback": a secondary Button that links to a new GitHub issue in a new tab. The hidden new-tab text and
  * rel="noopener noreferrer" come from the component. `compact` is the same link as an Icon Button, for the header
- * between 768 and 1023 px, where the full button does not fit next to the theme select.
+ * between 1024 and 1535 px, where the full button does not fit.
  */
 'use client';
 

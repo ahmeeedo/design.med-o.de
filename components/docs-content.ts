@@ -1,7 +1,8 @@
 /**
  * The docs content, read once at build time from content/docs/<area>/. A flat page is one file, <page>.mdx; a
  * component or foundation page is a folder, <page>/<tab>.mdx, with one file per tab. Every tab is its own route and
- * its own entry here, so it gets its own title, search entry and section anchors.
+ * its own entry here, so it gets its own title, search entry and section anchors. index.mdx is the overview of its area
+ * at /docs/<area>, the first page of the area with order 0.
  * Each file starts with YAML front matter that the schemas below check. A file that breaks a rule fails the build
  * with its path and the field, so a typo never ships as a broken page. The same list feeds the routes, the page
  * metadata and the docs tree in the sidebar.
@@ -40,8 +41,8 @@ const common = {
   title: z.string().min(1),
   excerpt: z.string().min(1),
   area: z.enum(AREA_IDS),
-  /** Position in the area's list in the sidebar, from 1. */
-  order: z.number().int().positive(),
+  /** Position in the area's list in the sidebar, from 1; 0 is the overview of the area, index.mdx. */
+  order: z.number().int().nonnegative(),
   /** Hrefs of related pages. */
   related: z.array(z.string().min(1)).optional(),
 };
@@ -114,6 +115,9 @@ export interface DocPage {
 
 const ROOT = path.join(process.cwd(), 'content', 'docs');
 
+/** The slug of an area's overview page. */
+export const INDEX = 'index';
+
 const fail = (file: string, problems: string[]): never => {
   throw new Error(`Docs content is invalid:\n${problems.map((p) => `  ${file}: ${p}`).join('\n')}`);
 };
@@ -154,7 +158,9 @@ async function readFlatPage(area: string, name: string): Promise<DocPage> {
     fail(relative, [`type – a ${data.type} page is a folder with one file per tab, ${TABS[data.type].map((t) => `${t.slug}.mdx`).join(', ')}`]);
   }
   const slug = name.replace(/\.mdx$/, '');
-  const href = `/docs/${area}/${slug}`;
+  const isIndex = slug === INDEX;
+  if (isIndex !== (data.order === 0)) fail(relative, [`order – 0 belongs to ${INDEX}.mdx, the overview of the area, and only to it`]);
+  const href = isIndex ? `/docs/${area}` : `/docs/${area}/${slug}`;
   return entry(data, { excerpt: data.excerpt, slug, href, pageHref: href, tab: undefined, tabs: [], file });
 }
 
@@ -259,6 +265,11 @@ export async function getDoc(area: string, page: string, tab?: string): Promise<
   return (await getDocs()).find((p) => p.href === href);
 }
 
+/** The overview of an area at /docs/<area>, from its index.mdx. */
+export async function getAreaIndex(area: string): Promise<DocPage | undefined> {
+  return (await getDocs()).find((p) => p.area === area && p.slug === INDEX);
+}
+
 /** The docs tree for the sidebar: only areas that have pages, every page once, linking to its first tab. */
 export async function getDocsTree(): Promise<DocsArea[]> {
   const pages = await getDocs();
@@ -266,6 +277,11 @@ export async function getDocsTree(): Promise<DocsArea[]> {
     label: area.label,
     pages: pages
       .filter((p) => p.area === area.id && p.href === p.pageHref)
-      .map((p) => ({ label: p.title, href: p.href, status: p.status, group: p.group })),
+      .map((p) =>
+        // The overview stands first and is current on its own URL only, not on the pages below it.
+        p.slug === INDEX
+          ? { label: `All ${area.label.toLowerCase()}`, href: p.href, exact: true }
+          : { label: p.title, href: p.href, status: p.status, group: p.group },
+      ),
   })).filter((area) => area.pages.length > 0);
 }

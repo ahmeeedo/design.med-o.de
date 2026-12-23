@@ -45,7 +45,7 @@ import { Variant, Variants } from '../variants';
 import { Anatomy } from '../spec/anatomy';
 import { Measure } from '../spec/measure';
 import type { DocPage } from '../docs-content';
-import { getComponent, getComponents, type ManifestComponent } from '../manifest';
+import { getComponent, getComponents, shownWith, type ManifestComponent } from '../manifest';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
@@ -186,9 +186,6 @@ export const componentsComponents: MDXComponents = {
   RelatedComponent,
 };
 
-/** What the page of another component describes, because it has none of its own. */
-const SHOWN_WITH: Record<string, string> = { 'Alert Dialog': 'Dialog' };
-
 /** The map for one component page: the data blocks bound to its manifest entry. */
 export async function componentsComponentsFor(doc: DocPage, components: RouteComponents, playground: PlaygroundOptions = {}): Promise<MDXComponents> {
   if (!doc.component) throw new Error(`${doc.file.path}: a component page needs \`component\` in its front matter`);
@@ -199,7 +196,7 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
   ].filter(Boolean);
   if (problems.length) throw new Error(`${doc.file.path}: front matter and manifest disagree – ${problems.join('; ')}`);
 
-  const entries = [entry, ...(await getComponents()).filter((component) => SHOWN_WITH[component.name] === entry.name)];
+  const entries = [entry, ...(await getComponents()).filter((component) => component.name !== entry.name && shownWith(component.name) === entry.name)];
 
   return {
     ...componentsComponents,

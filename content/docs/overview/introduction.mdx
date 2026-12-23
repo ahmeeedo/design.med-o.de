@@ -1,29 +1,54 @@
 ---
 title: Introduction
-excerpt: "The documentation of the med.o Design System: guidelines, components and tokens for building med.o products."
+excerpt: "An open-source design system for digital products: tokens, styles and React components."
 type: overview
 area: overview
 order: 1
+related:
+  - /docs/overview/getting-started
+  - /docs/overview/component-status
 ---
 
-design.med-o.de is the home of the med.o Design System. It shows you how to design and build med.o products that look and behave the same, so every team starts from the same parts instead of solving the same problems again.
+## What it is
 
-## Who it is for
+med.o is a design system for apps and websites. It gives a team one set of colors, text styles, spacing rules and components, in Figma and in code, so screens built by different people look and behave the same. You can use it for any product and put your own brand on it.
 
-The site serves everyone who works on a med.o product.
+## What you get
 
-- Designers find the rules behind each component and the matching parts in the Figma library.
-- Developers find how to install the packages, how to use each component and which tokens to choose.
-- Product owners find what the system offers today and what changed in each release.
+The tokens and the styles work with every framework. The components are written for React.
 
-## Built with the system itself
+| Part | What is in it |
+| --- | --- |
+| Components | {facts.components} React components: {facts.stable} Stable, {facts.beta} Beta and {facts.experimental} Experimental |
+| Tokens | {facts.tokens} design tokens for color, type, space, size, radius, shadow and motion, in Light and Dark |
+| Styles | {facts.textStyles} text styles and plain CSS for every component, with a theme for Tailwind CSS v4 |
+| Languages | Built-in texts in English and German, and a way to add your own |
+| Requirements | React {facts.react}. TypeScript types are included, and you can use the components without TypeScript |
+| Accessibility | WCAG 2.2 AA is the target in Light and Dark |
+| License | {facts.license}, free for private and commercial products |
 
-This site is built with the same packages you install. Every page uses the components and tokens it documents, so you see them working in a real app, not only in isolated examples.
+The current version is {facts.version}, released on {facts.latestDate}. Everything is public:
 
-The packages come from npm, like in your own project. The site never shows a version that is not released.
+<ResourceLinks />
 
-## Start with the packages
+## Why med.o
 
-Install the components and the tokens with npm. The components need React 19.
+<Reasons />
 
-<Install packages="@med-o/ui @med-o/design-tokens" />
+### Compared with React Aria Components
+
+React Aria Components, the library underneath, gives you behavior and accessibility without a look. med.o adds the look, the tokens, the spacing rules, the built-in texts and the Figma library. If you want to draw every component yourself, use React Aria Components directly.
+
+## Status and support
+
+The packages are 0.x. You can use them in products today, but a minor release may change something you use. Each of these changes is marked “Breaking” and says what to do. [Versioning & support](/docs/guides/versioning-and-support) explains the rules, and [Migration](/docs/overview/migration) lists all changes in one place.
+
+{facts.beta} of the {facts.components} components are Beta: they are complete and pass every automatic test, and only the test with real screen readers is still open. [Component status](/docs/overview/component-status) shows where each one stands.
+
+med.o is a small project that is built in the open. Questions, bugs and wishes go to [GitHub issues](https://github.com/ahmeeedo/medo-design_system/issues). [Contributing](/docs/overview/contributing) says what helps.
+
+## Start here
+
+Getting started takes you from an empty React project to a first screen. Designers find their way in on [For designers](/docs/overview/for-designers).
+
+<ButtonLink href="/docs/overview/getting-started">Get started</ButtonLink>

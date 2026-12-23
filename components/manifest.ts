@@ -135,5 +135,11 @@ export async function getComponent(name: string): Promise<ManifestComponent> {
   return component;
 }
 
+/** What the page of another component describes, because it has none of its own. */
+const SHOWN_WITH: Record<string, string> = { 'Alert Dialog': 'Dialog' };
+
+/** The component whose page describes a component: itself, or the one it is shown with. */
+export const shownWith = (name: string) => SHOWN_WITH[name] ?? name;
+
 /** The docs page of a component in Storybook. */
 export const storybookUrl = (storybookId: string) => `https://storybook.med-o.de/?path=/docs/${storybookId}`;

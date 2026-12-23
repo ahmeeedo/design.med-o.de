@@ -188,7 +188,8 @@ const problems = [];
 let total = 0;
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const page of readdirSync(CONTENT)) {
+// A component page is a folder; index.mdx is the overview of the area.
+for (const page of readdirSync(CONTENT, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
   const path = join(CONTENT, page, 'guidelines.mdx');
   // The front matter goes, as in docs-content.ts; the positions count from the text that is parsed.
   const text = readFileSync(path, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
