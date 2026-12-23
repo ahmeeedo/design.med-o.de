@@ -31,6 +31,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Showcase | `/showcase` | `app/showcase/page.tsx` |
 | Updates | `/updates` | `app/updates/page.tsx` |
 
+- **Sidebar at the edge** (`app/docs/docs.module.css`): the docs menu always stands at the left edge of the window. The column with its rail stands in the middle of the room next to it, at least 64 px (`space-16`) from the menu and from the rail, 96 px (`space-24`) between column and rail from 1920 px.
 - **Docs layout** (`components/docs-page.tsx`): the hero, the tab list on tabbed pages, "On this page" (rail from 1440 px, disclosure below) and the Feedback section at the end of every page and tab.
 - **Search** (`components/site-search.tsx`): Pagefind results grouped by area.
 - **Page dates:** "Updated …" in the hero comes from git (`scripts/page-dates.mjs`, run before `dev` and `build`).

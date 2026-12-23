@@ -17,7 +17,8 @@
  *
  * The code block is the library's CodeBlock with the JSX for the current values: the props that differ from the
  * default, in the order of the controls. It is written here, token by token, in the roles the library's highlighter
- * gives to JSX, so no highlighting code reaches the browser. A composition (a stage) shows the component with its
+ * gives to JSX, so no highlighting code reaches the browser. A line below says that defaults are left out, because
+ * otherwise a missing prop looks like a mistake (Tooltip: no `placement` for Top). A composition (a stage) shows the component with its
  * props and "…" for its content; the Code tab has the whole examples.
  *
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
@@ -87,6 +88,8 @@ export type PlaygroundControl = (
       optionLabels: string[];
       default: string;
       mapping?: Record<string, string>;
+      /** How the code writes it, when the option is not the value of the prop: codeOf in mdx/components.tsx. */
+      code?: 'slot' | 'mapped';
       /** Every option is a number (page size 10, 25, 50): the prop gets a number, not its text. */
       numeric?: true;
     }
@@ -241,11 +244,17 @@ function codeFor(tag: string, content: string, controls: PlaygroundControl[], va
   const props: CodeToken[][] = [];
   for (const control of controls) {
     const value = values[control.name];
-    if (value === control.default) continue;
+    if (value === control.default || (control.kind === 'choice' && control.code && value === 'none') || control.name === 'children') continue;
     const name = (prop: string): CodeToken => ({ content: prop, role: 'function' });
     const equals: CodeToken = { content: '=', role: 'keyword' };
     if (control.kind === 'boolean') {
       props.push(value ? [name(control.name)] : [name(control.name), equals, { content: '{' }, { content: 'false', role: 'constant' }, { content: '}' }]);
+    } else if (control.code === 'slot') {
+      props.push([name(control.name), equals, { content: '{…}' }]);
+    } else if (control.code === 'mapped') {
+      const text = control.mapping?.[String(value)];
+      // A picture written into the page as data is no code to copy.
+      if (text) props.push([name(control.name), equals, { content: `"${text.startsWith('data:') ? '…' : text}"`, role: 'string' }]);
     } else if (control.mapping) {
       const prop = control.mapping[String(value)];
       if (prop) props.push([name(prop), equals, { content: '{<' }, { content: MAPPED_NAME[prop] ?? 'Icon', role: 'constant' }, { content: ' />}' }]);
@@ -386,6 +395,7 @@ export function Playground({
       <div translate="no">
         <CodeBlock code={code} tokens={tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
       </div>
+      <p className={`medo-text-caption medo-text-secondary ${styles.hint}`}>A prop that keeps its default is left out of the code.</p>
     </div>
   );
 }

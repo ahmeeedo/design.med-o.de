@@ -99,3 +99,8 @@
     inline-size: 100%;
   }
 }
+
+/* What the code leaves out. */
+.hint {
+  margin: 0;
+}

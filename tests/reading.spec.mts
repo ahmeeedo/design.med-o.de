@@ -416,9 +416,24 @@ test('the page holds on a low window, on a narrow phone and on a wide screen', a
     expect(right).toBeLessThanOrEqual(320);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  // Wide: the frame of the docs stands in the middle.
-  await page.setViewportSize({ width: 2200, height: 900 });
-  const { left, right } = await page.locator('aside').evaluate((aside) => aside.parentElement!.getBoundingClientRect());
-  expect(left).toBeGreaterThan(200);
-  expect(Math.abs(left - (2200 - right))).toBeLessThanOrEqual(1);
+  // Every width with a sidebar: it stands at the left edge, and the text keeps its distance from it and from the rail.
+  for (const width of [1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    const x = (selector: string) => page.locator(selector).first().evaluate((element) => element.getBoundingClientRect().toJSON() as DOMRect);
+    const [sidebar, column, rail] = [await x('aside'), await x('[data-pagefind-body]'), await x('[class*="rail"]')];
+    expect(sidebar.left).toBe(0);
+    expect(column.left - sidebar.right).toBeGreaterThanOrEqual(64);
+    expect(rail.left - column.right).toBeGreaterThanOrEqual(64);
+  }
+});
+
+test('playground code: an option that is no value of the prop is not written as one', async ({ page }) => {
+  const code = page.locator('[data-block="playground-controls"]').locator('xpath=../..').locator('code').first();
+  await page.goto('/docs/components/card?footer=buttons&href=link');
+  await expect(code).toHaveText(/href="#"/);
+  await expect(code).toHaveText(/footer=\{…\}/);
+  await page.goto('/docs/components/button?icon=start');
+  await expect(code).toHaveText(/startIcon=\{<Plus \/>\}/);
+  await page.goto('/docs/components/tooltip?placement=end');
+  await expect(code).toHaveText(/placement="end"/);
 });
