@@ -11,6 +11,11 @@
   background: var(--medo-color-surface-default);
 }
 
+.release :is(h2, h3) {
+  /* As every heading in the text: a jump stops below the sticky header. */
+  scroll-margin-block-start: var(--medo-space-20);
+}
+
 .header,
 .group,
 .footer {

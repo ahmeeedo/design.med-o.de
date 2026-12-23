@@ -62,6 +62,8 @@ import {
   type CodeToken,
   type CodeTokens,
 } from '@med-o/ui';
+import { ExampleSandbox } from './example-sandbox';
+import { PlaygroundPicture, type OverlayPictures } from './playground-picture';
 import styles from './playground.module.css';
 
 /** Loaded with the first press: the Popover, the Bottom Sheet and the Switch are not on the page before. */
@@ -270,6 +272,7 @@ export function Playground({
   label,
   tag,
   controls,
+  pictures,
 }: {
   component?: ComponentType<Record<string, unknown>>;
   /** Renders the composition from the control values; see the header. */
@@ -279,6 +282,8 @@ export function Playground({
   /** The component as the code names it ("IconButton"). */
   tag: string;
   controls: PlaygroundControl[];
+  /** For a component that is a trigger: what it opens; see playground-picture.tsx. */
+  pictures?: OverlayPictures;
 }) {
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => '');
   const values = valuesOf(controls, search);
@@ -347,7 +352,8 @@ export function Playground({
   return (
     <div className="medo-stack medo-gap-content">
       <div ref={boxRef} className={styles.playground}>
-        <div className={styles.stage}>{Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}</div>
+        {pictures && <PlaygroundPicture pictures={pictures} values={values} isDefault={pictures.look.every((name) => values[name] === controls.find((c) => c.name === name)?.default)} />}
+        <ExampleSandbox className={pictures ? styles.trigger : styles.stage}>{Stage ? <Stage {...props} /> : Component ? <Component {...props}>{label}</Component> : null}</ExampleSandbox>
         {shown.length > 0 && (
           <div ref={barRef} className={styles.bar} data-block="playground-controls">
             {main && (

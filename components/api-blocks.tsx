@@ -14,6 +14,7 @@ import { Badge, Code, CodeBlock, Link, StaticTable } from '@med-o/ui';
 import { highlight } from '@med-o/ui/highlight';
 import type { ManifestComponent, ManifestPart, ManifestProp } from './manifest';
 import { CopyImport } from './copy-import';
+import { Heading } from './heading';
 import { TableColumns } from './mdx/content';
 import { RichText } from './rich-text';
 
@@ -160,9 +161,9 @@ export function PropsTables({ entries }: { entries: Entries }) {
     <div className="medo-stack medo-gap-group">
       {parts.map((part) => (
         <div key={part.name} className="medo-stack medo-gap-content">
-          <h3 id={anchor(part.name)} translate="no">
+          <Heading level={3} id={anchor(part.name)} translate="no">
             {label(part)}
-          </h3>
+          </Heading>
           <Rows name={label(part)} first={part.kind === 'component' ? 'Prop' : 'Argument'} rows={part.props} />
           {part.htmlAttributes && (
             <p>
@@ -173,9 +174,9 @@ export function PropsTables({ entries }: { entries: Entries }) {
       ))}
       {types.map((type) => (
         <div key={type.name} className="medo-stack medo-gap-content">
-          <h3 id={anchor(type.name)} translate="no">
+          <Heading level={3} id={anchor(type.name)} translate="no">
             {type.name}
-          </h3>
+          </Heading>
           {isTexts(type) ? (
             <p>
               The texts you can replace:{' '}

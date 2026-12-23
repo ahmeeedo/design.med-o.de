@@ -5,6 +5,7 @@
  */
 import { Link, StaticTable } from '@med-o/ui';
 import { getVersions, isBreaking } from './changelog';
+import { Heading } from './heading';
 import { RichText } from './rich-text';
 
 /** A sentence starts with a capital letter; the changesets continue after a colon in lowercase. Code stays as it is. */
@@ -16,7 +17,9 @@ export async function MigrationSteps() {
   const versions = (await getVersions()).filter(isBreaking);
   return versions.map((version) => (
     <section key={version.version} className="medo-prose" aria-labelledby={version.id}>
-      <h2 id={version.id}>{version.version}</h2>
+      <Heading level={2} id={version.id}>
+        {version.version}
+      </Heading>
       {version.date && (
         <p>
           Released on <time dateTime={version.date}>{DATE.format(new Date(`${version.date}T00:00:00Z`))}</time>.{' '}

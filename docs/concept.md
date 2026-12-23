@@ -144,7 +144,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container/prose` for text, examples up to `container/lg` | Container, Stack |
-| On this page | The page's sections, current one marked; a rail from 1280 px, a disclosure under the hero below | OnThisPage |
+| On this page | The page's sections, current one marked; a rail from 1440 px, a disclosure under the hero below | OnThisPage |
 | Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
 
 ### Header
@@ -161,7 +161,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 | Width | Header | Sidebar | On this page |
 |---|---|---|---|
-| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own | Right rail, sticky |
+| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own; from 1688 px the frame stands in the middle | Right rail from 1440 px, sticky |
 | 1024–1279 px | Same, search and Give feedback as icons | Fixed left column | Disclosure "On this page" under the page title |
 | 768–1023 px | Logo, 3 page links, search icon, theme, resources menu | Hidden; "Menu" button above the title opens it in a Drawer | Disclosure under the title |
 | < 768 px | Logo, search icon, menu button | Part of the fullscreen menu | Disclosure under the title |
@@ -217,9 +217,9 @@ The site behaves like a product built with the system: every behavior below uses
 
 | Area | Behavior | Built with |
 |---|---|---|
-| Search | Cmd/Ctrl + K opens a modal; results grouped by area (component, pattern, token, guide); token names and props are indexed; works offline after first load | Quick search pattern, Pagefind index |
+| Search | Cmd/Ctrl + K opens a modal; results by relevance with their area as a label (component, pattern, token, guide); token names and props are indexed; works offline after first load | Quick search pattern, Pagefind index |
 | Theme | Follows the system; a switch in the header stores Light or Dark; examples follow the page theme | `data-theme`, Theming guide |
-| Navigation | Header with Showcase, Docs and Updates; one sidebar in the docs; "On this page" rail from 1280 px; bottom of each page: previous and next | Side navigation |
+| Navigation | Header with Showcase, Docs and Updates; one sidebar in the docs; "On this page" rail from 1440 px; bottom of each page: previous and next | Side navigation |
 | Mobile | Below 640 px the sidebar becomes a drawer; tables stack; examples scroll inside their frame | Drawer, StackTable rules from Storybook |
 | Examples | Live, keyboard usable, "Show code" and "Copy"; "Open in Storybook" for every prop | Client components, Shiki |
 | Copy | Copy buttons on code, token names and hex values, with a toast | Toast |

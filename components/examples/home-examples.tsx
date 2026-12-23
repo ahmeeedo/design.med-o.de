@@ -12,6 +12,7 @@
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { Skeleton, Tab, TabList, TabPanel, Tabs } from '@med-o/ui';
+import { ExampleSandbox } from '../example-sandbox';
 import { HomeApp } from './home-app';
 import styles from './home-examples.module.css';
 
@@ -46,13 +47,19 @@ export function HomeExamples() {
         </TabList>
       </div>
       <TabPanel id="app" keepMounted={false} className={styles.panel}>
-        <HomeApp />
+        <ExampleSandbox>
+          <HomeApp />
+        </ExampleSandbox>
       </TabPanel>
       <TabPanel id="commerce" keepMounted={false} className={styles.panel}>
-        <HomeCommerce />
+        <ExampleSandbox>
+          <HomeCommerce />
+        </ExampleSandbox>
       </TabPanel>
       <TabPanel id="lifestyle" keepMounted={false} className={styles.panel}>
-        <HomeLifestyle />
+        <ExampleSandbox>
+          <HomeLifestyle />
+        </ExampleSandbox>
       </TabPanel>
     </Tabs>
   );

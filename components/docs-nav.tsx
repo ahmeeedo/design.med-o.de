@@ -9,6 +9,7 @@
  */
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { Badge, NavGroup, NavItem, NavList } from '@med-o/ui';
 import { isWithin, type DocsArea } from './site-data';
@@ -29,6 +30,23 @@ function parts(pages: Page[]): { group?: string; pages: Page[] }[] {
 
 export function DocsNav({ areas, onNavigate }: { areas: DocsArea[]; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The tree scrolls on its own. It keeps its place from page to page; only when the current page is out of sight, on
+  // a direct load, in the menu of a phone or after a link in the text, the tree brings it to the middle.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const current = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      let box = ref.current?.parentElement ?? null;
+      while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+      if (!current || !box) return;
+      const item = current.getBoundingClientRect();
+      const view = box.getBoundingClientRect();
+      if (item.top >= view.top && item.bottom <= view.bottom) return;
+      box.scrollTop += item.top - view.top - (view.height - item.height) / 2;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   const item = (page: Page) => {
     // Stable pages carry nothing, as in the Figma sidebar.
@@ -47,20 +65,22 @@ export function DocsNav({ areas, onNavigate }: { areas: DocsArea[]; onNavigate?:
   };
 
   return (
-    <NavList variant="sidebar" aria-label="Docs" filter>
-      {areas.map((area) => (
-        <NavGroup key={area.label} label={area.label}>
-          {parts(area.pages).map((part) =>
-            part.group ? (
-              <NavGroup key={part.group} label={part.group}>
-                {part.pages.map(item)}
-              </NavGroup>
-            ) : (
-              part.pages.map(item)
-            ),
-          )}
-        </NavGroup>
-      ))}
-    </NavList>
+    <div ref={ref}>
+      <NavList variant="sidebar" aria-label="Docs" filter>
+        {areas.map((area) => (
+          <NavGroup key={area.label} label={area.label}>
+            {parts(area.pages).map((part) =>
+              part.group ? (
+                <NavGroup key={part.group} label={part.group}>
+                  {part.pages.map(item)}
+                </NavGroup>
+              ) : (
+                part.pages.map(item)
+              ),
+            )}
+          </NavGroup>
+        ))}
+      </NavList>
+    </div>
   );
 }

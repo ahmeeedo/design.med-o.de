@@ -52,5 +52,11 @@ export const FEEDBACK_URL = 'https://github.com/ahmeeedo/design.med-o.de/issues/
 export const issueUrl = (base: string, title: string, body: string) =>
   `${base}?${new URLSearchParams({ title, body }).toString()}`;
 
+/** The page a docs path belongs to: a tab is a part of its page, "/docs/components/button/code" of ".../button". */
+const pageOf = (path: string) => path.split(/[?#]/)[0].split('/').slice(0, 4).join('/');
+
+/** True when a link leads from one tab of a docs page to another tab of the same page. */
+export const isTabChange = (from: string, to: string) => /^\/docs\/[^/]+\/[^/]+/.test(to) && !to.includes('#') && from !== to && pageOf(from) === pageOf(to);
+
 /** True when `pathname` is `match` or below it. */
 export const isWithin = (pathname: string, match: string) => pathname === match || pathname.startsWith(`${match}/`);

@@ -96,7 +96,7 @@ export function DocsTabs({
       {header}
       <Tabs selectedKey={current} keyboardActivation="manual">
         <Stack gap="group">
-          <div ref={listRef} data-pagefind-ignore="all" onClickCapture={note} onKeyDownCapture={(e) => e.key === 'Enter' && note()}>
+          <div ref={listRef} data-page-tabs="" data-pagefind-ignore="all" onClickCapture={note} onKeyDownCapture={(e) => e.key === 'Enter' && note()}>
             <TabList aria-label="Page sections">
               {tabs.map((tab) => (
                 <Tab key={tab.href} id={tab.href} href={tab.href}>

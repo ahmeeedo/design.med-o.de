@@ -22,6 +22,21 @@
   padding: var(--medo-space-6);
 }
 
+/* A component that is a trigger: what it opens on the muted surface, the live trigger below it (playground-picture.tsx). */
+.picture {
+  display: grid;
+  align-items: center;
+  min-block-size: var(--medo-size-width-md);
+  background: var(--medo-color-surface-subtle);
+}
+
+.trigger {
+  display: flex;
+  justify-content: center;
+  padding: var(--medo-space-4);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;

@@ -13,6 +13,7 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Stack } from '@med-o/ui';
 import { ExampleFrame, type ExampleCodeProps, type ExampleSurface } from './component-example';
+import { Heading, slugOf } from './heading';
 import { RichText } from './rich-text';
 import { ShowCode } from './show-code';
 import styles from './variants.module.css';
@@ -33,13 +34,19 @@ export interface VariantProps extends ExampleCodeProps {
 export function Variant({ title, body, surface, codeId, children, layout = 'rows' }: VariantProps) {
   const text = (
     <>
-      <h3 className="medo-text-heading-sm">{title}</h3>
+      <Heading level={3} id={`variant-${slugOf(title)}`} className="medo-text-heading-sm">
+        {title}
+      </Heading>
       <p className="medo-text-body-md medo-text-secondary">
         <RichText text={body} />
       </p>
     </>
   );
-  const example = <ExampleFrame surface={surface}>{children}</ExampleFrame>;
+  const example = (
+    <ExampleFrame surface={surface} codeId={codeId}>
+      {children}
+    </ExampleFrame>
+  );
   if (layout === 'rows') {
     return (
       <div className={styles.rows} data-part="variant">

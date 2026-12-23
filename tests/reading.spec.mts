@@ -336,7 +336,7 @@ test('token names copy their CSS variable', async ({ page, context }) => {
 test('code tab: five sections, and a part leads to its props', async ({ page }) => {
   await page.goto('/docs/components/menu/code');
   await expect(page.locator('main h2')).toHaveText(['Import', 'Parts', 'Usage', 'Props', 'Notes', 'Give feedback']);
-  await page.getByRole('link', { name: 'MenuItem', exact: true }).click();
+  await page.getByRole('table').getByRole('link', { name: 'MenuItem', exact: true }).click();
   await expect(page).toHaveURL(/#props-menu-item$/);
   await expect(page.locator('#props-menu-item')).toBeInViewport();
 });
@@ -351,4 +351,74 @@ test('code tab: every module has its own import block, and a part copies its own
   expect((await clipboard()).trim()).toBe("import { AlertDialog } from '@med-o/ui/alert-dialog';");
   await page.getByRole('button', { name: 'Copy import of DialogTrigger', exact: true }).click();
   expect(await clipboard()).toBe("import { DialogTrigger } from '@med-o/ui/dialog';");
+});
+
+test('overlay pages show what opens: a picture above every live trigger, and one that follows the Playground', async ({ page }) => {
+  await page.goto('/docs/components/dialog');
+  const playground = page.locator('main section').first();
+  const picture = playground.locator('[inert] .medo-dialog');
+  await expect(picture).toHaveClass(/medo-dialog--md/);
+  await playground.getByRole('radio', { name: 'lg' }).click();
+  await expect(picture).toHaveClass(/medo-dialog--lg/);
+  // Every variant has one, and the trigger below it opens the real dialog.
+  const variants = page.locator('[data-block="variants"] [data-opened]');
+  expect(await variants.count()).toBeGreaterThan(8);
+  await expect(variants.locator('[inert][aria-hidden="true"]')).toHaveCount(await variants.count());
+  await variants.first().getByRole('button').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+test('a link in an example leads nowhere, also in what the example opens', async ({ page, context }) => {
+  await page.goto('/docs/components/link');
+  const url = page.url();
+  for (const link of await page.locator('[data-part="variant"] a[href]:not([data-heading-link])').all()) await link.click();
+  expect(page.url()).toBe(url);
+  expect(context.pages()).toHaveLength(1);
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Forgot password?' }).first().click();
+  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe('/');
+});
+
+test('every heading of a page has its own address, and a click copies it', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/docs/components/button');
+  const ids = await page.locator('main :is(h2, h3)').evaluateAll((headings) => headings.map((heading) => heading.id).filter(Boolean));
+  expect(ids.length).toBeGreaterThan(12);
+  expect(new Set(ids).size).toBe(ids.length);
+  await page.getByRole('heading', { name: 'When to use', exact: true }).getByRole('link').click();
+  await expect(page.getByText('Link to When to use copied')).toBeAttached();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/docs\/components\/button#when-to-use$/);
+  // The heading stands below the sticky header.
+  await expect.poll(() => page.locator('#when-to-use').evaluate((heading) => Math.round(heading.getBoundingClientRect().top))).toBeGreaterThan(64);
+});
+
+test('the 404 page has the search and four ways on', async ({ page }) => {
+  await page.goto('/docs/nothing-here');
+  await expect(page.locator('main .medo-card__link')).toHaveText(['Introduction', 'Getting started', 'Components', 'Changelog']);
+  await page.locator('main').getByRole('button', { name: 'Search…' }).click();
+  await expect(page.getByRole('dialog', { name: 'Search the docs' })).toBeVisible();
+});
+
+test('the page holds on a low window, on a narrow phone and on a wide screen', async ({ page }) => {
+  // Home: the intro is never cut, however low the window is.
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.goto('/');
+  const last = await page.getByRole('tab', { name: 'Lifestyle' }).evaluate((element) => element.getBoundingClientRect().bottom);
+  // Measured second: the tabs arrive with the examples, after the page.
+  const hero = await page.locator('main > div').first().evaluate((element) => element.getBoundingClientRect().bottom);
+  expect(last).toBeLessThanOrEqual(hero);
+  // 320 px: all four tabs show, nothing scrolls sideways.
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/docs/components/button');
+  for (const tab of await page.locator('[data-page-tabs] [role="tab"]').all()) {
+    const { left, right } = await tab.evaluate((element) => element.getBoundingClientRect());
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(320);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  // Wide: the frame of the docs stands in the middle.
+  await page.setViewportSize({ width: 2200, height: 900 });
+  const { left, right } = await page.locator('aside').evaluate((aside) => aside.parentElement!.getBoundingClientRect());
+  expect(left).toBeGreaterThan(200);
+  expect(Math.abs(left - (2200 - right))).toBeLessThanOrEqual(1);
 });

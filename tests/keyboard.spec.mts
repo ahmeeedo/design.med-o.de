@@ -379,3 +379,84 @@ test.describe('page tabs', () => {
     expect(Math.abs(to - tab)).toBeLessThanOrEqual(1);
   });
 });
+
+test.describe('moving through the docs', () => {
+  test.use({ viewport: DESKTOP });
+
+  test('the focus follows: to the title of a new page, to the tab after a change of the tab', async ({ page }) => {
+    await open(page, '/docs/components/table');
+    const tree = page.getByRole('navigation', { name: 'Docs', exact: true });
+    await tree.getByRole('link', { name: /^Card/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Card' })).toBeFocused();
+    // A tab is a part of the page: the page stays where it is, and so does the focus.
+    await page.mouse.wheel(0, 120);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(120);
+    await page.getByRole('tab', { name: 'Code' }).click();
+    await page.waitForURL('**/docs/components/card/code');
+    await expect(page.getByRole('tab', { name: 'Code' })).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(120);
+    // A page with pictures of open dialogs is no page with an open dialog.
+    await tree.getByRole('button', { name: 'Overlays' }).click();
+    await tree.getByRole('link', { name: /^Dialog/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Dialog' })).toBeFocused();
+  });
+
+  test('the sidebar shows the current page and keeps its place', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 600 });
+    await open(page, '/docs/components/table');
+    const tree = page.getByRole('navigation', { name: 'Docs', exact: true });
+    // A direct load brings the page into view, far down in the tree.
+    await expect(tree.locator('[aria-current="page"]')).toBeInViewport();
+    const position = () =>
+      tree.evaluate((element) => {
+        let box: HTMLElement | null = element as HTMLElement;
+        while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+        return box!.scrollTop;
+      });
+    const before = await position();
+    expect(before).toBeGreaterThan(100);
+    await tree.getByRole('link', { name: /^List View/ }).click();
+    await page.waitForURL('**/list-view');
+    await expect(page.getByRole('heading', { level: 1, name: 'List View' })).toBeFocused();
+    expect(await position()).toBe(before);
+  });
+});
+
+test.describe('search results', () => {
+  test.use({ viewport: DESKTOP });
+
+  /** Types a query and returns the page of each result, in order. */
+  async function results(page: Page, query: string) {
+    await searchDialog(page).getByRole('searchbox').fill(query);
+    await expect(searchDialog(page).locator('[aria-busy="true"]')).toHaveCount(0);
+    await page.waitForTimeout(500);
+    return (await searchResults(page).evaluateAll((options) => options.map((option) => option.id))).map(pathOf);
+  }
+
+  test('other names lead to the component, one result per page, and a nonsense word finds nothing', async ({ page }) => {
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    const dropdown = await results(page, 'dropdown');
+    expect(dropdown.slice(0, 3)).toEqual(expect.arrayContaining(['/docs/components/menu', '/docs/components/select']));
+    expect((await results(page, 'modal'))[0]).toBe('/docs/components/dialog');
+    expect((await results(page, 'snackbar'))[0]).toBe('/docs/components/toast');
+    // The section with the word in its title, not the top of the page.
+    expect((await results(page, 'install'))[0]).toBe('/docs/overview/getting-started#install-the-packages');
+    const button = await results(page, 'button');
+    expect(button[0]).toBe('/docs/components/button');
+    const pages = button.map((path) => path.split('#')[0].split('/').slice(0, 4).join('/'));
+    expect(new Set(pages).size).toBe(pages.length);
+    expect(await results(page, 'xyzqwv')).toEqual([]);
+    await expect(searchDialog(page).getByText('No results for “xyzqwv”')).toBeVisible();
+  });
+
+  test('a result opens at its section, with the focus there', async ({ page }) => {
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    await results(page, 'install');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/docs/overview/getting-started#install-the-packages');
+    await expect(page.locator('#install-the-packages')).toBeFocused();
+    await expect(page.locator('#install-the-packages')).toBeInViewport();
+  });
+});

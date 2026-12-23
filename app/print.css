@@ -1,0 +1,62 @@
+/*
+ * Printed pages: the text and the examples, without what only works on a screen. Always Light (theme-script.tsx).
+ * Global, because it hides parts of the library and of the site alike.
+ */
+@media print {
+  .medo-site-header,
+  .medo-skip-link,
+  .medo-tab-bar,
+  .medo-on-this-page,
+  .medo-tabs__list,
+  .medo-code-block__copy,
+  .medo-toast-region,
+  aside,
+  nav[aria-label='Previous and next page'],
+  [data-print='no'],
+  [data-block='playground-controls'] {
+    /* Some of them set their own display with a class. */
+    display: none !important;
+  }
+
+  /* One column of paper: no frame beside the text, no scrolling, nothing cut. */
+  html,
+  body {
+    background: none;
+  }
+
+  main,
+  main * {
+    overflow: visible;
+  }
+
+  /* The surfaces of the examples, the marks of the lists: without them a primary button is white on white. */
+  main {
+    print-color-adjust: exact;
+  }
+
+  .medo-code-block pre,
+  .medo-code-block code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .medo-card,
+  .medo-code-block,
+  [data-part='variant'],
+  tr,
+  figure {
+    break-inside: avoid;
+  }
+
+  /* The address of a link that leaves the site, because paper has no click. */
+  main p a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+}

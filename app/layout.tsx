@@ -19,6 +19,7 @@ import { SiteHeader } from '../components/site-header';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, shareMetadata } from '../components/site-metadata';
 import { ThemeScript } from '../components/theme-script';
 import { Providers } from './providers';
+import './print.css';
 import styles from './shell.module.css';
 
 // Defaults for every page. Pages add their canonical URL and share tags through pageMetadata (site-metadata.ts).

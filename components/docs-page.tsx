@@ -1,7 +1,7 @@
 /**
  * The render of a docs entry, a flat page or one tab, used by every docs area route (Figma 106:3625, mobile
  * 121:2152): the hero, the tab list on tabbed pages, the MDX body and the Feedback section in one column, and "On this
- * page" next to it from 1280 px or as a disclosure under the hero below (see docs.module.css). The content schema
+ * page" next to it from 1440 px or as a disclosure under the hero below (see docs.module.css). The content schema
  * check runs here, after the MDX is compiled and its headings are known, so a page that misses a required section
  * stops the build. Data blocks (DATA_BLOCKS) are MDX components that render their own sections from package data,
  * such as the Changelog's versions; their sections join the outline and the schema check like "##" headings.
@@ -115,6 +115,12 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
       <div className={styles.column} data-pagefind-body data-pagefind-meta={doc.tab ? `title:${docTitle(doc)}` : undefined}>
         <DocsTabs tabs={doc.tabs} current={doc.href} header={hero}>
           <Stack gap="group" className={styles.sections}>
+            {/* For the search only: other names of the page, weighted like a title. Every tab knows them, its first tab is found by them. */}
+            {doc.keywords.length > 0 && (
+              <p hidden data-pagefind-meta="keywords" data-pagefind-weight="8" data-pagefind-ignore={doc.href === doc.pageHref ? undefined : 'index'}>
+                {doc.keywords.join(', ')}
+              </p>
+            )}
             {onThisPage && (
               <div className={styles.disclosure} data-pagefind-ignore="all">
                 <DocsOutline items={sections} variant="disclosure" />

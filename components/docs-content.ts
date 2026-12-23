@@ -45,6 +45,8 @@ const common = {
   order: z.number().int().nonnegative(),
   /** Hrefs of related pages. */
   related: z.array(z.string().min(1)).optional(),
+  /** Other words people search for (“dropdown” for Select). The search finds the page by them; nobody sees them on it. */
+  keywords: z.array(z.string().min(1)).optional(),
 };
 
 /** The hero's external link on an overview page, e.g. "Releases on GitHub" on the Changelog. */
@@ -88,6 +90,7 @@ export interface DocPage {
   area: AreaId;
   order: number;
   related: string[];
+  keywords: string[];
   status?: Status;
   /** Component pages: the sidebar group. */
   group?: (typeof COMPONENT_GROUPS)[number];
@@ -146,6 +149,7 @@ const entry = (
 ): DocPage => ({
   ...data,
   related: data.related ?? [],
+  keywords: data.keywords ?? [],
   areaLabel: AREAS.find((a) => a.id === data.area)!.label,
   ...rest,
 });

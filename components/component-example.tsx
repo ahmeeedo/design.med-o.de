@@ -10,13 +10,30 @@
 import type { ReactNode } from 'react';
 import { Stack } from '@med-o/ui';
 import styles from './component-example.module.css';
+import { ComponentPicture } from './component-picture';
+import { overlayPicture } from './overlay-pictures';
+import { ExampleSandbox } from './example-sandbox';
 import { ShowCode } from './show-code';
 
 export type ExampleSurface = 'default' | 'subtle';
 
-/** The frame around a live example. */
-export function ExampleFrame({ surface = 'default', children }: { surface?: ExampleSurface; children: ReactNode }) {
-  return <div className={surface === 'subtle' ? `${styles.frame} ${styles.subtle}` : styles.frame}>{children}</div>;
+/**
+ * The frame around a live example. Its links lead nowhere (example-sandbox.tsx). An example that opens an overlay shows
+ * the overlay as a picture and, below it, the live trigger that opens the real one.
+ */
+export function ExampleFrame({ surface = 'default', codeId, children }: { surface?: ExampleSurface; codeId?: string; children: ReactNode }) {
+  const picture = codeId ? overlayPicture(codeId) : undefined;
+  if (picture) {
+    return (
+      <div className={styles.overlay} data-opened="">
+        <div className={styles.opened}>
+          <ComponentPicture html={picture} size="md" />
+        </div>
+        <ExampleSandbox className={styles.trigger}>{children}</ExampleSandbox>
+      </div>
+    );
+  }
+  return <ExampleSandbox className={surface === 'subtle' ? `${styles.frame} ${styles.subtle}` : styles.frame}>{children}</ExampleSandbox>;
 }
 
 /** What every block with a live example takes for its code. */
@@ -28,7 +45,11 @@ export interface ExampleCodeProps {
 }
 
 export function Example({ surface, codeId, children }: { surface?: ExampleSurface; children: ReactNode } & ExampleCodeProps) {
-  const frame = <ExampleFrame surface={surface}>{children}</ExampleFrame>;
+  const frame = (
+    <ExampleFrame surface={surface} codeId={codeId}>
+      {children}
+    </ExampleFrame>
+  );
   if (!codeId) return frame;
   return (
     <Stack gap="inline">

@@ -1,0 +1,51 @@
+/*
+ * A drawn component (component-picture.tsx), scaled down and in the middle of its box. What is wider or taller than
+ * the box is cut at its edge, from the end, so the title of a high one stays in view.
+ */
+.picture {
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* On a card of the overview: fills the card's 16:9 media. */
+.sm {
+  block-size: 100%;
+  padding: var(--medo-space-5);
+  zoom: 0.75;
+}
+
+@media (max-width: 639.98px) {
+  .sm {
+    padding: var(--medo-space-8);
+    zoom: 0.5;
+  }
+}
+
+/* In an example frame, above the live trigger: as high as the component. */
+.md {
+  padding: var(--medo-space-6);
+  zoom: 0.75;
+}
+
+.wide > * {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* An overlay fills the height of the screen or sits at its edge by itself; in the picture it is as large as its content. */
+.picture > :global(:is(.medo-dialog, .medo-drawer, .medo-sheet, .medo-popover, .medo-menu-popover, .medo-toast, .medo-bulk-bar, .medo-tooltip)) {
+  position: relative;
+  inset: auto;
+  max-inline-size: 100%;
+  max-block-size: none;
+  block-size: auto;
+  min-block-size: 0;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}

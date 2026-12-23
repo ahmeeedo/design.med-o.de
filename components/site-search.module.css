@@ -1,0 +1,7 @@
+/* A result: the title of the page and, at the end of the line, the area it belongs to. */
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--medo-layout-gap-inline);
+}

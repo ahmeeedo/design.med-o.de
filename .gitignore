@@ -10,6 +10,7 @@ next-env.d.ts
 # Written by scripts/page-dates.mjs, scripts/facts.mjs, scripts/previews.mjs and scripts/example-code.mjs before every build
 generated/
 public/example-code/
+public/playground-pictures/
 
 # Playwright
 test-results/

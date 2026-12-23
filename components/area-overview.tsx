@@ -16,7 +16,9 @@ import path from 'node:path';
 import { Badge, Card, Grid } from '@med-o/ui';
 import { Accessibility, Bell, Heart, Search, Settings, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ComponentPicture } from './component-picture';
 import { COMPONENT_GROUPS, INDEX, getDocs, type DocPage } from './docs-content';
+import { Heading } from './heading';
 import { STATUS } from './status';
 import styles from './area-overview.module.css';
 
@@ -36,7 +38,7 @@ function ComponentPreview({ page }: { page: string }) {
   previews ??= JSON.parse(readFileSync(path.join(process.cwd(), 'generated', 'previews.json'), 'utf8')) as NonNullable<typeof previews>;
   const preview = previews[page];
   if (!preview) throw new Error(`generated/previews.json has no "${page}"; components/component-previews.tsx draws it`);
-  return <div className={`${styles.preview} ${preview.wide ? styles.wide : ''}`} aria-hidden="true" inert dangerouslySetInnerHTML={{ __html: preview.html }} />;
+  return <ComponentPicture html={preview.html} wide={preview.wide} size="sm" />;
 }
 
 const swatch = (token: string) => <span key={token} className={styles.swatch} style={{ background: `var(--medo-color-${token})` }} />;
@@ -61,7 +63,9 @@ export async function ComponentOverview() {
     <>
       {COMPONENT_GROUPS.map((group) => (
         <section key={group} className="medo-prose" aria-labelledby={groupId(group)} data-pagefind-ignore="all">
-          <h2 id={groupId(group)}>{group}</h2>
+          <Heading level={2} id={groupId(group)}>
+            {group}
+          </Heading>
           <Grid minItemSize="var(--card)" className={styles.components}>
             {pages
               .filter((page) => page.group === group)

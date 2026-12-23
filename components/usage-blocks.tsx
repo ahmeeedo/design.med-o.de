@@ -4,9 +4,9 @@
  * part of DoDont (do-dont.tsx). Nothing here is written in MDX, so Storybook and the site show the same rules. A
  * missing list renders nothing; a block with no list at all renders nothing either.
  */
-import { useId } from 'react';
 import { Grid, List, ListItem } from '@med-o/ui';
 import type { ManifestComponent } from './manifest';
+import { Heading } from './heading';
 import { RichText } from './rich-text';
 
 /** The marks are hidden from screen readers, so each list is named by its heading. */
@@ -25,24 +25,23 @@ function Items({ items, type, labelledBy }: { items: string[]; type: 'check' | '
 /** "When to use" (checks) and "When not to use" (crosses) next to it, each list under its heading. */
 export function UsageWhen({ entry }: { entry: ManifestComponent }) {
   const { when = [], whenNot = [] } = entry.usage;
-  const id = useId();
   if (!when.length && !whenNot.length) return null;
   return (
     <Grid minItemSize="var(--medo-size-width-lg)">
       {when.length > 0 && (
         <div className="medo-stack medo-gap-inline">
-          <h3 id={`${id}-when`} className="medo-text-heading-sm">
+          <Heading level={3} id="when-to-use" className="medo-text-heading-sm">
             When to use
-          </h3>
-          <Items items={when} type="check" labelledBy={`${id}-when`} />
+          </Heading>
+          <Items items={when} type="check" labelledBy="when-to-use" />
         </div>
       )}
       {whenNot.length > 0 && (
         <div className="medo-stack medo-gap-inline">
-          <h3 id={`${id}-when-not`} className="medo-text-heading-sm">
+          <Heading level={3} id="when-not-to-use" className="medo-text-heading-sm">
             When not to use
-          </h3>
-          <Items items={whenNot} type="cross" labelledBy={`${id}-when-not`} />
+          </Heading>
+          <Items items={whenNot} type="cross" labelledBy="when-not-to-use" />
         </div>
       )}
     </Grid>
