@@ -88,6 +88,7 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
     'Design recommendations',
     'Development recommendations',
     'Testing status',
+    'Test with a screen reader',
   ),
 };
 

@@ -15,7 +15,7 @@ keywords: [NVDA, VoiceOver, TalkBack, a11y testing]
 
 You hear what a component says to people who do not see it: its name, role, state and value. Automatic tests find a missing name or a wrong role, but only a person finds out whether the component makes sense by ear.
 
-A component becomes Stable only after it has passed by hand with three screen readers: NVDA on Windows, VoiceOver on an iPhone and TalkBack on Android. In version {facts.version}, {facts.screenReaderSteps} of the {facts.components} components have test steps. Passed with all three: {facts.stableNames}. A test of one component takes about 10 minutes. Run one when you have one of the three devices and a component you build on is not Stable yet.
+A component becomes Stable only after it has passed by hand with three screen readers: NVDA on Windows, VoiceOver on an iPhone and TalkBack on Android. Every component has its test steps. In version {facts.version} these have passed with all three: {facts.stableNames}. A test of one component takes about 10 minutes. Run one when you have one of the three devices and a component you build on is not Stable yet.
 
 ## Steps
 
@@ -23,19 +23,15 @@ A component becomes Stable only after it has passed by hand with three screen re
 
 The project tests with one screen reader each for Windows, iOS and Android, and all three are free.
 
-| Screen reader | Runs on | Turn it on | Turn it off |
-| --- | --- | --- | --- |
-| NVDA | Windows | Install it from [NV Access](https://www.nvaccess.org/download/), then press `Ctrl + Alt + N`. | Press `NVDA + Q`, then `Enter`. The NVDA key is `Insert`. |
-| VoiceOver | iPhone | Settings > Accessibility > VoiceOver. | The same switch. |
-| TalkBack | Android | Settings > Accessibility > TalkBack. | The same switch. |
+<ScreenReaderSetup />
 
 `Ctrl + Alt + N` works when the NVDA installer has created the desktop shortcut.
 
-Set a shortcut on the phone before you start, because every tap works differently while the screen reader is on. On the iPhone, set Settings > Accessibility > Accessibility Shortcut to VoiceOver, then triple-click the side button, or the Home button on an iPhone that has one. On Android, hold both volume buttons until TalkBack starts; the TalkBack shortcut in the same settings turns this on and off.
+Set a shortcut on the phone before you start, because every tap works differently while the screen reader is on. On the iPhone, set Settings > Accessibility > Accessibility Shortcut to VoiceOver, then triple-click the side button, or the Home button on an iPhone that has one. On Android, hold both volume buttons until TalkBack starts; the TalkBack shortcut in the same settings turns this on and off. With Siri or the Google Assistant set up, your voice does the same: “Hey Siri, turn on VoiceOver” and “Hey Google, turn on TalkBack”, and “turn off” when you are done.
 
 ### Open the component page
 
-Test the published page, not a local build, because the test is about what people get. The steps are on the Accessibility tab of the component page, under “How to test with a screen reader”. A component without a page on this site has the same steps in the Accessibility section of its Storybook page.
+Test the published page, not a local build, because the test is about what people get. The steps are on the Accessibility tab of the component page, under “Test with a screen reader”, together with the keys and gestures you need for them.
 
 The steps name the headings they start from, such as “Playground” on the Guidelines tab. On the phone, open the page in the browser of the phone.
 
@@ -43,16 +39,7 @@ The steps name the headings they start from, such as “Playground” on the Gui
 
 The steps use the same few words for every screen reader, and each screen reader has its own key or gesture for them.
 
-| In the steps | NVDA | VoiceOver | TalkBack |
-| --- | --- | --- | --- |
-| Go to the heading “…” | `H` until you hear it | Rotor to Headings, then swipe down | Reading control to Headings, then swipe down |
-| Next or previous element | Down arrow or Up arrow | Swipe right or left | Swipe right or left |
-| Tab | `Tab`, which moves the focus as for a keyboard user | Swipe right to the element | Swipe right to the element |
-| Activate | `Enter` or `Space` | Double-tap | Double-tap |
-| Type | Type in the field: NVDA switches to focus mode on its own. If it does not, press `NVDA + Space`. | Double-tap the field, then type | Double-tap the field, then type |
-| Arrow keys | The four arrow keys in focus mode | Swipe right or left | Swipe right or left |
-| Close or Esc | `Esc` | Two-finger scrub: a quick Z | Swipe down then left, or the Back button |
-| Stop speech | `Ctrl` | Two-finger tap | Two-finger tap |
+<ScreenReaderKeys />
 
 Set the rotor of VoiceOver by turning two fingers on the screen like a dial until you hear “Headings”. Change the reading control of TalkBack by swiping up then down, or down with three fingers, until you hear “Headings”.
 
@@ -65,7 +52,7 @@ Every other key and gesture is in the [NVDA user guide](https://download.nvacces
 Go through the steps once per screen reader, from the first to the last.
 
 1. Turn on the screen reader and do not look at the screen while you test. What you see fills the gaps in what you hear, so listen only.
-2. Do what the “Do” column says, then compare what you hear with the “You hear” column.
+2. Do what the “Do” column says, then compare what you hear with the column “You hear something like”. The words there are an example, not a script.
 3. Note every step that does not match. Note also what is confusing, too much or missing, even when the step matches.
 
 ### Decide the result
@@ -74,7 +61,7 @@ The meaning decides, not the wording, because screen readers and languages use d
 
 | Level | It passes when |
 | --- | --- |
-| One step | You hear the meaning of “You hear”: name, role, state and value. “Dimmed”, “unavailable” and “disabled” are the same state. |
+| One step | You learn the same as from the example: name, role, state and value. “Dimmed”, “unavailable” and “disabled” are the same state. |
 | One screen reader | Every step passes. One step that does not match makes the result “Issues”. |
 | The component | NVDA, VoiceOver and TalkBack have each passed. Only then can the component become Stable. |
 
@@ -82,7 +69,7 @@ The meaning decides, not the wording, because screen readers and languages use d
 
 A result is a GitHub issue in the design system repository, so you need a GitHub account.
 
-1. In the testing status table on the Accessibility tab, choose “Report a result” in the row of your screen reader. An issue opens with the component, the screen reader and the steps filled in.
+1. Choose “Report a result” below the steps, on the tab of your screen reader. An issue opens with the component, the screen reader and the steps filled in.
 2. Fill in the versions of the screen reader, the browser and the system, such as “NVDA 2026.3, Chrome 156, Windows 11”. The field is required, because the page shows the versions with the result.
 3. Choose the result, “Passed, every step worked” or “Issues, see the steps”, and submit the issue.
 4. Tick the steps that worked in the issue. For a step that did not work, write in a comment what you heard instead.

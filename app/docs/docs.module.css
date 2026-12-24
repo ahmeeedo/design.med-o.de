@@ -10,7 +10,7 @@
  * right margin. Below 1440 px it is a disclosure under the hero, or the text would get too narrow. On a wider screen
  * the column with its rail stands in the middle of the room next to the sidebar, so all distances grow evenly.
  * Reading: text – paragraphs, lists, headings – ends at container/prose (680 px), the longest line that still reads
- * well; blocks (examples, tables, code, images) keep the column. Sections stand space/16 apart, space/12 below 640 px.
+ * well; blocks (examples, tables, code, images) keep the column. Sections stand space/16 apart, on a phone too, and an h3 space/10 (medo-prose).
  */
 .docs {
   display: grid;
@@ -64,10 +64,15 @@
   gap: var(--medo-space-16);
 }
 
-@media (max-width: 39.99875em) {
-  .column .sections {
-    gap: var(--medo-space-12);
-  }
+/* Blocks with a heading side by side (When to use, When not to use): on a phone they stand below each other, so they
+   take the distance of an h3 in running text, to the text before them and to each other. */
+.column :global(.medo-prose > .medo-grid):has(> * > h3:first-child) {
+  row-gap: var(--medo-space-10);
+  margin-block-start: calc(var(--medo-space-10) - var(--medo-layout-gap-content));
+}
+
+.column :global(.medo-prose > .medo-grid) > div:not([class]) > h3:first-child {
+  margin-block-end: var(--medo-space-2);
 }
 
 .rail {

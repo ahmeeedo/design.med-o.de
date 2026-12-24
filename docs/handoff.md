@@ -31,6 +31,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Showcase | `/showcase` | `app/showcase/page.tsx` |
 | Updates | `/updates` | `app/updates/page.tsx` |
 
+- **Screen reader tutorial** (design system 0.34, `components/a11y-blocks.tsx`, `screen-readers.ts`, `screen-reader-tabs.tsx`): the Accessibility tab of every component ends with “Test with a screen reader”. One tab per screen reader holds how to turn it on, only the keys and gestures its steps need, the steps and the report. The tab of the phone opens by itself on an iPhone or an Android phone. The steps come from the manifest, setup and keys from one file that the guide uses too.
 - **Sidebar at the edge** (`app/docs/docs.module.css`): the docs menu always stands at the left edge of the window. The column with its rail stands in the middle of the room next to it, at least 64 px (`space-16`) from the menu and from the rail, 96 px (`space-24`) between column and rail from 1920 px.
 - **Docs layout** (`components/docs-page.tsx`): the hero, the tab list on tabbed pages, "On this page" (rail from 1440 px, disclosure below) and the Feedback section at the end of every page and tab.
 - **Search** (`components/site-search.tsx`): Pagefind results grouped by area.
@@ -165,7 +166,7 @@ Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `e
 
 State on 2026-12-20. The pages read in one way and repeat their parts in one form. `npm run check:content` (`scripts/check-blocks.mjs`) fails on a block built by hand.
 
-- **Reading measures** (`app/docs/docs.module.css`, `components/page-title.tsx`): paragraphs, lists and headings end at 680 px (`container-prose`); examples, tables, code and images keep the column. Sections stand 64 px apart, 48 px below 640 px. Every page type has the same title, `PageTitle`: `display-lg`, `display-md` below 640 px. The heading scale comes from `medo-prose` in the design system.
+- **Reading measures** (`app/docs/docs.module.css`, `components/page-title.tsx`): paragraphs, lists and headings end at 680 px (`container-prose`); examples, tables, code and images keep the column. Sections stand 64 px apart and an h3 40 px below the text before it, on a phone too (from design system 0.34). Every page type has the same title, `PageTitle`: `display-lg`, `display-md` below 640 px. The heading scale comes from `medo-prose` in the design system.
 - **Example frame** (`components/component-example.tsx`): the default surface with a border, like the Playground stage. An example paints no surface of its own; `surface="subtle"` is for what only shows on the subtle surface.
 - **Do and don’t** (`components/do-dont.tsx`): `<DoDont>` with `<Do caption>` and `<Dont caption>`, once per Guidelines tab. On a component page the rules below the pair come from the manifest; other pages pass `rules={{ do, dont }}`. Six pages have the lists without a pair: Bulk Action Bar, Container, Dialog, Drawer, Menu, Toast.
 - **Variants** (`components/variants.tsx`): `<Variants>` with one `<Variant title body>` each. `layout="full"` for components that need the width; the default puts the example in a 320 px column beside the text.

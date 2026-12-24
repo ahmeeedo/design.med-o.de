@@ -46,14 +46,14 @@ test('one page title style on every page type', async ({ page }) => {
   }
 });
 
-test('sections stand 64 px apart, 48 px on a phone', async ({ page }) => {
+test('sections stand 64 px apart, on a phone too', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto(TEXT_PAGE);
   const desktop = await sectionGaps(page);
   expect(desktop.length).toBeGreaterThan(2);
   expect(new Set(desktop)).toEqual(new Set([64]));
   await page.setViewportSize(PHONE);
-  expect(new Set(await sectionGaps(page))).toEqual(new Set([48]));
+  expect(new Set(await sectionGaps(page))).toEqual(new Set([64]));
 });
 
 test('do and don’t: equal frames side by side, each side in one piece on a phone', async ({ page }) => {
@@ -425,6 +425,36 @@ test('the page holds on a low window, on a narrow phone and on a wide screen', a
     expect(column.left - sidebar.right).toBeGreaterThanOrEqual(64);
     expect(rail.left - column.right).toBeGreaterThanOrEqual(64);
   }
+});
+
+test('screen reader tutorial: the keys and steps of the chosen screen reader, and the one of the phone first', async ({ page, browser }) => {
+  await page.goto('/docs/components/dialog/accessibility');
+  const tutorial = page.getByRole('region', { name: 'Test with a screen reader' }).or(page.locator('section:has(#test-with-a-screen-reader)')).first();
+  await expect(tutorial.getByRole('tab', { name: 'NVDA' })).toHaveAttribute('aria-selected', 'true');
+  await expect(tutorial.getByRole('cell', { name: 'Close or Esc' })).toBeVisible();
+  // The tabs work once React has taken over the page.
+  await expect(async () => {
+    await tutorial.getByRole('tab', { name: 'TalkBack' }).click();
+    await expect(tutorial.getByRole('heading', { name: 'Turn on TalkBack' })).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await expect(tutorial.getByRole('link', { name: 'Report a result with TalkBack' })).toHaveAttribute('href', /component=Dialog&reader=TalkBack/);
+  // A step for one screen reader stands on its tab only.
+  await page.goto('/docs/components/tooltip/accessibility');
+  await expect(page.getByRole('cell', { name: 'With NVDA: press Esc.' })).toBeVisible();
+  await expect(async () => {
+    await page.getByRole('tab', { name: 'VoiceOver' }).click();
+    await expect(page.getByRole('cell', { name: 'With NVDA: press Esc.' })).toHaveCount(0, { timeout: 500 });
+  }).toPass();
+  // A component without closing needs no key for it.
+  await page.goto('/docs/components/badge/accessibility');
+  await expect(page.getByRole('cell', { name: 'Next or previous element' })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Close or Esc' })).toHaveCount(0);
+
+  const phone = await browser.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) Safari' });
+  const onPhone = await phone.newPage();
+  await onPhone.goto('/docs/components/badge/accessibility');
+  await expect(onPhone.getByRole('tab', { name: 'VoiceOver' })).toHaveAttribute('aria-selected', 'true');
+  await phone.close();
 });
 
 test('playground code: an option that is no value of the prop is not written as one', async ({ page }) => {
