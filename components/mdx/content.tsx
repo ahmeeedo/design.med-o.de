@@ -17,6 +17,7 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from 'rea
 import type { MDXComponents } from 'mdx/types';
 import { Card, Code, Grid, StaticTable } from '@med-o/ui';
 import { TABLE_COLUMNS, tableKind } from '../table-kind';
+import { ScreenReaderKeys, ScreenReaderSetup } from '../screen-reader-tables';
 import { baseComponents } from './base';
 
 /** A table cell: one that holds only inline code shows it as a code cell, without the inline code chip. */
@@ -74,6 +75,8 @@ function ContentTable({ children }: { children?: ReactNode }) {
 
 export const contentComponents: MDXComponents = {
   ...baseComponents,
+  ScreenReaderSetup,
+  ScreenReaderKeys,
   table: ContentTable,
   th: cell('th', { scope: 'col' }),
   td: cell('td'),

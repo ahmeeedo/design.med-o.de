@@ -158,9 +158,9 @@ export function PropsTables({ entries }: { entries: Entries }) {
   const parts = partsOf(entries).filter((part) => part.props.length > 0);
   const types = [...new Map(parts.flatMap((part) => part.types ?? []).map((type) => [type.name, type])).values()];
   return (
-    <div className="medo-stack medo-gap-group">
+    <div className="medo-prose">
       {parts.map((part) => (
-        <div key={part.name} className="medo-stack medo-gap-content">
+        <Fragment key={part.name}>
           <Heading level={3} id={anchor(part.name)} translate="no">
             {label(part)}
           </Heading>
@@ -170,10 +170,10 @@ export function PropsTables({ entries }: { entries: Entries }) {
               Also takes the HTML attributes of its element, such as <Code>id</Code> and <Code>aria-labelledby</Code>.
             </p>
           )}
-        </div>
+        </Fragment>
       ))}
       {types.map((type) => (
-        <div key={type.name} className="medo-stack medo-gap-content">
+        <Fragment key={type.name}>
           <Heading level={3} id={anchor(type.name)} translate="no">
             {type.name}
           </Heading>
@@ -191,7 +191,7 @@ export function PropsTables({ entries }: { entries: Entries }) {
           ) : (
             <Rows name={type.name} first="Field" rows={type.fields} />
           )}
-        </div>
+        </Fragment>
       ))}
     </div>
   );

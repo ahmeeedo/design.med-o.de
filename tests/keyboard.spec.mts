@@ -402,7 +402,8 @@ test.describe('moving through the docs', () => {
     await tree.getByRole('link', { name: /^Card/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Card' })).toBeFocused();
     // A tab is a part of the page: the page stays where it is, and so does the focus.
-    await page.mouse.wheel(0, 120);
+    // Not with the wheel: the pointer still stands on the sidebar, which scrolls on its own.
+    await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(120);
     await page.getByRole('tab', { name: 'Code' }).click();
     await page.waitForURL('**/docs/components/card/code');
