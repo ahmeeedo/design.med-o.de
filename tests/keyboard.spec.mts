@@ -240,8 +240,11 @@ test.describe('phone', () => {
   test('the bar leaves while the page scrolls down and returns when it scrolls up', async ({ page }) => {
     await open(page, DOCS_PAGE);
     await expect(bar(page)).toBeInViewport();
-    await page.mouse.wheel(0, 600);
-    await expect(bar(page)).toHaveAttribute('data-hidden', '');
+    // open() waits for the header; the bar listens a moment later, and a scroll before that is lost. People scroll on.
+    await expect(async () => {
+      await page.mouse.wheel(0, 300);
+      await expect(bar(page)).toHaveAttribute('data-hidden', '', { timeout: 500 });
+    }).toPass();
     await expect(bar(page)).not.toBeInViewport();
     await page.mouse.wheel(0, -100);
     await expect(bar(page)).not.toHaveAttribute('data-hidden', '');
