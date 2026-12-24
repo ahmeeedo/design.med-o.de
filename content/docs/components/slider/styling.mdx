@@ -45,6 +45,18 @@ Value, limits and number inputs use tabular figures, so the digits don’t jump 
 
 The heights are fixed; the width follows the container. The track is inset by half a thumb at both ends, so the thumb never leaves the slider.
 
+<Measure
+  label="A slider: the thumb is 20 px, and 8 px lie between the row of the label and the track."
+  lines={[
+    { kind: 'size', target: '.medo-slider__thumb', axis: 'block', token: 'space-5', place: 'left' },
+    { kind: 'gap', from: '.medo-slider__header', to: '.medo-slider__track', axis: 'block', token: 'space-2' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <Slider label="Image quality" defaultValue={80} />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Slider | Gap between header, track and limits | 8 / 0.5 | `space-2` |

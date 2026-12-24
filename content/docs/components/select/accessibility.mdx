@@ -13,17 +13,16 @@ excerpt: What the Select does for accessibility, the keys it uses and how it is 
 
 ## For designers
 
-- Give every Select a visible label. The placeholder is gone once a value is chosen, so it can’t name the field.
-- In a filter bar without a visible label, write a placeholder that says what the field filters, such as “Status”, and use the same word as its name. People who see the field and people who hear it then get the same name.
-- Don’t rely on the red border to show an error. The message below says what to do: “Choose the payment terms.”
-- Use `lg` in touch-first layouts. The field is 48 px high and its text 16 px, so mobile browsers don’t zoom into it.
-- Keep option labels short and put details into the description of the option. The field shows only the label, in one line, and cuts it with an ellipsis.
-- Prefer read-only to disabled when the value still matters. A read-only Select keeps its place in the tab order and is announced as read only; keyboard focus skips a disabled one. Say why in the description. It keeps its color in both states.
+- Give every Select a visible label. The placeholder is gone after the choice, so it can’t name the field.
+- In a filter bar without a label, use the word of the placeholder as the name too. Everybody then talks about the same field.
+- Say in a message what is wrong. The red border alone is easy to miss.
+- Keep the options short, so the value and more of the tags fit into the field.
+- Prefer read-only to disabled when the value matters, and say why in the description.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- With several values, the field’s name reads the tags it shows, then the rest: “Design, Code, 2 more: Research, Sales”. Keep option labels short, so more of them fit.
-- Without `label`, set `aria-label`. It names the field, and it is also the name of the system picker and the title of the Bottom Sheet below 640 px.
+- Without a `label`, set `aria-label`. It also names the picker and the Bottom Sheet on a phone.
 
 ## Test results
 

@@ -67,9 +67,9 @@ export function EmailReports({ save }: { save: (on: boolean) => Promise<void> })
 
 ## Notes
 
-- Use `isSelected` with `onChange`, or `defaultSelected` when you don’t hold the state. `onChange` gets the new value as a boolean, not an event.
-- Set `isLoading` while the request runs, not `isDisabled`. The switch is then read-only, so a second press can’t start a second request, and it keeps the keyboard focus, which a disabled switch would lose.
-- When you control the switch, set `isSelected` after the request has succeeded. The thumb then moves only when the setting is saved, and a failed request leaves it where it was.
-- Don’t mirror the switch for right-to-left languages yourself. The thumb follows the direction of the page: with `dir="rtl"` it moves to the left when on.
+- `onChange` gets the new value, not an event. Set it with `isSelected`, or with `defaultSelected`.
+- Set `isLoading` while the request runs, not `isDisabled`. The switch then keeps the focus.
+- Set `isSelected` only after the request has succeeded. A failed one then leaves the switch where it was.
+- With `dir="rtl"` the thumb moves the other way by itself.
 
 <StorybookCard />

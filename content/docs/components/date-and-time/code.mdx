@@ -76,9 +76,10 @@ export function ReportPeriod() {
 
 ## Notes
 
-- Keep values as `@internationalized/date` objects: `parseDate('2026-10-12')` in, `toString()` out. A calendar date has no time zone, so it can’t shift by a day on the way to your API.
-- Wrap the app in an `I18nProvider` with the language of the page. It sets the order of the segments, their names for screen readers and the built-in texts such as “Open calendar”.
-- Set `minValue`, `maxValue` and `isDateUnavailable` instead of checking the date yourself. The calendar disables these days, a typed date is checked against them, and the built-in message names the rule.
-- Replace `texts.unavailable` with the reason: “We are closed on weekends. Choose a weekday.” The default only says that the day is not available.
+- Values are `@internationalized/date` objects: `parseDate('2026-10-12')` in, `toString()` out. They have no time zone, so a date can’t shift by a day.
+- Wrap the app in an `I18nProvider` with the language of the page. It sets the format and the built-in texts.
+- Set `minValue`, `maxValue` and `isDateUnavailable` instead of checking dates yourself. The message then names the rule.
+- Replace `texts.unavailable` with the reason. The built-in text only says that the day is not available.
+- Set `presets` for periods to choose from, `slots` for fixed times, and `granularity="minute"` for a date with a time.
 
 <StorybookCard />

@@ -13,6 +13,8 @@ import { TextField } from '@med-o/ui/text-field';
 
 /** As wide as a single-column form, and narrower when the example frame is. */
 const WIDTH = { flex: '0 1 var(--medo-size-width-2xl)', minInlineSize: 0 } as const;
+/** The width of the pictures: 320 px, and narrower on a phone. */
+const SPEC = { inlineSize: 'var(--medo-size-width-xl)', maxInlineSize: '100%' } as const;
 /** Fills the 320 px frame of a variant row. */
 const FILL = { flex: 'auto', minInlineSize: 0 } as const;
 
@@ -66,20 +68,33 @@ function ExampleForm({
   );
 }
 
-/** The typical case: two fields, one of them required, and a submit button. */
+/** A picture of the whole form after a failed save, for the anatomy: the Alert, one field with an error, the button. */
 export function FormAnatomy() {
   return (
-    <ExampleForm save={() => wait(600)} submit="Save billing details" pending="Saving…" saved="Billing details saved.">
-      <TextField
-        label="Billing email"
-        name="billing-email"
-        type="email"
-        isRequired
-        autoComplete="email"
-        errorMessage="Enter the email address that gets the invoices."
-      />
-      <TextField label="Purchase order number" name="po-number" description="Printed on every invoice." />
-    </ExampleForm>
+    <div style={SPEC}>
+      <Form className="medo-stack medo-gap-fields" formError="This offer has expired. Ask for a new one.">
+        <TextField label="Billing email" isRequired isInvalid defaultValue="anna@" errorMessage="Enter the full email address." />
+        <TextField label="Order number" description="Printed on every invoice." />
+        <div>
+          <Button type="submit">Save billing details</Button>
+        </div>
+      </Form>
+    </div>
+  );
+}
+
+/** A picture of a short form, for the distances. */
+export function FormSpec() {
+  return (
+    <div style={SPEC}>
+      <Form className="medo-stack medo-gap-fields">
+        <TextField label="First name" defaultValue="Anna" />
+        <TextField label="Last name" defaultValue="Berger" />
+        <div>
+          <Button type="submit">Save name</Button>
+        </div>
+      </Form>
+    </div>
   );
 }
 

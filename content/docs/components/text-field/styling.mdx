@@ -59,13 +59,26 @@ The placeholder has the style of the input text. The counter uses tabular number
 
 Size `md`. The height of a single-line input is fixed, and its width is the width of the container.
 
+<Measure
+  label="A text field in size md: 40 px high, 12 px padding at the start, and 4 px between the field and the texts around it."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md' },
+    { kind: 'padding', target: '.medo-input', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <TextField label="Full name" description="As it appears on your invoices." defaultValue="Anna Berger" />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Field | Gap between label, input and text below | 4 / 0.25 | `space-1` |
-| Label, text below | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label, text below | Padding start | 2 / 0.125 | `space-0-5` |
 | Label, required marker | Gap | 4 / 0.25 | `space-1` |
 | Input | Height | 40 / 2.5 | `size-control-md` |
-| Input | Padding left, right | 12 / 0.75 | `space-3` |
+| Input | Padding start, end | 12 / 0.75 | `space-3` |
 | Input | Border width | 1 / 0.0625 | `border-width-thin` |
 | Input | Border radius | 8 / 0.5 | `radius-md` |
 | Icon, text, action | Gap | 8 / 0.5 | `space-2` |
@@ -77,7 +90,7 @@ Size `md`. The height of a single-line input is fixed, and its width is the widt
 | Action: focus ring | Width (inset) | 2 / 0.125 | `focus-ring-width` |
 | Input: focus | Inner line, inside the border | 1 / 0.0625 | `border-width-thin` |
 | Text area | Padding top, bottom | 8 / 0.5 | `space-2` |
-| Text area | Padding left, right | 12 / 0.75 | `space-3` |
+| Text area | Padding start, end | 12 / 0.75 | `space-3` |
 | Text area | Min height, 3 rows | 78 / 4.875 | 3 lines + 2 × `space-2` + 2 × `border-width-thin` |
 | Text area | Max height, 8 rows | 178 / 11.125 | 8 lines + 2 × `space-2` + 2 × `border-width-thin` |
 | Description, counter | Gap | 8 / 0.5 | `space-2` |

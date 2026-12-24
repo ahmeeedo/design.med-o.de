@@ -82,9 +82,10 @@ export function Members({ teams }: { teams: Team[] }) {
 
 ## Notes
 
-- Set `selectionMode` to `single` or `multiple`. Without it nothing can be selected: the options highlight, but no check and no checkbox appears.
-- Read the selection with `selectedKeys` and `onSelectionChange`, or set `defaultSelectedKeys` when you don’t hold the state. The keys are the `id` values of the options.
-- Pass `textValue` to an Option whose label is not plain text. The Option takes it from a string label only, and type-ahead has nothing to match without it.
-- Render empty and loading states with `renderEmptyState` and a `ListBoxMessage`. The message is announced as a status, and the Spinner of `loading` is hidden, because the text already says that the list loads.
+- Set `selectionMode`. Without it nothing can be selected.
+- Read the choice with `selectedKeys` and `onSelectionChange`. The keys are the `id` values of the options.
+- Give an Option a `textValue` when its label is not plain text.
+- Show empty and loading lists with `renderEmptyState` and a `ListBoxMessage`.
+- Give each `Option` and `ListBoxSection` a `key` that equals its `id`.
 
 <StorybookCard />

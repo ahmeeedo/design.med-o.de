@@ -17,7 +17,7 @@ keywords: [input, textarea, text area, text box, number field, password]
 
 ## Overview
 
-A Text Field takes free text: a name, an email, a password, or a longer message in a text area. Label, input, description and error message are one unit, so every field in a form looks and behaves the same. It is built on React Aria and holds a real input, so forms, validation, autofill and screen readers work without extra code.
+A Text Field takes free text: a name, an email address, a password or a longer message. Label, field, help and error belong together, so every field of a form looks and works the same.
 
 <UsageWhen />
 
@@ -25,60 +25,83 @@ A Text Field takes free text: a name, an email, a password, or a longer message 
 
 ### Anatomy
 
-<Example>
-  <FieldWidth>
-    <IconTextField icon="mail" type="email" label="Billing email" isRequired placeholder="billing@example.com" description="Invoices and receipts go to this address." />
-  </FieldWidth>
-</Example>
+<Anatomy
+  label="A required text field for a website with an icon, an address, a button to copy it, a description and a counter."
+  parts={[
+    { target: '.medo-field__label', name: 'Label', text: 'Names the field and stays visible while people type.', at: 0.1 },
+    { target: '.medo-field__required', name: 'Required mark (optional)', text: 'An asterisk on a field people have to fill in.' },
+    { target: '.medo-input', name: 'Field', text: 'Holds the text. Its border shows the state.', side: 'left', at: 0.75 },
+    { target: '.medo-input__icon', name: 'Icon (optional)', text: 'Hints at the kind of text. Decorative.', side: 'left' },
+    { target: '.medo-input__action', name: 'Action (optional)', text: 'Does something with the text, such as showing a password.', side: 'right' },
+    { target: '.medo-field__description', name: 'Description (optional)', text: 'Help in one line. An error message takes its place.', side: 'bottom', at: 0.3 },
+    { target: '.medo-field__counter', name: 'Counter (optional)', text: 'The length and the limit.', side: 'right' },
+  ]}
+>
+  <TextFieldAnatomy />
+</Anatomy>
 
-- Label: names the field. It sits above the input and stays visible while you type.
-- Required marker: an asterisk after the label of a field that must be filled in.
-- Input: the frame that holds the text. Its border shows the state: hover, focus, invalid, read-only, disabled.
-- Leading icon (optional): a decorative icon before the text that hints at the kind of input.
-- Placeholder (optional): an example of the expected input. It disappears with the first character.
-- Trailing action (optional): an icon button at the end of the input, such as “Show password”.
-- Description (optional): one line of help below the input.
-- Error message: takes the place of the description when the field is invalid, with an icon before it.
-- Counter (optional): the length and the limit, at the end of the line below the input.
+An empty field can show a placeholder: an example of the text, which is gone with the first letter.
 
 ### Sizes
 
-`md` is the default. Use one size for all fields of a form, and the same size for the buttons next to them.
+`md` is the default. Use one size for all fields of a form.
+
+<Measure
+  label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-input--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-input--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-input--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <Stack gap="group" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+    <TextField size="sm" aria-label="Small example" defaultValue="Anna Berger" />
+    <TextField aria-label="Medium example" defaultValue="Anna Berger" />
+    <TextField size="lg" aria-label="Large example" defaultValue="Anna Berger" />
+  </Stack>
+</Measure>
 
 | Size | Height | Use for |
 | --- | --- | --- |
-| `sm` | 32 px | Dense areas: filter bars, toolbars, table rows. Single line only. |
-| `md` | 40 px | The default, for forms used with pointer and keyboard. |
-| `lg` | 48 px | Mobile and touch. Its 16 px text keeps mobile browsers from zooming in on focus. |
+| `sm` | 32 px | Dense areas: filter bars, toolbars, table rows. |
+| `md` | 40 px | The default, for forms and dialogs. |
+| `lg` | 48 px | Screens made for touch. With text of 16 px, a phone does not zoom into the field. |
 
-A multi-line field has `md` and `lg` only, because a small box is too tight to write in. Its height follows the text: 3 rows at least (78 px in `md`, 98 px in `lg`) and 8 rows at most (178 px, 218 px), then it scrolls.
+A field for longer text has `md` and `lg` only. It starts with 3 rows, grows up to 8 and scrolls after that.
 
 ### Alignment and spacing
 
-A field is as wide as its container, so the layout decides the width: a form column, a dialog, a cell of a Grid.
+A field fills its container. Give the column a width that fits the text people type, such as 320 px for a name. A very wide field looks as if a long text is expected.
 
-- Label, input and the text below sit 4 px apart (`space-1`). Label and text start 2 px in from the edge of the input (`space-0-5`).
-- Stack fields 24 px apart (`layout-gap-fields`). Use a Stack with `gap="fields"`, because the field sets no margin of its own.
-- Inside the input the text starts 12 px from the border (`space-3`), 16 px in `lg` (`space-4`). Icon, text and action sit 8 px apart (`space-2`).
-- The counter sits at the end of the line below the input, at least 8 px (`space-2`) from the description or the error message.
-- Give the column a width that fits the input, such as 320 px (`size-width-xl`) for a name or an email. A field that spans a wide page is hard to connect with its label and suggests more text than you expect.
-- Label, description and error message wrap and are never cut. The input does not grow with them.
-- Below 640 px nothing changes on its own: the field still fills its container. Set `size="lg"` in touch-first layouts; the distance between fields drops to 16 px.
+<Measure
+  label="A text field: 4 px between the label and the field, and 4 px between the field and the text below."
+  lines={[
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1' },
+    { kind: 'gap', from: '.medo-input', to: '.medo-field__description', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <TextField label="Full name" description="As it appears on your invoices." defaultValue="Anna Berger" />
+  </div>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Label, field and the text below | 4 px | `space-1` |
+| Field to the next field | 24 px, on a phone 16 px | `layout-gap-fields` |
+| Text to the edge of the field | 12 px, in `lg` 16 px | `space-3`, `space-4` |
+| Icon, text and action | 8 px | `space-2` |
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `label-md` | A noun, 1–3 words, sentence case, no colon: “Company name”. |
-| Input text | `body-sm` | What the person types. The placeholder has the same style. |
-| Input text (`lg`) | `body-md` | Same rules: `lg` only changes the size. |
-| Placeholder | `body-sm` | An example of the input, never an instruction: “+49 151 23456789”. |
-| Description | `body-sm` | One sentence: what to enter, or what you use it for. |
-| Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits, for example 68159.” |
-| Counter | `body-sm` | Written by the component: “42 / 200”, above the limit “3 too many”. |
-| Action name | Not visible | Verb and object, for screen readers: “Show password”. |
-
-Put everything a person needs while typing in the description. A placeholder is gone with the first character, so a format or a rule written there can’t be checked against the input.
+| Label | `label-md` | A noun, 1–3 words, no colon: “Company name”. |
+| Text | `body-sm`, in `lg` `body-md` | What people type. |
+| Placeholder | The same | An example, never an instruction: “+49 151 23456789”. |
+| Description | `body-sm` | One sentence: what to enter, or what it is used for. |
+| Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits.” |
+| Name of an action | Not visible | A verb and its object: “Show password”. |
 
 <DoDont>
   <Do caption="Write the format in the description. It stays while the person types.">
@@ -96,46 +119,42 @@ Put everything a person needs while typing in the description. A placeholder is 
 ## Variants and states
 
 <Variants>
-  <Variant title="Single line" body="The default: one line of free text, such as a name, an email or a title. Enter submits the form around it.">
+  <Variant title="One line" body="The default, for a name, an email address or a title.">
     <FieldWidth><TextField label="Full name" description="As it appears on your invoices." /></FieldWidth>
   </Variant>
-  <Variant title="Required" body="An asterisk after the label marks a field that must be filled in. Screen readers announce the field as required.">
-    <FieldWidth><TextField label="Company name" isRequired /></FieldWidth>
-  </Variant>
-  <Variant title="Leading icon" body="A decorative icon before the text hints at the kind of input, such as an envelope for an email. It never replaces the label.">
-    <FieldWidth><IconTextField icon="link" type="url" label="Website" placeholder="https://example.com" /></FieldWidth>
-  </Variant>
-  <Variant title="Trailing action" body="An icon button at the end of the input acts on the value, such as showing a password. Its name says what it does now: “Show password”, then “Hide password”.">
-    <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
-  </Variant>
-  <Variant title="Multi-line" body="A text area for longer text. It starts at 3 rows, grows with the text up to 8 rows and scrolls after that. Enter adds a line.">
+  <Variant title="Longer text" body="Grows with the text from 3 to 8 rows. Enter adds a line.">
     <FieldWidth><TextField multiline label="Message to the customer" placeholder="For example: Thank you for your order." description="Appears on the invoice above the total." /></FieldWidth>
   </Variant>
-  <Variant title="Character limit" body="A counter below the input shows the length and the limit. The limit is soft: you can type past it, the counter turns red and says how many characters are too many.">
+  <Variant title="Required" body="An asterisk after the label. Screen readers say it too.">
+    <FieldWidth><TextField label="Company name" isRequired /></FieldWidth>
+  </Variant>
+  <Variant title="With icon" body="Hints at the kind of text. It never replaces the label.">
+    <FieldWidth><IconTextField icon="link" type="url" label="Website" placeholder="https://example.com" /></FieldWidth>
+  </Variant>
+  <Variant title="With action" body="A small button at the end does something with the text, such as showing a password.">
+    <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
+  </Variant>
+  <Variant title="With counter" body="Shows the length and the limit. People can type past it, and the counter then says how much is too much.">
     <FieldWidth><TextField label="Invoice title" defaultValue="Consulting, October 2026" characterLimit={60} /></FieldWidth>
   </Variant>
-  <Variant title="Invalid" body="The border turns red and the message takes the place of the description. It says what is wrong and how to fix it, and it goes away as soon as the input is valid.">
-    <FieldWidth><TextField type="email" label="Reply-to email" defaultValue="anna@" isInvalid errorMessage="Enter a valid email address, for example name@example.com." /></FieldWidth>
-  </Variant>
-  <Variant title="Read-only" body="Shows a value that can’t be changed here, on a subtle background. It stays focusable, so people can select and copy the value.">
-    <FieldWidth><TextField label="Customer number" defaultValue="K-1042" isReadOnly /></FieldWidth>
-  </Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description: it stays readable.">
-    <FieldWidth><TextField label="Workspace address" defaultValue="finance.example.com" isDisabled description="Only the owner can change the address." /></FieldWidth>
-  </Variant>
-  <Variant title="Small" body="32 px high, for dense areas such as filter bars, toolbars and table rows. Single line only.">
-    <FieldWidth><TextField size="sm" label="Discount code" /></FieldWidth>
-  </Variant>
-  <Variant title="Large" body="48 px high with 16 px text, for mobile and touch. Mobile browsers zoom in when a field with smaller text gets the focus.">
-    <FieldWidth><TextField size="lg" type="tel" label="Mobile number" placeholder="+49 151 23456789" /></FieldWidth>
-  </Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to type."><FieldWidth><TextField label="City" defaultValue="Mannheim" /></FieldWidth></State>
+  <State name="Hover" text="The border gets darker. Touch has no hover." target=".medo-input"><FieldWidth><TextField label="City" defaultValue="Mannheim" /></FieldWidth></State>
+  <State name="Focus" text="A blue border. People can type now." target=".medo-input"><FieldWidth><TextField label="City" defaultValue="Mannheim" /></FieldWidth></State>
+  <State name="Disabled" text="Can’t be used, and Tab skips it. The description says why."><FieldWidth><TextField label="City" defaultValue="Mannheim" isDisabled /></FieldWidth></State>
+  <State name="Read-only" text="Can be read, selected and copied, but not changed."><FieldWidth><TextField label="City" defaultValue="Mannheim" isReadOnly /></FieldWidth></State>
+  <State name="Invalid" text="A red border and a message that says how to fix it."><FieldWidth><TextField label="City" isInvalid errorMessage="Enter a city." /></FieldWidth></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Select" subtitle="Chooses from a list of known values. A Text Field takes any text." />
-  <RelatedComponent component="Combobox" subtitle="A field you type into to filter a long list of options." />
-  <RelatedComponent component="Search" subtitle="The field for a search term, with a clear button and results." />
-  <RelatedComponent component="Form" subtitle="Validates text fields with the other fields and shows their errors." />
+  <RelatedComponent component="Select" subtitle="Chooses from a list of known values." />
+  <RelatedComponent component="Combobox" subtitle="Filters a long list of options while people type." />
+  <RelatedComponent component="Search" subtitle="Takes a search term and shows results." />
+  <RelatedComponent component="Form" subtitle="Checks the fields and shows their errors." />
 </Grid>

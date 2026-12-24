@@ -77,11 +77,22 @@ The placeholder has the type of the input text. The empty and the loading row ha
 
 Size `md`. Height, padding and gaps are fixed; the width follows the container.
 
+<Measure
+  label="A combobox in size md: 40 px high, 12 px padding at the start, and 4 px between the field and the texts around it."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md' },
+    { kind: 'padding', target: '.medo-input', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <ComboboxSpec><ComboboxPeople overlay="popover" label="Project owner" defaultValue="fischer" /></ComboboxSpec>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Field | Height | 40 / 2.5 | `size-control-md` |
-| Field | Padding left, right | 12 / 0.75 | `space-3` |
-| Field with tags | Padding at the start | 8 / 0.5 | `space-2` |
+| Field | Padding start, end | 12 / 0.75 | `space-3` |
+| Field with tags | Padding start | 8 / 0.5 | `space-2` |
 | Field | Gap between its parts | 8 / 0.5 | `space-2` |
 | Field | Border width | 1 / 0.0625 | `border-width-thin` |
 | Field | Border radius | 8 / 0.5 | `radius-md` |
@@ -94,11 +105,11 @@ Size `md`. Height, padding and gaps are fixed; the width follows the container.
 | Clear, chevron: focus | Ring width | 2 / 0.125 | `focus-ring-width` |
 | Tags | Gap | 4 / 0.25 | `space-1` |
 | Tag | Height | 24 / 1.5 | `space-6` |
-| Tag | Padding at the start | 8 / 0.5 | `space-2` |
+| Tag | Padding start | 8 / 0.5 | `space-2` |
 | Tag | Padding at the end | 4 / 0.25 | `space-1` |
 | Tag | Border radius | Full | `radius-full` |
 | Label, field, text below | Gap | 4 / 0.25 | `space-1` |
-| Label, text below | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label, text below | Padding start | 2 / 0.125 | `space-0-5` |
 | Error icon | Size | 16 / 1 | `size-icon-sm` |
 | Error icon, text | Gap | 4 / 0.25 | `space-1` |
 | List | Max height | 320 / 20 | `size-width-xl` |
@@ -120,7 +131,7 @@ The chevron turns by 180° with a spring of 520 ms (`motion-spring-snappy`) when
 
 ## Sizes
 
-Three heights. `lg` is for touch-first layouts: the text, the icons and the buttons grow with the field.
+In `lg` the text, the icons and the buttons grow with the field.
 
 | Size | Height | Padding | Text | Icon | Buttons |
 | --- | --- | --- | --- | --- | --- |

@@ -13,16 +13,16 @@ excerpt: What the Upload does for accessibility, the keys it uses and how it is 
 
 ## For designers
 
-- Give the field a visible label that says what to add: “Site photos”, not “Upload”. The label names the drop zone and the group around it, and the File trigger reads it before “Choose files”.
-- Keep the hint with types and size. It is the description of the button, so screen reader users hear the limits before the file picker opens.
-- Write every file error as a sentence that says what happened and what to do: “Upload interrupted. Check your connection and retry.” The red border and the icon only mark the row; the text carries the message.
-- Use the grid only where nothing but images is allowed. A tile shows the file name as a small caption, and on an error the caption gives way to the problem.
-- Don’t shorten file names yourself. The row cuts a long name in the middle, so its start and its extension stay visible, and the full name stays in the text for screen readers and in the names of the buttons.
-- Leave `layout` at `auto` unless the field sits in a dense form. Below 640 px it shows the File trigger, because touch devices have no drag and drop, and the actions of a row grow from 32 px to 44 px.
+- Give the field a visible label that says what to add: “Site photos”, not “Upload”.
+- Always show the types and the largest size. Screen readers read them before the file picker opens.
+- Say in every error what happened and what to do. The red border only marks the file.
+- Use tiles for pictures only. A tile has little room for a name and none for a long message.
 
 ## For developers
 
-- Pass `label`, not only `aria-label`. The File trigger builds the name of its button from the label (“Attachments, Choose file”); `aria-label` only names the group around the field, in every layout.
+- Pass `label`, not only `aria-label`. With only the button, its name is built from the label: “Attachments, Choose files”.
+- Leave `layout` at `auto`. On a phone it then shows the button and larger actions.
+- Don’t shorten file names yourself. The full name stays in the text for screen readers.
 
 ## Test results
 

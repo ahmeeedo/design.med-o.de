@@ -29,12 +29,21 @@ The Form sets no type of its own. The texts come from the Alert and the fields.
 
 The Form has no layout of its own: the gap between the fields comes from the `medo-gap-fields` class, the rest from the Alert and the fields.
 
+<Measure
+  label="A form with two fields, 24 px apart."
+  lines={[
+    { kind: 'gap', from: '.medo-field:nth-of-type(1)', to: '.medo-field:nth-of-type(2)', axis: 'block', token: 'layout-gap-fields' },
+  ]}
+>
+  <FormSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Fields | Gap, below 640 px | 16 / 1 | `layout-gap-fields` |
 | Fields | Gap, from 640 px | 24 / 1.5 | `layout-gap-fields` |
 | Form error | Padding | 16 / 1 | `space-4` |
-| Form error | Padding right | 12 / 0.75 | `space-3` |
+| Form error | Padding end | 12 / 0.75 | `space-3` |
 | Form error | Border | 1 / 0.0625 | `border-width-thin` |
 | Form error | Border radius | 8 / 0.5 | `radius-md` |
 | Form error | Gap, icon and title | 12 / 0.75 | `space-3` |

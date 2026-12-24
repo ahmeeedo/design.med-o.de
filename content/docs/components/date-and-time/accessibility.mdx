@@ -13,17 +13,17 @@ excerpt: What the Date & Time fields do for accessibility, the keys they use and
 
 ## For designers
 
-- Give every field a visible label that names the date: “Appointment date”, not “Date”. The label is also the name of the calendar dialog and the title of the sheet.
-- Let people type. The calendar is a helper: for a date of birth it means dozens of steps, so use a DateField there, without a calendar.
-- Say the rule before it is broken. Put the allowed days in the description (“Monday to Friday”), and let the error message name the limit: “Choose a date from 10/12/2026 on.”
-- Don’t rely on gray days alone. A day that can’t be picked only loses its color, so the message under the field gives the reason: “We are closed on weekends.”
-- Use `lg` in touch-first layouts. The field grows from 40 px to 48 px, and its 16 px text keeps mobile browsers from zooming in.
-- Keep booked times in the list of time slots, disabled and with the reason. A slot that disappears looks like a mistake; “Booked” explains it.
+- Give every field a visible label that names the date. It is also the title of the calendar.
+- Don’t offer a calendar for a date of birth. Typing takes seconds, the way back in a calendar dozens of steps.
+- Say the rule before people break it: “Monday to Friday” in the description.
+- Don’t rely on gray days alone. The message below the field gives the reason.
+- Keep taken times in the list, with the reason. A time that is missing looks like a mistake.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Pass `label` as text. The picker reuses it as the name of the dialog and the title of the sheet; with an element as label, or with no label, set `aria-label` so all three have a name.
-- Mark a field in another language with `lang` on an element around it. Screen readers then read its texts with the right voice.
+- Pass `label` as text. With an element, or without a label, set `aria-label`, so the calendar has a name too.
+- Put `lang` on an element around a field in another language. Screen readers then use the right voice.
 
 ## Test results
 

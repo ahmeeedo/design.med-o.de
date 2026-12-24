@@ -111,9 +111,9 @@ export function Budget() {
 
 ## Notes
 
-- Set `type` and `autoComplete` for known kinds of data, such as `type="email"` with `autoComplete="email"`. Touch keyboards then show the right keys, and browsers and password managers can fill in the field.
-- Let the field validate itself with `isRequired`, `type`, `pattern`, `minLength` or `validate`. Errors then appear on blur or on submit and go away as soon as the input is valid; `isInvalid` is for errors you hold yourself.
-- Pass `errorMessage` when you can say more than the built-in text, and always when you set `isInvalid` yourself. The built-in texts cover the rules of the field: required, email, web address, too short, too long. With `isInvalid` alone only the border turns red, and the component warns in the console during development.
-- Treat `characterLimit` as a soft limit: people can type past it, and the form can still be sent. Check the length in `validate` or on the server.
+- Set `type` and `autoComplete` for known data, such as `email`. Phones then show the right keys, and browsers can fill the field.
+- Let the field check itself with `isRequired`, `type`, `pattern`, `minLength` or `validate`.
+- Set `isInvalid` only for errors your app finds. Always set `errorMessage` with it.
+- `characterLimit` stops nobody. Check the length in `validate` or on the server.
 
 <StorybookCard />

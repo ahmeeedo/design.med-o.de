@@ -3,21 +3,12 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import {
-  ListBoxAccess,
-  ListBoxFileTypes,
-  ListBoxFolders,
-  ListBoxFormats,
-  ListBoxNotice,
-  ListBoxRegions,
-  ListBoxRoles,
-  ListBoxStatus,
-} from './examples';
+import { ListBoxAccess, ListBoxFileTypes, ListBoxFolders, ListBoxFormats, ListBoxNotice, ListBoxOption, ListBoxRegions, ListBoxRoles, ListBoxSpec, ListBoxStatus } from './examples';
 import { ListBoxPlayground } from './playground';
 
 const route = componentRoute(
   'listbox',
-  { ListBoxFolders, ListBoxRoles, ListBoxStatus, ListBoxFileTypes, ListBoxAccess, ListBoxRegions, ListBoxFormats, ListBoxNotice },
+  { ListBoxFolders, ListBoxRoles, ListBoxStatus, ListBoxFileTypes, ListBoxAccess, ListBoxRegions, ListBoxFormats, ListBoxNotice, ListBoxSpec, ListBoxOption },
   { playground: { stage: ListBoxPlayground } },
 );
 

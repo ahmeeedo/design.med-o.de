@@ -17,7 +17,7 @@ keywords: [tick box, check box, multiple choice]
 
 ## Overview
 
-A Checkbox turns one option on or off: a box with a label, and pressing either one toggles it. A CheckboxGroup puts several of them under one label with one helper text and one error message. Its value is sent with a form, so nothing happens until the form is saved. It is built on React Aria and holds a real checkbox input, so forms, validation and screen readers work without extra code.
+A Checkbox turns one option on or off. In a group, several of them stand under one label, and any number can be on. The choice counts when the form is saved, not before.
 
 <UsageWhen />
 
@@ -25,53 +25,86 @@ A Checkbox turns one option on or off: a box with a label, and pressing either o
 
 ### Anatomy
 
-<Example>
-  <CheckboxGroup label="Email notifications" description="Select all that apply." defaultValue={['comments']}>
-    <Checkbox value="comments">Comments on my files</Checkbox>
-    <Checkbox value="shared" description="When someone shares a file or a folder with you.">Files shared with me</Checkbox>
-    <Checkbox value="summary">Weekly summary</Checkbox>
-  </CheckboxGroup>
-</Example>
-
-- Box: shows the state: empty, a check when the option is on, a dash when it is partly on.
-- Label: names the option. Pressing it toggles the checkbox, like pressing the box.
-- Description (optional): a second line below the label that explains the option.
-- Error message: below the label of a single checkbox when it is invalid. It replaces the description.
-- Group label: names the set of options, like a legend. A required group shows an asterisk after it.
-- Group description (optional): help for the whole group, below the options. The error message of the group replaces it.
+<Anatomy
+  label="A group of three checkboxes with a label above and a description below. The first one is checked."
+  parts={[
+    { target: '.medo-field__label', name: 'Group label', text: 'Names the set of options.', at: 0.2 },
+    { target: '.medo-choice__control', name: 'Box', text: 'Empty, with a check, or with a dash when only a part is on.', side: 'left' },
+    { target: '.medo-choice__label', name: 'Label', text: 'Names the option. Pressing it works like pressing the box.', side: 'right' },
+    { target: '.medo-choice__description', name: 'Description (optional)', text: 'Explains the option in one sentence.', side: 'right' },
+    { target: '.medo-field__description', name: 'Group description (optional)', text: 'Help for the whole group. An error message takes its place.', side: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <CheckboxGroup label="Email notifications" description="Select all that apply." defaultValue={['comments']}>
+      <Checkbox value="comments">Comments on my files</Checkbox>
+      <Checkbox value="shared" description="When someone shares a file with you.">Files shared with me</Checkbox>
+      <Checkbox value="summary">Weekly summary</Checkbox>
+    </CheckboxGroup>
+  </div>
+</Anatomy>
 
 ### Sizes
 
-`md` is the default. In a group you set the size on the group, and every checkbox follows it.
+`md` is the default. In a group you set the size once, and every checkbox follows.
+
+<Measure
+  label="Two checkboxes: the box is 16 px high in md and 20 px in lg."
+  lines={[
+    { kind: 'size', target: '.medo-choice--md .medo-choice__control', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'size', target: '.medo-choice--lg .medo-choice__control', axis: 'block', token: 'size-icon-md', place: 'left' },
+  ]}
+>
+  <Stack gap="group" align="start">
+    <Checkbox defaultSelected>Weekly summary</Checkbox>
+    <Checkbox size="lg" defaultSelected>Weekly summary</Checkbox>
+  </Stack>
+</Measure>
 
 | Size | Box and text | Use for |
 | --- | --- | --- |
 | `md` | 16 px box, 14 px text | The default, for pointer and keyboard. |
-| `lg` | 20 px box, 16 px text | Touch-first layouts. The hit area is 44 px high. |
+| `lg` | 20 px box, 16 px text | Screens made for touch. The area that reacts is 44 px high. |
 
 ### Alignment and spacing
 
-The box sits before the label, 8 px apart (`space-2`), and lines up with the first line of the label. A long label wraps next to the box, not under it.
+The box lines up with the first line of its label. A long label wraps next to the box, not under it.
 
-- Description and error message start where the label starts: 24 px from the edge in `md`, 28 px in `lg`.
-- In a group the options sit 8 px apart (`space-2`), in `lg` 20 px (`space-5`), so their hit areas do not overlap. The group label above and the text below stay 8 px away.
-- A horizontal group puts 24 px between the options (`space-6`) and wraps to the next row when they don’t fit. Use it for 2–3 short options; stack everything else.
-- The area you can press is as wide as the box and the label. The space after a short label does nothing, so a press there can’t change the value by accident.
-- In a form a checkbox or a group is one field: align the box with the start edge of the other fields and keep the field distance, 24 px (`layout-gap-fields`).
-- Below 640 px nothing changes on its own. Set `size="lg"` in touch-first layouts; the field distance drops to 16 px.
+<Measure
+  label="A group of checkboxes: 8 px between the box and the label, and 8 px between two options."
+  lines={[
+    { kind: 'gap', from: '.medo-choice__control', to: '.medo-choice__label', axis: 'inline', token: 'space-2' },
+    { kind: 'gap', from: '.medo-choice:nth-of-type(1)', to: '.medo-choice:nth-of-type(2)', axis: 'block', token: 'space-2' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <CheckboxGroup label="Email notifications" description="Select all that apply." defaultValue={['comments']}>
+      <Checkbox value="comments">Comments on my files</Checkbox>
+      <Checkbox value="shared" description="When someone shares a file with you.">Files shared with me</Checkbox>
+      <Checkbox value="summary">Weekly summary</Checkbox>
+    </CheckboxGroup>
+  </div>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Box to its label | 8 px | `space-2` |
+| Options below each other | 8 px, in `lg` 20 px | `space-2`, `space-5` |
+| Options side by side | 24 px | `space-6` |
+| Checkbox or group to the next field | 24 px, on a phone 16 px | `layout-gap-fields` |
+
+- Put options below each other. Only two or three short ones may stand side by side.
+- In a form, line up the boxes with the start edge of the fields.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `body-sm` | Sentence case, no period: “Remember this device”. |
-| Label (`lg`) | `body-md` | Same rules: `lg` only changes the size. |
-| Description | `body-sm` | One sentence: what the option does, or why it is disabled. |
+| Label | `body-sm`, in `lg` `body-md` | Sentence case, no period, says what is true when the box is checked: “Remember this device”. |
+| Description | `body-sm` | One sentence: what the option does, or why it can’t be changed. |
 | Error | `body-sm` | Says what to do: “Accept the terms to continue.” |
 | Group label | `label-md` | A noun for the set, 1–3 words: “Email notifications”. |
-| Group text | `body-sm` | How to choose, or what to fix: “Select at least one topic.” |
-
-A label says what is true when the box is checked, so it reads the same checked and unchecked. Keep it to one line where you can; a longer label wraps.
+| Group description | `body-sm` | How to choose: “Select all that apply.” |
 
 <DoDont>
   <Do caption="Leave consent unchecked, so checking it is the person’s own decision."><Checkbox>Send me the monthly newsletter</Checkbox></Do>
@@ -81,39 +114,47 @@ A label says what is true when the box is checked, so it reads the same checked 
 ## Variants and states
 
 <Variants>
-  <Variant title="Single" body="One option on its own, such as a consent or a preference that is saved with the form."><Checkbox>Remember this device</Checkbox></Variant>
-  <Variant title="With description" body="A second line for what the label can’t say in a few words. Keep it to one sentence."><Checkbox description="Everyone in Finance gets an email about the upload.">Notify the team</Checkbox></Variant>
-  <Variant title="Group" body="Several independent options under one label. Any number of them can be on, also none.">
+  <Variant title="Single" body="One option on its own, such as a consent or a preference in a form."><Checkbox>Remember this device</Checkbox></Variant>
+  <Variant title="With description" body="A second line for what the label can’t say in a few words."><Checkbox description="Everyone in Finance gets an email about the upload.">Notify the team</Checkbox></Variant>
+  <Variant title="Group" body="Several options under one label. Any number of them can be on, also none.">
     <CheckboxGroup label="Include in the export" defaultValue={['invoices']}>
       <Checkbox value="invoices">Invoices</Checkbox>
       <Checkbox value="receipts">Receipts</Checkbox>
       <Checkbox value="contracts">Contracts</Checkbox>
     </CheckboxGroup>
   </Variant>
-  <Variant title="Group, horizontal" body="For 2–3 short options that fit in one row. With more options or longer labels a vertical list is easier to scan.">
+  <Variant title="Group, side by side" body="For two or three short options. More are easier to scan below each other.">
     <CheckboxGroup label="Guests can" orientation="horizontal" defaultValue={['view']}>
       <Checkbox value="view">View</Checkbox>
       <Checkbox value="edit">Edit</Checkbox>
       <Checkbox value="share">Share</Checkbox>
     </CheckboxGroup>
   </Variant>
-  <Variant title="Indeterminate" body="The dash says that only some of the items below are selected. Use it for the checkbox that selects all: pressing it selects every item."><CheckboxSelectAll /></Variant>
-  <Variant title="Invalid" body="A required checkbox that is not checked when the form is sent. The message says what to do and replaces the description."><Checkbox isInvalid errorMessage="Accept the agreement to continue.">I accept the data processing agreement</Checkbox></Variant>
-  <Variant title="Group, invalid" body="The group has one message for all its options. It appears below them, where the group description was.">
+  <Variant title="Select all" body="The dash says that only some of the items below are selected. Pressing the box selects all of them."><CheckboxSelectAll /></Variant>
+  <Variant title="Group with an error" body="One message for the whole group, below its options.">
     <CheckboxGroup label="Activity alerts" description="Select all that apply." isInvalid errorMessage="Select at least one activity.">
       <Checkbox value="uploads">New uploads</Checkbox>
       <Checkbox value="deletions">Deleted files</Checkbox>
     </CheckboxGroup>
   </Variant>
-  <Variant title="Disabled" body="Not available right now. Keyboard focus skips it, so say why in the description. It stays readable."><CheckboxDisabled /></Variant>
-  <Variant title="Large" body="A 20 px box and 16 px text for touch-first layouts. Set it on the group, or on a single checkbox."><Checkbox size="lg" defaultSelected>Back up photos automatically</Checkbox></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Off. Ready to press."><Checkbox>Archive</Checkbox></State>
+  <State name="Hover" text="The border of the box gets darker. Touch has no hover." target=".medo-choice__button"><Checkbox>Archive</Checkbox></State>
+  <State name="Focus" text="A ring around the box shows where the keyboard is." target=".medo-choice__button"><Checkbox>Archive</Checkbox></State>
+  <State name="Selected" text="On: the box is filled and has a check."><Checkbox defaultSelected>Archive</Checkbox></State>
+  <State name="Disabled" text="Can’t be changed, and Tab skips it. The description says why."><Checkbox isDisabled defaultSelected>Archive</Checkbox></State>
+  <State name="Invalid" text="Still needed when the form is sent. A message below says what to do."><Checkbox isInvalid errorMessage="Accept to continue.">I accept</Checkbox></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Radio" subtitle="Exactly one of several options. Checkboxes are independent of each other." />
-  <RelatedComponent component="Switch" subtitle="Turns a setting on or off at once, without saving a form." />
+  <RelatedComponent component="Radio" subtitle="Exactly one of several options." />
+  <RelatedComponent component="Switch" subtitle="Turns a setting on or off at once, without a form." />
   <RelatedComponent component="Select" subtitle="Many options in little space, also for several values." />
-  <RelatedComponent component="Form" subtitle="Validates checkboxes with the other fields and shows their errors." />
+  <RelatedComponent component="Form" subtitle="Checks the fields and shows their errors." />
 </Grid>

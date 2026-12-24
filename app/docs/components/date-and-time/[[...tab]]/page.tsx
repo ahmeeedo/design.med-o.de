@@ -8,7 +8,7 @@ import {
   CalendarExample,
   DateFieldExample,
   DatePickerExample,
-  DateRangeExample,
+  DateRangeExample, DateSizes,
   DateTimePlayground,
   RangeCalendarExample,
   TimeFieldExample,
@@ -16,7 +16,7 @@ import {
 
 const route = componentRoute(
   'date-and-time',
-  { DateFieldExample, DatePickerExample, DateRangeExample, TimeFieldExample, CalendarExample, RangeCalendarExample },
+  { DateFieldExample, DatePickerExample, DateRangeExample, DateSizes, TimeFieldExample, CalendarExample, RangeCalendarExample },
   { playground: { stage: DateTimePlayground } },
 );
 

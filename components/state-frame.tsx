@@ -12,14 +12,14 @@ export function StateFrame({ className, name, attribute, target, children }: { c
   useEffect(() => {
     const frame = ref.current;
     if (!frame || !attribute || !target) return;
-    const show = () => frame.querySelector(target)?.setAttribute(attribute, 'true');
+    const show = () => attribute.split(' ').forEach((name) => frame.querySelector(target)?.setAttribute(name, 'true'));
     show();
     // A list of React Aria renders its items once more after the first paint, as new elements.
     const observer = new MutationObserver(show);
     observer.observe(frame, { childList: true, subtree: true });
     const check = setTimeout(() => {
       if (!frame.querySelector(target)) console.error(`State "${name}": nothing is rendered for "${target}".`);
-    }, 1000);
+    }, 3000);
     return () => {
       observer.disconnect();
       clearTimeout(check);

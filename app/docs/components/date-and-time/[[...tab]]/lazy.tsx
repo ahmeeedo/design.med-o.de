@@ -54,3 +54,8 @@ export const RangeCalendarExample = dynamic(() => import('./examples').then((m) 
   ssr: false,
   loading: placeholder('var(--medo-size-width-xl)', CALENDAR_HEIGHT),
 });
+
+export const DateSizes = dynamic(() => import('./examples').then((m) => m.DateSizes), {
+  ssr: false,
+  loading: placeholder('var(--medo-size-width-md)', FIELD_HEIGHT),
+});

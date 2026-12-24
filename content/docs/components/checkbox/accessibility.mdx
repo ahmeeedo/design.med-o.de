@@ -13,16 +13,16 @@ excerpt: What the Checkbox does for accessibility, the keys it uses and how it i
 
 ## For designers
 
-- Give every checkbox a visible label. The label is its name and the larger part of the area you can click.
-- Give every group a visible label that names the set: “Email notifications”. Screen readers say it when you enter the group, so the options need no context of their own.
-- Don’t rely on the red border to show an error. Only an unchecked box gets it, so the message below says what to do: “Accept the terms to continue.”
-- Say why an option is disabled in its description. The description keeps its color when the checkbox is disabled, so it stays readable.
-- Use `lg` in touch-first layouts. The box grows from 16 px to 20 px, and the area that reacts to a tap is at least 44 × 44 px.
-- Stack more than three options vertically. All boxes then sit on one edge, and nobody has to guess which box belongs to which label.
+- Give every checkbox a visible label. It is the name for screen readers and the larger part of the area people press.
+- Give every group a label that names the set. Screen readers say it first, so the options can stay short.
+- Say in a message what is wrong. The red border alone is easy to miss.
+- Say in the description why an option is disabled. It stays readable.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Add `aria-label` to a checkbox without a visible label, such as the one that selects a table row, and to a group without `label`. Without it the control has no name.
+- Give a checkbox without a visible label an `aria-label`, such as the one that selects a table row.
+- Give a group without a `label` an `aria-label` too.
 
 ## Test results
 

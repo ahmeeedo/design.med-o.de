@@ -61,10 +61,21 @@ Label, description and error text stay at 14 px in every size. The options use t
 
 Size `md`. Height, padding and gaps are fixed; the field is as wide as its container.
 
+<Measure
+  label="A select in size md: 40 px high, 12 px padding at the start, and 4 px between the field and the texts around it."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md' },
+    { kind: 'padding', target: '.medo-select__trigger', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <SelectSpec wide />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Field | Height | 40 / 2.5 | `size-control-md` |
-| Field | Padding left, right | 12 / 0.75 | `space-3` |
+| Field | Padding start, end | 12 / 0.75 | `space-3` |
 | Field | Border width | 1 / 0.0625 | `border-width-thin` |
 | Field | Border radius | 8 / 0.5 | `radius-md` |
 | Icon, value, chevron | Gap | 8 / 0.5 | `space-2` |
@@ -76,11 +87,11 @@ Size `md`. Height, padding and gaps are fixed; the field is as wide as its conta
 | Clear button | Gap to the chevron | 8 / 0.5 | `space-2` |
 | Tags | Gap | 4 / 0.25 | `space-1` |
 | Tag | Height | 24 / 1.5 | `space-6` |
-| Tag | Padding left, right | 8 / 0.5 | `space-2` |
-| Field with tags | Padding at the start | 8 / 0.5 | `space-2` |
+| Tag | Padding start, end | 8 / 0.5 | `space-2` |
+| Field with tags | Padding start | 8 / 0.5 | `space-2` |
 | Focus line | Width inside the border | 1 / 0.0625 | `border-width-thin` |
 | Label, field, description | Gap | 4 / 0.25 | `space-1` |
-| Label, description | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label, description | Padding start | 2 / 0.125 | `space-0-5` |
 | Error icon | Size | 16 / 1 | `size-icon-sm` |
 | Error icon, text | Gap | 4 / 0.25 | `space-1` |
 | Label at the start | Column width | 64 / 4 | `space-16` |

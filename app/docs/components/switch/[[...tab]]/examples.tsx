@@ -1,6 +1,6 @@
 /**
  * The examples of the Switch page that need more than MDX can write: the saving switch holds its state and a timer,
- * and the settings list and the disabled pair need a width. Every switch has its own name, because
+ * and the settings list needs a width. Every switch has its own name, because
  * all of them are on one page.
  */
 'use client';
@@ -55,19 +55,5 @@ export function SwitchSaving() {
     >
       Auto-save
     </Switch>
-  );
-}
-
-/** Disabled, on and off, each with the reason in its description. */
-export function SwitchDisabled() {
-  return (
-    <Panel label="Workspace rules">
-      <Switch isDisabled defaultSelected description="Set by your workspace admin.">
-        Two-step sign-in
-      </Switch>
-      <Switch isDisabled description="Not part of your plan.">
-        Guest uploads
-      </Switch>
-    </Panel>
   );
 }

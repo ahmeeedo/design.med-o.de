@@ -181,3 +181,19 @@ export function ListBoxNotice({ label, size, loading = false, children }: Exampl
     </ListPanel>
   );
 }
+
+/** The width of the images: they are measured, so the list does not follow the frame. */
+export function ListBoxSpec({ children }: { children: ReactNode }) {
+  return <div style={{ inlineSize: 'var(--medo-size-width-lg)' }}>{children}</div>;
+}
+
+/** One option without a surface, for the states. */
+export function ListBoxOption({ isDisabled = false, isSelected = false }: { isDisabled?: boolean; isSelected?: boolean }) {
+  return (
+    <ListBox aria-label="Document status" selectionMode="single" defaultSelectedKeys={isSelected ? ['draft'] : []}>
+      <Option id="draft" isDisabled={isDisabled}>
+        Draft
+      </Option>
+    </ListBox>
+  );
+}

@@ -78,12 +78,25 @@ Names and titles are labels, everything that explains is smaller. The meta line 
 
 The field fills the width of its container; padding, gaps and the sizes of icons are fixed. The height follows the number of files.
 
+<Measure
+  label="An upload: 32 px padding in the drop zone, 8 px to the files, and 12 px padding in a file."
+  lines={[
+    { kind: 'padding', target: '.medo-dropzone', side: 'top', token: 'space-8' },
+    { kind: 'gap', from: '.medo-dropzone', to: '.medo-upload__list', axis: 'block', token: 'space-2', place: 'left' },
+    { kind: 'padding', target: '.medo-file-item', side: 'left', token: 'space-3', place: 'bottom' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-2xl)' }}>
+    <UploadExample label="Site documents" layout="list" files="two" />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Field | Gap: label, drop zone, list | 8 / 0.5 | `space-2` |
 | Field: compact | Gap: File trigger, list | 12 / 0.75 | `space-3` |
 | File trigger | Gap: label, button, hint | 8 / 0.5 | `space-2` |
-| Label | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label | Padding start | 2 / 0.125 | `space-0-5` |
 | Drop zone | Padding | 32 / 2 | `space-8` |
 | Drop zone | Gap | 12 / 0.75 | `space-3` |
 | Drop zone | Border radius | 12 / 0.75 | `radius-lg` |
@@ -110,7 +123,7 @@ A file row:
 | File name, meta line | Gap | 2 / 0.125 | `space-0-5` |
 | Meta icon | Size | 14 / 0.875 | `space-3` + `space-0-5` |
 | Meta icon, text | Gap | 4 / 0.25 | `space-1` |
-| Progress bar | Margin above | 4 / 0.25 | `space-1` |
+| Progress bar | Margin top | 4 / 0.25 | `space-1` |
 | Progress bar | Height | 4 / 0.25 | `space-1` |
 | Actions | Gap | 4 / 0.25 | `space-1` |
 
@@ -123,7 +136,7 @@ A file tile:
 | Image | Border radius | 8 / 0.5 | `radius-md` |
 | Image, caption | Gap | 8 / 0.5 | `space-2` |
 | Tile: error | Border width | 2 / 0.125 | `border-width-thick` |
-| Overlay | Padding left, right | 24 / 1.5 | `space-6` |
+| Overlay | Padding start, end | 24 / 1.5 | `space-6` |
 | Overlay | Gap | 8 / 0.5 | `space-2` |
 | Overlay, placeholder | Icon size | 24 / 1.5 | `size-icon-lg` |
 | Remove button | Distance to top and end | 8 / 0.5 | `space-2` |
