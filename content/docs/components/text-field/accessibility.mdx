@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Text Field does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ excerpt: What the Text Field does for accessibility, the keys it uses and how it
 
 In a multi-line field Enter adds a line and does not submit the form. A trailing action is a stop of its own: Tab moves to it after the input, and Enter or Space runs it.
 
-## Design recommendations
+## For designers
 
 - Put the label above the input and keep it visible. It stays readable while people type and when the browser fills in the field, and a press on it moves the focus to the input.
 - Don’t rely on the red border to show an error. A focused field shows the focus color, not the red one, so the message below, with its icon, says what is wrong.
@@ -22,12 +22,12 @@ In a multi-line field Enter adds a line and does not submit the form. A trailing
 - Prefer a read-only field to a disabled one when the value matters. A read-only field takes the focus, so people can read, select and copy its value.
 - Use `lg` in touch-first layouts. The input is 48 px high, which is easier to hit, and its 16 px text keeps mobile browsers from zooming in.
 
-## Development recommendations
+## For developers
 
 - Give every `InputAction` an `aria-label` that names what it does now: “Show password”, then “Hide password”. Its icon is its only content, so without the label the button has no name.
 - Add `aria-label` to a field without `label`, and only where the context names the field, such as a table row or a filter bar. Without it the input has no name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

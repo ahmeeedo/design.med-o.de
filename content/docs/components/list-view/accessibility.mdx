@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the List View does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the List View does for accessibility, the keys it uses and how it 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Start every title with the word that tells the rows apart. A screen reader reads the title first, and it is what stays when the row gets narrow.
 - Treat the leading element as decoration. An Avatar or an icon tile helps to scan, but the title has to say what the row is without it.
@@ -20,14 +20,14 @@ excerpt: What the List View does for accessibility, the keys it uses and how it 
 - Remove a swiped row at once and offer “Undo” in a Toast for 8 s. A confirmation dialog after every swipe interrupts, and Undo also works with a keyboard.
 - Plan the “…” menu first and add swipe actions second. Mouse, keyboard and screen reader users only have the menu.
 
-## Development recommendations
+## For developers
 
 - Set `aria-label` on the List View: “Inbox”, “Team members”. The type lets you leave it out, but a list without a name is announced as an unnamed grid.
 - Name every control in a row after its row: `<MenuButton aria-label="More actions for Lea M." />`. The rows hold the same controls, so the object is the only thing that tells them apart.
 - Pass `decorative` to an Avatar in `leading`. The title already says the name, so it is not read twice.
 - Set `unreadLabel` when your product calls unread rows something else, such as “New”. Screen readers hear this word before the title.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

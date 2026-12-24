@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Button does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,20 +11,20 @@ excerpt: What the Button does for accessibility, the keys it uses and how it is 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
-- Write labels that work on their own: “Delete project”, not “OK” or “Click here”.
-- Don’t rely on color: a Danger button says what it destroys.
-- Prefer an enabled button with a message over a disabled one, or explain why it is disabled.
-- Use lg (48 px) in touch-first layouts.
-- An action shown only as an icon needs an Icon Button with a tooltip.
-- Keep the order of buttons the same as the reading order.
+- Write a label that makes sense alone. Screen readers can list all buttons of a page without the text around them.
+- Let the label name what a Danger button destroys. The color alone does not reach everyone.
+- Prefer a button that can be pressed and then says what is missing. Tab skips a disabled one, so many people never learn why.
+- Use `lg` on screens made for touch. A target of 48 px is easier to hit.
 
-## Development recommendations
+## For developers
 
-- Don’t add `aria-label` when the label is visible; icons passed as `startIcon` or `endIcon` are already hidden.
+- Leave out `aria-label` when the button has a visible label. Voice control finds a button by the words people see.
+- Use `href` to lead to a page, not `onPress`. Screen readers then announce a link, and Enter follows it.
+- Give a `ButtonGroup` an `aria-label` when the text around it does not say what its buttons belong to.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

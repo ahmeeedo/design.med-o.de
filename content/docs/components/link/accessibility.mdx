@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Link does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Link does for accessibility, the keys it uses and how it is te
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give links with different targets different texts. A screen reader can list the links of a page without their sentences, so two “Learn more” links can’t be told apart.
 - Don’t underline text that is not a link. The underline is how people find inline links without relying on color.
@@ -19,12 +19,12 @@ excerpt: What the Link does for accessibility, the keys it uses and how it is te
 - Open a new tab only for another website, and show the external icon when you do. A new tab breaks the Back button, so people need to know before they follow the link.
 - Put standalone links on their own line in touch layouts. Their target is 24 px high: the minimum of WCAG 2.5.8 and smaller than a 40 px Button.
 
-## Development recommendations
+## For developers
 
 - For an action, use a Button with `variant="text"` and `onPress`, not a Link with a handler. A link promises a target, and screen readers announce it as one.
 - Don’t set `aria-label` on a link with visible text. It replaces the whole name, the hidden “(opens in a new tab)” included.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

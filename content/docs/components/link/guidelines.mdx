@@ -19,9 +19,11 @@ keywords: [anchor, hyperlink, URL]
 
 A Link takes you to another page, a place on the page or a file. Its text names the target. It is a real `<a href>` built on React Aria, so opening in a new tab, copying the address and your app’s router all work.
 
+For the one step a page wants people to take, such as “Request a quote”, use a [Button](/docs/components/button). It leads to a page too, and it stands out.
+
 <UsageWhen />
 
-## Formatting
+## Layout
 
 ### Anatomy
 
@@ -72,7 +74,7 @@ An inline link flows and wraps with its sentence. A standalone link sits on its 
   <Dont caption="A whole sentence as a link. The target is hard to find in it."><p className="medo-text-body-md"><Link href="#">Download the invoice for March from the billing page.</Link></p></Dont>
 </DoDont>
 
-## Variants
+## Variants and states
 
 <Variants>
   <Variant title="Inline" body="A link inside running text. It is always underlined, so it stands out from the text without relying on color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></Variant>
@@ -84,7 +86,7 @@ An inline link flows and wraps with its sentence. A standalone link sits on its 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Button" subtitle="Starts an action on the page. A link goes somewhere." />
+  <RelatedComponent component="Button" subtitle="Starts an action or leads to the main step of a page." />
   <RelatedComponent component="Breadcrumbs" subtitle="Links to the levels above the current page." />
   <RelatedComponent component="Navigation" subtitle="The links between the main pages: header, side navigation, tab bar." />
   <RelatedComponent component="Pagination" subtitle="Moves through a long list page by page." />

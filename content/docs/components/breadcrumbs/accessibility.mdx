@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What Breadcrumbs do for accessibility, the keys they use and how they are tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What Breadcrumbs do for accessibility, the keys they use and how they a
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Use the same words for the last item and the page title. The two confirm each other, for sighted users and for screen reader users who hear “current page”.
 - Put the breadcrumbs in the same place on every page, above the title. People who jump between landmarks then find the “Breadcrumb” region where they expect it.
@@ -20,11 +20,11 @@ excerpt: What Breadcrumbs do for accessibility, the keys they use and how they a
 - Show the house icon only when the first level is the start page. For a path that starts at a section, use text: a house for “Projects” misleads everyone who sees it.
 - Don’t replace the page title with the breadcrumbs. The current page in the path is text, not a heading, so the page still needs its `h1`.
 
-## Development recommendations
+## For developers
 
 - Set `aria-label` when a page has a second breadcrumb, such as “Breadcrumb, file browser”. Two navigation regions with the same name can’t be told apart.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

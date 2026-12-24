@@ -78,7 +78,7 @@ export function MediaAnatomy() {
 /** A video thumbnail: the link around the image carries the name, the play button shows its states. */
 export function VideoThumbnail({ label }: { label: string }) {
   return (
-    <a href="#variants" aria-label={label} style={{ ...FILL, display: 'block', borderRadius: 'var(--medo-radius-md)' }}>
+    <a href="#variants-and-states" aria-label={label} style={{ ...FILL, display: 'block', borderRadius: 'var(--medo-radius-md)' }}>
       <Image {...FILES.night} alt="" ratio="16:9" play="md" />
     </a>
   );

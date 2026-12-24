@@ -1,9 +1,8 @@
 /**
  * Live examples on component pages (Figma Component · Guidelines 106:3625): the real component from @med-o/ui in a
  * frame, so the example follows Light, Dark and the brand like the product does. Example is the frame with “Show code”
- * below it (`codeId` comes from the build, example-frames.ts; `noCode` leaves it out), ExampleTile adds a label below
- * (the variants at a glance). Variants in detail, with a title and text: Variants
- * (variants.tsx). Server components; the example inside decides what reaches the browser.
+ * below it (`codeId` comes from the build, example-frames.ts; `noCode` leaves it out). Variants with a title and
+ * text: Variants (variants.tsx). States side by side: States (states.tsx). Server components; the example inside decides what reaches the browser.
  * The frame is the default surface with a border, as the Playground's stage: a component looks as in a product, a
  * disabled or subtle one stays visible. surface="subtle" is for what only shows on the subtle surface.
  */
@@ -55,15 +54,6 @@ export function Example({ surface, codeId, children }: { surface?: ExampleSurfac
     <Stack gap="inline">
       {frame}
       <ShowCode codeId={codeId} name="this example" />
-    </Stack>
-  );
-}
-
-export function ExampleTile({ label, surface, children }: { label: string; surface?: ExampleSurface; children: ReactNode }) {
-  return (
-    <Stack gap="inline">
-      <ExampleFrame surface={surface}>{children}</ExampleFrame>
-      <p className="medo-text-label-md-strong">{label}</p>
     </Stack>
   );
 }

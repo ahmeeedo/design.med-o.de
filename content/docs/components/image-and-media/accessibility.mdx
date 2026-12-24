@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What Image & Media does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ An Image takes no focus. Tab moves to the link or button around a thumbnail and 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Write the alt text for what the image is for: what would a reader miss without it? A photo that only decorates gets an empty alt text, so screen readers skip it.
 - Put text on an image only as an overlay. Its gradient keeps the white text at 4.5 : 1 or more, also on a white image, and the text stays readable for screen readers and translation.
@@ -22,14 +22,14 @@ An Image takes no focus. Tab moves to the link or button around a thumbnail and 
 - Show the play button only on a thumbnail that opens a video. It is the one sign that tells a video from a photo before the click.
 - Name the provider in an embed placeholder. Users decide before the click who gets their data, and “a third party” tells them nothing.
 
-## Development recommendations
+## For developers
 
 - Pass `alt` on every Image. When an overlay or the link around the image already names it, pass `alt=""`, so the name is not read twice.
 - Wrap a thumbnail with `play` in a link or a button and label it: `aria-label="Play video: Ridge trail preview, 2:14"`. The play button is hidden from screen readers and takes no focus; it only shows hover, pressed and focus of the element around it.
 - Give every `EmbedConsent` a `title` that names the content: “Video: Ridge trail preview”. It labels the placeholder as a region and later the iframe.
 - Keep the alt text when a file can fail. The error state hides the broken image and announces the alt text in its place.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

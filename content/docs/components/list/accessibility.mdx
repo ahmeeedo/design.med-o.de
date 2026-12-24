@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the List does for accessibility, why it takes no keys and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ excerpt: What the List does for accessibility, why it takes no keys and how it i
 
 Links inside its items take the focus as usual.
 
-## Design recommendations
+## For designers
 
 - Introduce a list with a sentence or a heading that says what the items have in common. A list has no label of its own, so the text before it is its only context.
 - Keep a list to 2–7 items. A screen reader announces the number of items first, and a longer list is hard to keep in mind.
@@ -22,12 +22,12 @@ Links inside its items take the focus as usual.
 - Stop at two levels. Every level is announced as a list inside a list, and the markers only tell two levels apart: dot and ring, “1.” and “a.”.
 - Keep the term of a Description list to one to three words. Term and value are read as a pair, and a long term wraps over several lines in its third of the width.
 
-## Development recommendations
+## For developers
 
 - Use List and ListItem instead of paragraphs that start with a dash. Only real `ul` and `ol` elements tell a screen reader how many items follow and let users jump from list to list.
 - The hidden “Not included:” comes from the messages of the MessagesProvider, in English and German. Set `excludedLabel` on the item when a list needs another wording.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

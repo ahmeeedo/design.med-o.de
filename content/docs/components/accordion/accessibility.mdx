@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Accordion does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Accordion does for accessibility, the keys it uses and how it 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Write every title so that it works alone: “Notifications”, not “More”. Screen reader users jump from heading to heading and hear only the title.
 - Keep a badge to one or two words. It is read as part of the header’s name: “Billing, Payment failed”.
@@ -20,13 +20,13 @@ excerpt: What the Accordion does for accessibility, the keys it uses and how it 
 - Say why a section is disabled, in its description. A disabled header takes no focus and can’t be opened to find out.
 - Let several sections be open at once when people compare content. With one at a time, opening one closes another and the page jumps.
 
-## Development recommendations
+## For developers
 
 - Set `headingLevel` to the level below the heading above the accordion. The default is 3. A wrong level breaks the outline screen readers use.
 - Open the section of a field with an error before you focus that field. A closed panel is hidden, so the focus can’t reach it.
 - Don’t add `aria-label` or `aria-hidden` to the icon. The Accordion already hides it and the chevron from screen readers.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

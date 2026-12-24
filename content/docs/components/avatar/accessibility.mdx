@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Avatar does for accessibility, why it has no keys and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ excerpt: What the Avatar does for accessibility, why it has no keys and how it i
 
 The one exception is “+N” in an AvatarGroup with `onMorePress`. It is a button there, takes focus with Tab and opens the full list with Enter or Space.
 
-## Design recommendations
+## For designers
 
 - Show the name next to the Avatar wherever there is room. Initials repeat (Lea Meyer and Lena Martin are both “LM”) so only the name says for sure who it is.
 - Write a status that matters next to the name. The four dots differ by color alone, and in the high contrast mode of the operating system they all take the same color.
@@ -21,13 +21,13 @@ The one exception is “+N” in an AvatarGroup with `onMorePress`. It is a butt
 - Place an Avatar with a status, and every group, on a default surface. Their 2 px ring has the color of that surface and shows as a light edge on any other.
 - Keep the order of a group the same on every screen, most relevant person first. The first avatar lies on top, and everyone after the fourth is behind “+N”.
 
-## Development recommendations
+## For developers
 
 - Pass the full name as `name`, not the initials. The Avatar makes the initials itself, and the name is what a screen reader reads.
 - Set `decorative` when the name stands next to the Avatar, so it is not read twice. A decorative Avatar also hides its status: put the status into the visible text then.
 - Give every AvatarGroup an `aria-label` that says what the people have in common, such as “Assignees”. In a list, add the object: “Assignees of Invoice 2041”, so each group has its own name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

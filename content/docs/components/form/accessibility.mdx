@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Form does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ The Form adds one key: Enter in a single-line field submits it. Tab moves throug
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Put the way out in every message: “Sign in instead”, “Ask for a new one”. People fix the problem without guessing.
 - Keep the submit button enabled while the form is incomplete. A disabled button takes no focus and cannot say what is missing.
@@ -21,11 +21,11 @@ The Form adds one key: Enter in a single-line field submits it. Tab moves throug
 - Don’t add a visible list of errors above the form. The focus already goes to the first invalid field and screen readers hear the count; split a long form into steps instead.
 - Mark required fields with `isRequired`. The label shows it and screen readers announce “required”.
 
-## Development recommendations
+## For developers
 
 - Don’t reset the form after an error. The Form keeps the input on purpose, so people only correct what is wrong.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

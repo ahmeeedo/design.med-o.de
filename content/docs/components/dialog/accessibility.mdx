@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Dialog does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -30,7 +30,7 @@ An Alert Dialog holds only its two buttons:
 | Esc | Cancels. The action does not run. |
 | Enter / Space | Runs the focused button. |
 
-## Design recommendations
+## For designers
 
 - Name the task in the title and take up its verb in the main action: “Invite member” and “Send invite”. A screen reader announces the title first, so the button is clear before the user reaches it.
 - Put the field the user fills in first at the top. The focus starts in the first field, and a field in the wrong place makes keyboard users go back.
@@ -39,11 +39,11 @@ An Alert Dialog holds only its two buttons:
 - Write the Cancel label of an Alert Dialog so it says what stays: “Keep editing”. The focus starts there and Esc chooses it, so it has to be the safe answer.
 - Choose the shape below 640 px by the content: fullscreen for a form, because the on-screen keyboard needs the space, and a Bottom Sheet for a short text with one action.
 
-## Development recommendations
+## For developers
 
 - Pass the short explanation as `description`, not as a paragraph in the body. Every form of the dialog, the sheet on phones too, links it with `aria-describedby`, so it is read when the dialog opens.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

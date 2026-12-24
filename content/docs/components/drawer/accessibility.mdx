@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Drawer does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Drawer does for accessibility, the keys it uses and how it is 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Write a title that names the content: “Filter”, “Account”, “Invoice #1042”. It is the name a screen reader announces when the drawer opens.
 - Hide the header only on a navigation drawer, where every link leads away. Any other drawer needs the visible close button, because Esc and the scrim are easy to miss.
@@ -19,13 +19,13 @@ excerpt: What the Drawer does for accessibility, the keys it uses and how it is 
 - Put Apply or Save in the footer, never at the end of the body. The footer stays visible, so nobody has to scroll to find the decision.
 - Open the drawer from a Button with a visible label or an Icon Button with a name. Focus returns to it on close, so it must stay on the page while the drawer is open.
 
-## Development recommendations
+## For developers
 
 - Set `aria-label` when `title` is not text, such as a logo. The title is then no longer the name of the dialog.
 - Don’t move the focus into the body on open. Focus starts on the drawer, so a screen reader reads the title first and Tab reaches the close button next.
 - Give each `NavList` in a drawer its own `aria-label`: “Account”, “Session”. Two lists are two navigation landmarks, and a screen reader tells them apart by name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

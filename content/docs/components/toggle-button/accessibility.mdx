@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Toggle Button does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ A single Toggle Button is one Tab stop. A group is one Tab stop too, and so is a
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Use an icon-only toggle only for icons people know, such as bold or bookmark. Its tooltip shows on hover and keyboard focus, not on touch, so there the icon has to explain itself.
 - Use a lg group in touch-first layouts. The items of a md segmented group are 32 px high, those of a lg group 40 px.
@@ -21,13 +21,13 @@ A single Toggle Button is one Tab stop. A group is one Tab stop too, and so is a
 - Place the toggle next to what it changes. The effect is immediate, and a screen reader says only that the button is pressed, not what changed elsewhere on the page.
 - Prefer an enabled toggle over a disabled one. Keyboard focus skips a disabled toggle, so people who use a screen reader may never find it.
 
-## Development recommendations
+## For developers
 
 - Give an icon-only toggle an `aria-label`. It is also the text of the tooltip, so set `tooltip={false}` only when the name is visible elsewhere.
 - Keep the `aria-label` the same in both states. A screen reader adds “pressed” itself, so a button that changes its name to “Unmute” says the opposite of what it means.
 - Name every group with `aria-label` or `aria-labelledby`. A segmented group, and a Toolbar group with `selectionMode="single"`, is a radio group to screen readers: they read its name first, and its items as radio buttons that are checked, not pressed.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

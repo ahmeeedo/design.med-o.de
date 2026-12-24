@@ -4,8 +4,30 @@
  */
 import { Button } from '@med-o/ui/button';
 import { componentRoute } from '../../../../../components/component-route';
+import {
+  ButtonAnatomy,
+  ButtonContent,
+  ButtonFooter,
+  ButtonFullWidth,
+  ButtonGapSpec,
+  ButtonHeader,
+  ButtonIcons,
+  ButtonSizeSpec,
+  ButtonStructureSpec,
+} from './examples';
 
-const route = componentRoute('button', { Button });
+const route = componentRoute('button', {
+  Button,
+  ButtonAnatomy,
+  ButtonSizeSpec,
+  ButtonGapSpec,
+  ButtonStructureSpec,
+  ButtonIcons,
+  ButtonFullWidth,
+  ButtonFooter,
+  ButtonHeader,
+  ButtonContent,
+});
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

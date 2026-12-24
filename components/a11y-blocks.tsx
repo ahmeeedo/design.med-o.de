@@ -32,7 +32,7 @@ function reportUrl(component: string, reader: ScreenReader, steps: Steps) {
   return `${REPO}/issues/new?${query}`;
 }
 
-/** What med.o provides: the component's accessibility notes as a check list. */
+/** Built in: the component's accessibility notes as a check list. */
 export function A11yNotes({ entry }: { entry: ManifestComponent }) {
   const notes = entry.a11y.notes ?? [];
   if (!notes.length) return null;

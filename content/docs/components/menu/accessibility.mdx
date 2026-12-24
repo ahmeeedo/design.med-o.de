@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Menu does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Menu does for accessibility, the keys it uses and how it is te
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Name the object in the trigger’s label: “More actions for Q3-Report.pdf”, not “More”. In a list, every trigger then has its own name.
 - Give every item an icon and a verb label. The icon helps to scan, the label carries the meaning.
@@ -19,11 +19,11 @@ excerpt: What the Menu does for accessibility, the keys it uses and how it is te
 - Keep the menu to one submenu level. A second level is hard to reach with a pointer and with the arrow keys.
 - Don’t hide the only way to do an important task in a menu. Show the main action as a button.
 
-## Development recommendations
+## For developers
 
 - Give the default trigger a label: `<MenuButton aria-label="More actions for Q3-Report.pdf" />`.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

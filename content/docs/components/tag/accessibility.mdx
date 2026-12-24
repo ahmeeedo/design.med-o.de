@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Tag does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ Tab moves into the group and lands on one tag, and from a removable tag on to it
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give every group a visible label that says what the tags are: “Shared with”, “Filter by status”. Without it, a row of pills has no meaning out of context.
 - Offer “Clear filters” next to a filter group as soon as more than one filter is on. Turning each filter off on its own takes one press per tag.
@@ -22,14 +22,14 @@ Tab moves into the group and lands on one tag, and from a removable tag on to it
 - Use the leading icon for the kind of value only, such as a person or a file. It is hidden from screen readers, and a selected filter replaces it with the check.
 - Don’t show a status with a tag. A tag takes focus and looks like something to press: a Badge does neither.
 
-## Development recommendations
+## For developers
 
 - Set `label` on the Tag group, or `aria-label` when the context already shows a visible label. The group is announced by this name.
 - Don’t set `aria-label` on a tag to shorten or change its name. The remove button is named after the text of its tag, “Remove Design”, so both must say the same.
 - Set `removedMessage` when the announcement after a removal needs its own wording. The default is “Design removed”, in English or German by the language of the page.
 - Set `renderEmptyState` on a removable group. When the last tag is removed, focus moves to the group, and its text, “No labels”, is what a screen reader then reads.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

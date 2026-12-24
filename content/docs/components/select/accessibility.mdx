@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Select does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Select does for accessibility, the keys it uses and how it is 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give every Select a visible label. The placeholder is gone once a value is chosen, so it can’t name the field.
 - In a filter bar without a visible label, write a placeholder that says what the field filters, such as “Status”, and use the same word as its name. People who see the field and people who hear it then get the same name.
@@ -20,12 +20,12 @@ excerpt: What the Select does for accessibility, the keys it uses and how it is 
 - Keep option labels short and put details into the description of the option. The field shows only the label, in one line, and cuts it with an ellipsis.
 - Prefer read-only to disabled when the value still matters. A read-only Select keeps its place in the tab order and is announced as read only; keyboard focus skips a disabled one. Say why in the description. It keeps its color in both states.
 
-## Development recommendations
+## For developers
 
 - With several values, the field’s name reads the tags it shows, then the rest: “Design, Code, 2 more: Research, Sales”. Keep option labels short, so more of them fit.
 - Without `label`, set `aria-label`. It names the field, and it is also the name of the system picker and the title of the Bottom Sheet below 640 px.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Write a title that names the task: “Share project”, not “Options”. The title is the name of the dialog, so it is the first thing a screen reader says when the sheet opens.
 - Use the lg size in a sheet: buttons and list items are then 48 px high, and checkboxes, radios and switches have a hit area of 44 px. A sheet is used with the thumb.
@@ -20,12 +20,12 @@ excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how 
 - Show a second step as a second view with a back button, not as a second sheet. Two modal layers have to be closed one after the other, and the focus has to find its way back twice.
 - Don’t put a second scrolling area into the content. The content area already scrolls, and a scrolling list inside it is hard to move with a finger and with the gestures of a screen reader.
 
-## Development recommendations
+## For developers
 
 - Always pass `title`, and don’t add an `aria-label`. The title is the heading of the sheet and names the dialog.
 - Don’t move the focus from code when the sheet opens. Set `autoFocus` on a field only when the sheet is for typing, such as a search.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

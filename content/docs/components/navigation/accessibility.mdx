@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Navigation does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Navigation does for accessibility, the keys it uses and how it
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Use the same label for a page in the header, the sidebar, the tab bar and the page title. People who hear the page one item at a time recognize it by its name.
 - Mark exactly one item as the current page. The mark is a background and a bold label, so it does not rely on color alone.
@@ -20,7 +20,7 @@ excerpt: What the Navigation does for accessibility, the keys it uses and how it
 - Stop at two levels of groups in the sidebar and one in the header. A deeper tree is hard to follow without seeing the indentation.
 - Say what a count counts: “3 unread”, not “3”. The number alone tells a screen reader user nothing.
 
-## Development recommendations
+## For developers
 
 - Render `SkipLink` as the first focusable element of the page and point its `href` at the `id` of the main content. The default is `#main`; give the target `tabIndex={-1}`, so the focus moves there too.
 - Give every navigation region its own `aria-label` when a page has more than one. `SiteHeader` is named “Main” by default, `SideNav` and `BottomTabBar` “App”; `NavList` requires a name.
@@ -28,7 +28,7 @@ excerpt: What the Navigation does for accessibility, the keys it uses and how it
 - Pass `countLabel` with `count` and `dotLabel` with `dot`. Set `unread` only for new items: in the rail an unread count becomes a dot and a plain total is hidden.
 - Set `headingLevel` on `AppHeader` when the page already has an `h1`. The title is the `h1` by default.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

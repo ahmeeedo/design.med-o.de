@@ -12,15 +12,16 @@
  * Authoring, for copying into new component pages:
  *
  *   Data blocks, each under its own "##" or after the text it belongs to; they render nothing when the manifest has
- *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <A11yNotes /> (what med.o provides) · <KeyboardTable /> (a component that takes no focus:
+ *   no data for them: <Playground /> · <UsageWhen /> (when, when not) · <A11yNotes /> (what is built in) · <KeyboardTable /> (a component that takes no focus:
  *   <KeyboardTable focus={false} />) · <TestingStatus /> · <ScreenReaderSteps />. On the Code tab: <ImportCode /> ·
  *   <PartsTable /> · <PropsTables /> (api-blocks.tsx) and <StorybookCard /> at the end. On the Styling tab: <ClassesAndStates />; a table
  *   cell with only a token name copies its CSS variable (token-cell.tsx).
  *
- *   A live example: <Example><Button>Save changes</Button></Example>; with a label below: <ExampleTile label="Primary">.
- *   Several tiles: <Grid>. The variants, under "## Variants" (variants.tsx): <Variants> with one
+ *   A live example: <Example><Button>Save changes</Button></Example>.
+ *   The variants, under "## Variants and states" (variants.tsx): <Variants> with one
  *   <Variant title="Primary" body="The main action of an area.">…</Variant> each; <Variants layout="full"> for
- *   components that need the width of the column.
+ *   components that need the width of the column. The states, below them under "### States" (states.tsx): <States> with
+ *   one <State name="Disabled" text="…"> each, in a fixed order; Hover, Pressed and Focus take target=".medo-button".
  *   Do and don't, once per Guidelines tab, with the rules of the manifest below the pair (do-dont.tsx):
  *   <DoDont><Do caption="Name the action with a verb."><Button>Save changes</Button></Do><Dont caption="…">…</Dont></DoDont>.
  *   Without a pair the block is the two lists: <DoDont />.
@@ -40,7 +41,8 @@ import type { MDXComponents } from 'mdx/types';
 import { Badge, Button, List, ListItem, Stack } from '@med-o/ui';
 import { ImportCode, PartsTable, PropsTables } from '../api-blocks';
 import { A11yNotes, KeyboardTable, ScreenReaderSteps, TestingStatus } from '../a11y-blocks';
-import { Example, ExampleTile } from '../component-example';
+import { Example } from '../component-example';
+import { State, States } from '../states';
 import { Variant, Variants } from '../variants';
 import { Anatomy } from '../spec/anatomy';
 import { Measure } from '../spec/measure';
@@ -191,9 +193,10 @@ export const componentsComponents: MDXComponents = {
   Stack,
   Button,
   Example,
-  ExampleTile,
   Variants,
   Variant,
+  States,
+  State,
   Anatomy,
   Measure,
   Do,

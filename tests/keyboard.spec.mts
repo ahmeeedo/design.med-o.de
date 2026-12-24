@@ -470,7 +470,7 @@ test.describe('search results', () => {
     await results(page, 'butt');
     const first = searchResults(page).first();
     await expect(first).toContainText('Button');
-    await expect(first).toContainText('Starts an action on the current page');
+    await expect(first).toContainText('Starts an action or leads to the next important step');
     // The marked part and the rest of the word touch.
     const gap = await first.evaluate((option) => {
       const box = (text: Node) => {
