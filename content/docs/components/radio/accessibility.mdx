@@ -13,16 +13,15 @@ excerpt: What the Radio does for accessibility, the keys it uses and how it is t
 
 ## For designers
 
-- Name the group with what is chosen: “Payment method”. Screen readers say this label when you enter the group, so the options can stay as short as “Invoice” and “Credit card”.
-- Let the choice take effect when the form is saved, not when an option is selected. The arrow keys select every option they pass, so a keyboard user would trigger each one on the way to theirs.
-- Don’t rely on the red circles to show an error. They are thin lines that turn back to the action color once an option is selected, so the message below says what to do: “Choose a payment term.”
-- Say why an option is disabled in its description. The description keeps its color when the radio is disabled, so it stays readable.
-- Use `lg` in touch-first layouts. The circle grows from 16 px to 20 px, and the area that reacts to a tap is at least 44 × 44 px.
-- Stack options that have a description or a long label. In a row that wraps it is hard to see which circle belongs to which label.
+- Name the group with what people choose. Screen readers say this label first, so the options can stay short.
+- Let the choice count when the form is saved. The arrow keys select every option on the way, so an effect at once would run several times.
+- Say in a message what is wrong. The red circles alone are easy to miss.
+- Say in the description why an option is disabled. It stays readable.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Add `aria-label` to a group without `label`, and only where the context already names the group, such as the title of an Accordion. Without one of the two the group has no name.
+- Give a group without a `label` an `aria-label`, and only where the context already names it.
 
 ## Test results
 

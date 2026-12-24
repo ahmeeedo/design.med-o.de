@@ -47,12 +47,22 @@ Label and description are body text; only the group label has a label style. A l
 
 Size `md`. The circle and its gap are fixed; the width follows the label and the height follows the text.
 
+<Measure
+  label="A radio in size md with a description: the circle is 16 px, the label starts 8 px after it."
+  lines={[
+    { kind: 'size', target: '.medo-choice__control', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'gap', from: '.medo-choice__control', to: '.medo-choice__label', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <RadioGroup aria-label="Payment method" defaultValue="invoice"><Radio value="invoice" description="Pay within 14 days of delivery.">Invoice</Radio></RadioGroup>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Circle | Width, height | 16 / 1 | `size-icon-sm` |
 | Circle | Border width | 1 / 0.0625 | `border-width-thin` |
 | Circle | Border radius | Full | `radius-full` |
-| Circle | Margin above | 2 / 0.125 | `space-0-5` |
+| Circle | Margin top | 2 / 0.125 | `space-0-5` |
 | Dot | Width, height | 8 / 0.5 | `size-icon-sm` / 2 |
 | Dot | Border radius | Full | `radius-full` |
 | Circle, label | Gap | 8 / 0.5 | `space-2` |
@@ -61,7 +71,7 @@ Size `md`. The circle and its gap are fixed; the width follows the label and the
 | Group | Gap between label, options and text | 8 / 0.5 | `space-2` |
 | Options | Gap | 8 / 0.5 | `space-2` |
 | Options: horizontal | Gap between columns | 24 / 1.5 | `space-6` |
-| Group label, group text | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Group label, group text | Padding start | 2 / 0.125 | `space-0-5` |
 | Error icon | Size | 16 / 1 | `size-icon-sm` |
 | Error icon, text | Gap | 4 / 0.25 | `space-1` |
 
@@ -71,7 +81,7 @@ The dot grows from the center with a spring of 520 ms (`motion-spring-snappy`). 
 
 ## Sizes
 
-Two sizes. `lg` is for touch-first layouts: the circle, the dot and the label grow, the gap stays.
+In `lg` the circle, the dot and the label grow. The gap stays.
 
 | Size | Circle | Dot | Label | Indent |
 | --- | --- | --- | --- | --- |

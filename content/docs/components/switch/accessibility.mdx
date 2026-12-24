@@ -13,17 +13,17 @@ excerpt: What the Switch does for accessibility, the keys it uses and how it is 
 
 ## For designers
 
-- Give every switch a visible label that names the setting. The label is its name for screen readers and the larger part of the area you can press.
-- Keep the label the same in both states. A screen reader says the label and then “on” or “off”, so a label that changes says the state twice or contradicts it.
-- Let the change take effect at once. A switch is announced as a switch, and people who hear that don’t look for a save button.
-- Say why a switch is disabled in its description. The description keeps its color when the switch is disabled, so it stays readable.
-- Use `lg` in touch-first layouts. The track grows from 36 × 20 px to 44 × 24 px, and the area that reacts to a tap is at least 44 × 44 px.
-- Put a heading above a settings list. It names what the switches below belong to, so their labels can stay short: “Comments”, not “Email me about comments”.
+- Give every switch a visible label. It is the name for screen readers and the larger part of the area people press.
+- Keep the label the same in both states. Screen readers add “on” or “off” themselves.
+- Let the change count at once. People who hear “switch” don’t look for a button to save it.
+- Say in the description why a switch is disabled. It stays readable.
+- Put a heading above a list of settings, so the labels can stay short.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Pass help text as `description`, not as a paragraph of your own. The component links it to the switch, so screen readers read it together with the label.
-- Keep `children` the same for on and off. The component shows the state in the thumb and announces it; the label only names the setting.
+- Pass help text as `description`. Screen readers then read it together with the label.
+- Keep the label the same while the state changes. The component announces the state.
 
 ## Test results
 

@@ -4,12 +4,12 @@
  */
 import { TextField } from '@med-o/ui/text-field';
 import { componentRoute } from '../../../../../components/component-route';
-import { FieldWidth, IconTextField, PasswordField } from './examples';
+import { FieldWidth, IconTextField, PasswordField, TextFieldAnatomy } from './examples';
 import { TextFieldPlayground } from './playground';
 
 const route = componentRoute(
   'text-field',
-  { TextField, FieldWidth, IconTextField, PasswordField },
+  { TextField, TextFieldAnatomy, FieldWidth, IconTextField, PasswordField },
   { playground: { stage: TextFieldPlayground, controls: ['size', 'leadingIcon', 'trailing', 'isRequired', 'isInvalid', 'isDisabled'] } },
 );
 

@@ -40,21 +40,24 @@ const PAGES = readdirSync('out', { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.html') && readFileSync(`out/${file}`, 'utf8').includes('data-spec='))
   .map((file) => `/${file.replaceAll('\\', '/').replace(/(?:\/index)?\.html$/, '')}`);
 
-test('no spec image on any page reports a problem', async ({ page }) => {
+test('the model page has spec images', () => {
   expect(PAGES).toContain(PAGE);
-  for (const url of PAGES) {
+});
+
+// A test per page: together they take longer than one test may.
+for (const url of PAGES) {
+  test(`no spec image reports a problem: ${url}`, async ({ page }) => {
     // 1280 px is the narrowest desktop column (680 px): no image scrolls there, so none is a tab stop.
     for (const width of [1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await open(page, url);
-      const frames = page.locator('[data-spec]');
-      // Drawn means measured: only then a problem would show.
-      expect(await frames.count(), url).toBe(await page.locator('[data-spec-drawing]').count());
-      await expect(page.locator('[data-spec-problem]'), url).toHaveCount(0);
-      await expect(page.locator('[data-spec][tabindex]'), `${url} at ${width} px`).toHaveCount(0);
+      // Drawn means measured: only then a problem would show. An example can load after the page.
+      await expect(page.locator('[data-spec-drawing]')).toHaveCount(await page.locator('[data-spec]').count());
+      await expect(page.locator('[data-spec-problem]')).toHaveCount(0);
+      await expect(page.locator('[data-spec][tabindex]'), `at ${width} px`).toHaveCount(0);
     }
-  }
-});
+  });
+}
 
 test('anatomy: a marker per part, each leader ends on its part', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -170,5 +173,5 @@ test('a part that does not exist is reported, not drawn', async ({ page }) => {
   const frame = page.locator(ANATOMY);
   await expect(frame).toHaveAttribute('data-spec-problem', /medo-accordion__title/);
   await expect(frame.locator('[data-spec-marker]')).toHaveCount(0);
-  expect(errors.join('\n')).toContain('nothing is rendered for ".medo-accordion__title"');
+  await expect.poll(() => errors.join('\n')).toContain('nothing is rendered for ".medo-accordion__title"');
 });

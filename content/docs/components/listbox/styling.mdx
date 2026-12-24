@@ -51,6 +51,17 @@ In a Combobox the part of a label that matches the typed text is semibold (`font
 
 Size `md`. Padding and gaps are fixed; the width follows the container and the height follows the options.
 
+<Measure
+  label="A list in size md: 4 px between the options and to the edge, 8 px padding in an option, and icons of 16 px."
+  lines={[
+    { kind: 'size', target: '.medo-option__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'gap', from: '.medo-option:nth-of-type(1)', to: '.medo-option:nth-of-type(2)', axis: 'block', token: 'space-1' },
+    { kind: 'padding', target: '.medo-option', side: 'left', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <ListBoxSpec><ListBoxAccess label="Access" /></ListBoxSpec>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | List | Padding | 4 / 0.25 | `space-1` |
@@ -60,7 +71,7 @@ Size `md`. Padding and gaps are fixed; the width follows the container and the h
 | Option | Border radius | 4 / 0.25 | `radius-sm` |
 | Option | Gap between its parts | 8 / 0.5 | `space-2` |
 | Icon, check | Size | 16 / 1 | `size-icon-sm` |
-| Icon, check | Margin above | 2 / 0.125 | `space-0-5` |
+| Icon, check | Margin top | 2 / 0.125 | `space-0-5` |
 | Checkbox | Width, height | 16 / 1 | `size-icon-sm` |
 | Checkbox | Border width | 1 / 0.0625 | `border-width-thin` |
 | Checkbox | Border radius | 4 / 0.25 | `radius-sm` |
@@ -81,7 +92,7 @@ The popover of Select and Combobox is at least as wide as its field and stays 16
 
 ## Sizes
 
-Two sizes. `lg` is for touch: the padding, the icon and both text styles grow, the gaps stay.
+In `lg` padding, icon and text grow. The gaps stay.
 
 | Size | Padding | Icon, check | Checkbox | Label | Description |
 | --- | --- | --- | --- | --- | --- |

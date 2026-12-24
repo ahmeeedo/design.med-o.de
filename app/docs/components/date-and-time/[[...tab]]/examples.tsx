@@ -44,6 +44,7 @@ interface FieldProps {
   label: string;
   description?: string;
   size?: 'md' | 'lg';
+  isReadOnly?: boolean;
 }
 
 /** A date to type, without a calendar. `value` as `1990-05-17`. */
@@ -121,6 +122,16 @@ export function RangeCalendarExample({ label, start, end }: { label: string; sta
   return (
     <div style={PANEL}>
       <RangeCalendar aria-label={label} visibleMonths={1} defaultValue={{ start: parseDate(start), end: parseDate(end) }} />
+    </div>
+  );
+}
+
+/** The two sizes below each other, for the measures. */
+export function DateSizes() {
+  return (
+    <div className="medo-stack medo-gap-group" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+      <DatePicker aria-label="Medium example" defaultValue={parseDate('2026-10-12')} />
+      <DatePicker size="lg" aria-label="Large example" defaultValue={parseDate('2026-10-12')} />
     </div>
   );
 }

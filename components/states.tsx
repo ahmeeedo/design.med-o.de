@@ -20,8 +20,8 @@ import styles from './states.module.css';
 
 const ORDER = ['Default', 'Hover', 'Pressed', 'Focus', 'Selected', 'Disabled', 'Read-only', 'Invalid', 'Pending', 'Loading', 'Empty', 'Error', 'Long text'] as const;
 
-/** The states no prop can set, with the attribute the CSS reads. */
-const ATTRIBUTES: Partial<Record<StateName, string>> = { Hover: 'data-hovered', Pressed: 'data-pressed', Focus: 'data-focus-visible' };
+/** The states no prop can set, with the attributes the CSS reads. A text field shows its focus for the pointer too. */
+const ATTRIBUTES: Partial<Record<StateName, string>> = { Hover: 'data-hovered', Pressed: 'data-pressed', Focus: 'data-focus-visible data-focused' };
 
 export type StateName = (typeof ORDER)[number];
 

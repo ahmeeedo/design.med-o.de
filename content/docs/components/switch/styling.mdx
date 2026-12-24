@@ -39,6 +39,17 @@ Label and description are body text. A long label wraps, and the track stays on 
 
 Size `md`. The track and the thumb are fixed; the width follows the label, or the container when the label is at the start.
 
+<Measure
+  label="A switch in size md: the track is 20 px high, the thumb 16 px, and the label starts 8 px after the track."
+  lines={[
+    { kind: 'size', target: '.medo-switch__track', axis: 'block', token: 'space-5', place: 'left' },
+    { kind: 'size', target: '.medo-switch__thumb', axis: 'inline', token: 'space-4' },
+    { kind: 'gap', from: '.medo-switch__track', to: '.medo-switch__label', axis: 'inline', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <Switch defaultSelected>Offline access</Switch>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Track | Width | 36 / 2.25 | `space-8` + `space-1` |
@@ -60,7 +71,7 @@ The thumb moves with a spring of 520 ms (`motion-spring-snappy`). With reduced m
 
 ## Sizes
 
-Two sizes. `lg` is for touch-first layouts: track, thumb and label grow, the gap stays at 8 px.
+In `lg` track, thumb and label grow. The gap stays.
 
 | Size | Track | Thumb | Label | Indent |
 | --- | --- | --- | --- | --- |

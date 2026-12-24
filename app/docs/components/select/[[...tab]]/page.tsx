@@ -7,14 +7,14 @@ import {
   SelectAnatomy,
   SelectApplyOnClose,
   SelectClearable,
-  SelectDisabled,
   SelectFilters,
   SelectGroups,
   SelectInvalid,
   SelectLabelStart,
   SelectLanguage,
   SelectMultiple,
-  SelectReadOnly,
+  SelectSizeSpec,
+  SelectSpec,
   SelectSingle,
 } from './examples';
 import { SelectPlayground } from './playground';
@@ -32,9 +32,9 @@ const route = componentRoute(
     SelectFilters,
     SelectApplyOnClose,
     SelectInvalid,
-    SelectReadOnly,
-    SelectDisabled,
-  },
+    SelectSizeSpec,
+  SelectSpec,
+    },
   { playground: { stage: SelectPlayground, controls: ['size', 'selectionMode', 'leadingIcon', 'clearable', 'isInvalid', 'isDisabled'] } },
 );
 

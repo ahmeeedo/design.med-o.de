@@ -111,8 +111,10 @@ export function Results({ query }: { query: string }) {
 
 ## Notes
 
-- For results from your server leave `clientFilter` out, load them in `onInputChange` and pass `isLoading` meanwhile.
-- `QuickSearchTrigger` only opens the search when you set the state in its `onPress`. The shortcut comes with `QuickSearch`.
-- Start the search in `onSubmit`, which gets the term on Enter. Use `onChange` for results that update while you type, and `onClear` to reset them: it runs for Esc and for the clear button.
+- Start the search in `onSubmit`, which gets the term on Enter. Use `onChange` for results that update while people type.
+- `onClear` runs for Esc and for the clear button. Reset the results there.
+- Pass `clearLabel` when a page has more than one search.
+- For results from your server, leave out `clientFilter`, load them in `onInputChange` and pass `isLoading` meanwhile.
+- `QuickSearchTrigger` only opens the dialog when you set its state in `onPress`. The shortcut comes with `QuickSearch`.
 
 <StorybookCard />

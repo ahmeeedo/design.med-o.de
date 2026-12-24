@@ -313,3 +313,8 @@ export function ComboboxFilter({ label }: { label: string }) {
     </div>
   );
 }
+
+/** The width of a form column in one piece, for the images: they are measured, so the width does not follow the frame. */
+export function ComboboxSpec({ children }: { children: ReactNode }) {
+  return <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>{children}</div>;
+}

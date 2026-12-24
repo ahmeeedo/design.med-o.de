@@ -129,10 +129,11 @@ export function CityField({
 
 ## Notes
 
-- Give an Option a `textValue` when its children are not plain text. Filtering, the value in the field and the tags use it, and the bold match only works on plain text.
-- Pass `defaultItems` for a list you hold in the browser; the Combobox filters it. For a server search pass `items`, `inputValue`, `onInputChange` and `isLoading`, and filter on the server.
-- Pass `errorMessage` together with `isInvalid`. Without a message the field only turns red, and the component warns in the console during development.
-- Return the key of the new item from `onCreate` and add the item to your list in the same handler. The Combobox then selects it and shows it as a tag.
-- Listen to `onChange` also when you use `commit="onClose"`. `onApply` only runs in the Bottom Sheet; in the popover every choice arrives through `onChange`.
+- Pass `defaultItems` for a list you hold in the browser. The Combobox filters it.
+- For a search on the server, pass `items`, `inputValue`, `onInputChange` and `isLoading`, and filter there.
+- Set `errorMessage` together with `isInvalid`.
+- Return the key of a new item from `onCreate`, and add the item to your list there.
+- Listen to `onChange` too when you use `commit="onClose"`. `onApply` runs only in the Bottom Sheet.
+- Give an Option a `textValue` when its label is not plain text.
 
 <StorybookCard />

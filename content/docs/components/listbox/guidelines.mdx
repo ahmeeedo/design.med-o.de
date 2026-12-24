@@ -17,7 +17,7 @@ keywords: [options, selection list]
 
 ## Overview
 
-A Listbox is a list of options, and you choose one or several of them as a value. Select, Combobox and the Bottom Sheet show their options in it, so most of the time you get it through them. It comes in four parts: `ListBox` is the container, `Option` one row, `ListBoxSection` a group and `ListBoxMessage` the row for an empty or loading list. It is built on React Aria ListBox, so arrow keys, type-ahead and screen readers work without extra code.
+A Listbox is a list of options, and people choose one or several of them. Select and Combobox show their options in it, so most of the time it comes with them.
 
 <UsageWhen />
 
@@ -25,51 +25,76 @@ A Listbox is a list of options, and you choose one or several of them as a value
 
 ### Anatomy
 
-<Example><ListBoxFolders label="Destination folder" /></Example>
-
-- List: the container. It holds the options and scrolls when they don’t fit. It has no surface of its own: the popover, sheet or panel around it gives it one.
-- Option: one row for one value. You can press the whole row.
-- Icon (optional): before the label. It is decorative and helps to scan.
-- Label: names the value. A long label wraps.
-- Description (optional): a second, smaller line below the label that tells similar options apart.
-- Selection mark: a check at the end of the selected option when you can choose one, a checkbox at the start of every option when you can choose several.
-- Group header (optional): names a group of options.
-- Line: divides two groups. It appears on its own.
-- Message: one row in place of the options when the list is empty or loads. See Variants.
+<Anatomy
+  label="A list with two groups of folders. The option Reports is selected, and Invoices 2026 has a second line."
+  parts={[
+    { target: '.medo-listbox', name: 'List', text: 'Holds the options and scrolls when they don’t fit. The surface around it is not part of it.', side: 'left', at: 0.62 },
+    { target: '.medo-listbox__header', name: 'Heading (optional)', text: 'Names a group. A line stands between two groups.', side: 'left' },
+    { target: '.medo-option', name: 'Option', text: 'One value. The whole row can be pressed.', side: 'left' },
+    { target: '.medo-option__icon', name: 'Icon (optional)', text: 'Helps to scan. Decorative.', at: 0.5 },
+    { target: '.medo-option__label', name: 'Label', text: 'Names the value. A long one wraps.', at: 0.7 },
+    { target: '.medo-option__check', name: 'Mark', text: 'A check on the chosen option, or a checkbox on every option when people can choose several.', side: 'right' },
+    { target: '.medo-option__description', name: 'Second line (optional)', text: 'Tells similar options apart.', side: 'right' },
+  ]}
+>
+  <ListBoxSpec><ListBoxFolders label="Destination folder" /></ListBoxSpec>
+</Anatomy>
 
 ### Sizes
 
-`md` is the default. Select and Combobox set the size for you: an `lg` field opens an `lg` list, and a list in a Bottom Sheet is always `lg`.
+`md` is the default. Select and Combobox set the size for you.
+
+<Measure
+  label="Two lists: the icon is 16 px in md and 20 px in lg, with 8 px and 12 px padding in an option."
+  lines={[
+    { kind: 'size', target: '.medo-listbox--md .medo-option__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'size', target: '.medo-listbox--lg .medo-option__icon', axis: 'block', token: 'size-icon-md', place: 'left' },
+  ]}
+>
+  <Stack gap="group">
+    <ListBoxSpec><ListBoxAccess label="Access, medium" /></ListBoxSpec>
+    <ListBoxSpec><ListBoxAccess label="Access, large" size="lg" /></ListBoxSpec>
+  </Stack>
+</Measure>
 
 | Size | Option | Use for |
 | --- | --- | --- |
-| `md` | 36 px high, 14 px text, 16 px icon | Pointer and keyboard: popovers and panels on desktop. |
-| `lg` | 48 px high, 16 px text, 20 px icon | Touch: mobile layouts and the Bottom Sheet. |
-
-The heights are for a one-line label. A description adds 16 px in `md` and 20 px in `lg`.
+| `md` | 36 px high, 14 px text | The default, for pointer and keyboard. |
+| `lg` | 48 px high, 16 px text | Screens made for touch, and every list in a Bottom Sheet. |
 
 ### Alignment and spacing
 
-The list fills the width of its container, and the options fill the list. Put it on a surface with a border or a shadow, so its edge is visible.
+A list fills its container. Put it on a surface with a border or a shadow, so people see where it ends.
 
-- The options sit 4 px apart and 4 px from the edge of the list (`space-1`). The highlight of an option therefore never touches the surface around it.
-- Icon, check and checkbox stay on the first line of the label when it wraps. The description starts where the label starts.
-- A line divides two groups, with 8 px above it and 4 px below. Each header is inset by 8 px (`space-2`), in line with the option text or icon below it.
-- The list grows with its options up to 320 px (`size-width-xl`), then it scrolls.
-- In Select and Combobox the popover is at least as wide as the field, and it stays 16 px (`space-4`) away from the edges of the viewport.
-- Below 640 px the list does not change on its own. A multiple Select and a Combobox move it into a Bottom Sheet and set `lg` there; a single Select opens the picker of the system instead. In your own layout set `size="lg"` for touch.
+<Measure
+  label="A list with 4 px between two options and 4 px to the edge."
+  lines={[
+    { kind: 'gap', from: '.medo-option:nth-of-type(1)', to: '.medo-option:nth-of-type(2)', axis: 'block', token: 'space-1' },
+    { kind: 'padding', target: '.medo-listbox', side: 'left', token: 'space-1', place: 'bottom' },
+  ]}
+>
+  <ListBoxSpec><ListBoxStatus label="Document status" /></ListBoxSpec>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Options | 4 px | `space-1` |
+| Options to the edge of the list | 4 px | `space-1` |
+| Icon to the label | 8 px | `space-2` |
+
+- The list grows with its options up to 320 px. Then it scrolls.
+- When a label wraps, icon and check stay on its first line.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `body-sm` | Sentence case, 1–3 words, no period: “Design team”. |
-| Label (`lg`) | `body-md` | Same rules: `lg` only changes the size. |
-| Description | `caption` | One short line that tells similar options apart. `body-sm` in `lg`. |
-| Header | `overline` | A noun for the group, 1–2 words: “Europe”. Sentence case. |
-| Message | `body-sm` | Says why the list is empty, or that it loads: “No results”, “Loading…”. |
+| Label | `body-sm`, in `lg` `body-md` | Sentence case, 1–3 words, no period: “Design team”. |
+| Second line | `caption`, in `lg` `body-sm` | One short line that tells similar options apart. |
+| Heading | `overline` | A noun for the group, 1–2 words: “Europe”. |
+| Message | `body-sm` | Why the list is empty, or that it loads: “No results”, “Loading…”. |
 
-Write labels that differ in their first word, because people scan the start of each line and typing a letter jumps to the label that starts with it.
+Start every label with the word that tells it apart. People scan the first words, and typing a letter jumps to them.
 
 <DoDont>
   <Do caption="Keep the label short and put the difference into the description."><ListBoxRoles label="Role" /></Do>
@@ -79,22 +104,29 @@ Write labels that differ in their first word, because people scan the start of e
 ## Variants and states
 
 <Variants>
-  <Variant title="Single selection" body="One value. The selected option shows a check at its end; choosing another one moves the check."><ListBoxStatus label="Document status" /></Variant>
-  <Variant title="Multiple selection" body="Any number of values. Every option has a checkbox at its start, so you see at once that you can choose several."><ListBoxFileTypes label="File type" /></Variant>
-  <Variant title="With icons" body="An icon before each label helps to scan when the options differ in kind. Give every option of a list an icon, or none, so the labels line up."><ListBoxAccess label="Access" /></Variant>
-  <Variant title="With descriptions" body="A second line for what the label can’t say in three words. Use it when the options are similar."><ListBoxRoles label="Role of new members" /></Variant>
-  <Variant title="Groups" body="Related options under a header, with a line between the groups. Use headers only with two or more groups: a single header adds words and no structure."><ListBoxRegions label="Storage region" /></Variant>
-  <Variant title="Disabled option" body="An option that is not available right now. The arrow keys skip it. Its description keeps its color, so it can say why."><ListBoxFormats label="Export format" /></Variant>
-  <Variant title="Empty" body="A message in place of the options, so the list is never blank. Say what was not found."><ListBoxNotice label="Folders that match Q5">No folders match “Q5”</ListBoxNotice></Variant>
-  <Variant title="Loading" body="The same row with a Spinner while the options load. Replace it with the options or with the empty message."><ListBoxNotice label="Folders in Finance" loading>Loading folders…</ListBoxNotice></Variant>
-  <Variant title="Large" body="48 px options with 16 px text for touch. Select and Combobox use this size in the Bottom Sheet."><ListBoxStatus label="Invoice status" size="lg" /></Variant>
+  <Variant title="One value" body="A check at the end of the chosen option."><ListBoxStatus label="Document status" /></Variant>
+  <Variant title="Several values" body="A checkbox at the start of every option, so people see at once that they can choose more than one."><ListBoxFileTypes label="File type" /></Variant>
+  <Variant title="With icons" body="For options that differ in kind. Give all of them an icon or none."><ListBoxAccess label="Access" /></Variant>
+  <Variant title="With a second line" body="For options that are similar."><ListBoxRoles label="Role of new members" /></Variant>
+  <Variant title="With groups" body="Options under headings. Only with two or more groups."><ListBoxRegions label="Storage region" /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to press."><ListBoxOption /></State>
+  <State name="Hover" text="A gray tint. The arrow keys move the same tint." target=".medo-option"><ListBoxOption /></State>
+  <State name="Selected" text="A check. The tint is not the choice."><ListBoxOption isSelected /></State>
+  <State name="Disabled" text="Can’t be chosen, and the arrow keys skip it. A second line says why."><ListBoxOption isDisabled /></State>
+  <State name="Loading" text="One row says that the options are on their way."><ListBoxNotice label="Loading" loading>Loading…</ListBoxNotice></State>
+  <State name="Empty" text="One row says what was not found."><ListBoxNotice label="Empty">No folders</ListBoxNotice></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Select" subtitle="A field that opens the list in a popover. The list takes no room until it is needed." />
-  <RelatedComponent component="Combobox" subtitle="Adds a text field that filters the options. For long lists." />
-  <RelatedComponent component="Menu" subtitle="Runs actions. A Listbox chooses values." />
-  <RelatedComponent component="List View" subtitle="Rows of objects with their own controls. An option holds no buttons or links." />
+  <RelatedComponent component="Select" subtitle="A field that opens the list when people need it." />
+  <RelatedComponent component="Combobox" subtitle="Filters a long list while people type." />
+  <RelatedComponent component="Menu" subtitle="Runs actions instead of choosing values." />
+  <RelatedComponent component="List View" subtitle="Rows of objects with their own buttons." />
 </Grid>

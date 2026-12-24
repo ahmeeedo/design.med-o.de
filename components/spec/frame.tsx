@@ -62,9 +62,11 @@ export function SpecFrame({ label, kind, selectors, tokens, draw, children }: Sp
   const report = problems.join('; ');
 
   // A spec image that points at nothing, or states a token the component does not use, is a wrong image: say so
-  // loudly. The tests fail on the attribute.
+  // loudly. The tests fail on the attribute. An example that loads after the page gets the time to arrive.
   useEffect(() => {
-    if (report) console.error(`Spec image "${label}": ${report}.`);
+    if (!report) return;
+    const wait = setTimeout(() => console.error(`Spec image "${label}": ${report}.`), 3000);
+    return () => clearTimeout(wait);
   }, [label, report]);
 
   return (

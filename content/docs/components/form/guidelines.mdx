@@ -17,11 +17,13 @@ keywords: [validation, errors, submit, onSave]
 
 ## Overview
 
-A Form wraps the fields of one submission and applies the error rules of med.o: errors appear at their field, also the ones the server finds, and a problem of the whole form appears above the fields. What people typed always stays. It is built on React Aria Form, so the browser checks, focus and announcements work without extra code. This page covers the component; the [Form pattern](/docs/patterns/form) covers the layout, the fields and the wording of a whole form.
+A Form holds the fields that people send together. It shows every error where it belongs and keeps what people typed, also when saving fails.
 
-Form is Experimental: its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) before you use it on many screens.
+This page is about the component. The [Form pattern](/docs/patterns/form) says how to arrange the fields and how to word a whole form.
 
-Try the Playground: the email `taken@example.com` is already registered, the invite code `OLD` has expired and the name `Offline` loses the connection.
+Form is Experimental, so its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) before you use it on many screens.
+
+In the Playground, the email `taken@example.com` is already registered, the invite code `OLD` has expired, and the name `Offline` loses the connection.
 
 <UsageWhen />
 
@@ -29,43 +31,54 @@ Try the Playground: the email `taken@example.com` is already registered, the inv
 
 ### Anatomy
 
-<Example><FormAnatomy /></Example>
-
-- Form: the element around the fields. It sets no layout of its own and holds the pending state while it saves.
-- Form error (only after a failed save): a danger Alert above the first field for a problem that belongs to no field. It takes the focus.
-- Fields: Text Fields and other fields, each with a `name`. Their own error text appears below them.
-- Submit button: a Button with `type="submit"`. It shows the pending state by itself while `onSave` runs.
-- Error count (not visible): a polite announcement for screen readers after a submit with errors: “2 fields need attention”.
+<Anatomy
+  label="A form after a failed save: a red alert, a field for the billing email with an error, a field for the order number and the button Save billing details."
+  parts={[
+    { target: '.medo-form__error', name: 'Error of the form', text: 'Only after a failed save, for a problem that belongs to no field.', side: 'right', at: 0.5 },
+    { target: '.medo-field', name: 'Fields', text: 'Each with its own label and help.', side: 'left', at: 0.4 },
+    { target: '.medo-field__error', name: 'Error of a field', text: 'Below the field it belongs to.', side: 'right' },
+    { target: '.medo-button', name: 'Submit button', text: 'Sends the form, and says so while it is saved.', side: 'left' },
+  ]}
+>
+  <FormAnatomy />
+</Anatomy>
 
 ### Sizes
 
-The Form has one size: it is as wide as its container and adds no height of its own. The fields and the Button set their own sizes.
-
-| Part | Size | Set by |
-| --- | --- | --- |
-| Form | The container’s width | Your layout. |
-| Field | 40 px (`md`) | The `size` of each field. |
-| Submit | 40 px (`md`) | The `size` of the Button. |
+A Form has no sizes of its own. Use the same size for all its fields and the button: `md`, or `lg` on screens made for touch.
 
 ### Alignment and spacing
 
-Put the fields in one column with the rule `fields` between them: 16 px below 640 px and 24 px from 640 px (`layout-gap-fields`). The Form sets no gap itself, so add `className="medo-stack medo-gap-fields"`.
+Put the fields into one column of about 400 px. People then read from top to bottom and miss nothing.
 
-- Form error: the first item in the form, above the first field, with the same gap.
-- Submit: after the last field, at the start of the line. [Button](/docs/components/button) has the position for every other place, such as a Dialog.
-- Width: the Form fills its container. Keep a single-column form to about 400 px (`size-width-2xl`), as in the examples, so lines stay short.
-- Below 640 px: the gap shrinks to 16 px and the Form error wraps; nothing else changes.
+<Measure
+  label="A form with two fields and a button, 24 px apart."
+  lines={[
+    { kind: 'gap', from: '.medo-field:nth-of-type(1)', to: '.medo-field:nth-of-type(2)', axis: 'block', token: 'layout-gap-fields' },
+    { kind: 'gap', from: '.medo-field:nth-of-type(2)', to: '.medo-button', axis: 'block', token: 'layout-gap-fields', place: 'left' },
+  ]}
+>
+  <FormSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Fields | 24 px, on a phone 16 px | `layout-gap-fields` |
+| Error of the form to the first field | The same | `layout-gap-fields` |
+| Last field to the button | The same | `layout-gap-fields` |
+
+- The button is at the start, in line with the fields.
+- In a Dialog the buttons are in its footer.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Field error | `body-sm` | How to fix it: “Enter your work email.” Without your own text, a built-in one names the rule. |
-| Server error | `body-sm` | The problem and the way out: “Already registered. Sign in instead.” |
-| Form error | `label-md` | One sentence with what to do: “This invite has expired. Ask for a new one.” |
-| Save failed | `label-md` | Built in. Set your own with `saveErrorMessage`. |
-| Error count | None | Built in, read by screen readers only: “2 fields need attention”. |
-| Label | `label-md` | Of the submit button, the result: “Create account”. Pending: “Creating account…”. |
+| Error of a field | `body-sm` | How to fix it: “Enter your work email.” |
+| Error from the server | `body-sm` | What happened and what to do: “Already registered. Sign in instead.” |
+| Error of the form | `label-md` | One sentence with a way out: “This invite has expired. Ask for a new one.” |
+| Saving failed | `label-md` | Built in: “Could not save. Your input is kept. Try again.” |
+| Submit button | `label-md` | The result: “Create account”. While it saves: “Creating account…”. |
 
 <DoDont>
   <Do caption="Say what happened and what to do next."><FormMessageClear /></Do>
@@ -74,21 +87,24 @@ Put the fields in one column with the rule `fields` between them: 16 px below 64
 
 ## Variants and states
 
-The Form has no visual variants. What you choose is how a problem reaches the reader: press the button in each example to see it.
+Press the button in each example to see what happens.
 
 <Variants>
-  <Variant title="Errors at the fields" body="The browser checks: required, type, pattern. Without an own text, a built-in one says what to do. On submit the focus goes to the first invalid field and screen readers hear the count."><FormFieldErrors /></Variant>
-  <Variant title="Server error at a field" body="Reject onSave with FieldErrors and the field name. The message appears at the field and goes away once the field is changed and left."><FormServerError /></Variant>
-  <Variant title="Error of the whole form" body="A problem that belongs to no field, such as an expired invitation: FieldErrors with a second argument, or the formError prop."><FormWholeError /></Variant>
-  <Variant title="Save failed" body="Any other rejection, such as a lost connection, shows the built-in message above the fields. The input stays."><FormSaveFailed /></Variant>
-  <Variant title="Pending" body="While onSave runs, the form is pending: the submit button shows it and says what happens. A second submit is ignored."><FormPending /></Variant>
+  <Variant title="Error of a field" body="The browser finds it before anything is sent. The first field with an error gets the focus."><FormFieldErrors /></Variant>
+  <Variant title="Error from the server" body="Shows at the field too. It goes away when people change the field and leave it."><FormServerError /></Variant>
+  <Variant title="Error of the form" body="For a problem that belongs to no field, such as an expired invitation."><FormWholeError /></Variant>
+  <Variant title="Saving failed" body="For example without a connection. What people typed stays, so they can try again."><FormSaveFailed /></Variant>
+  <Variant title="Saving" body="The button says what happens, and a second press does nothing."><FormPending /></Variant>
 </Variants>
+
+A Form has no states of its own. The fields and the button show theirs.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <Card title="Form pattern" subtitle="Layout, fields, buttons and wording of a whole form." href="/docs/patterns/form" density="compact" />
-  <RelatedComponent component="Text Field" subtitle="The field that shows its own error text." />
-  <RelatedComponent component="Alert" subtitle="Shows the error of the whole form above the fields." />
-  <RelatedComponent component="Dialog" subtitle="A short form in an overlay; its onAction takes FieldErrors too." />
+  <RelatedComponent component="Text Field" subtitle="Takes text and shows its own error." />
+  <RelatedComponent component="Alert" subtitle="Shows a problem or a success on the page." />
+  <RelatedComponent component="Dialog" subtitle="Holds a short form above the page." />
+  <RelatedComponent component="Stepper" subtitle="Splits a long form into steps." />
 </Grid>

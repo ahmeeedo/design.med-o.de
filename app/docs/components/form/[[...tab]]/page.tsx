@@ -4,7 +4,7 @@
  */
 import { componentRoute } from '../../../../../components/component-route';
 import {
-  FormAnatomy,
+  FormAnatomy, FormSpec,
   FormFieldErrors,
   FormMessageClear,
   FormMessageVague,
@@ -17,7 +17,7 @@ import { FormPlayground } from './playground';
 
 const route = componentRoute(
   'form',
-  { FormAnatomy, FormFieldErrors, FormServerError, FormWholeError, FormSaveFailed, FormPending, FormMessageClear, FormMessageVague },
+  { FormAnatomy, FormSpec, FormFieldErrors, FormServerError, FormWholeError, FormSaveFailed, FormPending, FormMessageClear, FormMessageVague },
   { playground: { stage: FormPlayground } },
 );
 

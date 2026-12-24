@@ -3,12 +3,12 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { ComboboxCountry, ComboboxFilter, ComboboxPeople, ComboboxServer, ComboboxTags } from './examples';
+import { ComboboxCountry, ComboboxFilter, ComboboxPeople, ComboboxServer, ComboboxSpec, ComboboxTags } from './examples';
 import { ComboboxPlayground } from './playground';
 
 const route = componentRoute(
   'combobox',
-  { ComboboxPeople, ComboboxTags, ComboboxCountry, ComboboxServer, ComboboxFilter },
+  { ComboboxPeople, ComboboxTags, ComboboxCountry, ComboboxServer, ComboboxFilter, ComboboxSpec },
   { playground: { stage: ComboboxPlayground, controls: ['size', 'selectionMode', 'leadingIcon', 'overlay', 'isInvalid', 'isDisabled'] } },
 );
 

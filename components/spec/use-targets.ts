@@ -2,8 +2,9 @@
 
 /**
  * The boxes of elements inside a spec canvas, relative to the canvas and kept current: measured after the first
- * render, when the canvas, the specimen or a target changes its size, and once the fonts have loaded. A selector that
- * matches nothing, or an element that is not rendered, gives null. ":scope" is the specimen itself. With them the values of tokens, for comparing.
+ * render, when the canvas, the specimen or a target changes its size, when elements are added, and once the fonts
+ * have loaded. A selector that matches nothing, or an element that is not rendered, gives null. ":scope" is the
+ * specimen itself. With them the values of tokens, for comparing.
  */
 import { useEffect, useState, type RefObject } from 'react';
 
@@ -85,15 +86,22 @@ export function useTargets(canvas: RefObject<HTMLElement | null>, selectors: str
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     observer.observe(specimen);
-    for (const selector of list) {
-      const element = find(selector);
-      if (element) observer.observe(element);
-    }
-    measure();
+    const watch = () => {
+      for (const selector of list) {
+        const element = find(selector);
+        if (element) observer.observe(element);
+      }
+      measure();
+    };
+    watch();
+    // An example that loads after the page (next/dynamic) puts its elements in later.
+    const added = new MutationObserver(watch);
+    added.observe(specimen, { childList: true, subtree: true });
     let current = true;
     void document.fonts?.ready.then(() => current && measure());
     return () => {
       current = false;
+      added.disconnect();
       observer.disconnect();
     };
   }, [canvas, key, tokenKey]);

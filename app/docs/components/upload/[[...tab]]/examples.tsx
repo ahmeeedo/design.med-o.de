@@ -88,6 +88,10 @@ const FILES = {
   errorSentence: [{ id: 'contract', name: 'Contract_signed.pdf', size: 1.2 * MB, type: PDF, status: 'error', error: NETWORK_ERROR }],
   errorCode: [{ id: 'countersigned', name: 'Offer_countersigned.pdf', size: 1.4 * MB, type: PDF, status: 'error', error: 'Error 503' }],
   planning: [{ id: 'analysis', name: 'Structural-analysis_rev-B.pdf', size: 5.6 * MB, type: PDF, status: 'done' }],
+  two: [
+    { id: 'front', name: 'Site-plan_front.jpg', size: 1.8 * MB, type: JPG, status: 'done', previewUrl: DAY },
+    { id: 'back', name: 'Site-plan_back.jpg', size: 1.6 * MB, type: JPG, status: 'done', previewUrl: NIGHT },
+  ],
   photos: [
     { id: 'morning', name: 'North-slope_morning.jpg', size: 3.4 * MB, type: JPG, status: 'done', previewUrl: DAY },
     { id: 'night', name: 'North-slope_night.jpg', size: 2.8 * MB, type: JPG, status: 'done', previewUrl: NIGHT },
@@ -119,7 +123,7 @@ const PANEL = {
 /**
  * One Upload field with simulated uploads: `<UploadExample label="Attachments" layout="compact" />`. `files` names
  * the files it starts with. A grid takes photos only; everything else takes PDF, JPG and PNG up to 10 MB. The error
- * message of a required field goes away as soon as there is a file.
+ * message of a required field goes away as soon as there is a file, any other stays.
  */
 export function UploadExample({
   label,
@@ -141,7 +145,7 @@ export function UploadExample({
         texts={photos ? PHOTO_TEXTS : undefined}
         {...props}
         label={label}
-        errorMessage={uploads.files.length ? undefined : errorMessage}
+        errorMessage={props.isRequired && uploads.files.length ? undefined : errorMessage}
         {...uploads}
       />
     </div>

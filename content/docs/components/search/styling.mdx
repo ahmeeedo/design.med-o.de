@@ -44,10 +44,23 @@ The term and the placeholder are body text, the label has the label style. `lg` 
 
 Size `md`. Height, padding and gaps are fixed; the field is as wide as its container.
 
+<Measure
+  label="A search field in size md: 40 px high, 12 px padding at the start, and 4 px between the label and the field."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md' },
+    { kind: 'padding', target: '.medo-input', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <SearchField label="Search customers" description="Searches names and cities." defaultValue="Miller" clearLabel="Clear customers" />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Field | Height | 40 / 2.5 | `size-control-md` |
-| Field | Padding left, right | 12 / 0.75 | `space-3` |
+| Field | Padding start, end | 12 / 0.75 | `space-3` |
 | Field | Border width | 1 / 0.0625 | `border-width-thin` |
 | Field | Border radius | 8 / 0.5 | `radius-md` |
 | Icon, input, clear button | Gap | 8 / 0.5 | `space-2` |
@@ -58,7 +71,7 @@ Size `md`. Height, padding and gaps are fixed; the field is as wide as its conta
 | Clear button icon | Size | 16 / 1 | `size-icon-sm` |
 | Focus ring | Width, inside the border | 1 / 0.0625 | `border-width-thin` |
 | Label, field, description | Gap | 4 / 0.25 | `space-1` |
-| Label, description | Padding at the start | 2 / 0.125 | `space-0-5` |
+| Label, description | Padding start | 2 / 0.125 | `space-0-5` |
 
 On focus the border takes the focus color and a ring of 1 px appears inside it, so the focused edge is 2 px and the field does not grow. The clear button sits 8 px from the end edge of the field: 12 px padding minus the 4 px it is pulled in.
 

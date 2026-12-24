@@ -6,7 +6,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Eye, EyeOff, Link2, Mail } from 'lucide-react';
+import { Copy, Eye, EyeOff, Link2, Mail } from 'lucide-react';
 import { InputAction, TextField, type InputSize } from '@med-o/ui/text-field';
 
 /** The width of a form column for one field: 320 px (size/width/xl), less in a narrow frame. */
@@ -64,5 +64,22 @@ export function PasswordField({ label, description }: { label: string; descripti
         />
       }
     />
+  );
+}
+
+/** Every part at once: a link that can be copied, with its length below. */
+export function TextFieldAnatomy() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <TextField
+        label="Website"
+        isRequired
+        leadingIcon={<Link2 />}
+        defaultValue="https://example.com"
+        trailing={<InputAction aria-label="Copy the address" icon={<Copy />} onPress={() => {}} />}
+        description="Shows on your invoices."
+        characterLimit={60}
+      />
+    </div>
   );
 }

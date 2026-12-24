@@ -34,11 +34,11 @@ function Frame({ style = FILL, children }: { style?: typeof COLUMN | typeof FILL
 /** Every part at once: label, leading icon, value, clear button, chevron and description. */
 export function SelectAnatomy() {
   return (
-    <Frame style={COLUMN}>
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
       <Select label="Billing country" description="Decides the tax rate on your invoices." leadingIcon={<Globe />} clearable defaultValue="de" items={COUNTRIES}>
         {(country) => <Option id={country.id}>{country.name}</Option>}
       </Select>
-    </Frame>
+    </div>
   );
 }
 
@@ -225,28 +225,37 @@ export function SelectInvalid() {
   );
 }
 
-/** A value that is set elsewhere: it can be read and focused, not changed. */
-export function SelectReadOnly() {
+/** The field alone in a fixed width, for the images and the states. */
+export function SelectSpec({
+  label = 'Billing country',
+  wide = false,
+  ...props
+}: {
+  label?: string;
+  size?: 'sm' | 'md' | 'lg';
+  isDisabled?: boolean;
+  isReadOnly?: boolean;
+  isInvalid?: boolean;
+  errorMessage?: string;
+  description?: string;
+  wide?: boolean;
+}) {
   return (
-    <Frame>
-      <Select label="Customer country" description="Taken from the billing address." isReadOnly defaultValue="at" items={COUNTRIES}>
+    <div style={wide ? { inlineSize: 'var(--medo-size-width-xl)' } : COLUMN}>
+      <Select label={label} defaultValue="de" items={COUNTRIES} {...props}>
         {(country) => <Option id={country.id}>{country.name}</Option>}
       </Select>
-    </Frame>
+    </div>
   );
 }
 
-/** Not available, with the reason in the description. */
-export function SelectDisabled() {
+/** The three sizes below each other. */
+export function SelectSizeSpec() {
   return (
-    <Frame>
-      <Select label="Shipping method" description="Digital products are not shipped." isDisabled defaultValue="standard">
-        <Option id="standard">Standard</Option>
-        <Option id="express">Express</Option>
-        <Option id="pickup">Pick-up</Option>
-        <Option id="freight">Freight</Option>
-        <Option id="courier">Courier</Option>
-      </Select>
-    </Frame>
+    <div className="medo-stack medo-gap-group">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <SelectSpec key={size} size={size} label="Country" wide />
+      ))}
+    </div>
   );
 }

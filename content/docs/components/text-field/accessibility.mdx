@@ -15,17 +15,17 @@ In a multi-line field Enter adds a line and does not submit the form. A trailing
 
 ## For designers
 
-- Put the label above the input and keep it visible. It stays readable while people type and when the browser fills in the field, and a press on it moves the focus to the input.
-- Don’t rely on the red border to show an error. A focused field shows the focus color, not the red one, so the message below, with its icon, says what is wrong.
-- Write help that people need while typing as the description, not as the placeholder. The description stays visible, and screen readers read it together with the label.
-- Say in the description why a field is disabled. The description keeps its color when the label and the input are dimmed, so it stays readable.
-- Prefer a read-only field to a disabled one when the value matters. A read-only field takes the focus, so people can read, select and copy its value.
-- Use `lg` in touch-first layouts. The input is 48 px high, which is easier to hit, and its 16 px text keeps mobile browsers from zooming in.
+- Keep the label visible above the field. People can check it while they type and after the browser has filled the field.
+- Say in a message what is wrong. The red border alone is easy to miss.
+- Put help into the description, not into the placeholder. It stays visible, and screen readers read it.
+- Say in the description why a field is disabled. It stays readable.
+- Prefer read-only to disabled when the value matters. People can still read and copy it.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Give every `InputAction` an `aria-label` that names what it does now: “Show password”, then “Hide password”. Its icon is its only content, so without the label the button has no name.
-- Add `aria-label` to a field without `label`, and only where the context names the field, such as a table row or a filter bar. Without it the input has no name.
+- Give every `InputAction` an `aria-label` that says what it does now: “Show password”, then “Hide password”.
+- Give a field without a `label` an `aria-label`, and only where the context names it, such as in a table row.
 
 ## Test results
 

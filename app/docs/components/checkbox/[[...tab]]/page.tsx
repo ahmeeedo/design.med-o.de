@@ -4,10 +4,10 @@
  */
 import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
 import { componentRoute } from '../../../../../components/component-route';
-import { CheckboxDisabled, CheckboxSelectAll } from './examples';
+import { CheckboxSelectAll } from './examples';
 import { CheckboxPlayground } from './playground';
 
-const route = componentRoute('checkbox', { Checkbox, CheckboxGroup, CheckboxSelectAll, CheckboxDisabled }, { playground: { stage: CheckboxPlayground } });
+const route = componentRoute('checkbox', { Checkbox, CheckboxGroup, CheckboxSelectAll }, { playground: { stage: CheckboxPlayground } });
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;
