@@ -3,11 +3,12 @@
  * Sidebar: from 1024 px a fixed column (280 px, size/width/lg) that scrolls on its own below the sticky header; from
  * 768 to 1023 px a Menu button above the page opens the same tree in a Drawer (panel and tree are shared);
  * below 768 px the tree is part of the mobile menu.
- * Page: the page margin on both sides, from 1024 px space/12 (48) as in Figma. Hero, tabs, text and examples share
- * one column of up to container/lg. From 1440 px "On this page" is a rail (240 px, size/width/md) right of the
- * column, one group gap away and sticky below the header, and the page gives up its right margin, so at 1440 px the
- * column is 824 px as in Figma; below 1440 px it is a disclosure under the hero, or the text would get too narrow. On
- * a wider screen the frame ends where the column has its full width and stands in the middle, as Showcase and Updates do.
+ * The sidebar always stands at the left edge of the window, however wide it is.
+ * Page: the page margin on both sides, from 1024 px space/12 (48). Hero, tabs, text and examples share one column of
+ * up to container/lg. From 1440 px "On this page" is a rail (240 px, size/width/md) right of the column and sticky
+ * below the header; the column stands space/16 (64) from the sidebar and from the rail, and the page gives up its
+ * right margin. Below 1440 px it is a disclosure under the hero, or the text would get too narrow. On a wider screen
+ * the column with its rail stands in the middle of the room next to the sidebar, so all distances grow evenly.
  * Reading: text – paragraphs, lists, headings – ends at container/prose (680 px), the longest line that still reads
  * well; blocks (examples, tables, code, images) keep the column. Sections stand space/16 apart, space/12 below 640 px.
  */
@@ -97,14 +98,6 @@
 @media (min-width: 64em) {
   .docs {
     grid-template-columns: var(--medo-size-width-lg) minmax(0, 1fr);
-    box-sizing: border-box;
-    inline-size: 100%;
-    /* Sidebar, page margin, column, gap, rail, page margin. */
-    max-inline-size: calc(
-      var(--medo-size-width-lg) + var(--medo-space-12) + var(--medo-container-lg) + var(--medo-layout-gap-group) +
-        var(--medo-size-width-md) + var(--medo-space-12)
-    );
-    margin-inline: auto;
   }
 
   .sidebar {
@@ -130,12 +123,13 @@
 
 @media (min-width: 90em) {
   .page {
-    padding-inline-end: 0;
+    padding-inline: var(--medo-space-16) 0;
   }
 
   .article {
     grid-template-columns: minmax(0, var(--medo-container-lg)) var(--medo-size-width-md);
-    column-gap: var(--medo-layout-gap-group);
+    column-gap: var(--medo-space-16);
+    justify-content: center;
   }
 
   /*
@@ -153,5 +147,12 @@
 
   .disclosure {
     display: none;
+  }
+}
+
+/* Room to spare: the rail steps further away from the text. */
+@media (min-width: 120em) {
+  .article {
+    column-gap: var(--medo-space-24);
   }
 }

@@ -78,6 +78,19 @@ export interface PlaygroundOptions {
 
 type ManifestControl = NonNullable<ManifestComponent['playground']>['controls'][number];
 
+/** Types whose value is no text: an element, a function, an object or a list. */
+const NO_TEXT = /ReactNode|=>|\[\]|\{|Action\b/;
+
+/**
+ * How the code of the Playground writes an option. A text goes in as it is (`variant="ghost"`), a mapped option as the
+ * text it stands for (`href="#"`) or as the prop it maps to (icon: start is `startIcon`). For a prop that takes an
+ * element, a function or a list the option is only a name of this site ("buttons"), so the code shows `footer={…}`.
+ */
+function codeOf(entry: ManifestComponent, control: ManifestControl): { code?: 'slot' | 'mapped' } {
+  if (control.mapping) return Object.values(control.mapping).some((name) => entry.props.some((prop) => prop.name === name)) ? {} : { code: 'mapped' };
+  return NO_TEXT.test(entry.props.find((prop) => prop.name === control.name)?.type ?? '') ? { code: 'slot' } : {};
+}
+
 /** One manifest control as the Playground takes it, or undefined for a kind it does not show (text, number, object). */
 function playgroundControl(entry: ManifestComponent, control: ManifestControl): PlaygroundControl | undefined {
   if (CHOICE.has(control.control) && control.options?.length) {
@@ -91,6 +104,7 @@ function playgroundControl(entry: ManifestComponent, control: ManifestControl): 
       optionLabels: control.optionLabels ?? options,
       default: String(control.default ?? options[0]),
       mapping: control.mapping,
+      ...codeOf(entry, control),
       ...(numeric && { numeric: true as const }),
     };
   }

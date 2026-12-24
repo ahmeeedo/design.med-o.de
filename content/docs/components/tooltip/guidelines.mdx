@@ -47,7 +47,7 @@ The Tooltip has one size. Its text decides the width, and a text wider than 240 
 
 A Tooltip sits above its trigger, centered on it and 8 px away. The 8 px are the default of `offset`.
 
-- With no room above, it flips to the opposite side. `placement` sets another side first: `bottom`, `start` or `end`.
+- `placement` is the side it prefers: `top` by default, or `bottom`, `start` or `end`. Every side is automatic: with no room there the Tooltip opens on the opposite side, so there is no `auto` to set.
 - The width follows the text up to 240 px (`size-width-md`). The padding is 4 px above and below (`space-1`) and 8 px left and right (`space-2`).
 - Text and shortcut are 8 px apart (`space-2`).
 - Only one tooltip is open at a time. It lies above every other layer, including dialogs and toasts (`layer-tooltip`).
@@ -75,7 +75,7 @@ An Icon Button writes the shortcut this way itself when you pass it as `Mod+C`.
   <Variant title="Label with shortcut" body="Adds the keys that run the action, dimmed after the text. The tooltip only shows them: your app runs the shortcut."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
   <Variant title="Long text" body="A detail for a control that has a label, one sentence at most. It wraps at 240 px. If people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></Variant>
   <Variant title="Cut label" body="Shows the full text of a label that is cut off. Tag and Breadcrumbs do this themselves; a Tag cuts its label at 200 px."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
-  <Variant title="Placement" body="Top is the default. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
+  <Variant title="Placement" body="Top is the default, so the code names a side only when it is another one. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item. Without room it changes to the opposite side by itself."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
 </Variants>
 
 ## Related

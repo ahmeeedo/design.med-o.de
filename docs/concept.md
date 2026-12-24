@@ -161,7 +161,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 | Width | Header | Sidebar | On this page |
 |---|---|---|---|
-| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own; from 1688 px the frame stands in the middle | Right rail from 1440 px, sticky |
+| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own; always at the left edge of the window | Right rail from 1440 px, sticky |
 | 1024–1279 px | Same, search and Give feedback as icons | Fixed left column | Disclosure "On this page" under the page title |
 | 768–1023 px | Logo, 3 page links, search icon, theme, resources menu | Hidden; "Menu" button above the title opens it in a Drawer | Disclosure under the title |
 | < 768 px | Logo, search icon, menu button | Part of the fullscreen menu | Disclosure under the title |
