@@ -28,11 +28,21 @@ Text and shortcut share one style. A text wider than the tooltip wraps, and a lo
 
 Padding and gap are fixed; the width follows the text up to 240 px. The distance to the trigger is the `offset` prop, not a token: 8 px by default.
 
+<Measure
+  label="A tooltip: 8 px padding at the start and 8 px between the text and the shortcut."
+  lines={[
+    { kind: 'padding', target: '.medo-tooltip', side: 'left', token: 'space-2', place: 'top' },
+    { kind: 'gap', from: '.medo-tooltip > span', to: '.medo-tooltip__shortcut', axis: 'inline', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <TooltipSpecimen shortcut="Ctrl D">Duplicate</TooltipSpecimen>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Max width | 240 / 15 | `size-width-md` |
 | Container | Padding top, bottom | 4 / 0.25 | `space-1` |
-| Container | Padding left, right | 8 / 0.5 | `space-2` |
+| Container | Padding start, end | 8 / 0.5 | `space-2` |
 | Container | Border radius | 4 / 0.25 | `radius-sm` |
 | Text, shortcut | Gap | 8 / 0.5 | `space-2` |
 | Container | Layer | 700 | `layer-tooltip` |

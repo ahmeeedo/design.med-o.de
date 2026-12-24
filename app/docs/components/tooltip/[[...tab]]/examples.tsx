@@ -82,3 +82,13 @@ export function TooltipSpecimen({ children, shortcut }: { children: ReactNode; s
     </div>
   );
 }
+
+/** A button with its open tooltip, as a picture. */
+export function TooltipAnatomy() {
+  return (
+    <div className="medo-stack medo-stack--align-center" style={{ gap: 'var(--medo-space-2)' }}>
+      <TooltipSpecimen shortcut="Ctrl D">Duplicate</TooltipSpecimen>
+      <IconButton variant="secondary" tooltip={false} icon={<Copy />} aria-label="Duplicate" />
+    </div>
+  );
+}

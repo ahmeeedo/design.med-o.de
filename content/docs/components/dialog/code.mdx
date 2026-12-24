@@ -135,10 +135,10 @@ export function FileActions() {
 
 ## Notes
 
-- Wrap the trigger and the dialog in a `DialogTrigger` when a button opens it. The trigger then controls the open state, and the focus returns to it when the dialog closes.
-- Submit a form with `primaryAction.form` and the `id` of the form, not with a button of your own in the body. The main action then moves into the bar on mobile, and Enter in a field submits.
-- Pass the children as a function to get `close`, and call it after saving. It closes without asking, while Cancel, the X and Esc still ask when `isDirty` is set.
-- Set `isDirty` from the state of your fields and reset it when the dialog closes. A value that stays `true` makes the dialog ask “Discard changes?” the next time, before anything was typed.
-- Return a promise from `onAction`, also in an Alert Dialog, instead of closing the dialog yourself. The button shows the pending state, and a second press is ignored while it runs.
+- Put the button and the dialog into a `DialogTrigger`. The focus then returns to the button by itself.
+- Submit a form with `primaryAction.form` and the `id` of the form. On a phone the button then moves to the top.
+- Return a promise from `onAction`. The button shows that it saves, and a second press does nothing.
+- Set `isDirty` from your fields, and reset it when the dialog closes.
+- The function `close` of the children closes without asking. Call it after saving.
 
 <StorybookCard />

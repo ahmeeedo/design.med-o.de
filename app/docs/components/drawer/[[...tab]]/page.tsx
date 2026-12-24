@@ -3,12 +3,10 @@
  * so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { DrawerAccount, DrawerDetails, DrawerFilter, DrawerNavigation, DrawerUnsaved } from './examples';
+import { DrawerAccount, DrawerDetails, DrawerFilter, DrawerNavigation, DrawerSpecimen, DrawerUnsaved } from './examples';
 import { DrawerPlayground } from './playground';
 
-const route = componentRoute(
-  'drawer',
-  { DrawerAccount, DrawerFilter, DrawerDetails, DrawerNavigation, DrawerUnsaved },
+const route = componentRoute('drawer', { DrawerAccount, DrawerDetails, DrawerFilter, DrawerNavigation, DrawerSpecimen, DrawerUnsaved },
   { playground: { stage: DrawerPlayground, controls: ['side', 'size', 'footer', 'isDirty'] } },
 );
 

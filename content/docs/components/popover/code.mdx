@@ -102,8 +102,8 @@ export function BillingEmail() {
 
 ## Notes
 
-- Wrap the trigger and the Popover in `PopoverTrigger`. It sets `aria-expanded` on the trigger and returns focus to it when the popover closes.
-- Pass the content as a function to get `close`: `{(close) => …}`. Call it in the `onSubmit` of your form, so the popover closes after saving.
-- Give the form an `id` and pass it as `primaryAction={{ label: 'Save', form: id }}`. The footer button then submits the form, so Enter in a field and the button run the same code.
+- Put the button and the Popover into a `PopoverTrigger`. The focus then returns to the button by itself.
+- Pass the content as a function to get `close`, and call it after saving.
+- Give the form an `id` and pass it in `primaryAction`: `{ label: 'Save', form: id }`. Enter in a field then does the same as the button.
 
 <StorybookCard />

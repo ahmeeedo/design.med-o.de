@@ -15,19 +15,17 @@ The same is true for the count and the dot.
 
 ## For designers
 
-- Write a label that says the status on its own: “Overdue”, not “!” or “14 d”. Screen readers read the label, not the tone.
-- Keep one meaning per tone in the whole product: danger is always a problem, success always a good state. A color that changes its meaning can’t be learned.
-- Place the Badge right after the name of its object. It is then read together with it: “Invoice 2045, Overdue”.
-- Don’t use a Badge for something people have to notice at once. It is not announced when it appears. Use an Alert or a Toast.
-- Check the screen in the high contrast mode of the operating system. The tone colors go away there, and only the label, a border and the dot remain.
-- Above 99 a count shows “99+”. Give the exact number in the text for screen readers or on the page the count leads to.
+- Write a label that says the status by itself: “Overdue”, not “!”. Screen readers don’t read the color.
+- Use a tone always for the same meaning. Danger is always a problem.
+- Put the Badge right after the name of its object. People then hear both together.
+- Use an Alert or a Toast for something people have to notice at once. Nobody hears a new Badge.
 
 ## For developers
 
-- A Badge renders a `span` and takes its attributes. For a status that changes while the page is open, pass `role="status"`, so screen readers announce the new label.
-- Give `BadgeCount` a `label` (“3 unread messages”) when nothing else says the number. Without `label` the number is hidden from screen readers.
-- A count on an Icon Button needs no `label`: put the number into the button’s name instead, `aria-label="Notifications, 3 unread"`. The name is then read once, not twice.
-- Give `BadgeDot` a `label` (“Unread”, “Online”) when no text next to it says the same. With a `label` it is an image with that name; without one it is hidden.
+- Give a `BadgeCount` a `label` when no text next to it says the number.
+- On an Icon Button put the number into the name of the button: “Notifications, 3 unread”.
+- Give a `BadgeDot` a `label` when no text next to it says the same.
+- Pass `role="status"` when a status changes while the page is open.
 
 ## Test results
 

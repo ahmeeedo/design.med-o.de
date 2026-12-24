@@ -17,7 +17,7 @@ keywords: [snackbar, notification, flash message]
 
 ## Overview
 
-A Toast is short, temporary feedback after an action: it floats above the page, says what just happened and disappears on its own. You don’t place it in a page. You render `ToastRegion` once at the root of your app and call `toast()` from anywhere. It is built on React Aria, so new toasts are announced and the timers pause while a user reads or reaches one.
+A Toast is a short message after an action. It floats above the page, says what happened and disappears by itself.
 
 <UsageWhen />
 
@@ -25,59 +25,84 @@ A Toast is short, temporary feedback after an action: it floats above the page, 
 
 ### Anatomy
 
-<Example><ToastExample label="Archive Budget 2027" message="Budget 2027 archived" action="Undo" /></Example>
-
-- Container: an inverted surface with a shadow. It has no icon and no tone.
-- Message: one sentence that says what happened.
-- Action (optional): one text button, such as “Undo”. Pressing it runs the action and closes the toast.
-- Close button: always there. It closes the toast before its time is up.
-- Region: the place where toasts appear. It holds up to 3 toasts, the newest closest to the edge.
+<Anatomy
+  label="A dark toast with the message Invoice 2041 deleted, the action Undo and a close button."
+  parts={[
+    { target: '.medo-toast', name: 'Surface', text: 'Dark on a light page, light on a dark one. It has no icon and no other color.', side: 'left' },
+    { target: '.medo-toast__message', name: 'Message', text: 'One sentence that says what happened.', at: 0.2 },
+    { target: '.medo-toast__action', name: 'Action (optional)', text: 'One button, such as “Undo”.' },
+    { target: '.medo-toast__close', name: 'Close button', text: 'Always there.', side: 'right' },
+  ]}
+>
+  <ToastSpecimen message="Invoice 2041 deleted" action="Undo" />
+</Anatomy>
 
 ### Sizes
 
-A toast has one size. You don’t set it: the message decides the width and the height. A toast is as wide as its message, from 400 px to 560 px, 48 px high and grows when the message wraps.
-
-| Viewport | Width | Height |
-| --- | --- | --- |
-| From 640 px | 400 to 560 px | From 48 px |
-| Below 640 px | Full width | From 48 px |
+A Toast has one size. It is as wide as its message, from 400 px to 560 px, and at least 48 px high. On a phone it fills the width.
 
 ### Alignment and spacing
 
-Toasts appear in the bottom right corner of the viewport, 24 px (`space-6`) from both edges and above every other layer except tooltips.
+Toasts appear in the bottom corner at the end of the window, above everything else. The newest is closest to the edge, and three fit at most.
 
-- Several toasts stack 8 px apart (`space-2`). The newest sits closest to the edge and the older ones move up.
-- At most 3 toasts are visible. A fourth one closes the oldest.
-- The message starts 16 px (`space-4`) from the edge of the toast. The action and the close button sit at the end, 8 px apart (`space-2`), and stay centered when the message wraps.
-- Below 640 px a toast fills the width, with 16 px (`space-4`) to each side and to the bottom, above the safe area of the device.
-- If your app has a bottom navigation, set `--medo-toast-offset` to its height, on `:root` or on `.medo-toast-region`. Toasts then sit above it instead of covering it.
+<Measure
+  label="A toast: 48 px high, and 16 px before the message."
+  lines={[
+    { kind: 'size', target: '.medo-toast', axis: 'block', token: 'size-control-lg' },
+    { kind: 'padding', target: '.medo-toast', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <ToastSpecimen message="Invoice 2041 deleted" action="Undo" />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Toast to the edge of the window | 24 px, on a phone 16 px | `space-6`, `space-4` |
+| Toast to the next one | 8 px | `space-2` |
+| Message to the edge | 16 px | `space-4` |
+| Message, action and close button | 8 px | `space-2` |
+
+- When an app has a bar at the bottom of a phone, a Toast stands above it.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Message | `body-sm` | The result, in one line. |
-| Error | `body-sm` | Names what failed. |
-| Action | `label-md` | One word, such as “Undo”. |
+| Message | `body-sm` | The result, up to about 50 characters: “Q3-Report.pdf deleted”. |
+| Message of an error | `body-sm` | What did not work: “Could not save changes”. |
+| Action | `label-md` | One word: “Undo”, “View” or “Retry”. |
 
-Write the result, not the process: “Q3-Report.pdf deleted”, not “Deleting your file”. An error names what failed: “Could not save changes”. The action is “Undo”, “View” or “Retry”. Keep the message to about 50 characters, because a toast leaves after 5 seconds and every word has to be read in that time.
-
-<DoDont />
+<DoDont>
+  <Do caption="Name the object and the result.">
+    <ToastSpecimen message="Q3-Report.pdf deleted" action="Undo" />
+  </Do>
+  <Dont caption="Nobody knows what is done, or if it worked.">
+    <ToastSpecimen message="Your request is being processed" />
+  </Dont>
+</DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="Message" body="A short confirmation: saved, sent, copied. It stays 5 seconds."><ToastExample label="Save changes" message="Changes saved" /></Variant>
-  <Variant title="With Undo" body="The result of an action that was done right away, and a way to take it back. With an action a toast stays 8 seconds. Prefer it to asking first."><ToastExample label="Delete Invoice 2041" message="Invoice 2041 deleted" action="Undo" /></Variant>
-  <Variant title="With View" body="A way to the result, when the action made something that is not on the screen."><ToastExample label="Invite members" message="3 members invited" action="View" /></Variant>
-  <Variant title="Errors" body="An error stays until the user closes it and offers “Retry”. If the user must read it to go on, use an Alert or an Alert Dialog."><ToastExample label="Save (fails)" message="Could not save changes" action="Retry" persistent /></Variant>
+  <Variant title="Message" body="Stays for 5 seconds."><ToastExample label="Save changes" message="Changes saved" /></Variant>
+  <Variant title="With Undo" body="Stays for 8 seconds. Better than asking first, when people can take an action back."><ToastExample label="Delete Invoice 2041" message="Invoice 2041 deleted" action="Undo" /></Variant>
+  <Variant title="With View" body="Leads to something new that is not on the screen."><ToastExample label="Invite members" message="3 members invited" action="View" /></Variant>
+  <Variant title="Error" body="Stays until people close it, and offers another try."><ToastExample label="Save (fails)" message="Could not save changes" action="Retry" persistent /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Counts down until it closes."><ToastSpecimen message="Changes saved" /></State>
+  <State name="Hover" text="The countdown stops while the pointer is on it. The button gets a tint." target=".medo-toast__action"><ToastSpecimen message="Deleted" action="Undo" /></State>
+  <State name="Focus" text="The countdown stops too. A ring shows where the keyboard is." target=".medo-toast__action"><ToastSpecimen message="Deleted" action="Undo" /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Alert" subtitle="A message in the page that stays, with a title, an icon and a tone." />
-  <RelatedComponent component="Alert Dialog" subtitle="Asks for a decision before the user goes on." />
-  <RelatedComponent component="Text Field" subtitle="Shows the error of one field at the field." />
-  <RelatedComponent component="Progress" subtitle="Shows that something is still running. A toast reports the result." />
+  <RelatedComponent component="Alert" subtitle="Shows a message that stays on the page." />
+  <RelatedComponent component="Alert Dialog" subtitle="Asks a question before something serious happens." />
+  <RelatedComponent component="Progress" subtitle="Shows that something is still going on." />
+  <RelatedComponent component="Badge" subtitle="Shows the status of one object." />
 </Grid>

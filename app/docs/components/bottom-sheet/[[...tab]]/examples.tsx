@@ -8,11 +8,12 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Folder, X } from 'lucide-react';
+import { ChevronLeft, Folder, X } from 'lucide-react';
 import { BottomSheet } from '@med-o/ui/bottom-sheet';
 import { Button } from '@med-o/ui/button';
 import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
 import { DialogTrigger } from '@med-o/ui/dialog';
+import { IconButton } from '@med-o/ui/icon-button';
 import { ListBox, ListBoxMessage, Option } from '@med-o/ui/list-box';
 import { SearchField } from '@med-o/ui/search-field';
 import { TextField } from '@med-o/ui/text-field';
@@ -297,6 +298,33 @@ export function SheetSpecimen({ title, children }: { title: string; children: Re
           <div style={PADDED}>
             <p className="medo-text-body-md medo-text-secondary">{children}</p>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** An open sheet with every part, for the anatomy: a second view with a back button, a list of choices and a footer. */
+export function SheetAnatomy() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <div className="medo-sheet">
+        <span className="medo-sheet__handle" aria-hidden="true" />
+        <div className="medo-sheet__header">
+          <IconButton variant="ghost" size="lg" icon={<ChevronLeft />} aria-label="Back" tooltip={false} />
+          <p className="medo-sheet__title">Notifications</p>
+          <IconButton variant="ghost" size="lg" icon={<X />} aria-label="Close" tooltip={false} />
+        </div>
+        <div className="medo-sheet__content">
+          <div style={PADDED}>
+            <CheckboxGroup label="Send me" size="lg" defaultValue={['mentions']}>
+              <Checkbox value="mentions">Mentions</Checkbox>
+              <Checkbox value="comments">Comments on my files</Checkbox>
+            </CheckboxGroup>
+          </div>
+        </div>
+        <div className="medo-sheet__footer">
+          <Button size="lg">Save</Button>
         </div>
       </div>
     </div>

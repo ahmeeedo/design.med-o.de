@@ -17,7 +17,9 @@ keywords: [hint, hover text, info bubble]
 
 ## Overview
 
-A Tooltip is a short text label that appears next to a control on hover or keyboard focus. It names a control that has no visible label, most often an icon-only button, and it can show the keyboard shortcut of the action. Icon Buttons and icon-only Toggle Buttons bring their own tooltip, so you add one yourself only for other triggers. It is built on React Aria, which handles the timing, the Esc key and touch.
+A Tooltip is a short text next to a control. It shows on hover and on keyboard focus, and it names a button that has only an icon.
+
+An Icon Button brings its own Tooltip. You add one yourself only to other controls.
 
 <UsageWhen />
 
@@ -25,64 +27,80 @@ A Tooltip is a short text label that appears next to a control on hover or keybo
 
 ### Anatomy
 
-The picture shows the tooltip. Hover the button or move the keyboard focus to it to see the real one.
-
-<Example><TooltipIcon icon="duplicate" label="Duplicate Q3-Report.pdf" tooltip="Duplicate" shortcut="Mod+D" variant="secondary" /></Example>
-
-- Trigger: the control the tooltip belongs to, here an Icon Button. It takes keyboard focus.
-- Container: a small surface in the inverse color of the page, 8 px away from the trigger. It never holds links or buttons.
-- Text: a few words that name the control or its action.
-- Shortcut (optional): the keys that run the action, dimmed after the text.
+<Anatomy
+  label="An icon button for duplicating with its open tooltip above it. The tooltip holds the text Duplicate and the keys Ctrl D."
+  parts={[
+    { target: '.medo-button', name: 'Trigger', text: 'A control that takes the keyboard focus.', side: 'left' },
+    { target: '.medo-tooltip', name: 'Surface', text: 'Dark on a light page, light on a dark one. It never holds a link or a button.', side: 'left' },
+    { target: '.medo-tooltip > span', name: 'Text', text: 'Names the control.', side: 'top' },
+    { target: '.medo-tooltip__shortcut', name: 'Shortcut (optional)', text: 'The keys that do the same.', side: 'right' },
+  ]}
+>
+  <TooltipAnatomy />
+</Anatomy>
 
 ### Sizes
 
-The Tooltip has one size. Its text decides the width, and a text wider than 240 px wraps.
-
-| Text | Height | Use for |
-| --- | --- | --- |
-| One line of text | 24 px | A name, with or without a shortcut. |
-| Two or more lines | 16 px more per line | One sentence at most. |
+A Tooltip has one size. It is as wide as its text, and from 240 px on the text wraps. One line is 24 px high.
 
 ### Alignment and spacing
 
-A Tooltip sits above its trigger, centered on it and 8 px away. The 8 px are the default of `offset`.
+A Tooltip stands in the middle above its control. Without room it changes to the other side by itself.
 
-- `placement` is the side it prefers: `top` by default, or `bottom`, `start` or `end`. Every side is automatic: with no room there the Tooltip opens on the opposite side, so there is no `auto` to set.
-- The width follows the text up to 240 px (`size-width-md`). The padding is 4 px above and below (`space-1`) and 8 px left and right (`space-2`).
-- Text and shortcut are 8 px apart (`space-2`).
-- Only one tooltip is open at a time. It lies above every other layer, including dialogs and toasts (`layer-tooltip`).
-- Below 640 px it keeps its size and place. On a touch screen it does not open, so the trigger has to work without it. The exceptions are a cut label in a Tag or in Breadcrumbs: there a tap shows the whole text.
+<Measure
+  label="A tooltip: 4 px padding at the top, 8 px at the start and 8 px between the text and the shortcut."
+  lines={[
+    { kind: 'padding', target: '.medo-tooltip', side: 'left', token: 'space-2', place: 'top' },
+    { kind: 'gap', from: '.medo-tooltip > span', to: '.medo-tooltip__shortcut', axis: 'inline', token: 'space-2', place: 'bottom' },
+    { kind: 'padding', target: '.medo-tooltip', side: 'top', token: 'space-1' },
+  ]}
+>
+  <TooltipSpecimen shortcut="Ctrl D">Duplicate</TooltipSpecimen>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Control to the Tooltip | 8 px | None |
+| Text to the edge | 4 px at the top, 8 px at the side | `space-1`, `space-2` |
+| Text and shortcut | 8 px | `space-2` |
+
+- Only one Tooltip is open at a time.
+- On touch it does not open, so a control must work without it. Only a cut label in a Tag or in Breadcrumbs shows its whole text on a tap.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Tooltip text | `caption` | Sentence case, no period, a verb first: “Copy link”. |
-| Keyboard shortcut | `caption` | The keys as people see them: “⌘ C”, “Ctrl C”. |
-| Full text of a cut label | `caption` | Word for word, as in the label. |
-
-An Icon Button writes the shortcut this way itself when you pass it as `Mod+C`.
+| Text | `caption` | The name of the control, a verb first, no period: “Copy link”. |
+| Shortcut | `caption` | The keys as people see them: “⌘ C” or “Ctrl C”. |
+| Full text of a cut label | `caption` | Word for word. |
 
 <DoDont>
-  <Do caption="Name the action, as the label of a button would."><TooltipSpecimen>Copy link</TooltipSpecimen></Do>
-  <Dont caption="Describing the gesture. “Click to” fits every button, and it is wrong on a keyboard."><TooltipSpecimen>Click to copy the link</TooltipSpecimen></Dont>
+  <Do caption="Name the action, as the label of a button does.">
+    <TooltipSpecimen>Copy link</TooltipSpecimen>
+  </Do>
+  <Dont caption="“Click to” fits every button, and it is wrong for the keyboard.">
+    <TooltipSpecimen>Click to copy the link</TooltipSpecimen>
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="Label" body="Names an icon-only button. An Icon Button shows its name this way on its own, so you write no Tooltip for it."><TooltipIcon icon="download" label="Download invoice" /></Variant>
-  <Variant title="Label with shortcut" body="Adds the keys that run the action, dimmed after the text. The tooltip only shows them: your app runs the shortcut."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
-  <Variant title="Long text" body="A detail for a control that has a label, one sentence at most. It wraps at 240 px. If people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></Variant>
-  <Variant title="Cut label" body="Shows the full text of a label that is cut off. Tag and Breadcrumbs do this themselves; a Tag cuts its label at 200 px."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
-  <Variant title="Placement" body="Top is the default, so the code names a side only when it is another one. Use end next to a vertical bar, as the Navigation rail does, so the tooltip does not cover the next item. Without room it changes to the opposite side by itself."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
+  <Variant title="Name" body="An Icon Button shows its name by itself."><TooltipIcon icon="download" label="Download invoice" /></Variant>
+  <Variant title="With a shortcut" body="The keys stand after the name, a little lighter."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
+  <Variant title="Longer text" body="One sentence at most. When people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></Variant>
+  <Variant title="Cut label" body="Shows the whole text. Tag and Breadcrumbs do this by themselves."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
+  <Variant title="At the side" body="Next to a vertical bar, so it does not cover the next button."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
 </Variants>
+
+A Tooltip has no states of its own.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Icon Button" subtitle="Shows its name as a tooltip on its own." />
-  <RelatedComponent component="Popover" subtitle="Opens on press and holds links, buttons and fields." />
-  <RelatedComponent component="Toggle Button" subtitle="Icon-only toggles bring their tooltip too." />
-  <RelatedComponent component="Tag" subtitle="Cuts a long label and shows it in full in a tooltip." />
+  <RelatedComponent component="Icon Button" subtitle="Brings its own Tooltip." />
+  <RelatedComponent component="Popover" subtitle="Opens on press and holds controls." />
+  <RelatedComponent component="Toggle Button" subtitle="Turns something on or off, also with an icon only." />
+  <RelatedComponent component="Tag" subtitle="Shows a cut label in full." />
 </Grid>

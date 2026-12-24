@@ -28,7 +28,17 @@ Title and body have the same size; the weight sets the title apart. The text of 
 
 ## Structure
 
-Size md. Padding and gaps are fixed; the height follows the content. The distance to the trigger is 8 px and is set in the component, not by a token.
+Size `md`. Padding and gaps are fixed; the height follows the content. The distance to the trigger is 8 px and is set in the component, not by a token.
+
+<Measure
+  label="A popover in size md: 320 px wide, 16 px padding."
+  lines={[
+    { kind: 'size', target: '.medo-popover', axis: 'inline', token: 'size-width-xl', place: 'top' },
+    { kind: 'padding', target: '.medo-popover__dialog', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <PopoverAnatomy />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |

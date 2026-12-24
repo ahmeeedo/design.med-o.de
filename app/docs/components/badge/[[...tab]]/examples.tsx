@@ -65,3 +65,24 @@ export function BadgeDotExample() {
     </Stack>
   );
 }
+
+/** A row with a status, for the anatomy. */
+export function BadgeAnatomy() {
+  return (
+    <StatusRow name="Invoice 2040">
+      <Badge tone="success" dot>
+        Paid
+      </Badge>
+    </StatusRow>
+  );
+}
+
+/** Badge, count and dot in all their sizes, for the measures. */
+export function BadgeSizes() {
+  return (
+    <Stack direction="horizontal" align="center" gap="group">
+      <Badge size="sm">Draft</Badge>
+      <Badge>Draft</Badge>
+    </Stack>
+  );
+}

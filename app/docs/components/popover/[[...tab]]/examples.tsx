@@ -7,9 +7,10 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { Button } from '@med-o/ui/button';
+import { ChevronDown, X } from 'lucide-react';
+import { Button, ButtonGroup } from '@med-o/ui/button';
 import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
+import { IconButton } from '@med-o/ui/icon-button';
 import { Link } from '@med-o/ui/link';
 import { Popover, PopoverTrigger, Toggletip, type PopoverProps, type ToggletipProps } from '@med-o/ui/popover';
 import { TextField, type TextFieldProps } from '@med-o/ui/text-field';
@@ -143,6 +144,34 @@ export function ToggletipSpecimen({ children }: { children: ReactNode }) {
       <div className="medo-popover medo-toggletip" style={{ inlineSize: '100%' }}>
         <div className="medo-popover__dialog medo-toggletip__dialog">
           <div className="medo-toggletip__text">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A trigger and its open popover with every part, as a picture: the component's HTML with live controls. */
+export function PopoverAnatomy() {
+  return (
+    <div className="medo-stack" style={{ gap: 'var(--medo-space-2)', justifyItems: 'start', alignItems: 'flex-start', isolation: 'isolate' }}>
+      <Button variant="secondary">Share invoice</Button>
+      <div className="medo-popover medo-popover--md">
+        <div className="medo-popover__dialog">
+          <div className="medo-popover__header">
+            <p className="medo-popover__title">Share invoice</p>
+            <IconButton variant="ghost" size="sm" icon={<X />} aria-label="Close" tooltip={false} />
+          </div>
+          <div className="medo-popover__body">
+            <TextField label="Email" defaultValue="anna@example.com" />
+          </div>
+          <div className="medo-popover__footer">
+            <ButtonGroup>
+              <Button variant="secondary" size="sm">
+                Cancel
+              </Button>
+              <Button size="sm">Send</Button>
+            </ButtonGroup>
+          </div>
         </div>
       </div>
     </div>

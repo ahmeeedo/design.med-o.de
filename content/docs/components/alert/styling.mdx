@@ -37,6 +37,16 @@ Title and description share one size and differ in weight and color. Both wrap, 
 
 The inline variant. Padding and gaps are fixed; the width follows the container and the height follows the text.
 
+<Measure
+  label="An alert: 16 px padding, and 12 px between the icon and the text."
+  lines={[
+    { kind: 'padding', target: '.medo-alert', side: 'left', token: 'space-4', place: 'bottom' },
+    { kind: 'gap', from: '.medo-alert__icon', to: '.medo-alert__content', axis: 'inline', token: 'space-3', place: 'top' },
+  ]}
+>
+  <AlertAnatomy />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Padding | 16 / 1 | `space-4` |
@@ -47,9 +57,9 @@ The inline variant. Padding and gaps are fixed; the width follows the container 
 | Icon | Size | 20 / 1.25 | `size-icon-md` |
 | Title, description, actions | Gap | 4 / 0.25 | `space-1` |
 | Description | Space between paragraphs | 8 / 0.5 | `space-2` |
-| Actions | Margin above, added to the gap | 8 / 0.5 | `space-2` |
+| Actions | Margin top, added to the gap | 8 / 0.5 | `space-2` |
 | Actions | Gap between buttons | 16 / 1 | `space-4` |
-| Close button | Margin above and below | −6 / −0.375 | `space-1-5` |
+| Close button | Margin top and below | −6 / −0.375 | `space-1-5` |
 
 The close button is an Icon Button of 32 px. The negative margin centers it on the 20 px first line, so it does not make a one-line alert higher.
 

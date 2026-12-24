@@ -15,17 +15,15 @@ A new toast is announced without taking the focus, so the keyboard stays where t
 
 ## For designers
 
-- Name the object in the message: “Q3-Report.pdf deleted”, not “Deleted”. The message is announced on its own, away from the row or button it belongs to.
-- Offer every action a second time elsewhere in the app, such as “Restore” in the trash. A toast with an action leaves after 8 seconds, which can be over before a keyboard or screen reader user reaches it.
-- Put the failure into the words: “Could not save changes”. A toast has no icon and no tone, so the text is the only thing that tells an error from a confirmation.
-- Use an Alert or an Alert Dialog for an error the user must read to go on. A toast never takes the focus, so it can be missed.
-- Prefer a toast with “Undo” to a dialog that asks first when the action can be reversed. A dialog stops every user every time; the toast is only there for those who need it.
-- Send one toast per action. At most three are visible, and each new one is one more announcement that interrupts the user.
+- Name the object: “Q3-Report.pdf deleted”, not “Deleted”. Screen readers read a Toast without the page around it.
+- Offer the action a second time in the app, such as “Restore” in the trash. Eight seconds are short.
+- Say in words that something failed. A Toast has no icon and no color for it.
+- Use an Alert for an error people must read. A Toast is easy to miss.
+- Show one Toast per action. Every new one interrupts a screen reader.
 
 ## For developers
 
-- Don’t move the focus into a toast from code. The region is a landmark that F6 reaches, and the focus returns to where it was when the toast closes.
-- Set `aria-label` and `closeLabel` on `ToastRegion` only when you need other words. The built-in names of the region and the close button are localized.
+- Don’t move the focus into a Toast. The keyboard reaches it with F6.
 
 ## Test results
 

@@ -31,6 +31,16 @@ The sheet sets the type of its title and of the count in the footer. The content
 
 Handle, header and footer are fixed; the content between them takes the rest and scrolls. The content area has no padding, so a list can run from edge to edge. The sheet sits on `layer-modal` (400).
 
+<Measure
+  label="A sheet: 16 px around the footer, and a button of 48 px."
+  lines={[
+    { kind: 'padding', target: '.medo-sheet__footer', side: 'left', token: 'space-4', place: 'bottom' },
+    { kind: 'size', target: '.medo-sheet__footer .medo-button', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <SheetAnatomy />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Sheet | Border radius, top corners | 16 / 1 | `radius-xl` |
@@ -40,8 +50,8 @@ Handle, header and footer are fixed; the content between them takes the rest and
 | Handle | Space above | 8 / 0.5 | `space-2` |
 | Handle | Space below | 4 / 0.25 | `space-1` |
 | Handle | Border radius | Full | `radius-full` |
-| Header | Padding at the start | 16 / 1 | `space-4` |
-| Header with back button | Padding at the start | 4 / 0.25 | `space-1` |
+| Header | Padding start | 16 / 1 | `space-4` |
+| Header with back button | Padding start | 4 / 0.25 | `space-1` |
 | Header | Padding at the end | 8 / 0.5 | `space-2` |
 | Title, buttons | Gap | 8 / 0.5 | `space-2` |
 | Back and close button | Size | 48 / 3 | `size-control-lg` |
@@ -50,8 +60,8 @@ Handle, header and footer are fixed; the content between them takes the rest and
 | Footer | Gap between buttons | 8 / 0.5 | `space-2` |
 | Footer | Border above | 1 / 0.0625 | `border-width-thin` |
 | Search row | Padding above, below | 8 / 0.5 | `space-2` |
-| Search row | Padding left, right | 16 / 1 | `space-4` |
-| Listbox in a sheet | Padding left, right | 4 / 0.25 | `space-1` |
+| Search row | Padding start, end | 16 / 1 | `space-4` |
+| Listbox in a sheet | Padding start, end | 4 / 0.25 | `space-1` |
 
 The footer adds the safe area of the device to its padding below. Without a footer, the content does. The search row is what a Combobox puts above its list in the sheet.
 

@@ -79,8 +79,9 @@ export function Checking() {
 
 ## Notes
 
-- Pass `value` between `minValue` and `maxValue` (0 and 100 by default). The component works out the percentage, shows it and gives it to screen readers.
-- Use `valueLabel` for a value in words: “64%, 2 of 3 files”. It replaces the percentage next to the label and in the announcement.
-- Set `isIndeterminate` while the length is unknown. The bar then has no value, and the value next to the label is hidden.
+- Pass `value` between 0 and 100, or set `minValue` and `maxValue`.
+- `valueLabel` replaces the percentage with words: “2 of 3 files”.
+- Set `isIndeterminate` while the end is not known.
+- Set `aria-busy="true"` on the part of the page that loads.
 
 <StorybookCard />

@@ -3,12 +3,10 @@
  * per component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { SheetFilter, SheetMembers, SheetMove, SheetNotifications, SheetRename, SheetSort, SheetSpecimen } from './examples';
+import { SheetAnatomy, SheetFilter, SheetMembers, SheetMove, SheetNotifications, SheetRename, SheetSort, SheetSpecimen } from './examples';
 import { BottomSheetPlayground } from './playground';
 
-const route = componentRoute(
-  'bottom-sheet',
-  { SheetNotifications, SheetSort, SheetMembers, SheetFilter, SheetMove, SheetRename, SheetSpecimen },
+const route = componentRoute('bottom-sheet', { SheetAnatomy, SheetFilter, SheetMembers, SheetMove, SheetNotifications, SheetRename, SheetSort, SheetSpecimen },
   { playground: { stage: BottomSheetPlayground, controls: ['height'] } },
 );
 

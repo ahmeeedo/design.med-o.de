@@ -83,8 +83,8 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
 
 ## Notes
 
-- The Alert keeps no open state. Remove it from the page in `onDismiss`.
-- Pass text or inline elements as `title`. It renders in a paragraph, so a heading or a list inside it is invalid HTML; paragraphs and lists belong in the description.
-- Pass the actions as `<Button variant="text" size="sm">` and handle them with `onPress`.
+- The Alert does not hide itself. Take it off the page in `onDismiss`.
+- Pass text as `title`. Paragraphs and lists belong into the description.
+- Pass actions as `<Button variant="text" size="sm">`.
 
 <StorybookCard />

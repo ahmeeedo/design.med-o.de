@@ -43,24 +43,33 @@ Labels are sentence case and never wrap. Counts use tabular figures, so numbers 
 | Element | Font size | Font weight | Token |
 | --- | --- | --- | --- |
 | Label (sm, md) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
-| Count (md) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
-| Count (sm) | 11 px / 0.6875 rem | Medium (500) | `typography-label-xs` |
+| Count (`md`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Count (`sm`) | 11 px / 0.6875 rem | Medium (500) | `typography-label-xs` |
 
 ## Structure
 
-Size md. Height, padding and gap are fixed; the width follows the label or the number.
+Size `md`. Height, padding and gap are fixed; the width follows the label or the number.
+
+<Measure
+  label="A badge in size md: 24 px high."
+  lines={[
+    { kind: 'size', target: '.medo-badge--md', axis: 'block', token: 'space-6' },
+  ]}
+>
+  <BadgeAnatomy />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Height | 24 / 1.5 | `space-6` |
-| Container | Padding left, right | 8 / 0.5 | `space-2` |
+| Container | Padding start, end | 8 / 0.5 | `space-2` |
 | Container | Border radius | 4 / 0.25 | `radius-sm` |
 | Dot or icon, label | Gap | 4 / 0.25 | `space-1` |
 | Leading dot | Size | 6 / 0.375 | `space-1-5` |
 | Leading dot | Border radius | Full | `radius-full` |
 | Icon | Size | 12 / 0.75 | `space-3` |
 | Count | Height, min width | 20 / 1.25 | `space-5` |
-| Count | Padding left, right | 4 / 0.25 | `space-1` |
+| Count | Padding start, end | 4 / 0.25 | `space-1` |
 | Count | Border radius | Full | `radius-full` |
 | Dot | Size | 8 / 0.5 | `space-2` |
 | Dot | Border radius | Full | `radius-full` |

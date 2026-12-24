@@ -27,7 +27,7 @@ const PAGES = {
   tooltip: { component: 'Tooltip', part: '.medo-tooltip', look: [] },
 };
 /** Examples that open nothing here: the tag shows its tooltip only when the browser has cut its label. */
-const NONE = new Set(['tooltip/5']);
+const NONE = new Set(['tooltip/4']);
 
 const { act, createElement } = await import('react');
 const { createRoot } = await import('react-dom/client');

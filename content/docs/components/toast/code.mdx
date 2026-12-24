@@ -87,9 +87,10 @@ export async function save(send: () => Promise<void>) {
 
 ## Notes
 
-- Call `toast()` in the handler of the action, once its result is known. A toast that shows on render or on page load is announced before the user has done anything.
-- Pass the action as `{ label, onAction }` and don’t close the toast in `onAction`. Pressing the action runs it and closes the toast.
-- Don’t read `onClose` as “dismissed by the user”. It runs for every way of closing: the timeout, the close button, Esc and the action.
-- Keep the key that `toast()` returns and call `toast.close(key)` when the message no longer applies, such as an error after a retry that worked. A persistent toast stays and is read as current until something closes it.
+- Render `ToastRegion` once in your app, and call `toast()` from anywhere.
+- Call `toast()` when the result is known, not on page load.
+- Pass the action as `{ label, onAction }`. Pressing it also closes the Toast.
+- `toast()` returns a key. Use `toast.close(key)` when the message is no longer true.
+- Set `--medo-toast-offset` to the height of a bar at the bottom.
 
 <StorybookCard />

@@ -7,7 +7,7 @@
 
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
-import { ProgressBar, Skeleton } from '@med-o/ui/progress';
+import { ProgressBar, Skeleton, Spinner } from '@med-o/ui/progress';
 
 /** As wide as a column of text, and narrower when the example frame is. */
 const PANEL = {
@@ -44,6 +44,27 @@ export function SkeletonProfile() {
       <div style={{ flex: 'auto', minInlineSize: 0 }}>
         <Skeleton lines={3} />
       </div>
+    </div>
+  );
+}
+
+/** The four sizes of the Spinner in one row. */
+export function SpinnerSizes() {
+  return (
+    <div className="medo-stack medo-stack--horizontal medo-stack--align-center medo-gap-group">
+      <Spinner size="sm" tone="brand" decorative />
+      <Spinner size="md" tone="brand" decorative />
+      <Spinner size="lg" tone="brand" decorative />
+      <Spinner size="xl" tone="brand" decorative />
+    </div>
+  );
+}
+
+/** A Progress bar with every part, as a picture. */
+export function ProgressAnatomy() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <ProgressBar label="Exporting invoices" value={42} description="210 of 500 invoices, about 20 s left" />
     </div>
   );
 }

@@ -3,17 +3,10 @@
  * component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { EmptyStateAnatomy, EmptyStateExample, EmptyStateInCard, EmptyStateInTable } from './examples';
+import { EmptyStateAnatomy, EmptyStateExample, EmptyStateInCard, EmptyStateInTable, EmptyStateSize } from './examples';
 import { EmptyStatePlayground } from './playground';
 
-const route = componentRoute(
-  'empty-state',
-  {
-    EmptyStateAnatomy,
-    EmptyStateExample,
-    EmptyStateInCard,
-    EmptyStateInTable,
-  },
+const route = componentRoute('empty-state', { EmptyStateAnatomy, EmptyStateExample, EmptyStateInCard, EmptyStateInTable, EmptyStateSize },
   {
     playground: {
       stage: EmptyStatePlayground,

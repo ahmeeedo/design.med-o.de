@@ -17,7 +17,7 @@ keywords: [no data, no results, blank slate, zero state]
 
 ## Overview
 
-An Empty State takes the place of content that is not there: a list before its first entry, a search without results, a view that failed to load. It says what the situation is and offers the next step, so the empty area is never a dead end. The component ships no text: title, description and actions always come from your app.
+An Empty State stands where content is missing: a list before its first entry, a search without results or a page that did not load. It says why, and what people can do now.
 
 <UsageWhen />
 
@@ -25,71 +25,90 @@ An Empty State takes the place of content that is not there: a list before its f
 
 ### Anatomy
 
-<Example><EmptyStateAnatomy /></Example>
-
-- Icon: a decorative icon on a round tile. The type sets the icon and the color of the tile.
-- Title: the situation in plain words. The only part every Empty State needs.
-- Description (optional): why it is empty or what comes next, in one or two sentences.
-- Main action (optional): a Button that solves the situation. It is primary for first use and secondary for every other type.
-- Second action (optional): a Link when it goes to another page, a text button when it runs an action.
-- Illustration (optional): replaces the icon. Only from the shared illustration style; the Playground shows a placeholder.
+<Anatomy
+  label="An empty state with an icon, the title No team members yet, a description, the button Invite people and the link Learn about roles."
+  parts={[
+    { target: '.medo-icon-tile', name: 'Icon', text: 'Decorative. A drawing can take its place.', side: 'right' },
+    { target: '.medo-empty-state__title', name: 'Title', text: 'Says what is missing.', side: 'left' },
+    { target: '.medo-empty-state__description', name: 'Description (optional)', text: 'Says why, or what comes next.', side: 'right' },
+    { target: '.medo-button', name: 'Main action (optional)', text: 'Solves the situation.', side: 'left' },
+    { target: '.medo-link', name: 'Second action (optional)', text: 'A link or a text button.', side: 'right' },
+  ]}
+>
+  <EmptyStateAnatomy />
+</Anatomy>
 
 ### Sizes
 
-`page` is the default. Choose the size by the place the Empty State fills, not by how important it is.
+`page` is the default. Choose the size by the place, not by how important it is.
 
-| Size | Icon tile | Use for |
+| Size | Icon | Use for |
 | --- | --- | --- |
-| `page` | 64 px | A whole view: the main area of a page with nothing in it. |
-| `section` | 48 px | A part of a page: a card or a panel. |
-| `inline` | 40 px | Inside a list or table. The header or the search field above stays. |
-
-The size also sets the text styles and the buttons: `page` uses Buttons in md (40 px), `section` and `inline` in sm (32 px).
+| `page` | 64 px | A whole page without content. |
+| `section` | 48 px | A card or a panel. |
+| `inline` | 40 px | A list or a table. Its header stays. |
 
 ### Alignment and spacing
 
-An Empty State fills the width of its container and centers its parts in it, one below the other. It sets no width, no side padding and no background of its own, so the container decides all three.
+An Empty State fills its container and stands in its middle. The container keeps its title, so people see what is empty.
 
-- Place it where the content would be, in the same card, panel or table. The title of the card and the header of the table stay visible, so users still see what is empty.
-- Padding above and below: 48 px (`space-12`) for `page`, 32 px (`space-8`) for `section`, 24 px (`space-6`) for `inline`.
-- Icon, text and actions sit 16 px apart (`space-4`) at `page`, 12 px (`space-3`) at `section` and 8 px (`space-2`) at `inline`.
-- Title and description sit 4 px apart (`space-1`). The actions sit side by side, 8 px apart (`space-2`), the main action first.
-- Keep the container narrow enough for the text to stay readable. In a wide view, put the Empty State in a Container or a column, because a centered line that runs across the whole page is hard to read.
-- Below 640 px nothing changes: the text wraps, long words break, and the second action moves below the first when the two no longer fit side by side.
+<Measure
+  label="An empty state in the size section: 32 px above, an icon of 48 px, and 12 px to the text."
+  lines={[
+    { kind: 'padding', target: '.medo-empty-state', side: 'top', token: 'space-8' },
+    { kind: 'size', target: '.medo-icon-tile', axis: 'block', token: 'size-control-lg', place: 'left' },
+    { kind: 'gap', from: '.medo-icon-tile', to: '.medo-empty-state__content', axis: 'block', token: 'space-3' },
+  ]}
+>
+  <EmptyStateSize size="section" />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Space above and below | 48 px, 32 px or 24 px | `space-12`, `space-8`, `space-6` |
+| Icon, text and buttons | 16 px, 12 px or 8 px | `space-4`, `space-3`, `space-2` |
+| Title and description | 4 px | `space-1` |
+| Two actions | 8 px | `space-2` |
+
+- On a wide page put it into a column. A line of text across the whole page is hard to read.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `heading-md` | Sentence case, no period. Names the situation: “No projects yet”. |
-| Description | `body-md` | One or two sentences: why it is empty or what comes next. |
-| Main action | `label-md` | 1–3 words, starts with a verb: “Create project”. |
-| Second action | `label-md` | Names the target or the action: “Learn more”. |
-
-These are the styles of `page`. The smaller sizes use `heading-sm` or `label-md` for the title and `body-sm` for the description.
+| Title | `heading-md`, `heading-sm`, `label-md` | What is missing, no period: “No projects yet”. |
+| Description | `body-md`, in the smaller sizes `body-sm` | Why it is empty or what comes next, one or two sentences. |
+| Main action | `label-md` | A verb, 1–3 words: “Create project”. |
+| Second action | `label-md` | Where it leads or what it does: “Learn about roles”. |
 
 <DoDont>
-  <Do caption="Say what is missing and offer the next step."><EmptyStateExample size="section" title="No invoices yet" description="Invoices you send to customers show up here." action="Create invoice" /></Do>
-  <Dont caption="Text that names neither what is missing nor a real next step."><EmptyStateExample size="section" title="No data" description="There is nothing to show." action="OK" /></Dont>
+  <Do caption="Say what is missing and offer the next step.">
+    <EmptyStateExample size="section" title="No invoices yet" description="Invoices you send to customers show up here." action="Create invoice" />
+  </Do>
+  <Dont caption="It says nothing about what is missing, and “OK” does not help.">
+    <EmptyStateExample size="section" title="No data" description="There is nothing to show." action="OK" />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="First use" body="Nothing has been created yet. Say what belongs here and offer the action that creates the first entry: the only type with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></Variant>
-  <Variant title="No results" body="A search or filter finds nothing. Name the query and offer a way back to the full list. The text is announced while the focus stays in the search field."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></Variant>
-  <Variant title="Error" body="The content could not be loaded. Say what happened and whether the data is safe, and let users try again. The tile turns red."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></Variant>
-  <Variant title="No access" body="The content exists, but this user may not see it. Say who can grant access, or offer to request it."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></Variant>
-  <Variant title="All done" body="Everything is dealt with, such as an inbox with no open items. It needs no main action; a link to the archive is enough. The tile turns green."><EmptyStateExample type="all-done" size="inline" title="No open reviews" description="Files that need your review show up here." link="View reviewed files" /></Variant>
-  <Variant title="In a card" body="Size `section` fills the body of a card or panel. The card keeps its title, and `headingLevel` puts the title of the Empty State one level below it."><EmptyStateInCard /></Variant>
-  <Variant title="In a table" body="Size `inline` takes the place of the rows. The header stays, so users see which columns the filter emptied."><EmptyStateInTable /></Variant>
+  <Variant title="First use" body="Nothing is there yet. The only one with a primary button."><EmptyStateExample type="first-use" size="inline" title="No files yet" description="Upload documents to share them with your team." action="Upload file" /></Variant>
+  <Variant title="No results" body="A search or a filter finds nothing. Repeat the term and offer a way back."><EmptyStateExample type="no-results" size="inline" title="No files match “budget”" description="Check the spelling or search all folders." action="Clear search" /></Variant>
+  <Variant title="Error" body="The content did not load. Say if anything is lost."><EmptyStateExample type="error" size="inline" title="Couldn’t load files" description="The connection was lost. Your files are safe." action="Reload files" /></Variant>
+  <Variant title="No access" body="The content exists, but not for this person. Say who can help."><EmptyStateExample type="no-access" size="inline" title="You can’t open this folder" description="Ask the owner of “Budget 2027” to share it with you." action="Request folder access" /></Variant>
+  <Variant title="All done" body="Nothing left to do. A link is enough."><EmptyStateExample type="all-done" size="inline" title="No open reviews" description="Files that need your review show up here." link="View reviewed files" /></Variant>
+  <Variant title="In a card" body="The card keeps its title."><EmptyStateInCard /></Variant>
+  <Variant title="In a table" body="The header stays, so people see what they have filtered."><EmptyStateInTable /></Variant>
 </Variants>
+
+An Empty State has no states.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Progress" subtitle="Skeleton and spinner for content that is still loading." />
-  <RelatedComponent component="Alert" subtitle="A message above content that is there. An Empty State replaces the content." />
-  <RelatedComponent component="Table" subtitle="Shows an inline Empty State in place of its rows." />
-  <RelatedComponent component="List View" subtitle="Takes an Empty State for a list without entries." />
+  <RelatedComponent component="Progress" subtitle="Shows that content is still loading." />
+  <RelatedComponent component="Alert" subtitle="Shows a message above content that is there." />
+  <RelatedComponent component="Table" subtitle="Shows an Empty State instead of its rows." />
+  <RelatedComponent component="List View" subtitle="Shows an Empty State instead of its entries." />
 </Grid>

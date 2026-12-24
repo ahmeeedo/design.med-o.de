@@ -8,10 +8,12 @@
  */
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
-import { Button } from '@med-o/ui/button';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { CircleAlert, X } from 'lucide-react';
+import { Button, ButtonGroup } from '@med-o/ui/button';
 import { AlertDialog, type AlertDialogTone } from '@med-o/ui/alert-dialog';
 import { Dialog, DialogTrigger } from '@med-o/ui/dialog';
+import { IconButton } from '@med-o/ui/icon-button';
 import { DescriptionItem, DescriptionList, List, ListItem } from '@med-o/ui/list';
 import { TextField } from '@med-o/ui/text-field';
 
@@ -271,5 +273,65 @@ export function AlertDialogExample({ tone }: { tone: AlertDialogTone }) {
         {decision.text}
       </AlertDialog>
     </DialogTrigger>
+  );
+}
+
+/** A window as it looks when it is open, without its trigger and its scrim: the component's HTML with live buttons. */
+export function DialogSpecimen({ title, action, children }: { title: string; action: string; children?: ReactNode }) {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', maxInlineSize: '100%' }} inert>
+      <div className="medo-dialog medo-dialog--sm">
+        <div className="medo-dialog__dialog">
+          <div className="medo-dialog__header">
+            <div className="medo-dialog__heading">
+              <p className="medo-dialog__title">{title}</p>
+              {children && <p className="medo-dialog__description">They get an email with a link.</p>}
+            </div>
+            <IconButton variant="ghost" size="sm" icon={<X />} aria-label="Close" tooltip={false} />
+          </div>
+          <div className="medo-dialog__body">{children ?? <p>They get an email with a link.</p>}</div>
+          <div className="medo-dialog__footer">
+            <ButtonGroup>
+              <Button variant="secondary">Cancel</Button>
+              <Button>{action}</Button>
+            </ButtonGroup>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The dialog with every part, for the anatomy and the measures. */
+export function DialogAnatomy() {
+  return (
+    <DialogSpecimen title="Invite member" action="Send invite">
+      <TextField label="Email" defaultValue="anna@example.com" />
+    </DialogSpecimen>
+  );
+}
+
+/** An open Alert Dialog as a picture. */
+export function AlertDialogAnatomy() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', maxInlineSize: '100%' }} inert>
+      <div className="medo-dialog medo-alert-dialog medo-alert-dialog--danger">
+        <div className="medo-dialog__dialog">
+          <div className="medo-alert-dialog__content">
+            <span className="medo-alert-dialog__icon">
+              <CircleAlert />
+            </span>
+            <div className="medo-alert-dialog__text">
+              <p className="medo-alert-dialog__title">Delete Q3-Report.pdf?</p>
+              <div className="medo-alert-dialog__description">The file will be deleted for everyone. This cannot be undone.</div>
+            </div>
+          </div>
+          <ButtonGroup>
+            <Button variant="secondary">Cancel</Button>
+            <Button variant="danger">Delete</Button>
+          </ButtonGroup>
+        </div>
+      </div>
+    </div>
   );
 }

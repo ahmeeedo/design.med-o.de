@@ -13,17 +13,17 @@ excerpt: What the Bottom Sheet does for accessibility, the keys it uses and how 
 
 ## For designers
 
-- Write a title that names the task: “Share project”, not “Options”. The title is the name of the dialog, so it is the first thing a screen reader says when the sheet opens.
-- Use the lg size in a sheet: buttons and list items are then 48 px high, and checkboxes, radios and switches have a hit area of 44 px. A sheet is used with the thumb.
-- Put the button that applies the changes into the footer, not at the end of the content. The footer stays in view while the content scrolls, so nobody has to scroll to find it.
-- Keep the content short enough to fit without scrolling where you can. The sheet takes at most 90 % of the viewport height, and in landscape or with large text little of that is left between header and footer.
-- Show a second step as a second view with a back button, not as a second sheet. Two modal layers have to be closed one after the other, and the focus has to find its way back twice.
-- Don’t put a second scrolling area into the content. The content area already scrolls, and a scrolling list inside it is hard to move with a finger and with the gestures of a screen reader.
+- Write a title that names the task. It is the first thing a screen reader says when the sheet opens.
+- Use `lg` for buttons, lists and controls. People use a sheet with the thumb.
+- Put the button that applies the changes into the footer. Nobody then has to scroll to find it.
+- Show a second step in the same sheet, with a way back. Two sheets have to be closed one after the other.
+- Keep the content short. With large text or a phone on its side, little room is left.
 
 ## For developers
 
-- Always pass `title`, and don’t add an `aria-label`. The title is the heading of the sheet and names the dialog.
-- Don’t move the focus from code when the sheet opens. Set `autoFocus` on a field only when the sheet is for typing, such as a search.
+- Always pass `title`, and no `aria-label`.
+- Move the focus into a field only when the sheet is for typing, such as a search: `autoFocus`.
+- Don’t put a second scrolling area into the content. It is hard to move with a finger.
 
 ## Test results
 
