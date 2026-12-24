@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Stack does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,21 +13,21 @@ excerpt: What the Stack does for accessibility, the keys it uses and how it is t
 
 Inside it, Tab moves through the items in the order they are written.
 
-## Design recommendations
+## For designers
 
 - Order the items the way they are read: top to bottom, start to end. The focus and screen readers go through them in this order.
 - Give a group a heading or a label, not only a wider gap. Space shows sighted people what belongs together, but a screen reader does not announce it.
 - Set `wrap` on a horizontal Stack whose labels can grow. At 200% zoom or in a longer language, a row that cannot wrap is cut off or scrolls sideways.
 - Keep `justify="between"` for narrow rows. On a wide page it moves a title and its action far apart, and people who magnify the screen see only one of them.
 
-## Development recommendations
+## For developers
 
 - Choose the element with `as`, by what the content is. The default `div` says nothing, which is right for pure layout.
 - With `as="ul"` or `as="ol"`, make every child an `li`, for example a nested `<Stack as="li">`. Screen readers then announce the number of items.
 - Name a Stack that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. Without a name, a section is no landmark and two `nav` elements cannot be told apart.
 - Put a `legend` first in a Stack with `as="fieldset"`. It names the group for every field inside.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

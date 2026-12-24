@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Tooltip does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ The Tooltip never takes focus. The keys act on its trigger.
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Use icons people know for icon-only buttons. A tooltip of a button does not open on touch, so there the icon has to explain itself.
 - Write the text so that it works as the name of the control: “Copy link”, not “Link”. On an Icon Button both are the same words, so people who see the tooltip and people who hear the name can talk about the same button.
@@ -21,12 +21,12 @@ The Tooltip never takes focus. The keys act on its trigger.
 - Don’t put a tooltip on text, an icon or a disabled control. They take no keyboard focus, so people who use a keyboard never see it.
 - Give every button in a row its own tooltip. After the first one, the next opens without the delay, so people can scan a toolbar by moving along it.
 
-## Development recommendations
+## For developers
 
 - Still set `aria-label` on a trigger without a visible label. The tooltip is a description that exists only while it is open, so it cannot be the name.
 - Use a control that takes keyboard focus as the trigger: a Button, an Icon Button, a Toggle Button or a Link. `TooltipTrigger` hands hover and focus to that control, so plain text, an icon or a disabled button opens no tooltip.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

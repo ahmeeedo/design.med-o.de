@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What inline code does for accessibility, why it has no keys and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What inline code does for accessibility, why it has no keys and how it 
 
 <KeyboardTable focus={false} />
 
-## Design recommendations
+## For designers
 
 - Name the code in the sentence: “the column `patient_id`”. Screen readers don’t announce code, so the words around it carry the meaning.
 - A value the reader must copy, such as a key, goes in a Code Block: its Copy button saves selecting the text by hand.
@@ -19,11 +19,11 @@ excerpt: What inline code does for accessibility, why it has no keys and how it 
 - Put a link on the words around the code, not on the code, so the link keeps its own look.
 - For keyboard keys, write the key name in words (“Press Enter”). Inline Code is for typed values, not for keys.
 
-## Development recommendations
+## For developers
 
 - Don’t add `role` or `aria-label`: the text is read as it is, and a label would hide the value.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Code Block does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Code Block does for accessibility, the keys it uses and how it
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Introduce every block in the text before it. A screen reader reaches the code after the sentence that says what it does.
 - Give a block a title when the file matters, or a name with `aria-label` when it has none. The name also labels the scroll area of a long line.
@@ -20,12 +20,12 @@ excerpt: What the Code Block does for accessibility, the keys it uses and how it
 - Mark at most one or two lines. A marked line is a background only, so say in the text which line you mean.
 - Label tabs with the variant they show (“npm”, “pnpm”), because the tab list has no visible heading.
 
-## Development recommendations
+## For developers
 
 - Set `aria-label` on a Code Block without a title, where it names the code, and always on `CodeBlockTabs`, where it names the tab list.
 - Don’t set `tabIndex` or a role on the block. When a line is wider than the block, the code area becomes a focusable, named region by itself.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

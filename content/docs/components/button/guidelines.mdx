@@ -17,37 +17,58 @@ keywords: [CTA, call to action, submit, button group]
 
 ## Overview
 
-A Button starts an action on the current page: save, send, delete, open a dialog. Its label is a verb that says what happens. It is built on React Aria, so it works the same with mouse, touch, keyboard and screen readers.
+A Button starts an action. Its label is a verb that says what happens next, so people know the result before they press. It is built on React Aria and works the same with mouse, touch, keyboard and screen readers.
 
 <UsageWhen />
 
-## Formatting
+## Layout
 
 ### Anatomy
 
-![A Save changes button with an icon. Marker 1 points to the container, 2 to the icon before the label, 3 to the label.](/spec/button/anatomy.svg)
-
-1. Container: the clickable area. Its color comes from the variant.
-2. Icon (optional): before or after the label. Decorative.
-3. Label: a verb, one line.
+<Anatomy
+  label="A large secondary button with a download icon and the label Export report."
+  parts={[
+    { target: '.medo-button', name: 'Container', text: 'The area people press. Its color comes from the variant.', side: 'left' },
+    { target: '.medo-button__icon', name: 'Icon (optional)', text: 'Before or after the label. It is decorative, so the label has to make sense without it.' },
+    { target: '.medo-button__label', name: 'Label', text: 'A verb, always on one line.' },
+  ]}
+>
+  <ButtonAnatomy />
+</Anatomy>
 
 ### Sizes
 
-md is the default. Use one size per group of buttons.
+`md` is the default. Use one size per group of buttons.
 
-![The three button sizes side by side: sm 32 px, md 40 px and lg 48 px high, each with a redline for its height.](/spec/button/sizes.svg)
+<Measure
+  label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-button--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-button--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <ButtonSizeSpec />
+</Measure>
 
 | Size | Height | Use for |
 | --- | --- | --- |
-| sm | 32 px | Dense areas: toolbars, tables, card headers. |
-| md | 40 px | The default for pages, forms and dialogs. |
-| lg | 48 px | Touch-first layouts and large calls to action. |
+| `sm` | 32 px | Dense areas: toolbars, tables, card headers. |
+| `md` | 40 px | The default for pages, forms and dialogs. |
+| `lg` | 48 px | Screens made for touch, and the main step of a landing page. |
 
 ### Alignment and spacing
 
-Group related buttons in a Button group: 8 px apart (`space-2`), all the same size, at most one primary. Where the buttons stand decides their alignment and their order.
+A button is as wide as its label. Buttons that belong together stand 8 px apart.
 
-![A Button group with Delete on the left and Cancel and Save on the right. A redline marks the 8 px gap between Cancel and Save.](/spec/button/spacing.svg)
+<Measure
+  label="Cancel and Save changes side by side with a gap of 8 px."
+  lines={[{ kind: 'gap', from: '.medo-button--secondary', to: '.medo-button--primary', axis: 'inline', token: 'layout-gap-inline' }]}
+>
+  <ButtonGapSpec />
+</Measure>
+
+The place decides where the buttons align and which one comes first.
 
 | Where | Alignment | Order |
 | --- | --- | --- |
@@ -56,41 +77,66 @@ Group related buttons in a Button group: 8 px apart (`space-2`), all the same si
 | Empty State | Centered with the text | Main action first |
 | Footer of a Dialog, Drawer, Bottom Sheet or Card | End | Main action last, a destructive one alone at the start |
 | Header, next to a title | End | Main action last |
-| Button group below 640 px | Full width, one below the other | Main action on top |
 
-In a page form the eye runs down the start edge from field to field, so the button waits there. A footer closes a surface, so the main action stands at its end, where the reading stops.
+In a form the eye runs down the start edge from field to field, so the button waits there. A footer closes a surface, so the main action stands at its end, where the reading stops.
 
-With more than three actions, move the rest into an overflow menu.
+Show at most three actions in one place. The others go into a [Menu](/docs/components/menu).
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Label | `label-md` | Sentence case, 1–3 words, starts with a verb: “Save changes”. |
-| Label (lg) | `label-lg` | Same rules: lg only changes the size. |
-| Pending label | `label-md` | Says what is happening: “Saving…”. |
+| Label (`lg`) | `label-lg` | The same rules. Only the type is larger. |
+| Pending label | The style of the label | Says what is happening: “Saving…”. |
 
 <DoDont>
-  <Do caption="Name the action with a verb."><Button>Save changes</Button></Do>
-  <Dont caption="A label that needs its context."><Button>OK</Button></Dont>
+  <Do caption="The label names the result."><Button>Save changes</Button></Do>
+  <Dont caption="The label only makes sense together with the text around it."><Button>OK</Button></Dont>
 </DoDont>
 
-## Variants
+## Variants and states
 
 <Variants>
-  <Variant title="Primary" body="The main action of an area. One per area."><Button>Save changes</Button></Variant>
+  <Variant title="Primary" body="The main action of an area, such as saving a form."><Button>Save changes</Button></Variant>
   <Variant title="Secondary" body="Actions next to the main one, such as Cancel or Back."><Button variant="secondary">Cancel</Button></Variant>
-  <Variant title="Ghost" body="Low emphasis: toolbars, card headers and actions repeated in lists."><Button variant="ghost">Edit</Button></Variant>
-  <Variant title="Danger" body="Destructive actions, such as the confirming button in a delete dialog. Only for actions that destroy something."><Button variant="danger">Delete project</Button></Variant>
-  <Variant title="Ghost danger" body="Destructive actions with low emphasis, such as Remove in a list."><Button variant="ghost-danger">Remove</Button></Variant>
-  <Variant title="Text" body="Actions inside or next to text. It looks quiet but runs an action. For navigation, use a Link."><Button variant="text">Show details</Button></Variant>
+  <Variant title="Ghost" body="Quiet actions: in toolbars, in card headers and on every row of a list."><Button variant="ghost">Edit</Button></Variant>
+  <Variant title="Danger" body="The step that destroys something, such as the confirming button of a delete dialog."><Button variant="danger">Delete project</Button></Variant>
+  <Variant title="Ghost danger" body="The quiet form of Danger, such as Remove on a row of a list."><Button variant="ghost-danger">Remove</Button></Variant>
+  <Variant title="Text" body="An action inside or next to text, without a container of its own."><Button variant="text">Show details</Button></Variant>
+  <Variant title="With icon" body="Before the label, an icon shows what the action does. After the label, it shows where the action leads. Use one icon per button, and only where it helps people find the action."><ButtonIcons /></Variant>
+  <Variant title="Full width" body="Fills its container. For narrow columns, such as a sign-in form or a card on a phone."><ButtonFullWidth /></Variant>
+  <Variant title="As a link" body="With `href` the button leads to a page. Only for the one step a page wants people to take, such as “Get started”. Everywhere else, use a Link."><Button href="#">Get started</Button></Variant>
+</Variants>
+
+### States
+
+Hover, pressed and focus come by themselves. Your app sets disabled and pending.
+
+<States>
+  <State name="Default" text="Ready to press."><Button>Save changes</Button></State>
+  <State name="Hover" text="The color changes one step under the pointer. Touch has no hover." target=".medo-button"><Button>Save changes</Button></State>
+  <State name="Pressed" text="The color changes one more step, and the button gives way a little." target=".medo-button"><Button>Save changes</Button></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-button"><Button>Save changes</Button></State>
+  <State name="Disabled" text="Can’t be pressed, and Tab skips it. Say nearby what is missing."><Button isDisabled>Save changes</Button></State>
+  <State name="Pending" text="The action is running. A spinner takes the place of the icon, and more presses do nothing."><Button isPending>Saving…</Button></State>
+</States>
+
+## Button Group
+
+A Button Group holds the buttons that belong together. It knows the three places they stand in, and sets the distance and the alignment for each. You put the buttons in the order of the table above.
+
+<Variants layout="full">
+  <Variant title="In a footer" body="Closes a Dialog, Drawer, Bottom Sheet or Card. Below 640 px the buttons fill the width and stand below each other, with the main action on top."><ButtonFooter /></Variant>
+  <Variant title="In a header" body="Stands next to a title, with buttons in size `sm`. It stays in one row on a phone."><ButtonHeader /></Variant>
+  <Variant title="Below content" body="Stands below text or fields. Below 640 px it stacks like the footer."><ButtonContent /></Variant>
 </Variants>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <Card title="Button group" subtitle="Spacing and order of related buttons." href="https://storybook.med-o.de/?path=/docs/components-actions-button--docs" density="compact" />
   <RelatedComponent component="Icon Button" subtitle="An action shown only as an icon, with a tooltip." />
   <RelatedComponent component="Link" subtitle="Goes to another page or place." />
-  <RelatedComponent component="Toggle Button" subtitle="Stays pressed, for on/off in toolbars." />
+  <RelatedComponent component="Toggle Button" subtitle="Stays pressed, for on and off in toolbars." />
+  <RelatedComponent component="Menu" subtitle="Several actions behind one button." />
 </Grid>

@@ -51,9 +51,21 @@ export function Publish({ publish }: { publish: () => Promise<void> }) {
 }
 ```
 
+### A button that leads to a page
+
+With `href` the button is a real link, so it can open in a new tab. Inside a `RouterProvider` it uses the router of your app.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+
+export function GetStarted() {
+  return <Button href="/sign-up">Get started</Button>;
+}
+```
+
 ### Buttons that belong together
 
-`ButtonGroup` sets the order, the gap and how they stack on a phone.
+`ButtonGroup` sets the gap, the alignment and how the buttons stack on a phone. `context` names the place: `footer`, `header` or `content`.
 
 ```tsx
 import { Button, ButtonGroup } from '@med-o/ui/button';
@@ -76,9 +88,10 @@ export function FooterActions({ onCancel }: { onCancel: () => void }) {
 
 ## Notes
 
-- Use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`.
-- While the action runs, set `isPending` and change the label (“Saving…”).
-- In forms, set `type="submit"` on the main button.
-- To go to another page, use a Link, not a button with a click handler.
+- Use `onPress` instead of `onClick`, and `isDisabled` instead of `disabled`.
+- The main button of a form needs `type="submit"`. Inside a `Form` it is pending by itself while the form saves.
+- Change the label together with `isPending`: “Save changes” becomes “Saving…”.
+- Pass a destructive action of a footer as `destructive`. It then stands alone at the start.
+- For a button as wide as its container, set `inlineSize: '100%'` in `style`.
 
 <StorybookCard />

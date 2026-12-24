@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Carousel does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Carousel does for accessibility, the keys it uses and how it i
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Put nothing on slide 2 and later that people must see. Most people never move past the first slide.
 - Give every carousel a title that names the set: “New releases”. It is also the name of the region, and two regions on a page need different names.
@@ -20,13 +20,13 @@ excerpt: What the Carousel does for accessibility, the keys it uses and how it i
 - Use autoplay only for a marketing hero, at 5 s per slide or more. Moving content distracts and is hard to read for many people.
 - Keep the items to one kind and one size. Mixed items make the row jump and are harder to scan.
 
-## Development recommendations
+## For developers
 
 - Pass `title`, or `aria-label` when there is no visible title. Without a name, screen readers do not list it among the regions of the page.
 - Set `headingLevel` to fit the page outline. The title is an h2 by default.
 - Test with reduced motion turned on: arrows and dots then jump without animation, and autoplay waits for Play; then the slides change without animation.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

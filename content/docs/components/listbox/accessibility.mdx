@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Listbox does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ The list is one stop in the tab order: Tab moves into it and out of it, the arro
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Name the list after what you choose in it: “Assignee”, not “Options”. Screen readers say the name when the focus enters the list, so the options need no context of their own.
 - Start every label with the word that tells it apart: “Design team”, not “Team: Design”. Typing letters jumps to the label that starts with them, and people scan the first words.
@@ -22,12 +22,12 @@ The list is one stop in the tab order: Tab moves into it and out of it, the arro
 - Use headers only with two or more groups. A header is read before its first option, so a single header adds words and no structure.
 - Use `lg` where people touch the list. An option is then 48 px high, not 36 px, which is easier to hit.
 
-## Development recommendations
+## For developers
 
 - Give a Listbox you use on its own a name with `aria-label` or `aria-labelledby`. Select and Combobox name their list from the field label.
 - Give a `ListBoxSection` without `title` an `aria-label`. Without one the group has no name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

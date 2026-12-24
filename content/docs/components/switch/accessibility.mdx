@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Switch does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Switch does for accessibility, the keys it uses and how it is 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give every switch a visible label that names the setting. The label is its name for screen readers and the larger part of the area you can press.
 - Keep the label the same in both states. A screen reader says the label and then “on” or “off”, so a label that changes says the state twice or contradicts it.
@@ -20,12 +20,12 @@ excerpt: What the Switch does for accessibility, the keys it uses and how it is 
 - Use `lg` in touch-first layouts. The track grows from 36 × 20 px to 44 × 24 px, and the area that reacts to a tap is at least 44 × 44 px.
 - Put a heading above a settings list. It names what the switches below belong to, so their labels can stay short: “Comments”, not “Email me about comments”.
 
-## Development recommendations
+## For developers
 
 - Pass help text as `description`, not as a paragraph of your own. The component links it to the switch, so screen readers read it together with the label.
 - Keep `children` the same for on and off. The component shows the state in the thumb and announces it; the label only names the setting.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

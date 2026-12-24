@@ -32,6 +32,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Updates | `/updates` | `app/updates/page.tsx` |
 
 - **Screen reader tutorial** (design system 0.34, `components/a11y-blocks.tsx`, `screen-readers.ts`, `screen-reader-tabs.tsx`): the Accessibility tab of every component ends with “Test with a screen reader”. One tab per screen reader holds how to turn it on, only the keys and gestures its steps need, the steps and the report. The tab of the phone opens by itself on an iPhone or an Android phone. The steps come from the manifest, setup and keys from one file that the guide uses too.
+- **Button is the model page of the content pass** (`content/docs/components/button/`): Anatomy, Measure, Variants, then “States” (`components/states.tsx`) and a section of its own for the Button Group. The Styling tab has one color table per variant. The other component pages follow it.
 - **Sidebar at the edge** (`app/docs/docs.module.css`): the docs menu always stands at the left edge of the window. The column with its rail stands in the middle of the room next to it, at least 64 px (`space-16`) from the menu and from the rail, 96 px (`space-24`) between column and rail from 1920 px.
 - **Docs layout** (`components/docs-page.tsx`): the hero, the tab list on tabbed pages, "On this page" (rail from 1440 px, disclosure below) and the Feedback section at the end of every page and tab.
 - **Search** (`components/site-search.tsx`): Pagefind results grouped by area.
@@ -49,7 +50,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Guide | Goal · Steps · Examples · Pitfalls · Related |
 | Pattern | Overview · Anatomy · Building it · Behavior · Content · Accessibility · Rules · Related · References |
 | Foundation | Overview: free, at least one · Guidelines: free sections, then Light and Dark · Do and don’t · Related · Tokens: from data · Code: CSS · Tailwind · JavaScript |
-| Component | Guidelines: Overview · Formatting · Content · Variants · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: What med.o provides · Keyboard · Design recommendations · Development recommendations · Testing status |
+| Component | Guidelines: Overview · Layout · Content · Variants and states · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: Built in · Keyboard · For designers · For developers · Test results · Test with a screen reader |
 | Overview | Free, at least one section |
 
 - **Component data blocks** (`components/mdx/components.tsx`): `<Playground />`, `<UsageWhen />`, `<DoDont>`, `<A11yNotes />`, `<KeyboardTable />`, `<TestingStatus />`, `<ScreenReaderSteps />` and `<StorybookCard />` read the page's component from the `@med-o/ui` manifest. The front matter `status` and `storybookId` must match the manifest, or the build fails. The Playground renders Button only; a new component goes into `components/playground.tsx` and `PLAYGROUND_COMPONENTS`, and the build names what is missing.

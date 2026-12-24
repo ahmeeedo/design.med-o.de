@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Combobox does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Combobox does for accessibility, the keys it uses and how it i
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Always show the label. The placeholder is not a name: it disappears with the first letter, and in a multiple Combobox as soon as one value is chosen.
 - Write in the description what you can type. Screen readers read it after the label, so people know how to search before they start.
@@ -20,11 +20,11 @@ excerpt: What the Combobox does for accessibility, the keys it uses and how it i
 - Keep option labels short. A tag is cut with an ellipsis at 200 px, and values that don’t fit in the field are shown only as “+N”. The field’s name reads what it shows, then the rest: “Design, Code, 2 more: Research, Sales”.
 - Use `lg` in touch-first layouts. The field is 48 px high and its text 16 px, which keeps mobile browsers from zooming in on focus.
 
-## Development recommendations
+## For developers
 
 - Pass `label` as a string where you can. A multiple Combobox names its list of tags after it (“Reviewers: selected”); with any other label the list is only called “Selected”.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

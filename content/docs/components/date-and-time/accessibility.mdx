@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Date & Time fields do for accessibility, the keys they use and how they are tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Date & Time fields do for accessibility, the keys they use and
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give every field a visible label that names the date: “Appointment date”, not “Date”. The label is also the name of the calendar dialog and the title of the sheet.
 - Let people type. The calendar is a helper: for a date of birth it means dozens of steps, so use a DateField there, without a calendar.
@@ -20,12 +20,12 @@ excerpt: What the Date & Time fields do for accessibility, the keys they use and
 - Use `lg` in touch-first layouts. The field grows from 40 px to 48 px, and its 16 px text keeps mobile browsers from zooming in.
 - Keep booked times in the list of time slots, disabled and with the reason. A slot that disappears looks like a mistake; “Booked” explains it.
 
-## Development recommendations
+## For developers
 
 - Pass `label` as text. The picker reuses it as the name of the dialog and the title of the sheet; with an element as label, or with no label, set `aria-label` so all three have a name.
 - Mark a field in another language with `lang` on an element around it. Screen readers then read its texts with the right voice.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

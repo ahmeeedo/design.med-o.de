@@ -73,9 +73,9 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
     sections: [
       fromData('Playground'),
       { heading: 'Overview' },
-      { heading: 'Formatting' },
+      { heading: 'Layout' },
       { heading: 'Content' },
-      { heading: 'Variants' },
+      { heading: 'Variants and states' },
       { heading: 'Related' },
     ],
   },
@@ -83,11 +83,11 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
   // The first two and Props are filled from the manifest (api-blocks.tsx); Usage and Notes are written per page.
   'component/code': sections('Import', 'Parts', 'Usage', 'Props', 'Notes'),
   'component/accessibility': sections(
-    'What med.o provides',
+    'Built in',
     'Keyboard',
-    'Design recommendations',
-    'Development recommendations',
-    'Testing status',
+    'For designers',
+    'For developers',
+    'Test results',
     'Test with a screen reader',
   ),
 };

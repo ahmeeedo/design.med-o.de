@@ -46,7 +46,7 @@ fails('overview', undefined, [], 'at least one');
 passes('foundation', 'overview', ['Layers']);
 passes('component', 'code', ['Import', 'Parts', 'Usage', 'Props', 'Notes']);
 fails('component', 'code', ['Import', 'Usage', 'Props', 'Notes'], 'missing section "Parts"');
-passes('component', 'guidelines', ['Overview', 'Formatting', 'Content', 'Variants', 'Related']);
+passes('component', 'guidelines', ['Overview', 'Layout', 'Content', 'Variants and states', 'Related']);
 passes('foundation', 'tokens', []);
 passes('foundation', 'guidelines', ['Surfaces', 'Text on backgrounds', 'Brand surfaces', 'Light and Dark', "Do and don’t", 'Related']);
 fails('foundation', 'guidelines', ['Surfaces', "Do and don’t", 'Related'], 'missing section "Light and Dark"');

@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Upload does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Upload does for accessibility, the keys it uses and how it is 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give the field a visible label that says what to add: “Site photos”, not “Upload”. The label names the drop zone and the group around it, and the File trigger reads it before “Choose files”.
 - Keep the hint with types and size. It is the description of the button, so screen reader users hear the limits before the file picker opens.
@@ -20,11 +20,11 @@ excerpt: What the Upload does for accessibility, the keys it uses and how it is 
 - Don’t shorten file names yourself. The row cuts a long name in the middle, so its start and its extension stay visible, and the full name stays in the text for screen readers and in the names of the buttons.
 - Leave `layout` at `auto` unless the field sits in a dense form. Below 640 px it shows the File trigger, because touch devices have no drag and drop, and the actions of a row grow from 32 px to 44 px.
 
-## Development recommendations
+## For developers
 
 - Pass `label`, not only `aria-label`. The File trigger builds the name of its button from the label (“Attachments, Choose file”); `aria-label` only names the group around the field, in every layout.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Bulk Action Bar does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -13,7 +13,7 @@ excerpt: What the Bulk Action Bar does for accessibility, the keys it uses and h
 
 The bar is one tab stop. Inside it, the left and right arrow keys move between the buttons, as in every React Aria toolbar.
 
-## Design recommendations
+## For designers
 
 - Keep the count visible in every state of the bar. It is the only place that says how many rows an action changes.
 - Write each action as a verb that works without its neighbors: “Export”, “Archive”, “Delete”. A screen reader reads one button at a time.
@@ -21,13 +21,13 @@ The bar is one tab stop. Inside it, the left and right arrow keys move between t
 - Put the most used action first and the destructive one last. Keyboard users then reach the safe actions before the one that removes data.
 - Plan the list so its last rows can scroll clear of the bar. The bar floats over the content and would hide a focused row behind it.
 
-## Development recommendations
+## For developers
 
 - Render the bar right after the Table or List View in the DOM. It is fixed to the viewport, so only the DOM order decides that Tab reaches it next.
 - Keep the component mounted and pass `count={0}` without a selection. Its live region then stays in the page, and the next count is announced reliably.
 - Give each bar its own `aria-label` when a page has more than one. Screen readers list toolbars by name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

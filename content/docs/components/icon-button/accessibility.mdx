@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Icon Button does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Icon Button does for accessibility, the keys it uses and how i
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Choose an icon that people know from other products: an X closes, a trash can deletes. On touch there is no tooltip, so the icon carries the meaning alone.
 - Name the object when the same button repeats: “Delete Q3-Report.pdf”, not “Delete” in every row. In a list of all buttons, a screen reader user can then tell them apart.
@@ -20,12 +20,12 @@ excerpt: What the Icon Button does for accessibility, the keys it uses and how i
 - For an on/off action, such as bold or mute, use a Toggle Button. It tells screen readers whether it is pressed; an Icon Button that only swaps its icon does not.
 - Prefer an enabled button with a message over a disabled one. A disabled Icon Button takes no focus and shows no tooltip, so it cannot say what it would do or why it is off.
 
-## Development recommendations
+## For developers
 
 - Write `aria-label` in the language of the page. It is the name and the tooltip in one, so you translate one string.
 - If you set your own `tooltip` text, keep `aria-label` as the full name. A screen reader reads the name first; the tooltip only describes the button while it shows.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

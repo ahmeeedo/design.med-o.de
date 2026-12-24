@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Checkbox does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Checkbox does for accessibility, the keys it uses and how it i
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Give every checkbox a visible label. The label is its name and the larger part of the area you can click.
 - Give every group a visible label that names the set: “Email notifications”. Screen readers say it when you enter the group, so the options need no context of their own.
@@ -20,11 +20,11 @@ excerpt: What the Checkbox does for accessibility, the keys it uses and how it i
 - Use `lg` in touch-first layouts. The box grows from 16 px to 20 px, and the area that reacts to a tap is at least 44 × 44 px.
 - Stack more than three options vertically. All boxes then sit on one edge, and nobody has to guess which box belongs to which label.
 
-## Development recommendations
+## For developers
 
 - Add `aria-label` to a checkbox without a visible label, such as the one that selects a table row, and to a group without `label`. Without it the control has no name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

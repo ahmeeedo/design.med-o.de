@@ -1,0 +1,28 @@
+/*
+ * States (components/states.tsx): three frames in a row, two below 640 px, each with its name and a sentence below.
+ * The frame is the one of the live examples (component-example.module.css) with less room at the sides. Tokens only.
+ */
+.states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--medo-layout-gap-items);
+}
+
+.state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--medo-space-3);
+}
+
+.frame {
+  composes: frame from './component-example.module.css';
+  align-items: center;
+  padding-inline: var(--medo-space-2);
+}
+
+@media (max-width: 39.99875em) {
+  .states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

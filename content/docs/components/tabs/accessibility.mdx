@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Tabs do for accessibility, the keys they use and how they are tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Tabs do for accessibility, the keys they use and how they are 
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Write labels that work on their own: “Activity”, not “More”. Screen reader users move through the tabs without seeing the panel.
 - Keep to 2 to 6 tabs. Tabs that scrolled out of the track are easy to miss, most of all with a screen magnifier.
@@ -20,12 +20,12 @@ excerpt: What the Tabs do for accessibility, the keys they use and how they are 
 - Hide a tab that someone can never use instead of disabling it. A disabled tab takes no focus, so nothing can explain why it is closed.
 - Use `lg` in touch-first layouts. Its tabs are 40 px high, where `md` has 32 px.
 
-## Development recommendations
+## For developers
 
 - Name the list with `aria-label` on the TabList when no visible heading names the tabs. With several tab lists on a page, each needs its own name.
 - Set `countLabel` next to `count`: “3 new”. Without it screen readers only read the number.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 

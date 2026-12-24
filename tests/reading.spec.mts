@@ -113,6 +113,25 @@ test('variants: rows keep a column for the example, full variants use the width'
   expect(next!.y - phoneText.bottom).toBeGreaterThanOrEqual(3 * (phoneText.top - phoneExample.bottom));
 });
 
+test('states: every state shows as a picture, the ones no prop can set too', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/docs/components/button');
+  const states = page.locator('[data-block="states"] [data-part="state"]');
+  await expect(states).toHaveCount(6);
+  const shown = (name: string) => states.filter({ hasText: name }).first().locator('.medo-button');
+  await expect(shown('Hover')).toHaveAttribute('data-hovered');
+  await expect(shown('Pressed')).toHaveAttribute('data-pressed');
+  await expect(shown('Focus')).toHaveAttribute('data-focus-visible');
+  // Each one looks different from the button at rest.
+  const color = (name: string) => shown(name).evaluate((button) => getComputedStyle(button).backgroundColor);
+  const rest = await color('Default');
+  for (const name of ['Hover', 'Pressed', 'Disabled']) await expect.poll(() => color(name), { message: name }).not.toBe(rest);
+  // Pictures: nothing in them takes the focus. The grid is as wide as the column, not as the running text.
+  expect(await states.evaluateAll((all) => all.every((state) => (state.firstElementChild as HTMLElement).inert))).toBe(true);
+  const [grid, variants] = await Promise.all(['states', 'variants'].map((block) => page.locator(`[data-block="${block}"]`).first().boundingBox()));
+  expect(grid!.width).toBe(variants!.width);
+});
+
 test('tables of one kind have the same columns on every page', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const firstColumn = async (url: string, header: string) => {

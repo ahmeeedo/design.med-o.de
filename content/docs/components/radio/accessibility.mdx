@@ -3,7 +3,7 @@ tab: accessibility
 excerpt: What the Radio does for accessibility, the keys it uses and how it is tested.
 ---
 
-## What med.o provides
+## Built in
 
 <A11yNotes />
 
@@ -11,7 +11,7 @@ excerpt: What the Radio does for accessibility, the keys it uses and how it is t
 
 <KeyboardTable />
 
-## Design recommendations
+## For designers
 
 - Name the group with what is chosen: “Payment method”. Screen readers say this label when you enter the group, so the options can stay as short as “Invoice” and “Credit card”.
 - Let the choice take effect when the form is saved, not when an option is selected. The arrow keys select every option they pass, so a keyboard user would trigger each one on the way to theirs.
@@ -20,11 +20,11 @@ excerpt: What the Radio does for accessibility, the keys it uses and how it is t
 - Use `lg` in touch-first layouts. The circle grows from 16 px to 20 px, and the area that reacts to a tap is at least 44 × 44 px.
 - Stack options that have a description or a long label. In a row that wraps it is hard to see which circle belongs to which label.
 
-## Development recommendations
+## For developers
 
 - Add `aria-label` to a group without `label`, and only where the context already names the group, such as the title of an Accordion. Without one of the two the group has no name.
 
-## Testing status
+## Test results
 
 <TestingStatus />
 
