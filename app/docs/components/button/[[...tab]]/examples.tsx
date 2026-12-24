@@ -94,10 +94,12 @@ export function ButtonHeader() {
 export function ButtonContent() {
   return (
     <div className="medo-stack" style={FILL}>
-      <p className="medo-text-body-md">Invite your team and work on projects together.</p>
+      <p className="medo-text-body-md">Tell us what you need and get a price within one working day.</p>
       <ButtonGroup context="content">
-        <Button>Invite people</Button>
-        <Button variant="secondary">Not now</Button>
+        <Button href="#">Request a quote</Button>
+        <Button href="#" variant="secondary">
+          See prices
+        </Button>
       </ButtonGroup>
     </div>
   );

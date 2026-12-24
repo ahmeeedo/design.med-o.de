@@ -53,13 +53,13 @@ export function Publish({ publish }: { publish: () => Promise<void> }) {
 
 ### A button that leads to a page
 
-With `href` the button is a real link, so it can open in a new tab. Inside a `RouterProvider` it uses the router of your app.
+For a call to action, such as a request form or a checkout. With `href` the button is a real link, so people can open it in a new tab. Inside a `RouterProvider` it uses the router of your app.
 
 ```tsx
 import { Button } from '@med-o/ui/button';
 
-export function GetStarted() {
-  return <Button href="/sign-up">Get started</Button>;
+export function RequestQuote() {
+  return <Button href="/quote">Request a quote</Button>;
 }
 ```
 
