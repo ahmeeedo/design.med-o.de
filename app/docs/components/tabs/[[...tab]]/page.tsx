@@ -3,22 +3,10 @@
  * page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import {
-  TabsAnatomy,
-  TabsCounts,
-  TabsDisabled,
-  TabsFullWidth,
-  TabsIcons,
-  TabsLabels,
-  TabsNouns,
-  TabsOverflow,
-  TabsSentences,
-} from './examples';
+import { TabsCounts, TabsDisabled, TabsFullWidth, TabsIcons, TabsLabels, TabsNouns, TabsOverflow, TabsSentences, TabsSpec, TabsState } from './examples';
 import { TabsPlayground } from './playground';
 
-const route = componentRoute(
-  'tabs',
-  { TabsAnatomy, TabsNouns, TabsSentences, TabsLabels, TabsIcons, TabsCounts, TabsFullWidth, TabsDisabled, TabsOverflow },
+const route = componentRoute('tabs', { TabsCounts, TabsDisabled, TabsFullWidth, TabsIcons, TabsLabels, TabsNouns, TabsOverflow, TabsSentences, TabsSpec, TabsState },
   { playground: { stage: TabsPlayground, controls: ['size', 'fullWidth', 'isDisabled'] } },
 );
 

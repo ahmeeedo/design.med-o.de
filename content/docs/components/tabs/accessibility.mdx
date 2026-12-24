@@ -13,17 +13,16 @@ excerpt: What the Tabs do for accessibility, the keys they use and how they are 
 
 ## For designers
 
-- Write labels that work on their own: “Activity”, not “More”. Screen reader users move through the tabs without seeing the panel.
-- Keep to 2 to 6 tabs. Tabs that scrolled out of the track are easy to miss, most of all with a screen magnifier.
-- Don’t let a count carry the message alone: the panel shows the same items. A count is small and easy to overlook.
-- Use icons only together with labels. The icon is hidden from screen readers, so the label carries the meaning.
-- Hide a tab that someone can never use instead of disabling it. A disabled tab takes no focus, so nothing can explain why it is closed.
-- Use `lg` in touch-first layouts. Its tabs are 40 px high, where `md` has 32 px.
+- Write labels that make sense alone: “Activity”, not “More”. People hear them without the view.
+- Use 2 to 6 tabs. People easily miss tabs they have to scroll to.
+- Use icons only together with labels.
+- Hide a tab that somebody can never use. A disabled one can’t say why.
+- Use `lg` on screens made for touch.
 
 ## For developers
 
-- Name the list with `aria-label` on the TabList when no visible heading names the tabs. With several tab lists on a page, each needs its own name.
-- Set `countLabel` next to `count`: “3 new”. Without it screen readers only read the number.
+- Set `aria-label` on the `TabList` when no heading names the tabs.
+- Pass `countLabel` with `count`: “3 new”.
 
 ## Test results
 

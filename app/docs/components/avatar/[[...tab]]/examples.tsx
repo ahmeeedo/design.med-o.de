@@ -67,3 +67,14 @@ export function AvatarAssignees({ label }: { label: string }) {
     </AvatarGroup>
   );
 }
+
+/** A photo with a status, initials and an icon, as a picture for the anatomy. */
+export function AvatarAnatomy() {
+  return (
+    <Stack direction="horizontal" gap="group">
+      <Avatar {...TEAM[0]} status="online" size="xl" />
+      <Avatar {...TEAM[1]} size="xl" />
+      <Avatar unknownLabel="Guest" size="xl" />
+    </Stack>
+  );
+}

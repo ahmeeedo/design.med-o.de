@@ -46,9 +46,20 @@ Only the overlay, the Figure and the embed placeholder hold text. The Button, th
 
 The frame fills its container and takes its height from the ratio. The parts on top of it keep fixed distances to its edges.
 
+<Measure
+  label="An image with a caption: 8 px between the image and the caption."
+  lines={[
+    { kind: 'gap', from: '.medo-image', to: '.medo-figure__caption', axis: 'block', token: 'space-2' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <MediaAnatomy />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
-| Frame | Width | 100 % | None |
+| Frame | Width | 100% | None |
 | Frame | Border radius | 8 / 0.5 | `radius-md` |
 | Frame: bordered | Border width | 1 / 0.0625 | `border-width-thin` |
 | Error icon | Size | 24 / 1.5 | `size-icon-lg` |

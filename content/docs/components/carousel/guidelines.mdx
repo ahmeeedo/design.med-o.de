@@ -17,9 +17,9 @@ keywords: [slider, slideshow, gallery]
 
 ## Overview
 
-A Carousel shows a few equal items in one row and lets people browse them by swipe, arrows, dots or a mouse drag. Use it where space is short and the items are a sample, not the whole set. It is built on native scroll snapping, so touch screens and trackpads scroll as usual, and it follows the W3C carousel pattern for screen readers.
+A Carousel shows a few things of one kind in a row, and people move the row to see more. Use it for a sample when there is little room, not for everything you have.
 
-The Carousel is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+It is Experimental, so its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) first.
 
 <UsageWhen />
 
@@ -27,66 +27,90 @@ The Carousel is Experimental: its API can still change in a minor release. See [
 
 ### Anatomy
 
-<Example><CarouselAlbums title="Recently played" viewAll="View all recently played" headingLevel={4} /></Example>
+<Anatomy
+  label="A row of albums with the title Recently played, a link View all and two arrows. The second album is cut at the edge."
+  parts={[
+    { target: '.medo-carousel__title', name: 'Title', text: 'Names what is in the row.', side: 'left' },
+    { target: '.medo-carousel__view-all', name: 'Link (optional)', text: 'Leads to everything.' },
+    { target: '.medo-carousel__controls', name: 'Arrows', text: 'Move the row. Touch has none, people swipe.' },
+    { target: '.medo-carousel__item', name: 'Item', text: 'A picture, a tile or a Card.', side: 'left' },
+    { target: '.medo-carousel__viewport', name: 'Row', text: 'Cuts the next item, so people see that there is more.', side: 'right' },
+  ]}
+>
+  <CarouselSpec />
+</Anatomy>
 
-- Header: the title, an optional View all link and, for a base row, Previous and Next. It names the carousel for screen readers.
-- Viewport: the scrolling row. It snaps to the start of an item and cuts the next one, so people see there is more.
-- Item: one slide or card. Items that are not fully in view are skipped by Tab.
-- Footer: the indicator and the arrows below the items, for single slides and the aesthetic style. It hides when everything fits.
-- Indicator (single slides): dots up to 7 slides, a counter “3 / 12” above.
+With one item at a time, dots or a number stand below it.
 
 ### Sizes
 
-In a row, md is the default item width, lg for the aesthetic style. Single slides always fill the carousel, so `itemSize` changes only rows.
+`md` is the default. You choose the width of an item.
 
-| Size | Item width | Below 640 px | Use for |
-| --- | --- | --- | --- |
-| `sm` | 280 px | 240 px | Narrow tiles, such as album covers or portraits. |
-| `md` | 320 px | 280 px | The default for cards with an image and text. |
-| `lg` | 400 px | 300 px | Large features and the aesthetic style. |
+| Size | Width | Use for |
+| --- | --- | --- |
+| `sm` | 280 px, on a phone 240 px | Small tiles, such as album covers. |
+| `md` | 320 px, on a phone 280 px | Cards with a picture and a text. |
+| `lg` | 400 px, on a phone 300 px | Large pictures. |
+
+One item at a time always fills the width.
 
 ### Alignment and spacing
 
-The Carousel fills the width of its container and takes the height of its tallest item. Items are 16 px apart (`space-4`) in the base style and 20 px (`space-5`) in the aesthetic style.
+A Carousel fills its container. Title and first item start on the same edge as the content around them.
 
-- Header, items and footer are 16 px apart (`space-4`); in the aesthetic style 24 px (`space-6`).
-- The arrows are 8 px apart (`space-2`) and sit at the end of the header or footer; in the aesthetic style 12 px (`space-3`).
-- Align the title with the content above and below it. The row starts at the same edge, and the next item peeks in at the end.
-- In a full-width area, `bleed` lets the row run to the edge of the screen while the header keeps the page width.
-- Below 640 px the items get narrower and move closer: 12 px (`space-3`), 16 px (`space-4`) for aesthetic. A single slide leaves 32 px (`space-8`) for the next one to peek in.
-- Touch screens get no arrows: people swipe. Dots and Pause stay.
+<Measure
+  label="A row of albums: 16 px between the title and the albums."
+  lines={[
+    { kind: 'gap', from: '.medo-carousel__header', to: '.medo-carousel__viewport', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <CarouselSpec narrow />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Items | 16 px, on a phone 12 px | `space-4`, `space-3` |
+| Title, row and dots | 16 px | `space-4` |
+| Arrows | 8 px | `space-2` |
+
+- The large style for marketing pages has more room: 20 px and 24 px.
+- On a page over the whole width the row can run to the edge of the screen.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `heading-md` | Sentence case, names the set: “New releases”. |
-| Title (aesthetic) | `heading-xl` | Same rules: only larger. |
-| View all | `label-md` | Says where it leads when it stands alone: “View all new releases”. |
-| Label | None | Without a visible title, `aria-label` names the set the same way. |
-| Counter | `label-sm` | Numbers only, set by the carousel: “3 / 12”. |
+| Title | `heading-md`, in the large style `heading-xl` | What is in the row: “New releases”. |
+| Link | `label-md` | Where it leads: “View all new releases”. |
+| Number | `label-sm` | Built in: “3 / 12”. |
 
 <DoDont>
-  <Do caption="Name the set the items belong to."><CarouselAlbums title="Your top albums" itemSize="sm" headingLevel={3} /></Do>
-  <Dont caption="A title that explains the gesture instead of the content."><CarouselAlbums title="Swipe to see more" itemSize="sm" headingLevel={3} /></Dont>
+  <Do caption="Say what is in the row.">
+    <CarouselAlbums title="Your top albums" itemSize="sm" headingLevel={3} />
+  </Do>
+  <Dont caption="It explains how to swipe and not what there is.">
+    <CarouselAlbums title="Swipe to see more" itemSize="sm" headingLevel={3} />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Row" body="The default: items side by side, the next one peeking in. Use it for tiles of the same kind, such as albums, photos or products. The arrows sit next to the title."><CarouselAlbums title="Popular this month" headingLevel={4} /></Variant>
-  <Variant title="Row of cards" body="Cards with a title and a line of text. Use it for features, highlights or collections that each need a few words."><CarouselPlaylists title="Made for you" headingLevel={4} /></Variant>
-  <Variant title="Single" body="One slide at a time, full width, with dots and the arrows below. Use it for media, such as photos of one subject. Each image needs alt text that says what it shows."><CarouselCovers label="Featured albums" count={5} /></Variant>
-  <Variant title="Many slides" body="From 8 slides on, a counter replaces the dots, because a long row of dots is hard to count. If people need to find a slide again, use a grid instead."><CarouselCovers label="Top albums this week" /></Variant>
-  <Variant title="Aesthetic" body="A larger title, larger radius and md arrows below the items. Use it on marketing and landing pages, and keep one style per page."><CarouselAlbums title="Albums to know" variant="aesthetic" headingLevel={4} /></Variant>
-  <Variant title="Autoplay" body="Moves on by itself, every 6 s or at an interval of at least 5 s, and adds a Pause button. Use it only for a marketing hero. It pauses on hover and focus, stops on the last slide and, with reduced motion, starts only when Play is pressed."><CarouselAutoplay /></Variant>
+  <Variant title="Row" body="Several tiles side by side."><CarouselAlbums title="Popular this month" headingLevel={4} /></Variant>
+  <Variant title="Row of cards" body="When each item needs a few words."><CarouselPlaylists title="Made for you" headingLevel={4} /></Variant>
+  <Variant title="One at a time" body="For pictures of one thing, with dots below."><CarouselCovers label="Featured albums" count={5} /></Variant>
+  <Variant title="Many pictures" body="From 8 on, a number replaces the dots."><CarouselCovers label="Top albums this week" /></Variant>
+  <Variant title="Large" body="For marketing pages. Use one style per page."><CarouselAlbums title="Albums to know" variant="aesthetic" headingLevel={4} /></Variant>
+  <Variant title="Moves by itself" body="Only at the top of a marketing page. It has a button to stop it, and it waits while people point at it."><CarouselAutoplay /></Variant>
 </Variants>
+
+A Carousel has no states of its own. When everything fits, the arrows disappear.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Card" subtitle="The item of a row of cards. Use a grid of cards to show the whole set." />
-  <RelatedComponent component="Image & Media" subtitle="Images for slides and tiles, with ratio and alt text." />
-  <RelatedComponent component="Tabs" subtitle="Switches between views of one topic, not between items." />
-  <RelatedComponent component="Pagination" subtitle="Pages through a long list that people search and compare." />
+  <RelatedComponent component="Card" subtitle="Holds one item with a text." />
+  <RelatedComponent component="Grid" subtitle="Shows everything at once." />
+  <RelatedComponent component="Image & Media" subtitle="Shows one picture." />
+  <RelatedComponent component="Pagination" subtitle="Splits a long list into pages." />
 </Grid>

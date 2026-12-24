@@ -27,6 +27,15 @@ The font size is relative: 0.875 em of the text around it. The weight is not set
 
 The padding and radius are fixed; the width follows the text.
 
+<Measure
+  label="A value in a sentence: 4 px padding at its start."
+  lines={[
+    { kind: 'padding', target: '.medo-code', side: 'left', token: 'space-1', place: 'bottom' },
+  ]}
+>
+  <InlineCodeText>Name the column <Code>patient_id</Code> in the file.</InlineCodeText>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Code | Padding, top and bottom | 2 / 0.125 | `space-0-5` |

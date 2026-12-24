@@ -138,6 +138,9 @@ export function FileActions() {
 - Put the button and the dialog into a `DialogTrigger`. The focus then returns to the button by itself.
 - Submit a form with `primaryAction.form` and the `id` of the form. On a phone the button then moves to the top.
 - Return a promise from `onAction`. The button shows that it saves, and a second press does nothing.
+- Set `backgroundToast` when people may close the window while it saves. A failure then shows a Toast with another try.
+- Reject with `FieldErrors` when the server finds a problem in a field. The message shows at the field.
+- Set `primaryAction.blocking` only when people must see the result.
 - Set `isDirty` from your fields, and reset it when the dialog closes.
 - The function `close` of the children closes without asking. Call it after saving.
 

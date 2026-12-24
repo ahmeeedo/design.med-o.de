@@ -3,12 +3,10 @@
  * page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { CardActions, CardAnatomy, CardExample, CardList } from './examples';
+import { CardActions, CardAnatomy, CardExample, CardList, CardState } from './examples';
 import { CardPlayground } from './playground';
 
-const route = componentRoute(
-  'card',
-  { CardExample, CardAnatomy, CardActions, CardList },
+const route = componentRoute('card', { CardActions, CardAnatomy, CardExample, CardList, CardState },
   {
     playground: {
       stage: CardPlayground,

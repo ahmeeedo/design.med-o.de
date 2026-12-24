@@ -13,15 +13,14 @@ excerpt: What inline code does for accessibility, why it has no keys and how it 
 
 ## For designers
 
-- Name the code in the sentence: “the column `patient_id`”. Screen readers don’t announce code, so the words around it carry the meaning.
-- A value the reader must copy, such as a key, goes in a Code Block: its Copy button saves selecting the text by hand.
-- Keep values short. A screen reader reads a long key character by character, which is hard to follow.
-- Put a link on the words around the code, not on the code, so the link keeps its own look.
-- For keyboard keys, write the key name in words (“Press Enter”). Inline Code is for typed values, not for keys.
+- Say in the sentence what the value is: “the column `patient_id`”. Screen readers don’t say that it is code.
+- Put a value people have to copy into a Code Block. It has a button for that.
+- Write keys as words: “Press Enter”. Inline Code is for something to type.
+- Link the words around a value, not the value.
 
 ## For developers
 
-- Don’t add `role` or `aria-label`: the text is read as it is, and a label would hide the value.
+- Don’t add an `aria-label`. It would hide the value.
 
 ## Test results
 

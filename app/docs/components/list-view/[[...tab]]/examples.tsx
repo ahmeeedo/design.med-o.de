@@ -430,3 +430,73 @@ export function ListViewIconTiles() {
     </div>
   );
 }
+
+/** Two rows with every part, as a picture for the anatomy and the measures. */
+export function ListViewSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)' }}>
+      <ListView aria-label="Example list" variant="card">
+        <ListRow
+          id="mira"
+          title="Mira T."
+          description="Commented on “Budget 2027”"
+          meta="10:12"
+          unread
+          leading={<Avatar name="Mira T." decorative />}
+          trailing={<RowMenu name="Mira T." />}
+        />
+        <ListRow
+          id="noah"
+          title="Noah F."
+          description="Uploaded 3 files"
+          meta="Yesterday"
+          leading={<Avatar name="Noah F." decorative />}
+          trailing={<RowMenu name="Noah F." />}
+        />
+      </ListView>
+    </div>
+  );
+}
+
+/** The rows could not load: an inline Empty State says so and offers another try. */
+export function ListViewError({ label }: ExampleProps) {
+  return (
+    <div style={LIST_WIDTH}>
+      <ListView
+        aria-label={label}
+        variant="card"
+        items={[] as typeof ACTIVITY}
+        emptyState={
+          <EmptyState
+            size="inline"
+            type="error"
+            title="Couldn’t load messages"
+            description="Check your connection. Your messages are safe."
+            action={{ label: 'Load messages again' }}
+          />
+        }
+      >
+        {(item) => <ListRow id={item.id} title={item.name} />}
+      </ListView>
+    </div>
+  );
+}
+
+/** One row, for the states. */
+export function ListViewState({ isSelected, isDisabled }: { isSelected?: boolean; isDisabled?: boolean }) {
+  return (
+    <div style={{ inlineSize: '100%' }}>
+      <ListView
+        aria-label="State example"
+        variant="card"
+        onAction={isSelected ? undefined : () => undefined}
+        selectionMode={isSelected ? 'multiple' : 'none'}
+        defaultSelectedKeys={isSelected ? ['lea'] : []}
+        disabledKeys={isDisabled ? ['lea'] : []}
+        disabledBehavior="all"
+      >
+        <ListRow id="lea" title="Lea M." description="Finance" />
+      </ListView>
+    </div>
+  );
+}

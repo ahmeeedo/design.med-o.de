@@ -36,18 +36,27 @@ The count is strong and uses tabular numbers, so the bar keeps its width while t
 
 The floating bar. Padding, gap and the height of the buttons are fixed; the width follows the count and the labels. The buttons are the ones of a Toast.
 
+<Measure
+  label="A bulk action bar: 16 px before the number of files."
+  lines={[
+    { kind: 'padding', target: '.medo-bulk-bar', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <BulkBarSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Bar | Distance to the bottom edge | 24 / 1.5 | `space-6` |
 | Bar | Padding top, right, bottom | 8 / 0.5 | `space-2` |
-| Bar | Padding left | 16 / 1 | `space-4` |
+| Bar | Padding start | 16 / 1 | `space-4` |
 | Bar | Gap | 8 / 0.5 | `space-2` |
 | Bar | Border radius | 12 / 0.75 | `radius-lg` |
 | Bar | Distance to the sides, at least | 16 / 1 | `space-4` |
 | Divider | Width | 1 / 0.0625 | `border-width-thin` |
 | Divider | Height | 20 / 1.25 | `space-5` |
 | Button | Height | 32 / 2 | `size-control-sm` |
-| Action | Padding left, right | 12 / 0.75 | `space-3` |
+| Action | Padding start, end | 12 / 0.75 | `space-3` |
 | More, clear | Width | 32 / 2 | `size-control-sm` |
 | More, clear: icon | Size | 16 / 1 | `size-icon-sm` |
 | Button | Border radius | 4 / 0.25 | `radius-sm` |

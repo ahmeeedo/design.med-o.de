@@ -47,7 +47,7 @@ export function OnThisPagePlayground({ variant }: { variant?: 'rail' | 'disclosu
 /** The typical case: a rail with its title, the line, the links and the current section. */
 export function OnThisPageAnatomy() {
   return (
-    <Preview style={railWidth}>
+    <Preview style={{ inlineSize: 'var(--medo-size-width-sm)' }}>
       <OnThisPage
         label="In this guide"
         items={sections('guide', ['Before you start', 'Export the file', 'Upload', 'Check the results'])}
@@ -110,6 +110,15 @@ export function OnThisPageDisclosure() {
         label="In this release"
         items={sections('release', ['New', 'Improved', 'Fixed', 'Known issues'])}
       />
+    </Preview>
+  );
+}
+
+/** Two links, for the states. */
+export function OnThisPageState() {
+  return (
+    <Preview style={{ inlineSize: '100%' }}>
+      <OnThisPage label="On this page" items={sections('state', ['Plans', 'Billing'])} />
     </Preview>
   );
 }

@@ -95,10 +95,9 @@ export function LongPage({ children }: { children: ReactNode }) {
 
 ## Notes
 
-- Give every target the `id` of its item. The links are plain `#id` anchors and work before the page has loaded its scripts.
-- Set `scroll-margin-top` on the targets when the page has a sticky header. The jump puts the target at the top of the viewport, where the header would cover it.
-- Make the rail’s column sticky. The component does not stick by itself.
-- The rail follows the scroll of the window, not of a scroll container. Use it on pages that scroll as a whole.
-- Leave the default title to the package’s translations, which come in English and German. Set `label` only for a different title, and translate it yourself.
+- Give every section the `id` of its item.
+- Make the column of the list sticky. The component does not do that.
+- It follows the scrolling of the window, not of a part of the page.
+- Render both forms and hide one with CSS. The component does not switch by itself.
 
 <StorybookCard />

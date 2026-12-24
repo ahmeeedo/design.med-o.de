@@ -3,18 +3,9 @@
  * per component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import {
-  OnThisPageAnatomy,
-  OnThisPageDisclosure,
-  OnThisPageLongLabels,
-  OnThisPagePlayground,
-  OnThisPageRail,
-  OnThisPageShortLabels,
-} from './playground';
+import { OnThisPageAnatomy, OnThisPageDisclosure, OnThisPageLongLabels, OnThisPagePlayground, OnThisPageRail, OnThisPageShortLabels, OnThisPageState } from './playground';
 
-const route = componentRoute(
-  'on-this-page',
-  { OnThisPageAnatomy, OnThisPageShortLabels, OnThisPageLongLabels, OnThisPageRail, OnThisPageDisclosure },
+const route = componentRoute('on-this-page', { OnThisPageAnatomy, OnThisPageDisclosure, OnThisPageLongLabels, OnThisPageRail, OnThisPageShortLabels, OnThisPageState },
   { playground: { stage: OnThisPagePlayground, controls: ['variant'] } },
 );
 

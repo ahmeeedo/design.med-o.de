@@ -86,8 +86,9 @@ export function Assignees() {
 
 ## Notes
 
-- Pass `onMorePress` when people need to know who is behind “+N”, and open the full list in a Popover or a Dialog. Without it “+N” is text, read as “2 more”, and the hidden names can’t be reached.
-- An Avatar has no press event. To open a profile, put it into a link or a button; the name of the Avatar then names that control.
-- Use photos without transparent areas. The initials stay below the image, so they show through wherever the photo is transparent.
+- Pass the id of the person as `colorKey`. The color of the initials then stays the same.
+- Pass `onMorePress` to a group, so people can see who is behind “+N”.
+- Put an Avatar into a link or a button to open a profile.
+- Use photos without see-through parts. The initials would show behind them.
 
 <StorybookCard />

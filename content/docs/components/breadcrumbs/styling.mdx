@@ -35,6 +35,15 @@ The current page has the size of the links and a medium weight. Labels stay on o
 
 Size `md`. The height of the parts and the gaps are fixed; the width follows the labels, and the list wraps when the path is wider than its container.
 
+<Measure
+  label="Breadcrumbs in a page header: 16 px between the path and the page title."
+  lines={[
+    { kind: 'gap', from: '.medo-breadcrumbs', to: '.medo-text-heading-lg', axis: 'block', token: 'layout-gap-content' },
+  ]}
+>
+  <BreadcrumbsHeader label="Breadcrumb, distances" />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Link, current page | Min height | 28 / 1.75 | `space-6` + `space-1` |

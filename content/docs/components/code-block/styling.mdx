@@ -38,17 +38,29 @@ Code is set in the mono font and never wraps. Line numbers use the same style as
 
 With a title. The header and the lines share the 16 px inset; the width follows the container.
 
+<Measure
+  label="A code block: 16 px around the lines of code."
+  lines={[
+    { kind: 'padding', target: '.medo-code-block__code', side: 'top', token: 'space-4' },
+    { kind: 'padding', target: '.medo-code-block__line', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-2xl)' }}>
+    <CodeBlockAnatomy />
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Border | 1 / 0.0625 | `border-width-thin` |
 | Container | Border radius | 12 / 0.75 | `radius-lg` |
 | Header | Padding top, bottom | 4 / 0.25 | `space-1` |
-| Header | Padding left | 16 / 1 | `space-4` |
-| Header | Padding right | 4 / 0.25 | `space-1` |
+| Header | Padding start | 16 / 1 | `space-4` |
+| Header | Padding end | 4 / 0.25 | `space-1` |
 | Header | Gap | 8 / 0.5 | `space-2` |
 | Copy button | Height | 32 / 2 | `size-control-sm` |
 | Code area | Padding top, bottom | 16 / 1 | `space-4` |
-| Line | Padding left, right | 16 / 1 | `space-4` |
+| Line | Padding start, end | 16 / 1 | `space-4` |
 | Line number | Space to the code | 16 / 1 | `space-4` |
 | Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
 

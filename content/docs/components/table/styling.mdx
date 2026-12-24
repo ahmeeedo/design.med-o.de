@@ -50,25 +50,34 @@ Numbers use tabular figures, so digits line up down a column.
 
 Standard density. Heights are minimums: a row grows when a cell wraps. The width follows the container.
 
+<Measure
+  label="A table: a cell has 16 px padding at its start."
+  lines={[
+    { kind: 'padding', target: '.medo-table__body .medo-table__row:last-child .medo-table__cell', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <TableSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Frame | Border radius | 12 / 0.75 | `radius-lg` |
 | Frame | Border width | 1 / 0.0625 | `border-width-thin` |
 | Header | Height | 40 / 2.5 | `space-10` |
 | Row | Height | 48 / 3 | `space-12` |
-| Header, cell | Padding left, right | 16 / 1 | `space-4` |
+| Header, cell | Padding start, end | 16 / 1 | `space-4` |
 | Cell | Padding top, bottom | 8 / 0.5 | `space-2` |
 | Row, header | Border below | 1 / 0.0625 | `border-width-thin` |
 | Header label, sort icon | Gap | 4 / 0.25 | `space-1` |
 | Sort icon | Size | 14 / 0.875 | `space-3` + `space-0-5` |
 | Checkbox column | Width | 48 / 3 | `space-12` |
-| Checkbox column | Padding left | 16 / 1 | `space-4` |
+| Checkbox column | Padding start | 16 / 1 | `space-4` |
 | Caption | Padding top, bottom | 12 / 0.75 | `space-3` |
 | Toolbar, footer | Padding top, bottom | 12 / 0.75 | `space-3` |
-| Toolbar, footer | Padding left, right | 16 / 1 | `space-4` |
+| Toolbar, footer | Padding start, end | 16 / 1 | `space-4` |
 | Toolbar | Gap between items | 8 / 0.5 | `space-2` |
 | Cell (content) | Padding top, bottom | 12 / 0.75 | `space-3` |
-| Cell (content) | Padding right | 16 / 1 | `space-4` |
+| Cell (content) | Padding end | 16 / 1 | `space-4` |
 | Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
 
 ## Sizes

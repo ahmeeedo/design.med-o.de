@@ -13,20 +13,19 @@ excerpt: What the Navigation does for accessibility, the keys it uses and how it
 
 ## For designers
 
-- Use the same label for a page in the header, the sidebar, the tab bar and the page title. People who hear the page one item at a time recognize it by its name.
-- Mark exactly one item as the current page. The mark is a background and a bold label, so it does not rely on color alone.
-- Keep the labels in the bottom tab bar visible. An icon alone is ambiguous; only the rail hides labels, and it shows them as a tooltip on hover and on focus.
-- Show at most 5 links in a site header and 4 destinations plus “More” in a tab bar. A short list is faster to tab through and to read aloud.
-- Stop at two levels of groups in the sidebar and one in the header. A deeper tree is hard to follow without seeing the indentation.
-- Say what a count counts: “3 unread”, not “3”. The number alone tells a screen reader user nothing.
+- Use the same name for a page everywhere. People then recognize it when they hear it.
+- Mark exactly one link as the current page.
+- Keep the labels in a tab bar visible. An icon alone can mean many things.
+- Show few links: 5 in a header, 4 and “More” in a tab bar.
+- Use one level of groups in a header and two at the side. More is hard to follow.
+- Say what a count counts: “3 unread”.
 
 ## For developers
 
-- Render `SkipLink` as the first focusable element of the page and point its `href` at the `id` of the main content. The default is `#main`; give the target `tabIndex={-1}`, so the focus moves there too.
-- Give every navigation region its own `aria-label` when a page has more than one. `SiteHeader` is named “Main” by default, `SideNav` and `BottomTabBar` “App”; `NavList` requires a name.
-- Use `NavGroup` for more links, not a Menu. A group is a button with `aria-expanded`, and its links stay in the tab order.
-- Pass `countLabel` with `count` and `dotLabel` with `dot`. Set `unread` only for new items: in the rail an unread count becomes a dot and a plain total is hidden.
-- Set `headingLevel` on `AppHeader` when the page already has an `h1`. The title is the `h1` by default.
+- Put the `SkipLink` first on the page. Its target needs the `id` from `href` and `tabIndex={-1}`.
+- Give each navigation its own `aria-label` when a page has several.
+- Use a `NavGroup` for more links, not a Menu. Its links stay in the Tab order.
+- Set `headingLevel` on `AppHeader` when the page already has an `h1`.
 
 ## Test results
 

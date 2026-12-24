@@ -44,10 +44,9 @@ export function Post({ html }: { html: string }) {
 
 ## Notes
 
-- It renders on the server and needs no client component around it.
-- Pass a string as `children`: the type allows nothing else, so the code stays one text node.
-- Keep `translate="no"`. Browser translation would otherwise change prop names and values.
-- Without React, write `<code class="medo-code" translate="no">`. In a `medo-prose` container, plain `<code>` looks the same.
-- Don’t set `white-space: nowrap` on a parent: long values must break to stay on screen at 390 px.
+- Pass a string as `children`.
+- Without React write `<code class="medo-code" translate="no">`.
+- Keep `translate="no"`. A browser would otherwise translate the value.
+- Don’t set `white-space: nowrap` around it. Long values have to break.
 
 <StorybookCard />

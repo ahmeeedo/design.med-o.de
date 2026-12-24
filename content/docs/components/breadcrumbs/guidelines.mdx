@@ -17,7 +17,7 @@ keywords: [path, hierarchy, navigation trail]
 
 ## Overview
 
-Breadcrumbs show the path from the start page to the current page, one link per level. They tell people where they are and take them up a level in one step. They are built on React Aria Breadcrumbs, so screen readers get a navigation region with an ordered list and the current page marked as such.
+Breadcrumbs show the way from the start page to the current page. Every level above is a link, so people see where they are and can go up.
 
 <UsageWhen />
 
@@ -25,68 +25,91 @@ Breadcrumbs show the path from the start page to the current page, one link per 
 
 ### Anatomy
 
-<Example><BreadcrumbsExample path="six" label="Breadcrumb, anatomy" /></Example>
-
-- Home: the first level, shown as a house icon. Its label, “Home”, stays its accessible name.
-- More (from 5 levels): a “…” button that opens a Menu with the hidden levels in between.
-- Link: one per level above the current page. It holds the name of that page.
-- Separator: a chevron between two levels. It is decorative.
-- Current page: the last item. It is text in a medium weight, not a link.
+<Anatomy
+  label="A path with a house icon, a button with three dots, the links Website relaunch and Design, and the current page."
+  parts={[
+    { target: '.medo-breadcrumbs__item:first-child .medo-breadcrumbs__icon-part', name: 'Start page', text: 'A house icon.', side: 'left' },
+    { target: '.medo-breadcrumbs__item:nth-child(2) .medo-breadcrumbs__icon-part', name: 'More', text: 'From 5 levels on. Opens a menu with the levels in between.' },
+    { target: '.medo-breadcrumbs__item:nth-child(3) .medo-breadcrumbs__link', name: 'Link', text: 'One per level.' },
+    { target: '.medo-breadcrumbs__item:nth-child(3) .medo-breadcrumbs__separator', name: 'Separator', text: 'Decorative.', side: 'bottom' },
+    { target: '.medo-breadcrumbs__current', name: 'Current page', text: 'Text, not a link.', side: 'right' },
+  ]}
+>
+  <BreadcrumbsExample path="six" label="Breadcrumb, anatomy" />
+</Anatomy>
 
 ### Sizes
 
-`md` is the default, with 14 px text; `sm` has 12 px text. Use one size for all pages of a product.
+`md` is the default. Use one size on all pages.
 
 | Size | Height | Use for |
 | --- | --- | --- |
-| `sm` | 24 px | Dense apps: tools and file browsers. |
-| `md` | 28 px | Websites and content pages. |
+| `sm` | 24 px | Tools with little room, such as a list of files. |
+| `md` | 28 px | Websites and pages to read. |
 
 ### Alignment and spacing
 
-Breadcrumbs sit below the main navigation and directly above the page title, on the left edge of the content. They have no margin of their own: set 16 px (`layout-gap-content`) to the title.
+Breadcrumbs stand above the page title and start on the same edge.
 
-<Example><BreadcrumbsHeader label="Breadcrumb, page header" /></Example>
+<Measure
+  label="Breadcrumbs in a page header: 16 px between the path and the page title."
+  lines={[
+    { kind: 'gap', from: '.medo-breadcrumbs', to: '.medo-text-heading-lg', axis: 'block', token: 'layout-gap-content' },
+  ]}
+>
+  <BreadcrumbsHeader label="Breadcrumb, distances" />
+</Measure>
 
-- Edge: the first part starts at the content edge. Its icon or text sits 4 px (`space-1`) further in, because every part has a padded target around it.
-- Gaps: parts and separators are 4 px apart in `md` (`space-1`) and 2 px in `sm` (`space-0-5`).
-- Width: the path is as wide as its labels and takes one line. When it is wider than its container, it wraps onto a second line.
-- Long labels: a label is at most 200 px wide (`size-width-sm`), then it ends with “…”.
-- From 5 levels: the middle collapses. Home, “…”, the last two levels above and the current page stay visible.
-- Below 640 px: with `layout="auto"` the path becomes one link to the parent page. A full path takes too much room on a phone and is rarely used there.
+| Element | Distance | Token |
+| --- | --- | --- |
+| Path to the page title | 16 px | `layout-gap-content` |
+| Link and separator | 4 px, in `sm` 2 px | `space-1`, `space-0-5` |
+
+- A name can be 200 px wide. Then it is cut with “…”.
+- From 5 levels on, only the start page, the last two levels above and the current page show.
+- On a phone only a link to the page above is left.
 
 ## Content
 
-The text styles are those of `md`. In `sm`, links are `caption` and the current page is `label-sm`.
-
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Link | `body-sm` | The page name as in the navigation: “Projects”. |
-| Current page | `label-md` | The same words as the page title. |
-| Home | Icon | Labeled “Home”, or your word for the start page. |
-| Back link | `body-sm` | The name of the parent page alone, without “Back to”. |
-| Menu item | `body-sm` | The full name of a hidden level. |
+| Link | `body-sm`, in `sm` `caption` | The name of the page, as in the navigation: “Projects”. |
+| Current page | `label-md`, in `sm` `label-sm` | The same words as the page title. |
+| Link on a phone | `body-sm` | The name of the page above, without “Back to”. |
+| Start page | Not visible | “Home”, or your word for it. |
 
 <DoDont>
-  <Do caption="Show where the page sits in the hierarchy."><BreadcrumbsExample path="project" label="Breadcrumb, do" /></Do>
-  <Dont caption="A list of the pages someone visited. The browser’s Back button covers that."><BreadcrumbsExample path="history" label="Breadcrumb, don’t" /></Dont>
+  <Do caption="Show where the page is.">
+    <BreadcrumbsExample path="project" label="Breadcrumb, do" />
+  </Do>
+  <Dont caption="A list of visited pages. The back button of the browser does that.">
+    <BreadcrumbsExample path="history" label="Breadcrumb, don’t" />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Full path" body={'Every level as a link, for paths of up to 4 levels. This is what `layout="auto"` shows from 640 px.'}><BreadcrumbsExample label="Breadcrumb, full path" /></Variant>
-  <Variant title="Collapsed" body="From 5 levels the middle moves into a “…” menu, so the path stays short. You don’t set it: it follows the number of items."><BreadcrumbsExample path="six" label="Breadcrumb, collapsed" /></Variant>
-  <Variant title="Long label" body="A link over 200 px ends with “…” and shows its full name in a Tooltip on hover and focus. The full name stays its accessible name."><BreadcrumbsExample path="long" label="Breadcrumb, long label" /></Variant>
-  <Variant title="Back link" body={'One link to the parent page with a left chevron. `layout="auto"` shows it below 640 px; set `layout="back"` for a narrow container on a wide screen, such as a side panel.'}><BreadcrumbsExample layout="back" label="Breadcrumb, back link" /></Variant>
-  <Variant title="Text as first level" body="With `homeIcon={false}` the first level is text. Use it when the path starts at a section and not at the start page: a house icon promises the start page."><BreadcrumbsExample path="section" homeIcon={false} label="Breadcrumb, text as first level" /></Variant>
+  <Variant title="Whole path" body="Up to 4 levels."><BreadcrumbsExample label="Breadcrumb, full path" /></Variant>
+  <Variant title="Shortened" body="From 5 levels on, by itself. The button shows the rest."><BreadcrumbsExample path="six" label="Breadcrumb, collapsed" /></Variant>
+  <Variant title="Long name" body="Cut at 200 px. A Tooltip shows the whole name."><BreadcrumbsExample path="long" label="Breadcrumb, long label" /></Variant>
+  <Variant title="One link" body="On a phone, and in a narrow panel."><BreadcrumbsExample layout="back" label="Breadcrumb, back link" /></Variant>
+  <Variant title="Text at the start" body="When the path starts at a section and not at the start page."><BreadcrumbsExample path="section" homeIcon={false} label="Breadcrumb, text as first level" /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to press."><BreadcrumbsExample path="two" homeIcon={false} label="Breadcrumb states" /></State>
+  <State name="Hover" text="The link gets a line below. Touch has no hover." target=".medo-breadcrumbs__link"><BreadcrumbsExample path="two" homeIcon={false} label="Breadcrumb states" /></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-breadcrumbs__link"><BreadcrumbsExample path="two" homeIcon={false} label="Breadcrumb states" /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Navigation" subtitle="The main way through a product. Breadcrumbs only add the way up." />
-  <RelatedComponent component="Tabs" subtitle="Switches between views of one page, on the same level." />
-  <RelatedComponent component="Stepper" subtitle="Shows the steps of a process, not the place in a hierarchy." />
-  <RelatedComponent component="Link" subtitle="One link in text or on its own line." />
+  <RelatedComponent component="Navigation" subtitle="Leads through the whole product." />
+  <RelatedComponent component="Tabs" subtitle="Switch between views of one page." />
+  <RelatedComponent component="Stepper" subtitle="Shows the steps of a task." />
+  <RelatedComponent component="Link" subtitle="Leads to one page." />
 </Grid>

@@ -74,8 +74,9 @@ export function Files() {
 
 ## Notes
 
-- Clear the selection in `onClear`. The × and Esc both call it, and focus goes back to the row the user came from.
-- Open an Alert Dialog from a `danger` action, or run it and offer Undo in a Toast. The bar itself doesn’t ask before it runs an action.
-- Leave the texts to the library where it has your language (English and German). For another language, pass `countLabel`, `clearLabel`, `moreLabel` and `aria-label`; `countLabel` gets the count, so it can handle plural forms.
+- Clear the selection in `onClear`. The × and Esc both call it.
+- The bar does not ask before an action. Open an Alert Dialog, or offer Undo in a Toast.
+- Pass an `icon` with every action. The menu needs it.
+- Set `--medo-toast-offset` to the height of the bar while it is open on a phone.
 
 <StorybookCard />

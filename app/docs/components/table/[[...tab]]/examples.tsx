@@ -391,3 +391,129 @@ export function TableContent() {
     </StaticTable>
   );
 }
+
+/** A small table with every part, as a picture for the anatomy and the measures. */
+export function TableSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-3xl)' }}>
+      <Table
+        aria-label="Example table"
+        sortDescriptor={{ column: 'id', direction: 'descending' }}
+        onSortChange={() => undefined}
+        toolbar={
+          <>
+            <div style={{ inlineSize: 'var(--medo-size-width-sm)' }}>
+              <SearchField aria-label="Example search" placeholder="Search invoices" size="sm" />
+            </div>
+            <span style={{ marginInlineStart: 'auto' }}>
+              <Button size="sm">New invoice</Button>
+            </span>
+          </>
+        }
+        footer={<span className="medo-text-body-sm medo-text-secondary">2 invoices</span>}
+      >
+        <TableHeader>
+          <Column id="id" isRowHeader allowsSorting>
+            Invoice
+          </Column>
+          <Column id="status">Status</Column>
+          <Column id="amount" align="end">
+            Amount
+          </Column>
+          <Column id="actions">
+            <span className="medo-visually-hidden">Actions</span>
+          </Column>
+        </TableHeader>
+        <TableBody items={RECORDS.slice(0, 2)}>
+          {(invoice) => (
+            <Row id={invoice.id}>
+              <Cell wrap={false}>{invoice.id}</Cell>
+              <Cell>
+                <StatusBadge status={invoice.status} />
+              </Cell>
+              <Cell align="end">{money.format(invoice.amount)}</Cell>
+              <Cell>
+                <RowMenu id={invoice.id} />
+              </Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+/** The three columns of the small examples. */
+function SmallHeader() {
+  return (
+    <TableHeader>
+      <Column isRowHeader>Invoice</Column>
+      <Column>Customer</Column>
+      <Column align="end">Amount</Column>
+    </TableHeader>
+  );
+}
+
+/** The whole row opens the invoice. */
+export function TableRowAction() {
+  return (
+    <Table aria-label="Invoices to open" onRowAction={() => undefined}>
+      <SmallHeader />
+      <TableBody items={INVOICES.slice(0, 3)}>
+        {(invoice) => (
+          <Row id={invoice.id}>
+            <Cell wrap={false}>{invoice.id}</Cell>
+            <Cell>{invoice.customer}</Cell>
+            <Cell align="end">{money.format(invoice.amount)}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  );
+}
+
+/** The rows could not load: the header stays, and an inline Empty State offers another try. */
+export function TableError() {
+  return (
+    <Table aria-label="Invoices, not loaded">
+      <SmallHeader />
+      <TableBody
+        renderEmptyState={() => (
+          <EmptyState
+            type="error"
+            size="inline"
+            title="Couldn’t load invoices"
+            description="Check your connection. Your invoices are safe."
+            action={{ label: 'Load invoices again' }}
+          />
+        )}
+      >
+        {[]}
+      </TableBody>
+    </Table>
+  );
+}
+
+/** One row, for the states. */
+export function TableState({ isSelected, isDisabled }: { isSelected?: boolean; isDisabled?: boolean }) {
+  return (
+    <div style={{ inlineSize: '100%' }}>
+      <Table
+        aria-label="State example"
+        onRowAction={() => undefined}
+        selectionMode={isSelected ? 'multiple' : 'none'}
+        defaultSelectedKeys={isSelected ? ['1'] : []}
+        disabledKeys={isDisabled ? ['1'] : []}
+      >
+        <TableHeader>
+          <Column isRowHeader>Invoice</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="1">
+            <Cell wrap={false}>INV-1042</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+    </div>
+  );
+}

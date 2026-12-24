@@ -17,7 +17,13 @@ keywords: [header, navbar, app bar, sidebar, side navigation, tab bar, burger me
 
 ## Overview
 
-Navigation is a set of components that take people from page to page: `SiteHeader` for websites, `SideNav`, `AppHeader` and `BottomTabBar` for apps, and `SkipLink` for every page. They share one item, `NavItem`, which takes its form from its container. `NavList` puts the same items into a navigation of your own, such as the pages of an account. The links are built on React Aria, so they work with any router.
+Navigation leads people from page to page. It has a part for every place:
+
+- **Site header:** the bar at the top of a website.
+- **Side navigation and app header:** the frame of an app.
+- **Bottom tab bar:** the most important pages of an app on a phone.
+- **Nav list:** links in any other place, such as the pages of an account.
+- **Skip link:** takes the keyboard straight to the content.
 
 <UsageWhen />
 
@@ -25,81 +31,125 @@ Navigation is a set of components that take people from page to page: `SiteHeade
 
 ### Anatomy
 
-The header of a website is the typical case. Below 768 px its links and actions move into a menu.
+The header of a website:
 
-<Example><NavigationSite name="Website" group="Solutions" /></Example>
+<Anatomy
+  label="A site header with the logo Harbor, a group called Product, the current page Pricing, the link Docs and the action Get started."
+  parts={[
+    { target: '.medo-site-header__logo', name: 'Logo', text: 'Leads to the start page.', side: 'left' },
+    { target: '.medo-nav-group__button', name: 'Group (optional)', text: 'Opens a panel with more links.' },
+    { target: '.medo-nav-item[aria-current]', name: 'Current page', text: 'Has a background and a bold label.' },
+    { target: '.medo-nav__list--row > .medo-nav__entry:last-child .medo-nav-item', name: 'Link', text: 'One per main page, 5 at most.' },
+    { target: '.medo-site-header__actions', name: 'Actions (optional)', text: 'Two at most, the main one last.', side: 'right' },
+  ]}
+>
+  <NavigationHeaderSpec />
+</Anatomy>
 
-- Bar: the header itself. It sticks to the top of the page and shows a line below it once the page scrolls.
-- Logo: a link to the home page. Its name says so: “Harbor home”.
-- Links: up to 5 items in a row, one per main page.
-- Current page: the one link with a background and a bold label.
-- Group (optional): a button with a chevron. It opens a panel with more links.
-- Actions (optional): at most 2 links in the look of a Button at the end of the bar, the primary one last.
-- Menu button: replaces links and actions below 768 px. It opens them as a fullscreen menu.
+The links of an app:
+
+<Anatomy
+  label="A side navigation with the links Dashboard and Projects and the group Settings. Projects is the current page and has the count 12."
+  parts={[
+    { target: '.medo-nav__entry:first-child .medo-nav-item__icon', name: 'Icon', text: 'Helps to find a page again. Decorative.', side: 'left' },
+    { target: '.medo-nav__entry:first-child .medo-nav-item__label', name: 'Label', text: 'The name of the page.', at: 0.3 },
+    { target: '.medo-badge-count', name: 'Count (optional)', text: 'How many there are, or how many are new.', side: 'right' },
+    { target: '.medo-nav-item[aria-current]', name: 'Current page', text: 'Has a background and a bold label.', side: 'left' },
+    { target: '.medo-nav-group__chevron', name: 'Group (optional)', text: 'Opens more links below.', side: 'right' },
+  ]}
+>
+  <NavigationListSpec />
+</Anatomy>
 
 ### Sizes
 
-Every part has one size. The container decides the form of an item, so you don’t set it.
+The place sets the size. You don’t choose it.
 
-| Form | Measure | Use for |
+| Part | Measure | Use for |
 | --- | --- | --- |
-| `header` | 36 px high | Links in the site header, in a row, without icons. |
-| `sidebar` | 36 px high | The side navigation and a nav list: icon, label, and a count or a badge. |
-| `rail` | 40 × 40 px | The collapsed side navigation: the icon alone, the label as a tooltip. |
-| `sheet` | 48 px high | The fullscreen menu and the “More” sheet, with larger text for touch. |
-
-The site header and the app header are 64 px high and 56 px on small screens. The side navigation is 280 px wide and 64 px as a rail. An item in the bottom tab bar is at least 56 px high. A label that does not fit in the sidebar wraps, and its item grows.
+| Site header, app header | 64 px high, on a phone 56 px | The top of a page. |
+| Side navigation | 280 px wide | An app on a computer. |
+| Rail | 64 px wide | The same, closed to its icons. |
+| Bottom tab bar | At least 56 px high | An app on a phone. |
+| Link in a header or at the side | 36 px high | Pointer and keyboard. |
+| Link in a menu on a phone | 48 px high | Touch. |
 
 ### Alignment and spacing
 
-The site header spans the page and stays at its top; the side navigation sits at the start edge and is as high as its container.
+The site header stays at the top while people scroll. The side navigation is at the start of the page and as high as the screen.
 
-- Site header: 32 px padding on both sides and 32 px between logo, links and actions (`space-8`). Links are 4 px apart (`space-1`), actions 8 px (`space-2`).
-- The links follow the logo, or sit in the exact middle of the bar with `align="center"`. The actions are always at the end.
-- A group in the header opens a panel 280 px wide, 8 px below its button (`space-2`).
-- Below 768 px the site header shows the logo, the primary action and the menu button, with 16 px padding at the start and 8 px at the end. In the fullscreen menu the actions are pinned to the bottom, full width, the primary one on top.
-- Side navigation: items are 2 px apart (`space-0-5`), the list has 12 px padding on both sides (`space-3`). A group indents its links by 28 px, so they line up with its label; a second level indents by 16 px more (`space-4`).
-- From 640 to 1023 px the side navigation is always the rail, and it expands as a Drawer over the page. Below 640 px it is hidden and the bottom tab bar takes over, fixed to the bottom edge.
+<Measure
+  label="Three links of a side navigation: an icon of 16 px, 12 px padding and 12 px between icon and label."
+  lines={[
+    { kind: 'size', target: '.medo-nav__entry:nth-child(2) .medo-nav-item__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'padding', target: '.medo-nav__entry:last-child .medo-nav-item', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-nav__entry:first-child .medo-nav-item__icon', to: '.medo-nav__entry:first-child .medo-nav-item__label', axis: 'inline', token: 'space-3', place: 'top' },
+  ]}
+>
+  <NavigationListSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Icon and label | 12 px | `space-3` |
+| Links below each other | 2 px | `space-0-5` |
+| Links in a header | 4 px | `space-1` |
+| Logo, links and actions of a header | 32 px | `space-8` |
+| Links of a group to its label | On the same line | None |
+
+- Below 768 px the links of a site header move into a menu.
+- Below 1024 px the side navigation is a rail, and it opens as a Drawer. On a phone the bottom tab bar takes its place.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Link | `label-md` | A noun, 1–2 words: “Projects”. The same name in the header, the sidebar, the tab bar and the page title. |
-| Current link | `label-md-strong` | The same label. Only the weight changes. |
-| Link in a sheet | `label-lg` | The same label as on desktop, in the fullscreen menu and the “More” sheet. |
-| Group | `label-md` | A noun that covers its pages: “Settings”. It is a button, not a page. |
-| Section title | `overline` | 1–2 words that name a part of the app: “Workspace”. |
-| Action | `label-md` | A verb, as on a Button: “Log in”, “Get started”. |
-| Page title | `heading-md` | The title of the app header: the label of the current item. |
-| Tab bar label | `caption` | One word, always visible. |
-| User | `label-md`, `caption` | The name, and the email address below it. Both are cut with an ellipsis when they are too long. |
+| Link | `label-md`, on a phone `label-lg` | A noun, 1–2 words: “Projects”. The same in every navigation and in the page title. |
+| Current link | `label-md-strong` | The same word, only bolder. |
+| Group | `label-md` | A noun for all its pages: “Settings”. |
+| Title of a section | `overline` | A part of the app, 1–2 words: “Workspace”. |
+| Action | `label-md` | A verb: “Log in”. |
+| Label of a tab bar | `caption` | One word, always visible. |
 
 <DoDont>
-  <Do caption="Name the page with a noun."><NavigationLabels name="Short labels" /></Do>
-  <Dont caption="A phrase with a verb reads like an action and fills the bar."><NavigationLabels name="Long labels" long /></Dont>
+  <Do caption="Name the page with a noun.">
+    <NavigationLabels name="Short labels" />
+  </Do>
+  <Dont caption="A verb sounds like an action and fills the bar.">
+    <NavigationLabels name="Long labels" long />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Site header" body="The header of a website: logo, up to 5 links and a list of at most 2 actions. The links follow the logo. Use it for marketing sites and other sites with few main pages."><NavigationSite name="Product site" /></Variant>
-  <Variant title="Centered, with free actions" body="The links sit in the middle of the bar, and the end holds any content in place of the action list, here a search button and a link in the look of a Button. Free actions show from 768 px; below, you choose what stays in the bar and what goes into the menu."><NavigationHelpSite name="Help site" /></Variant>
-  <Variant title="Translucent" body="The header has no background at the top of the page, so a gradient or a hero image runs through it. Once the page scrolls, it gets the surface at 80 % with a blur, and the links stay readable. This example follows the scroll position of this page."><NavigationSite name="Launch page" translucent /></Variant>
-  <Variant title="Compact" body="Below 768 px the header shows the logo, the primary action and the menu button. The menu opens fullscreen with large links, groups that open in place and the actions pinned to the bottom. The switch happens in CSS; force it only for a preview like this one."><NavigationSite name="Phone site" layout="mobile" /></Variant>
-  <Variant title="Side navigation and app header" body="The frame of an app: many pages with icons, counts, a titled section and a group on the side, and the page title with its actions at the top. The app header also takes a search field, which shows from 640 px. The button next to the logo collapses the side navigation to the rail. Below 640 px the bottom tab bar replaces it."><NavigationApp name="Workspace" /></Variant>
-  <Variant title="Bottom tab bar" body="The main destinations of an app on a phone, in reach of the thumb: at most 4 and “More”, which opens the others in a Bottom Sheet. The labels are always visible, and a dot marks something new. On a site to read, such as these docs on a phone, the bar can float as a rounded bar with entries that open the menu, the search and the sections of the page in a sheet, and it leaves while the page scrolls down."><NavigationTabBar name="Phone app" /></Variant>
-  <Variant title="Nav list" body="A named navigation of your own in the sidebar form, such as the pages of an account. An item takes an icon, a count and an icon after the label for a page on another site; a section gives a part of the list a title."><NavigationAccount name="Account" /></Variant>
-  <Variant title="Rail" body="The side navigation collapsed to 64 px. The label shows as a tooltip on hover and on focus, an unread count turns into a dot and a plain total is hidden."><NavigationForm name="Collapsed workspace" variant="rail" /></Variant>
-  <Variant title="Filter and badges" body="For a long tree, such as docs. The filter hides what does not match and opens groups with a match; Enter opens the first one, and on the new page the whole tree is back. Groups nest two levels in the sidebar, and a badge marks a page that is not final."><NavigationTree name="Help center" /></Variant>
-  <Variant title="Skip link" body="The first stop of the keyboard on every page. It is hidden until it has the focus and jumps over the navigation to the content."><NavigationSkipLink label="Skip to the example text" /></Variant>
+  <Variant title="Site header" body="For a website with few main pages."><NavigationSite name="Product site" /></Variant>
+  <Variant title="Links in the middle" body="The end is free, such as for a search and a button."><NavigationHelpSite name="Help site" /></Variant>
+  <Variant title="See-through" body="For a page that starts with a picture. A background comes when people scroll."><NavigationSite name="Launch page" translucent /></Variant>
+  <Variant title="Site header on a phone" body="The menu opens over the whole screen, with the actions at the bottom."><NavigationSite name="Phone site" layout="mobile" /></Variant>
+  <Variant title="Frame of an app" body="Side navigation and app header. The button next to the logo closes the side to a rail."><NavigationApp name="Workspace" /></Variant>
+  <Variant title="Bottom tab bar" body="Four pages and “More”. The labels always show, and a dot marks something new."><NavigationTabBar name="Phone app" /></Variant>
+  <Variant title="Nav list" body="Links in any other place, such as in an account."><NavigationAccount name="Account" /></Variant>
+  <Variant title="Rail" body="Only icons. A Tooltip shows the label."><NavigationForm name="Collapsed workspace" variant="rail" /></Variant>
+  <Variant title="With a filter" body="For many pages, such as in a documentation. Groups with a match open."><NavigationTree name="Help center" /></Variant>
+  <Variant title="Skip link" body="The first stop of the keyboard. It is hidden until then."><NavigationSkipLink label="Skip to the example text" /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to press."><NavigationState /></State>
+  <State name="Hover" text="The background gets a gray tint. Touch has no hover." target=".medo-nav-item"><NavigationState /></State>
+  <State name="Pressed" text="The tint gets darker." target=".medo-nav-item"><NavigationState /></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-nav-item"><NavigationState /></State>
+  <State name="Selected" text="The current page. A background and a bold label."><NavigationState isCurrent /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Tabs" subtitle="Switch between views of one page. Navigation opens another page." />
-  <RelatedComponent component="Breadcrumbs" subtitle="Show where the page sits and lead back up, level by level." />
-  <RelatedComponent component="Menu" subtitle="Runs actions. A navigation group is a list of links, not a menu." />
-  <RelatedComponent component="Drawer" subtitle="Holds the side navigation from 640 to 1023 px." />
+  <RelatedComponent component="Tabs" subtitle="Switch between views of one page." />
+  <RelatedComponent component="Breadcrumbs" subtitle="Show where a page is and lead back up." />
+  <RelatedComponent component="On This Page" subtitle="Leads to the sections of one page." />
+  <RelatedComponent component="Drawer" subtitle="Holds the side navigation on a small screen." />
 </Grid>

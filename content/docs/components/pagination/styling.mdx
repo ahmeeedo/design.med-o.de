@@ -40,11 +40,21 @@ All numbers are tabular, so the items keep their width from page to page. The cu
 
 Size `md`. The Pagination is as wide as its container; the page list has a fixed width that follows the number of items. “Rows per page” is a Select in size `sm`.
 
+<Measure
+  label="The pages of a list: a page is 40 px high, and 4 px stand between two of them."
+  lines={[
+    { kind: 'size', target: '.medo-pagination__pages > li:first-child > *', axis: 'block', token: 'size-control-md', place: 'left' },
+    { kind: 'gap', from: '.medo-pagination__pages > li:nth-child(2)', to: '.medo-pagination__pages > li:nth-child(3)', axis: 'inline', token: 'space-1' },
+  ]}
+>
+  <PaginationSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Page item | Height | 40 / 2.5 | `size-control-md` |
 | Page item | Min width | 40 / 2.5 | `size-control-md` |
-| Page item | Padding left, right | 8 / 0.5 | `space-2` |
+| Page item | Padding start, end | 8 / 0.5 | `space-2` |
 | Page item | Border radius | 8 / 0.5 | `radius-md` |
 | Arrows | Width, height | 40 / 2.5 | `size-control-md` |
 | Arrow icon | Size | 20 / 1.25 | `size-icon-md` |

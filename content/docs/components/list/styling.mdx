@@ -38,11 +38,27 @@ A List without `size` sets no type: it takes the font of the text around it. Num
 
 Size `md`. The marker column and the gaps are fixed; the width follows the container.
 
+<Measure
+  label="A list: 24 px from the edge to the text, and 8 px between two points."
+  lines={[
+    { kind: 'padding', target: '.medo-list__item', side: 'left', token: 'space-6', place: 'bottom' },
+    { kind: 'gap', from: '.medo-list > .medo-list__item:nth-last-child(2)', to: '.medo-list > .medo-list__item:last-child', axis: 'block', token: 'space-2' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <List size="md">
+      <ListItem>Invoices<List><ListItem>Sent and paid</ListItem><ListItem>Open reminders</ListItem></List></ListItem>
+      <ListItem>Customers with their billing address and the contact person</ListItem>
+      <ListItem>Payment methods</ListItem>
+    </List>
+  </div>
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | List | Gap between items | 8 / 0.5 | `space-2` |
-| Item | Padding at the start | 24 / 1.5 | `space-6` |
-| Item (number) | Padding at the start | 28 / 1.75 | `space-6` + `space-1` |
+| Item | Padding start | 24 / 1.5 | `space-6` |
+| Item (number) | Padding start | 28 / 1.75 | `space-6` + `space-1` |
 | Level 2 | Space above | 8 / 0.5 | `space-2` |
 | Dot, ring | Width, height | 6 / 0.375 em | None |
 | Dot, ring | Border radius | Full | `radius-full` |

@@ -116,8 +116,9 @@ export function Messages({ messages }: { messages?: Message[] }) {
 
 ## Notes
 
-- Leave out `onAction` when you set `selectionMode="multiple"`. With both, React Aria runs the action on a click instead of toggling the row.
-- Set `isLoading` while the rows load and pass `emptyState` for the finished, empty result. The skeleton list is marked busy, and “No messages yet” is then only shown when it is true.
-- Use `href` and `chevron` together on a row that goes to another page. The row is then a link for the router, and the chevron shows it.
+- Leave out `onAction` when people select rows. Otherwise a press opens the row.
+- Set `isLoading` while the rows load. Pass `emptyState` for no rows, or for an error.
+- Use `href` together with `chevron` for a row that leads to another page.
+- Remove a swiped row at once and offer Undo in a Toast.
 
 <StorybookCard />

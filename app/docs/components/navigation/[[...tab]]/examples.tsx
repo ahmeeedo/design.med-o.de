@@ -480,3 +480,52 @@ export function NavigationSkipLink({ label }: { label: string }) {
     </Preview>
   );
 }
+
+/** The header of a website at its full width, as a picture for the anatomy and the measures. */
+export function NavigationHeaderSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-4xl)', isolation: 'isolate' }}>
+      <SiteHeader logo={<Logo />} aria-label="Website example" layout="desktop" actions={SITE_ACTIONS.slice(1)}>
+        <NavGroup label="Product">
+          <NavItem href="#">Planning</NavItem>
+        </NavGroup>
+        <NavItem href="#" isCurrent>
+          Pricing
+        </NavItem>
+        <NavItem href="#">Docs</NavItem>
+      </SiteHeader>
+    </div>
+  );
+}
+
+/** Links in the form of the side navigation, as a picture. */
+export function NavigationListSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+      <NavList aria-label="App example">
+        <NavItem href="#" icon={<LayoutDashboard />}>
+          Dashboard
+        </NavItem>
+        <NavItem href="#" icon={<FolderClosed />} count={12} countLabel="12 projects" isCurrent>
+          Projects
+        </NavItem>
+        <NavGroup label="Settings" icon={<Settings />}>
+          <NavItem href="#">General</NavItem>
+        </NavGroup>
+      </NavList>
+    </div>
+  );
+}
+
+/** One link of the side navigation, for the states. */
+export function NavigationState({ isCurrent }: { isCurrent?: boolean }) {
+  return (
+    <div style={{ inlineSize: '100%' }}>
+      <NavList aria-label="State example">
+        <NavItem href="#" icon={<FolderClosed />} isCurrent={isCurrent}>
+          Projects
+        </NavItem>
+      </NavList>
+    </div>
+  );
+}

@@ -71,10 +71,21 @@ Labels are medium, and bold on the current page. A label in the sidebar wraps; a
 
 The item in the sidebar form, then the bars and panels around it. Heights are minimums where a label may wrap.
 
+<Measure
+  label="Three links of a side navigation: an icon of 16 px, 12 px padding and 12 px between icon and label."
+  lines={[
+    { kind: 'size', target: '.medo-nav__entry:nth-child(2) .medo-nav-item__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'padding', target: '.medo-nav__entry:last-child .medo-nav-item', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-nav__entry:first-child .medo-nav-item__icon', to: '.medo-nav__entry:first-child .medo-nav-item__label', axis: 'inline', token: 'space-3', place: 'top' },
+  ]}
+>
+  <NavigationListSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Item | Min height | 36 / 2.25 | `space-8` + `space-1` |
-| Item | Padding left, right | 12 / 0.75 | `space-3` |
+| Item | Padding start, end | 12 / 0.75 | `space-3` |
 | Item | Border radius | 4 / 0.25 | `radius-sm` |
 | Icon, label | Gap | 12 / 0.75 | `space-3` |
 | Icon | Size | 16 / 1 | `size-icon-sm` |
@@ -88,12 +99,12 @@ The item in the sidebar form, then the bars and panels around it. Heights are mi
 | Group panel | Padding | 8 / 0.5 | `space-2` |
 | Group panel | Distance to the button | 8 / 0.5 | `space-2` |
 | Group panel | Border radius | 8 / 0.5 | `radius-md` |
-| Section title | Padding left, right, top | 8 / 0.5 | `space-2` |
+| Section title | Padding start, end, top | 8 / 0.5 | `space-2` |
 | Section title | Padding bottom | 4 / 0.25 | `space-1` |
 | Headers | Height | 64 / 4 | `space-16` |
-| Site header | Padding left, right | 32 / 2 | `space-8` |
+| Site header | Padding start, end | 32 / 2 | `space-8` |
 | Site header | Gap | 32 / 2 | `space-8` |
-| App header | Padding left, right | 24 / 1.5 | `space-6` |
+| App header | Padding start, end | 24 / 1.5 | `space-6` |
 | Header actions | Gap | 8 / 0.5 | `space-2` |
 | Header search | Width, at most | 280 / 17.5 | `size-width-lg` |
 | Menu links | Padding | 16 / 1 | `space-4` |
@@ -103,12 +114,12 @@ The item in the sidebar form, then the bars and panels around it. Heights are mi
 | Rail | Width | 64 / 4 | `space-16` |
 | Logo area | Height | 64 / 4 | `space-16` |
 | Sidebar list | Padding top, bottom | 8 / 0.5 | `space-2` |
-| Sidebar list | Padding left, right | 12 / 0.75 | `space-3` |
-| User area | Padding left, right, bottom | 16 / 1 | `space-4` |
+| Sidebar list | Padding start, end | 12 / 0.75 | `space-3` |
+| User area | Padding start, end, bottom | 16 / 1 | `space-4` |
 | User area | Padding top | 12 / 0.75 | `space-3` |
 | Avatar, name | Gap | 12 / 0.75 | `space-3` |
 | Tab bar | Padding top, bottom | 4 / 0.25 | `space-1` |
-| Tab bar | Padding left, right | 8 / 0.5 | `space-2` |
+| Tab bar | Padding start, end | 8 / 0.5 | `space-2` |
 | Tab | Min height | 56 / 3.5 | `size-control-lg` + `space-2` |
 | Tab | Gap of icon and label | 4 / 0.25 | `space-1` |
 | Tab indicator | Width | 56 / 3.5 | `size-control-lg` + `space-2` |
@@ -116,7 +127,7 @@ The item in the sidebar form, then the bars and panels around it. Heights are mi
 | Tab indicator | Border radius | 9999 px | `radius-full` |
 | Tab icon | Size | 20 / 1.25 | `size-icon-md` |
 | Skip link | Padding top, bottom | 8 / 0.5 | `space-2` |
-| Skip link | Padding left, right | 16 / 1 | `space-4` |
+| Skip link | Padding start, end | 16 / 1 | `space-4` |
 | Skip link | Border radius | 8 / 0.5 | `radius-md` |
 | Borders | Width | 1 / 0.0625 | `border-width-thin` |
 

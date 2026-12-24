@@ -17,9 +17,9 @@ keywords: [monospace, code text]
 
 ## Overview
 
-Inline Code marks a short piece of code inside a sentence: a prop, a value, a token, a file name or a column name. The mono font and the quiet background show the reader which characters to type exactly. It is a `<code>` element with the class `medo-code`, so it also works without React.
+Inline Code marks a value inside a sentence, such as a file name or a setting. People see which characters they have to type.
 
-Inline Code is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+It is Experimental, so its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) first.
 
 <UsageWhen />
 
@@ -27,54 +27,78 @@ Inline Code is Experimental: its API can still change in a minor release. See [V
 
 ### Anatomy
 
-<Example><InlineCodeText>Name the column <Code>patient_id</Code> so the import matches each row.</InlineCodeText></Example>
-
-- Code: the value exactly as it is typed, in the mono font at 0.875 of the text size around it.
-- Background: `surface-subtle` with a 4 px radius and 2 px by 4 px of padding. It sets the code apart from the words.
-- Text around it: the sentence that says what the code is. Inline Code never stands on its own.
+<Anatomy
+  label="A sentence about a column. The name patient_id stands in another font on a gray background."
+  parts={[
+    { target: '.medo-code', name: 'Value', text: 'Exactly as people type it.', at: 0.3 },
+    { target: '.medo-code', name: 'Background', text: 'Sets it apart from the words.', side: 'bottom', at: 0.7 },
+    { target: 'p', name: 'Sentence', text: 'Says what the value is.', side: 'left' },
+  ]}
+>
+  <InlineCodeText>Name the column <Code>patient_id</Code> in the file.</InlineCodeText>
+</Anatomy>
 
 ### Sizes
 
-Inline Code has one size: 0.875 em of the text around it. You don’t set it: the text style of the sentence decides it.
+Inline Code has no sizes. It is always a little smaller than the text around it, so it looks equally large.
 
 | Text | Code | Use for |
 | --- | --- | --- |
-| `body-lg` | 15.75 px | Intro text and large help text. |
-| `body-md` | 14 px | The default: body text, descriptions, dialogs. |
-| `body-sm` | 12.25 px | Help text under fields, table cells, captions. |
+| `body-lg` | 15.75 px | The start of a page. |
+| `body-md` | 14 px | Text and dialogs. |
+| `body-sm` | 12.25 px | Help below fields, tables. |
 
 ### Alignment and spacing
 
-Inline Code sits in the line of text, with no margin of its own. The normal space between words separates it from its neighbors.
+Inline Code stands in the line of text. Normal spaces keep it apart from the words.
 
-- Padding: 2 px above and below (`space-0-5`), 4 px at the sides (`space-1`). The vertical padding doesn’t change the line height, so the lines keep their rhythm.
-- Width: as wide as its text. A long value breaks at any character and keeps its background on both lines.
-- Below 640 px: nothing changes. Because long values break, they never widen the page.
+<Measure
+  label="A value in a sentence: 4 px padding at its start."
+  lines={[
+    { kind: 'padding', target: '.medo-code', side: 'left', token: 'space-1', place: 'bottom' },
+  ]}
+>
+  <InlineCodeText>Name the column <Code>patient_id</Code> in the file.</InlineCodeText>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Value to the edge | 2 px at the top, 4 px at the side | `space-0-5`, `space-1` |
+
+- A long value breaks at any place, so it never makes the page wider.
+- Lines with a value are as high as all others.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Code | Mono, 0.875 em | The literal value only. Punctuation of the sentence stays outside. |
-| Text | `body-md`, `body-sm` | Names what the code is: “the column `patient_id`”, “the file `invoices.csv`”. |
+| Value | The mono font, 0.875 of the text | Only what people type. The period stays outside. |
+| Sentence | As the text | Says what it is: “the file `invoices.csv`”. |
 
 <DoDont>
-  <Do caption="End the sentence after the code."><InlineCodeText>Save the list as <Code>invoices-2026-12.csv</Code>.</InlineCodeText></Do>
-  <Dont caption="A period inside the code changes the file name."><InlineCodeText>Save the list as <Code>invoices-2026-12.csv.</Code></InlineCodeText></Dont>
+  <Do caption="The period stands after the value.">
+    <InlineCodeText>Save the list as <Code>invoices-2026-12.csv</Code>.</InlineCodeText>
+  </Do>
+  <Dont caption="With a period inside, the name of the file is wrong.">
+    <InlineCodeText>Save the list as <Code>invoices-2026-12.csv.</Code></InlineCodeText>
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="In body text" body="The common case: a value inside a sentence of body text."><InlineCodeText>Set the time zone to <Code>Europe/Berlin</Code> for all locations.</InlineCodeText></Variant>
-  <Variant title="In small text" body="Help text, captions and table cells. The code shrinks with the text."><InlineCodeText size="sm">Allowed file types: <Code>.pdf</Code>, <Code>.jpg</Code> and <Code>.png</Code>.</InlineCodeText></Variant>
-  <Variant title="Long value" body="Keys and IDs break at any character instead of widening a narrow column."><InlineCodeText>Paste the key <Code>medo_live_7f3c9a2e41b84d0c9e6a5b1f</Code> into the field.</InlineCodeText></Variant>
+  <Variant title="In a text" body="The normal case."><InlineCodeText>Set the time zone to <Code>Europe/Berlin</Code> for all locations.</InlineCodeText></Variant>
+  <Variant title="In a small text" body="Below a field or in a table."><InlineCodeText size="sm">Allowed file types: <Code>.pdf</Code>, <Code>.jpg</Code> and <Code>.png</Code>.</InlineCodeText></Variant>
+  <Variant title="Long value" body="Breaks at any place."><InlineCodeText>Paste the key <Code>medo_live_7f3c9a2e41b84d0c9e6a5b1f</Code> into the field.</InlineCodeText></Variant>
 </Variants>
+
+Inline Code has no states.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Code Block" subtitle="Code with more than one line, or code to copy." />
-  <RelatedComponent component="Link" subtitle="Goes to another page. Link the words around the code." />
-  <RelatedComponent component="Badge" subtitle="A short status label, not a value to type." />
+  <RelatedComponent component="Code Block" subtitle="Shows several lines, or code to copy." />
+  <RelatedComponent component="Link" subtitle="Leads to another page." />
+  <RelatedComponent component="Badge" subtitle="Shows the status of an object." />
+  <RelatedComponent component="List" subtitle="Sets several points below each other." />
 </Grid>

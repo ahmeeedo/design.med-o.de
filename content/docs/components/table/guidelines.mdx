@@ -17,7 +17,9 @@ keywords: [data table, data grid, rows, sorting]
 
 ## Overview
 
-A Table shows records in rows and columns, so you can compare them, sort them and act on them. It comes as two components with one look. Table is the interactive data table, built on React Aria: arrow keys move between cells, headers sort and rows can be selected. `StaticTable` is a native table for content and simple data. Sorting, filtering and paging stay in your code: the Table shows the order and the rows you give it.
+A Table shows records in rows and columns, so people can compare them. They can sort, select and open rows.
+
+A second, simpler one, the static table, is for reading only, such as for prices in a text.
 
 <UsageWhen />
 
@@ -25,72 +27,104 @@ A Table shows records in rows and columns, so you can compare them, sort them an
 
 ### Anatomy
 
-<Example><TableAnatomy /></Example>
-
-- Toolbar (optional): the bar above the header. It holds the search, filters and the main action, such as “New invoice”.
-- Header: one cell per column with a short noun. A sortable header shows an arrow for the order.
-- Row: one record. Its first cell identifies the record and is the row header.
-- Cell: one value. A status is a Badge, a number sits on the right.
-- Row actions (optional): a Menu at the end of the row with what you can do with the record.
-- Footer (optional): the bar below the rows, usually with Pagination.
+<Anatomy
+  label="A table with a search field and the button New invoice above it. It has the columns Invoice, Status and Amount, two rows with a menu each, and a line below that says 2 invoices."
+  parts={[
+    { target: '.medo-table__toolbar', name: 'Toolbar (optional)', text: 'Search, filters and the main action.', side: 'left' },
+    { target: '.medo-table__header', name: 'Header', text: 'One noun per column. An arrow shows the order.', side: 'right' },
+    { target: '.medo-table__body .medo-table__row', name: 'Row', text: 'One record. The first cell names it.', side: 'left' },
+    { target: '.medo-table__body .medo-table__row .medo-button', name: 'Actions (optional)', text: 'A Menu at the end of the row.', side: 'right' },
+    { target: '.medo-table__footer', name: 'Footer (optional)', text: 'Often the Pagination.', side: 'left' },
+  ]}
+>
+  <TableSpec />
+</Anatomy>
 
 ### Sizes
 
-Standard is the default density. The density sets the height of rows and header; a row grows when a cell wraps.
+`standard` is the default.
 
-| Density | Row | Header | Use for |
-| --- | --- | --- | --- |
-| `standard` | 48 px | 40 px | The default. Rows are easy to read and to hit. |
-| `compact` | 40 px | 36 px | Dense data, when people need many rows on screen at once. |
+| Density | Row | Use for |
+| --- | --- | --- |
+| `standard` | 48 px | The default. Easy to read and to press. |
+| `compact` | 40 px | Many rows for people who work with them all day. |
 
-A content table has no density: its rows are as high as their content, with 12 px above and below (`space-3`).
+A row gets higher when a text wraps.
 
 ### Alignment and spacing
 
-A table fills the width of its container. When the columns need more room, it scrolls inside its own frame, so the page never scrolls sideways.
+A Table fills its container. Without enough room it scrolls to the side, and the page around it stays.
 
-- Cells have 16 px padding on the left and right (`space-4`), 12 px in compact (`space-3`). Don’t add your own.
-- Set `align="end"` on the Column and on its Cells for numbers, amounts and counts. They get tabular figures and stay on one line.
-- Keep IDs, dates and codes on one line with `wrap={false}`. Other text wraps, and the row grows with it.
-- The checkbox column comes first and is 48 px wide (`space-12`). Row actions come last.
-- The toolbar and the footer have 12 px padding above and below and 16 px on the sides (`space-3`, `space-4`). Items in the toolbar are 8 px apart (`space-2`) and wrap when the bar gets narrow.
-- The header sticks to the top when the container has a fixed height and the rows scroll.
-- Below 640 px the Table keeps its columns and scrolls sideways. That suits comparison data such as prices; show records as List View cards instead. A content table (StaticTable) stacks instead: one block per row, each value under its column name.
+<Measure
+  label="A table: a cell has 16 px padding at its start."
+  lines={[
+    { kind: 'padding', target: '.medo-table__body .medo-table__row:last-child .medo-table__cell', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <TableSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Text to the edge of a cell | 16 px, in `compact` 12 px | `space-4`, `space-3` |
+| Toolbar and footer to the edge | 12 px and 16 px | `space-3`, `space-4` |
+| Parts of the toolbar | 8 px | `space-2` |
+
+- Numbers line up at the end of their column, all other values at the start.
+- Numbers, dates and codes stay in one line. Other text wraps.
+- On a phone show records as cards in a List View.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Header | `label-sm` | Sentence case, one or two words, a noun: “Customer”, “Due date”. It never wraps. |
-| Cell | `body-sm` | One value per cell, in the same format down the column. |
-| Number | `body-sm` | The same number of decimals in a column. The unit goes into the header. |
-| Row header | `body-sm` | The value that identifies the record: an invoice number, a name. Medium weight in a `StaticTable`. |
-| Code cell | `code-sm` | Token names, IDs and keys, on one line. |
-| Caption | `label-md` | Names the table in one to three words: “Plans and prices”. |
+| Header | `label-sm` | A noun, 1–2 words: “Due date”. |
+| Cell | `body-sm` | One value, always written the same way in a column. |
+| Number | `body-sm` | The same number of decimals. The unit is in the header. |
+| Code | `code-sm` | IDs and keys, in one line. |
+| Title of a static table | `label-md` | 1–3 words: “Plans and prices”. |
 
 <DoDont>
-  <Do caption="Name the unit once, in the header."><TableUnits /></Do>
-  <Dont caption="A unit in every cell hides the numbers."><TableUnits repeated /></Dont>
+  <Do caption="The unit stands once, in the header.">
+    <TableUnits />
+  </Do>
+  <Dont caption="In every cell it hides the numbers.">
+    <TableUnits repeated />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Sortable" body="A click on a header sorts by its column: ascending first, then descending. The sorted header is bold and keeps its arrow; the others show theirs on hover and focus. Make a column sortable when people look for the latest, the highest or a name."><TableInvoices label="Invoices, sortable" /></Variant>
-  <Variant title="Selectable" body="A checkbox column comes first, and the checkbox in the header selects all rows. Use it when people act on several records at once, and show those actions in a Bulk Action Bar."><TableInvoices label="Invoices, selectable" selectable /></Variant>
-  <Variant title="Compact" body="Rows are 40 px and the header 36 px high. For dense data that people work in for a long time; keep standard everywhere else."><TableInvoices label="Invoices, compact" density="compact" /></Variant>
-  <Variant title="Striped" body="Every second row is tinted. It helps the eye to stay in a row that runs across many columns."><TableInvoices label="Invoices, striped" striped /></Variant>
-  <Variant title="Loading" body="Skeleton rows in the shape of the data while it loads. The header stays, so nothing jumps when the rows arrive."><TableLoading /></Variant>
-  <Variant title="Empty" body="The header stays and an inline Empty State takes the place of the rows. It says why the table is empty and offers the way back."><TableEmpty /></Variant>
-  <Variant title="Static" body="`StaticTable` is a native table for reading: no sorting, no selection, no moving from cell to cell. Use it for simple data in content, such as plans and prices."><TablePlans /></Variant>
-  <Variant title="Content" body={'`StaticTable` with `variant="content"` is for documentation and running text. It has no frame and no header fill, only a line below each row, and sits flush with the text around it.'}><TableContent /></Variant>
+  <Variant title="To sort" body="A press on a header sorts, the next one turns the order around."><TableInvoices label="Invoices, sortable" /></Variant>
+  <Variant title="To select" body="For actions on several rows. They show in a Bulk Action Bar."><TableInvoices label="Invoices, selectable" selectable /></Variant>
+  <Variant title="Rows to open" body="A press on a row opens the record."><TableRowAction /></Variant>
+  <Variant title="Compact" body="More rows on one screen."><TableInvoices label="Invoices, compact" density="compact" /></Variant>
+  <Variant title="Striped" body="Every second row is gray. Helps with many columns."><TableInvoices label="Invoices, striped" striped /></Variant>
+  <Variant title="Without a frame" body="Inside a Card, which already has a border."><TableInvoices label="Invoices, plain" plain /></Variant>
+  <Variant title="Loading" body="Gray shapes in the place of the values. The header stays."><TableLoading /></Variant>
+  <Variant title="Empty" body="Says why there are no rows, and what to do."><TableEmpty /></Variant>
+  <Variant title="Not loaded" body="Says that nothing is lost and offers another try."><TableError /></Variant>
+  <Variant title="Static" body="To read only, such as prices."><TablePlans /></Variant>
+  <Variant title="In a text" body="Without a frame, only with lines."><TableContent /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="A row people can open."><TableState /></State>
+  <State name="Hover" text="The row gets a gray tint. Touch has no hover." target=".medo-table__body .medo-table__row"><TableState /></State>
+  <State name="Pressed" text="The tint gets darker." target=".medo-table__body .medo-table__row"><TableState /></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-table__body .medo-table__row"><TableState /></State>
+  <State name="Selected" text="A check, and the brand color behind the row."><TableState isSelected /></State>
+  <State name="Disabled" text="Can’t be opened or selected."><TableState isDisabled /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="List View" subtitle="Records with one main line, and the cards a table becomes below 640 px." />
-  <RelatedComponent component="Pagination" subtitle="Splits many rows into pages. It sits in the footer." />
-  <RelatedComponent component="Bulk Action Bar" subtitle="The actions for the rows that are selected." />
-  <RelatedComponent component="Empty State" subtitle="Takes the place of the rows when there is nothing to show." />
+  <RelatedComponent component="List View" subtitle="Shows records on a phone." />
+  <RelatedComponent component="Pagination" subtitle="Splits many rows into pages." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="Holds the actions for selected rows." />
+  <RelatedComponent component="Empty State" subtitle="Shows that there are no rows." />
 </Grid>

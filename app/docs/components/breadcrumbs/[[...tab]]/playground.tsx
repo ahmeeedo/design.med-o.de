@@ -58,7 +58,10 @@ const history: BreadcrumbItem[] = [
   { label: 'Website relaunch' },
 ];
 
-const PATHS = { four, six, long, section, project, history };
+/** One level and the current page, for the states. */
+const two: BreadcrumbItem[] = [{ label: 'Projects', href: '#' }, { label: 'Budget' }];
+
+const PATHS = { two, four, six, long, section, project, history };
 
 /** The manifest's options of the `items` control. */
 const PLAYGROUND_PATHS: Record<string, BreadcrumbItem[]> = {

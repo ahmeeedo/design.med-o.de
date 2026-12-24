@@ -118,3 +118,12 @@ export function CarouselAutoplay() {
     </Stack>
   );
 }
+
+/** A row at a fixed width, as a picture for the anatomy and the measures. */
+export function CarouselSpec({ narrow }: { narrow?: boolean }) {
+  return (
+    <div style={{ inlineSize: `var(--medo-size-width-${narrow ? '2xl' : '4xl'})` }}>
+      <CarouselAlbums title="Recently played" viewAll="View all" itemSize="sm" headingLevel={5} />
+    </div>
+  );
+}

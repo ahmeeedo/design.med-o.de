@@ -15,6 +15,8 @@ import { Image } from '@med-o/ui/image';
 
 /** As wide as a card in a grid, and narrower when the example frame is. */
 const CARD = { flex: '0 1 var(--medo-size-width-xl)', minInlineSize: 0 } as const;
+/** The same as a fixed width, for the pictures. */
+const SPEC = { inlineSize: 'var(--medo-size-width-xl)' } as const;
 /** As wide as a row in a list. */
 const ROW = {
   flex: '0 1 var(--medo-size-width-4xl)',
@@ -52,10 +54,10 @@ export function CardAnatomy() {
   return (
     <Card
       headingLevel={4}
-      title="Riverside bridge inspection"
+      title="Riverside bridge"
       subtitle="Updated 2 hours ago"
       media={photo('day')}
-      headerActions={<IconButton variant="ghost" size="sm" icon={<Ellipsis />} aria-label="More actions for Riverside bridge inspection" />}
+      headerActions={<IconButton variant="ghost" size="sm" icon={<Ellipsis />} aria-label="More actions for Riverside bridge" />}
       footer={
         <ButtonGroup context="footer">
           <Button variant="secondary" size="sm">
@@ -64,10 +66,17 @@ export function CardAnatomy() {
           <Button size="sm">Open inspection</Button>
         </ButtonGroup>
       }
-      style={CARD}
+      style={SPEC}
     >
       Photos, measurements and notes from the visit on March 12.
     </Card>
+  );
+}
+
+/** A card for the states: a link card, short enough for a small frame. */
+export function CardState() {
+  return (
+    <Card headingLevel={5} href="#" density="compact" title="Quarry" subtitle="24 photos" style={{ inlineSize: '100%' }} />
   );
 }
 
