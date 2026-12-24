@@ -49,16 +49,18 @@ export function EmptyStateExample({
   );
 }
 
-/** Every part at once: icon, title, description, the main action and a link as the second action. */
+/** Every part at once, as a picture: icon, title, description, the main action and a link as the second action. */
 export function EmptyStateAnatomy() {
   return (
-    <EmptyStateExample
-      headingLevel={4}
-      title="No team members yet"
-      description="Invite the people you work with. They get access to every project in this workspace."
-      action="Invite people"
-      link="Learn about roles"
-    />
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <EmptyState
+        headingLevel={5}
+        title="No team members yet"
+        description="Invite the people you work with."
+        action={{ label: 'Invite people' }}
+        secondaryAction={{ label: 'Learn about roles', href: '#' }}
+      />
+    </div>
   );
 }
 
@@ -101,6 +103,15 @@ export function EmptyStateInTable() {
           {[]}
         </TableBody>
       </Table>
+    </div>
+  );
+}
+
+/** The three sizes as pictures, one per call. */
+export function EmptyStateSize({ size }: { size: 'page' | 'section' | 'inline' }) {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+      <EmptyState size={size} headingLevel={5} title="No invoices yet" description="Invoices you send show up here." action={{ label: 'Create invoice' }} />
     </div>
   );
 }

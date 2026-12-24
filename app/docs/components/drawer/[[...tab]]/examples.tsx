@@ -21,6 +21,7 @@ import {
   User,
   Users,
   Wallet,
+  X,
 } from 'lucide-react';
 import { Avatar } from '@med-o/ui/avatar';
 import { Badge } from '@med-o/ui/badge';
@@ -28,6 +29,7 @@ import { Button, ButtonGroup } from '@med-o/ui/button';
 import { Checkbox, CheckboxGroup } from '@med-o/ui/checkbox';
 import { DialogTrigger } from '@med-o/ui/dialog';
 import { Drawer, type DrawerProps } from '@med-o/ui/drawer';
+import { IconButton } from '@med-o/ui/icon-button';
 import { DescriptionItem, DescriptionList } from '@med-o/ui/list';
 import { NavItem, NavList, type NavItemProps } from '@med-o/ui/navigation';
 import { Switch } from '@med-o/ui/switch';
@@ -271,5 +273,34 @@ export function DrawerUnsaved({ label }: { label: string }) {
         )}
       </Drawer>
     </DialogTrigger>
+  );
+}
+
+/** An open drawer without its trigger and its scrim: the component's HTML with live controls, as a picture. */
+export function DrawerSpecimen({ title }: { title: string }) {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)', maxInlineSize: '100%' }} inert>
+      <div className="medo-drawer" style={{ maxInlineSize: '100%' }}>
+        <div className="medo-drawer__dialog">
+          <div className="medo-drawer__header">
+            <p className="medo-drawer__title">{title}</p>
+            <IconButton variant="ghost" icon={<X />} aria-label="Close" tooltip={false} />
+          </div>
+          <div className="medo-drawer__body">
+            <CheckboxGroup label="Status" defaultValue={['open']}>
+              <Checkbox value="open">Open</Checkbox>
+              <Checkbox value="overdue">Overdue</Checkbox>
+              <Checkbox value="paid">Paid</Checkbox>
+            </CheckboxGroup>
+          </div>
+          <div className="medo-drawer__footer">
+            <ButtonGroup>
+              <Button variant="secondary">Reset</Button>
+              <Button>Apply</Button>
+            </ButtonGroup>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

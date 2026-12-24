@@ -17,7 +17,9 @@ keywords: [banner, callout, message, notice, inline message]
 
 ## Overview
 
-An Alert is a message inside the page that stays: it is there until its cause is gone or the user dismisses it. Every alert has a title, an icon and a tone, so color is never the only signal. It is plain markup with no behavior of its own; only the optional close button is an Icon Button.
+An Alert is a message on the page. It stays until its cause is gone or people close it.
+
+A short message right after an action is a Toast. A question that needs an answer is an Alert Dialog.
 
 <UsageWhen />
 
@@ -25,68 +27,89 @@ An Alert is a message inside the page that stays: it is there until its cause is
 
 ### Anatomy
 
-<Example><AlertAnatomy /></Example>
-
-- Container: a tinted surface with a border. Its colors come from the tone.
-- Icon: shows the tone together with the color. It is set by the tone and is decorative.
-- Title: says what happened. The only part every alert needs.
-- Description (optional): says what to do next. It can hold several paragraphs or a list.
-- Actions (optional): at most two text buttons below the text, the main one first.
-- Close button (optional): an Icon Button in the top corner at the end. It appears when you set `onDismiss`.
+<Anatomy
+  label="A yellow alert with an icon, the title Storage is almost full, a description, two text buttons and a close button."
+  parts={[
+    { target: '.medo-alert__icon', name: 'Icon', text: 'Shows the tone, together with the color.', side: 'left' },
+    { target: '.medo-alert__title', name: 'Title', text: 'Says what happened. Every Alert has one.', at: 0.15 },
+    { target: '.medo-alert__description', name: 'Description (optional)', text: 'Says what to do next.', side: 'right' },
+    { target: '.medo-alert__actions', name: 'Actions (optional)', text: 'At most two text buttons, the main one first.', side: 'left' },
+    { target: '.medo-alert__close', name: 'Close button (optional)', text: 'Only when it is safe to hide the message.', side: 'right' },
+  ]}
+>
+  <AlertAnatomy />
+</Anatomy>
 
 ### Sizes
 
-The Alert has one size. You don’t set it: the text decides the height, the container the width. The variant changes the padding, not the type or the icon.
+An Alert has one size. The text sets the height, and the container sets the width.
 
-| Variant | Padding | Icon | Use for |
-| --- | --- | --- | --- |
-| Inline | 16 px | 20 px | A message in the content, above the area it is about. |
-| Banner | 8 px above and below, 24 px on the sides | 20 px | A state of the whole app, full width above the header. |
+| Variant | Padding | Use for |
+| --- | --- | --- |
+| Inline | 16 px | A message above the content it is about. |
+| Banner | 8 px, at the sides 24 px | A state of the whole app, above the header. |
 
 ### Alignment and spacing
 
-An inline Alert fills the width of its container and has no margin of its own. Place it above the content it is about and keep 16 px (`layout-gap-content`) to that content.
+Put an Alert above the content it is about, and as wide as this content.
 
-- Icon, text and close button sit 12 px apart (`space-3`). In an inline alert the icon and the close button stay on the first line when the text wraps; in a banner they are centered on its height.
-- The actions start 12 px below the text and sit 16 px apart (`space-4`). Text buttons have no padding, so the usual 8 px would join them.
-- A banner has no radius and only a bottom border, so it sits flush with the top and the sides of the page. Show one banner at a time: the most urgent one.
-- In a banner, title, description and actions share one line, 12 px apart (`space-3`). What does not fit wraps to the next line.
-- Long words and addresses break instead of widening the page.
-- Below 640 px nothing changes: the text wraps and a second action moves below the first when the two no longer fit side by side.
+<Measure
+  label="An alert: 16 px padding, and 12 px between the icon and the text."
+  lines={[
+    { kind: 'padding', target: '.medo-alert', side: 'left', token: 'space-4', place: 'bottom' },
+    { kind: 'gap', from: '.medo-alert__icon', to: '.medo-alert__content', axis: 'inline', token: 'space-3', place: 'top' },
+  ]}
+>
+  <AlertAnatomy />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Text to the edge | 16 px | `space-4` |
+| Icon, text and close button | 12 px | `space-3` |
+| Text and buttons | 12 px | `space-3` |
+| Alert to the content below | 16 px | `layout-gap-content` |
+
+- A banner fills the page from edge to edge. Its text and buttons stand in one line and wrap on a phone.
+- Show one banner at a time, the most urgent one.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `label-md` | Sentence case. Says what happened: “Your trial ends in 3 days”. |
-| Description | `body-sm` | Says what to do next: “Choose a plan to keep your projects.” |
-| Action | `label-md` | 1–3 words, starts with a verb: “Choose a plan”. |
-| Banner title | `label-md` | Fits one line on a desktop: “Maintenance on Sunday, 2–4 am.” |
-
-Write the title so that it works alone, and leave the description out when the title says it all. Keep the description to one or two sentences.
+| Title | `label-md` | What happened, sentence case: “Your trial ends in 3 days”. |
+| Description | `body-sm` | What to do next, one or two sentences. Leave it out when the title says it all. |
+| Action | `label-md` | A verb, 1–3 words: “Choose a plan”. |
+| Title of a banner | `label-md` | One line: “Maintenance on Sunday, 2–4 am.” |
 
 <DoDont>
-  <Do caption="Say what happened and what to do next."><AlertMessage tone="danger" title="Payment failed">Check your card details and try again.</AlertMessage></Do>
-  <Dont caption="A title that names neither the cause nor a way forward."><AlertMessage tone="danger" title="Error">Something went wrong.</AlertMessage></Dont>
+  <Do caption="Say what happened and what to do next.">
+    <AlertMessage tone="danger" title="Payment failed">Check your card details and try again.</AlertMessage>
+  </Do>
+  <Dont caption="Nobody knows what is wrong or what helps.">
+    <AlertMessage tone="danger" title="Error">Something went wrong.</AlertMessage>
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Info" body="Good to know, nothing is at risk: a new feature, a changed setting. Info is the default tone."><AlertMessage title="CSV export is here">Find it in the export menu of every report.</AlertMessage></Variant>
-  <Variant title="Success" body="Something is done and the result stays relevant. For feedback right after an action, use a Toast."><AlertMessage tone="success" title="Domain verified">Emails now come from your own address.</AlertMessage></Variant>
-  <Variant title="Warning" body="A risk ahead. Nothing has failed yet, and the user can still prevent it."><AlertMessage tone="warning" title="Trial ends in 3 days">Pick a plan to keep your projects.</AlertMessage></Variant>
-  <Variant title="Danger" body="Something failed or blocks the user. It stays until the problem is solved."><AlertMessage tone="danger" title="Sync failed">Check your connection and try again.</AlertMessage></Variant>
-  <Variant title="With actions" body="A way forward right in the alert. At most two text buttons, the main one first."><AlertActions /></Variant>
-  <Variant title="Dismissible" body="A close button, only when it is safe to hide the message. Danger alerts usually stay until the problem is solved. A closed alert fades and gives up its place, so the page does not jump."><AlertDismissible /></Variant>
-  <Variant title="Banner" body="Full width above the app header, for a state of the whole app such as maintenance or an outage. One at a time."><AlertBanner /></Variant>
+  <Variant title="Info" body="Good to know, nothing is at risk. The default."><AlertMessage tone="info" title="CSV export is here">Find it in the export menu of every report.</AlertMessage></Variant>
+  <Variant title="Success" body="Something is done, and the result stays important."><AlertMessage tone="success" title="Domain verified">Emails now come from your own address.</AlertMessage></Variant>
+  <Variant title="Warning" body="Something can go wrong, and people can still prevent it."><AlertMessage tone="warning" title="Trial ends in 3 days">Pick a plan to keep your projects.</AlertMessage></Variant>
+  <Variant title="Danger" body="Something failed. It stays until the problem is solved."><AlertMessage tone="danger" title="Sync failed">Check your connection and try again.</AlertMessage></Variant>
+  <Variant title="With actions" body="A way out right in the message."><AlertActions /></Variant>
+  <Variant title="Can be closed" body="Only when nothing gets lost with it. A danger Alert stays."><AlertDismissible /></Variant>
+  <Variant title="Banner" body="For the whole app, such as during maintenance."><AlertBanner /></Variant>
 </Variants>
+
+An Alert has no states.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Toast" subtitle="Short feedback after an action. It disappears on its own." />
-  <RelatedComponent component="Alert Dialog" subtitle="A decision that needs an answer before the user goes on." />
-  <RelatedComponent component="Text Field" subtitle="Label, input and error text as one unit, for the error of one field." />
-  <RelatedComponent component="Badge" subtitle="A short status label on one object, not a message." />
+  <RelatedComponent component="Toast" subtitle="Says for a moment what an action did." />
+  <RelatedComponent component="Alert Dialog" subtitle="Asks a question before something serious happens." />
+  <RelatedComponent component="Text Field" subtitle="Shows the error of one field." />
+  <RelatedComponent component="Badge" subtitle="Shows the status of one object." />
 </Grid>

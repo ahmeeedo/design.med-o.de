@@ -53,7 +53,17 @@ The title of an Alert Dialog is one step smaller than the title of a Dialog.
 
 ## Structure
 
-Size md. The width is fixed; the height follows the content until the window reaches the padding of the scrim. From there the body scrolls, and the rows marked “scrolls” apply. The gap of the header is the space between the title and the close button. The border of the window and the dividers are 1 px wide (`border-width-thin`).
+Size `md`. The width is fixed; the height follows the content until the window reaches the padding of the scrim. From there the body scrolls, and the rows marked “scrolls” apply. The gap of the header is the space between the title and the close button. The border of the window and the dividers are 1 px wide (`border-width-thin`).
+
+<Measure
+  label="A dialog: 24 px at the start of the header and below the footer."
+  lines={[
+    { kind: 'padding', target: '.medo-dialog__header', side: 'left', token: 'space-6', place: 'top' },
+    { kind: 'padding', target: '.medo-dialog__footer', side: 'bottom', token: 'space-6' },
+  ]}
+>
+  <DialogAnatomy />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
@@ -63,10 +73,10 @@ Size md. The width is fixed; the height follows the content until the window rea
 | Window | Width | 560 / 35 | `size-width-4xl` |
 | Window | Border radius | 12 / 0.75 | `radius-lg` |
 | Header | Padding top, left | 24 / 1.5 | `space-6` |
-| Header | Padding right, bottom | 16 / 1 | `space-4` |
+| Header | Padding end, bottom | 16 / 1 | `space-4` |
 | Header | Gap | 16 / 1 | `space-4` |
 | Title | Gap below | 4 / 0.25 | `space-1` |
-| Body | Padding left, right | 24 / 1.5 | `space-6` |
+| Body | Padding start, end | 24 / 1.5 | `space-6` |
 | Body, no footer | Padding bottom | 24 / 1.5 | `space-6` |
 | Body, scrolls | Padding top, bottom | 16 / 1 | `space-4` |
 | Footer | Padding | 24 / 1.5 | `space-6` |
@@ -77,7 +87,7 @@ The two shapes below 640 px. Bar and body belong to the fullscreen dialog, which
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
-| Bar | Padding left, right | 8 / 0.5 | `space-2` |
+| Bar | Padding start, end | 8 / 0.5 | `space-2` |
 | Bar | Gap | 8 / 0.5 | `space-2` |
 | Body | Padding | 16 / 1 | `space-4` |
 | Body | Gap of its blocks | 16 / 1 | `space-4` |

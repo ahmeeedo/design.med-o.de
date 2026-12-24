@@ -3,9 +3,9 @@
  * a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { ToastExample, ToastPlayground } from './playground';
+import { ToastExample, ToastPlayground, ToastSpecimen } from './playground';
 
-const route = componentRoute('toast', { ToastExample }, { playground: { stage: ToastPlayground } });
+const route = componentRoute('toast', { ToastExample, ToastSpecimen }, { playground: { stage: ToastPlayground } });
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

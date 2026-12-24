@@ -3,12 +3,10 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { TooltipButton, TooltipIcon, TooltipPlaced, TooltipSpecimen, TooltipTag } from './examples';
+import { TooltipAnatomy, TooltipButton, TooltipIcon, TooltipPlaced, TooltipSpecimen, TooltipTag } from './examples';
 import { TooltipPlayground } from './playground';
 
-const route = componentRoute(
-  'tooltip',
-  { TooltipIcon, TooltipButton, TooltipPlaced, TooltipTag, TooltipSpecimen },
+const route = componentRoute('tooltip', { TooltipAnatomy, TooltipButton, TooltipIcon, TooltipPlaced, TooltipSpecimen, TooltipTag },
   { playground: { stage: TooltipPlayground, controls: ['placement'] } },
 );
 

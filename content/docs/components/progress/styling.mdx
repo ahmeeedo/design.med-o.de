@@ -38,6 +38,16 @@ Only the Progress bar has text. The value uses tabular figures and stays on one 
 
 The default sizes. A Progress bar and a Skeleton fill the width of their container; the heights and gaps are fixed.
 
+<Measure
+  label="A progress bar: a track of 8 px, with 8 px above and below it."
+  lines={[
+    { kind: 'size', target: '.medo-progress__track', axis: 'block', token: 'space-2', place: 'left' },
+    { kind: 'gap', from: '.medo-progress__header', to: '.medo-progress__track', axis: 'block', token: 'space-2' },
+  ]}
+>
+  <ProgressAnatomy />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Progress bar | Gap between header, track and description | 8 / 0.5 | `space-2` |

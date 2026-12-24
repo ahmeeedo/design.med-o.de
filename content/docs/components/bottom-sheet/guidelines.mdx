@@ -17,7 +17,9 @@ keywords: [sheet, action sheet, mobile dialog]
 
 ## Overview
 
-A Bottom Sheet is a modal layer that slides up from the bottom edge of a small screen. It holds one short task (a choice, a few actions, a filter) within reach of the thumb, and the page stays visible behind it. It is built on React Aria Modal and Dialog, so the focus stays inside and returns to the trigger. Menu, Combobox and a Select with several values open one on their own below 640 px.
+A Bottom Sheet slides up from the bottom of a phone. It holds one short task within reach of the thumb: a choice, a few actions or a filter.
+
+Menu, Popover, Combobox and a Select with several values open one by themselves on a phone.
 
 <UsageWhen />
 
@@ -25,69 +27,89 @@ A Bottom Sheet is a modal layer that slides up from the bottom edge of a small s
 
 ### Anatomy
 
-The picture shows an open sheet. Press the button to try the real one. It fills the width of the viewport at every size, so it is best seen on a phone or in a narrow window.
+<Anatomy
+  label="An open sheet with a handle, a back button, the title Notifications, a close button, two checkboxes and the button Save."
+  parts={[
+    { target: '.medo-sheet__handle', name: 'Handle', text: 'Shows that people can swipe the sheet down.' },
+    { target: '.medo-sheet__header .medo-button', name: 'Back button (optional)', text: 'Only in a second view.', side: 'left' },
+    { target: '.medo-sheet__title', name: 'Title', text: 'Names the task.', at: 0.15 },
+    { target: '.medo-sheet__header .medo-button:last-child', name: 'Close button', text: 'Always there, because not everybody can swipe.', side: 'right' },
+    { target: '.medo-sheet__content', name: 'Content', text: 'A list, a few controls or a short text. It scrolls when there is no more room.', side: 'left' },
+    { target: '.medo-sheet__footer', name: 'Footer (optional)', text: 'The button that applies the changes. It stays while the content scrolls.', side: 'left' },
+  ]}
+>
+  <SheetAnatomy />
+</Anatomy>
 
-<Example><SheetNotifications /></Example>
-
-- Scrim: dims the page behind the sheet. A tap on it closes the sheet.
-- Handle: a short bar at the top. It shows that the sheet can be swiped down.
-- Header: the title and the close button. Together with the handle it is the area that takes the swipe.
-- Title: names the task. It is required, because it also names the dialog.
-- Back button (optional): before the title, in a second view.
-- Content: what the task needs: a list, a few controls, a short text. It scrolls when it is taller than the sheet.
-- Footer (optional): stays at the bottom while the content scrolls. It holds the button that applies the changes.
+A scrim dims the page behind the sheet. A tap on it closes the sheet.
 
 ### Sizes
 
-The Bottom Sheet has one width and two heights. It always fills the width of the viewport, and `height` sets how high it is. `content` is the default.
+A sheet is always as wide as the screen. You choose its height.
 
 | Height | Measure | Use for |
 | --- | --- | --- |
-| `content` | As high as the content, at most 90 % of the viewport | A short list, a few controls, a short text. |
-| `full` | 90 % of the viewport, fixed | Content with a search. The list gets shorter while the user types, and the sheet stays where it is. |
+| `content` | As high as the content, up to 90% of the screen | The default. |
+| `full` | Always 90% of the screen | Content with a search. The list gets shorter while people type, and the sheet does not jump. |
 
 ### Alignment and spacing
 
-The sheet sits at the bottom edge of the viewport and fills its width. The top corners are rounded by 16 px (`radius-xl`), and at least 10 % of the page stays visible above it.
+Text and controls line up with the title, 16 px from the edge. A list runs from edge to edge.
 
-- The handle is 32 px wide and 4 px high. It is centered, 8 px (`space-2`) below the top edge and 4 px (`space-1`) above the header.
-- The title starts 16 px (`space-4`) from the edge. The close button is 48 px (`size-control-lg`) and ends 8 px (`space-2`) from the edge.
-- With a back button the header starts 4 px (`space-1`) from the edge, and the title follows 8 px (`space-2`) after the button.
-- The content area has no padding, so a list can run from edge to edge. Give text and form controls 16 px (`space-4`) at the sides, so they line up with the title.
-- The footer has 16 px (`space-4`) of padding and a line above it. Its buttons fill the width and stack 8 px (`space-2`) apart, the primary one on top.
-- On devices with a home indicator, the footer adds the safe area below its padding. Without a footer, the content does.
-- The sheet is made for viewports below 640 px, but it does not check the viewport itself. From 640 px, render a Popover, a Menu or a Dialog instead.
+<Measure
+  label="The parts of a sheet: 16 px at the start of the title, 16 px around the footer."
+  lines={[
+    { kind: 'padding', target: '.medo-sheet__footer', side: 'left', token: 'space-4', place: 'bottom' },
+    { kind: 'size', target: '.medo-sheet__footer .medo-button', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <SheetAnatomy />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Text and controls to the edge | 16 px | `space-4` |
+| Footer to its button | 16 px | `space-4` |
+| Two buttons in the footer | 8 px | `space-2` |
+
+- Two buttons stand below each other, the main action on top.
+- From 640 px use a Popover, a Menu or a Dialog instead. The sheet does not change by itself.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `heading-sm` | The task, in 1–3 words. |
-| Button | `label-lg` | A verb for what it applies. |
-| Count | `caption` | What is selected so far. |
-
-Name the task or the object in the title: “Share project”, “Q3-Report.pdf”. For a list of options, use the label of the field. A button in the footer says what it applies: “Save”, “Show 128 files”. Select and Combobox show a count above their “Done” button: “3 selected”. The close and back buttons have no visible text. They are named “Close” and “Back”, in English and German out of the box.
+| Title | `heading-sm` | The task or the object, 1–3 words: “Share project”, “Q3-Report.pdf”. |
+| Button | `label-lg` | A verb for what it does: “Save”, “Show 128 files”. |
+| Count | `caption` | Above “Done” in Select and Combobox: “3 selected”. |
+| Back and close | Not visible | Built in: “Back”, “Close”. |
 
 <DoDont>
-  <Do caption="Name the task. The title is read out when the sheet opens."><SheetSpecimen title="Share project">Everyone with the link can view the project.</SheetSpecimen></Do>
-  <Dont caption="A title that fits every sheet. It does not say what the user is about to change."><SheetSpecimen title="Options">Everyone with the link can view the project.</SheetSpecimen></Dont>
+  <Do caption="The title says what the sheet changes.">
+    <SheetSpecimen title="Share project">Everyone with the link can view the project.</SheetSpecimen>
+  </Do>
+  <Dont caption="A title that fits every sheet says nothing.">
+    <SheetSpecimen title="Options">Everyone with the link can view the project.</SheetSpecimen>
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="Content height" body="The default. The sheet is as high as its content, up to 90 % of the viewport. Use it for a short list or a few controls."><SheetSort /></Variant>
-  <Variant title="Full height" body="A fixed 90 % of the viewport. Use it when the content has a search: the list changes while the user types, and the sheet does not jump."><SheetMembers /></Variant>
-  <Variant title="With a footer" body="Buttons that stay in view while the content scrolls. Use a footer when changes must be applied, with the primary button on top."><SheetFilter /></Variant>
-  <Variant title="Second view" body="A back button before the title. Use it to go one step deeper, such as into a folder, instead of opening a second sheet."><SheetMove /></Variant>
-  <Variant title="Scrim does not close" body="A tap on the scrim does nothing. Use it when a stray tap would lose what the user typed. The close button, Esc and a swipe still close the sheet."><SheetRename /></Variant>
+  <Variant title="As high as the content" body="For a short list or a few controls."><SheetSort /></Variant>
+  <Variant title="Full height" body="With a search. The sheet stays where it is while the list changes."><SheetMembers /></Variant>
+  <Variant title="With a footer" body="When changes only count after a button. The main action is on top."><SheetFilter /></Variant>
+  <Variant title="Second view" body="A step deeper, such as into a folder. Never open a second sheet for it."><SheetMove /></Variant>
+  <Variant title="With typed text" body="A tap on the scrim does nothing, so nobody loses text by accident. The close button and the swipe still work."><SheetRename /></Variant>
 </Variants>
+
+A Bottom Sheet has no states of its own.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Dialog" subtitle="A modal layer in the center, for desktop and for longer forms." />
-  <RelatedComponent component="Popover" subtitle="Opens next to its trigger and does not block the page. For desktop." />
-  <RelatedComponent component="Menu" subtitle="A list of actions. Below 640 px it opens in a Bottom Sheet on its own." />
-  <RelatedComponent component="Drawer" subtitle="A modal panel that slides in from the side, for details, filters and navigation." />
+  <RelatedComponent component="Dialog" subtitle="Holds a short task on larger screens." />
+  <RelatedComponent component="Popover" subtitle="Holds a few controls next to a button." />
+  <RelatedComponent component="Menu" subtitle="Offers a list of actions." />
+  <RelatedComponent component="Drawer" subtitle="Slides in from the side, for filters and details." />
 </Grid>

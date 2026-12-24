@@ -72,8 +72,8 @@ export function Inbox({ unread }: { unread: number }) {
 
 ## Notes
 
-- All three render on the server. They need no client component around them.
-- Pass an icon as `icon`, not as a child. The Badge hides `icon` from screen readers and sizes it to 12 px; `dot` wins when both are set.
-- `BadgeCount` renders nothing at 0, so you don’t need a condition around it. Update the name of its parent in the same step.
+- All three also render on the server.
+- Pass an icon as `icon`, not as a child. With `dot` the icon is not shown.
+- `BadgeCount` renders nothing at 0. You don’t need a condition around it.
 
 <StorybookCard />

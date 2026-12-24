@@ -36,6 +36,17 @@ All text is centered. Title and description wrap, and a long word breaks instead
 
 Size `page`. The Empty State fills the width of its container and stacks its parts in the center; the height follows the content.
 
+<Measure
+  label="An empty state in the size section: 32 px above, an icon of 48 px, and 12 px to the text."
+  lines={[
+    { kind: 'padding', target: '.medo-empty-state', side: 'top', token: 'space-8' },
+    { kind: 'size', target: '.medo-icon-tile', axis: 'block', token: 'size-control-lg', place: 'left' },
+    { kind: 'gap', from: '.medo-icon-tile', to: '.medo-empty-state__content', axis: 'block', token: 'space-3' },
+  ]}
+>
+  <EmptyStateSize size="section" />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Padding top, bottom | 48 / 3 | `space-12` |

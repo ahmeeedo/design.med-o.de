@@ -3,12 +3,10 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { PopoverDetails, PopoverFilter, PopoverForm, PopoverLinks, PopoverToggletip, ToggletipSpecimen } from './examples';
+import { PopoverAnatomy, PopoverDetails, PopoverFilter, PopoverForm, PopoverLinks, PopoverToggletip, ToggletipSpecimen } from './examples';
 import { PopoverPlayground } from './playground';
 
-const route = componentRoute(
-  'popover',
-  { PopoverFilter, PopoverForm, PopoverDetails, PopoverLinks, PopoverToggletip, ToggletipSpecimen },
+const route = componentRoute('popover', { PopoverAnatomy, PopoverDetails, PopoverFilter, PopoverForm, PopoverLinks, PopoverToggletip, ToggletipSpecimen },
   { playground: { stage: PopoverPlayground, controls: ['size', 'placement', 'primaryAction', 'overlay'] } },
 );
 

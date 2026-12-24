@@ -30,6 +30,16 @@ The message wraps and is never cut. Long words break, so an address or a file na
 
 The toast from 640 px. Padding and gaps are fixed; the height follows the message. The width follows the longest visible message, from 400 to 560 px, and every visible toast takes that width. The region sits on `layer-toast` (600), above dialogs and popovers.
 
+<Measure
+  label="A toast: 48 px high, and 16 px before the message."
+  lines={[
+    { kind: 'size', target: '.medo-toast', axis: 'block', token: 'size-control-lg' },
+    { kind: 'padding', target: '.medo-toast', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <ToastSpecimen message="Invoice 2041 deleted" action="Undo" />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Region | Distance to the bottom and the end edge | 24 / 1.5 | `space-6` |
@@ -38,13 +48,13 @@ The toast from 640 px. Padding and gaps are fixed; the height follows the messag
 | Container | Max width | 560 / 35 | `size-width-4xl` |
 | Container | Min height | 48 / 3 | `size-control-lg` |
 | Container | Padding | 8 / 0.5 | `space-2` |
-| Container | Padding at the start | 16 / 1 | `space-4` |
+| Container | Padding start | 16 / 1 | `space-4` |
 | Container | Border radius | 8 / 0.5 | `radius-md` |
 | Message, action, close button | Gap | 8 / 0.5 | `space-2` |
 | Message | Padding above, below | 4 / 0.25 | `space-1` |
 | Action, close button | Height | 32 / 2 | `size-control-sm` |
 | Action, close button | Border radius | 4 / 0.25 | `radius-sm` |
-| Action | Padding left, right | 12 / 0.75 | `space-3` |
+| Action | Padding start, end | 12 / 0.75 | `space-3` |
 | Close button | Width | 32 / 2 | `size-control-sm` |
 | Close icon | Size | 16 / 1 | `size-icon-sm` |
 

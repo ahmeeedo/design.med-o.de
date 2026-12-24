@@ -81,9 +81,9 @@ export function SortOrder() {
 
 ## Notes
 
-- Wrap the trigger and the sheet in a `DialogTrigger`, or control it with `isOpen` and `onOpenChange`. Inside a `DialogTrigger` the trigger says whether the sheet is open, and the focus returns to it without code.
-- Pass `footer` as a function when a button closes the sheet: `footer={(close) => <Button onPress={close}>Save</Button>}`. The sheet then closes the same way as with Esc, and the focus returns to the trigger.
-- Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view the next time, and the title matches what the user expects.
-- Save or discard in `onOpenChange`, not only in your footer buttons. With `isDismissable={false}` and `isKeyboardDismissDisabled`, the close button and the swipe still close the sheet.
+- Put the button and the sheet into a `DialogTrigger`. The focus then returns to the button by itself.
+- Pass `footer` as a function when a button closes the sheet: `footer={(close) => …}`.
+- Save or discard in `onOpenChange`, not only in your buttons. The close button and the swipe always close the sheet.
+- Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view again.
 
 <StorybookCard />

@@ -32,16 +32,15 @@ An Alert Dialog holds only its two buttons:
 
 ## For designers
 
-- Name the task in the title and take up its verb in the main action: “Invite member” and “Send invite”. A screen reader announces the title first, so the button is clear before the user reaches it.
-- Put the field the user fills in first at the top. The focus starts in the first field, and a field in the wrong place makes keyboard users go back.
-- Keep the close button when the dialog has no main action. Without a footer there is no Cancel, and the X is then the only visible way out.
-- Don’t rely on red for a destructive action. The title and the button name what is deleted, and the icon of an Alert Dialog only repeats the tone.
-- Write the Cancel label of an Alert Dialog so it says what stays: “Keep editing”. The focus starts there and Esc chooses it, so it has to be the safe answer.
-- Choose the shape below 640 px by the content: fullscreen for a form, because the on-screen keyboard needs the space, and a Bottom Sheet for a short text with one action.
+- Name the task in the title and use its verb in the button. A screen reader says the title first.
+- Put the field people fill in first at the top. The focus starts there.
+- Keep the close button when there is no main action. It is then the only visible way out.
+- Don’t rely on red alone. Title and button say what gets deleted.
+- Write the Cancel button of an Alert Dialog as the safe answer. The focus starts there, and Esc chooses it.
 
 ## For developers
 
-- Pass the short explanation as `description`, not as a paragraph in the body. Every form of the dialog, the sheet on phones too, links it with `aria-describedby`, so it is read when the dialog opens.
+- Pass a short explanation as `description`. Screen readers then read it when the window opens.
 
 ## Test results
 

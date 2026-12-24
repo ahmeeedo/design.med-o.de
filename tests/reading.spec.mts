@@ -81,7 +81,7 @@ test('do and don’t: equal frames side by side, each side in one piece on a pho
   expect(dontFrame).toBeLessThan(dontList);
   // A page without a pair shows the two lists alone, side by side, with no empty frame row above them.
   await page.setViewportSize(DESKTOP);
-  await page.goto('/docs/components/dialog');
+  await page.goto('/docs/components/container');
   const lists = page.locator('[data-block="do-dont"]');
   await expect(lists.locator('[data-part="example"]')).toHaveCount(0);
   const [first, second] = await lists.locator('ul').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));

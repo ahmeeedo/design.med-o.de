@@ -92,8 +92,8 @@ export function EditProfile({ save }: { save: (data: FormData) => Promise<void> 
 
 ## Notes
 
-- Put the trigger and the Drawer in a `DialogTrigger`. The trigger then opens the drawer and gets the focus back when it closes. Use `isOpen` and `onOpenChange` only when something other than a press opens it.
-- Set `isDirty` as soon as a field changes. Closing then asks “Discard changes?”, and a click on the scrim no longer closes the drawer.
-- After saving, call the `close` that `children` and `footer` get as a function. It closes without asking; wire `cancel` to the Cancel button, which asks when `isDirty` is set.
+- Put the button and the drawer into a `DialogTrigger`. The focus then returns to the button by itself.
+- Set `isDirty` as soon as a field changes. Closing then asks first.
+- Children and `footer` can be functions. Their `close` closes without asking, their `cancel` asks.
 
 <StorybookCard />

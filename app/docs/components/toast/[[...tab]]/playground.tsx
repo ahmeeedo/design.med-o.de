@@ -7,6 +7,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
 import { Button } from '@med-o/ui/button';
 import { ToastRegion, toast, type ToastOptions } from '@med-o/ui/toast';
 
@@ -83,5 +84,22 @@ export function ToastExample({
       </Button>
       <PageToastRegion />
     </>
+  );
+}
+
+/** A toast as it looks when it is open: the component's HTML, as a picture without a region. */
+export function ToastSpecimen({ message, action }: { message: string; action?: string }) {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', maxInlineSize: '100%' }} inert>
+      <div className="medo-toast" style={{ minInlineSize: 0 }}>
+        <div className="medo-toast__content">
+          <span className="medo-toast__message">{message}</span>
+        </div>
+        {action && <span className="medo-toast__button medo-toast__action">{action}</span>}
+        <span className="medo-toast__button medo-toast__close">
+          <X aria-hidden="true" />
+        </span>
+      </div>
+    </div>
   );
 }

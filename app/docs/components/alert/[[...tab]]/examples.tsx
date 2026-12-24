@@ -37,37 +37,29 @@ export function AlertMessage({ tone, title, children }: { tone?: AlertTone; titl
   );
 }
 
-/** Every part at once: icon, title, description, two actions and the close button. */
+/** Every part at once, as a picture for the anatomy: icon, title, description, two actions and the close button. */
 export function AlertAnatomy() {
-  const { open, announce, dismiss, show } = useDismiss();
-  if (!open) {
-    return (
-      <Button variant="secondary" size="sm" autoFocus onPress={show}>
-        Show storage warning again
-      </Button>
-    );
-  }
   return (
-    <Alert
-      tone="warning"
-      title="Storage is almost full"
-      style={WIDTH}
-      actions={
-        <>
-          <Button variant="text" size="sm">
-            Upgrade storage
-          </Button>
-          <Button variant="text" size="sm">
-            Manage files
-          </Button>
-        </>
-      }
-      dismissLabel="Dismiss storage warning"
-      announce={announce}
-      onDismiss={dismiss}
-    >
-      You use 9.2 GB of 10 GB. Delete files or upgrade to keep uploading.
-    </Alert>
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', maxInlineSize: '100%' }}>
+      <Alert
+        tone="warning"
+        title="Storage is almost full"
+        actions={
+          <>
+            <Button variant="text" size="sm">
+              Upgrade storage
+            </Button>
+            <Button variant="text" size="sm">
+              Manage files
+            </Button>
+          </>
+        }
+        dismissLabel="Dismiss storage warning"
+        onDismiss={() => {}}
+      >
+        You use 9.2 GB of 10 GB. Delete files or upgrade.
+      </Alert>
+    </div>
   );
 }
 
