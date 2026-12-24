@@ -13,7 +13,17 @@ A Grid sets no type.
 
 ## Structure
 
-A Grid is a CSS grid with equal columns and one gap for columns and rows. The gap is the spacing rule `items`, which equals the gutter of the layout grid.
+Equal columns and one gap for columns and rows. The gap is the spacing rule `items`.
+
+<Measure
+  label="Four cards in two columns with the gap between the columns and between the rows."
+  lines={[
+    { kind: 'gap', from: '.medo-grid > :nth-child(1)', to: '.medo-grid > :nth-child(2)', axis: 'inline', token: 'layout-gap-items' },
+    { kind: 'gap', from: '.medo-grid > :nth-child(2)', to: '.medo-grid > :nth-child(4)', axis: 'block', token: 'layout-gap-items' },
+  ]}
+>
+  <GridSpec />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
@@ -21,7 +31,7 @@ A Grid is a CSS grid with equal columns and one gap for columns and rows. The ga
 | Grid | Gap, below 640 px | 16 / 1 | `layout-gap-items` |
 | Grid | Gap, from 640 px | 24 / 1.5 | `layout-gap-items` |
 
-With `gap` you set another spacing rule. Every rule has one value per layout mode, so no rule needs a breakpoint in your code.
+With `gap` you set another rule. Each one knows its value for every screen, so your code needs no breakpoint.
 
 | Rule | Below 640 px | From 640 px | From 1024 px | Token |
 | --- | --- | --- | --- | --- |
@@ -34,9 +44,9 @@ With `gap` you set another spacing rule. Every rule has one value per layout mod
 
 ## Sizes
 
-A Grid has one size: the full width of its parent. What changes with the layout mode is the number of columns of the layout grid and the gap.
+A Grid fills its parent. The screen changes the gap and the number of columns of the layout grid.
 
-| Layout mode | Viewport | Columns of the layout grid | Gap |
+| Layout mode | Screen | Columns of the layout grid | Gap |
 | --- | --- | --- | --- |
 | Mobile | Below 640 px | 4 (`layout-columns`) | 16 px (`layout-gap-items`) |
 | Tablet | From 640 px | 8 (`layout-columns`) | 24 px (`layout-gap-items`) |

@@ -13,15 +13,15 @@ excerpt: What the Menu does for accessibility, the keys it uses and how it is te
 
 ## For designers
 
-- Name the object in the trigger’s label: “More actions for Q3-Report.pdf”, not “More”. In a list, every trigger then has its own name.
-- Give every item an icon and a verb label. The icon helps to scan, the label carries the meaning.
-- Don’t rely on color for destructive items: the label says what is deleted, and “…” says that a dialog follows.
-- Keep the menu to one submenu level. A second level is hard to reach with a pointer and with the arrow keys.
-- Don’t hide the only way to do an important task in a menu. Show the main action as a button.
+- Name the object in the label of the trigger: “More actions for Q3-Report.pdf”. In a list, every trigger then has its own name.
+- Say in the label what a destructive item deletes. The red alone does not reach everyone.
+- Keep submenus to one level. A second one is hard to reach with a mouse and with the arrow keys.
+- Show the main action as a button. People may never open the menu.
 
 ## For developers
 
-- Give the default trigger a label: `<MenuButton aria-label="More actions for Q3-Report.pdf" />`.
+- Give the trigger a label: `<MenuButton aria-label="More actions for Q3-Report.pdf" />`.
+- Give a group without a visible title an `aria-label`. Screen readers read it when the focus moves in.
 
 ## Test results
 

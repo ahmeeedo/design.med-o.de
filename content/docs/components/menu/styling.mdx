@@ -35,6 +35,18 @@ Labels are sentence case. A long label wraps instead of being cut.
 
 The popover. Padding and gaps are fixed; the height follows the items.
 
+<Measure
+  label="The popover with two items: 240 px wide, 4 px between the items and to the edge, 8 px padding in an item."
+  lines={[
+    { kind: 'size', target: '.medo-menu-popover', axis: 'inline', token: 'size-width-md' },
+    { kind: 'gap', from: '.medo-menu-item:first-child', to: '.medo-menu-item:last-child', axis: 'block', token: 'space-1' },
+    { kind: 'size', target: '.medo-menu-item__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'padding', target: '.medo-menu-item', side: 'left', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <MenuSizeSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Surface | Width | 240 / 15 | `size-width-md` |
@@ -51,12 +63,12 @@ The popover. Padding and gaps are fixed; the height follows the items.
 
 ## Sizes
 
-The size follows the overlay: md in a popover, lg in a Bottom Sheet.
+The size follows the overlay.
 
 | Size | Item padding | Icon | Label |
 | --- | --- | --- | --- |
-| md (popover) | 8 px (`space-2`) | 16 px (`size-icon-sm`) | `body-sm` |
-| lg (sheet) | 12 px (`space-3`) | 20 px (`size-icon-md`) | `body-md` |
+| `md` (popover) | 8 px (`space-2`) | 16 px (`size-icon-sm`) | `body-sm` |
+| `lg` (sheet) | 12 px (`space-3`) | 20 px (`size-icon-md`) | `body-md` |
 
 ## Classes and states
 

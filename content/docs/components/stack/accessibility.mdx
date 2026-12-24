@@ -15,17 +15,17 @@ Inside it, Tab moves through the items in the order they are written.
 
 ## For designers
 
-- Order the items the way they are read: top to bottom, start to end. The focus and screen readers go through them in this order.
-- Give a group a heading or a label, not only a wider gap. Space shows sighted people what belongs together, but a screen reader does not announce it.
-- Set `wrap` on a horizontal Stack whose labels can grow. At 200% zoom or in a longer language, a row that cannot wrap is cut off or scrolls sideways.
-- Keep `justify="between"` for narrow rows. On a wide page it moves a title and its action far apart, and people who magnify the screen see only one of them.
+- Order the items the way people read them. The keyboard and screen readers go through them in this order.
+- Give a group a heading or a label, not only a wider gap. A screen reader does not announce space.
+- Let a row wrap when its labels can grow. At 200% zoom or in a longer language it is cut off otherwise.
+- Put a title and its action at the two ends only in narrow rows. With a screen magnifier, people see just one of them.
 
 ## For developers
 
-- Choose the element with `as`, by what the content is. The default `div` says nothing, which is right for pure layout.
-- With `as="ul"` or `as="ol"`, make every child an `li`, for example a nested `<Stack as="li">`. Screen readers then announce the number of items.
-- Name a Stack that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. Without a name, a section is no landmark and two `nav` elements cannot be told apart.
-- Put a `legend` first in a Stack with `as="fieldset"`. It names the group for every field inside.
+- Choose the element with `as`, by what the content is. The default `div` is right for pure layout.
+- With `as="ul"`, make every child an `li`. Screen readers then say how many items there are.
+- Give a `section` or a `nav` a name with `aria-labelledby` or `aria-label`.
+- With `as="fieldset"`, put a `legend` first. It names the group for every field inside.
 
 ## Test results
 

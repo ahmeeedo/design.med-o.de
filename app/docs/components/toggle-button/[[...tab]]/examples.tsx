@@ -5,7 +5,7 @@
  */
 'use client';
 
-import { AlignCenter, AlignLeft, AlignRight, BellOff, Bold, Bookmark, Columns3, Italic, LayoutGrid, List, ListTree, MessageSquare, Pin, Ruler } from 'lucide-react';
+import { AlignCenter, AlignLeft, AlignRight, BellOff, Bold, Bookmark, Columns3, Italic, LayoutGrid, List, MessageSquare, Pin } from 'lucide-react';
 import { ToggleButton, ToggleButtonGroup, Toolbar, ToolbarSeparator } from '@med-o/ui/toggle-button';
 
 const ROW = 'medo-stack medo-stack--horizontal medo-stack--wrap medo-stack--align-center medo-stack--justify-center';
@@ -90,15 +90,16 @@ export function ToggleToolbar() {
   );
 }
 
-/** Disabled, on and off: on keeps a neutral fill, so the state stays visible. */
-export function ToggleDisabled() {
+/** The three sizes below each other, so each height line stands beside its own button. */
+export function ToggleSizeSpec() {
   return (
-    <div className={`${ROW} medo-gap-inline`}>
-      <ToggleButton icon={<ListTree />} defaultSelected isDisabled>
-        Outline
+    <div className="medo-stack medo-stack--align-start medo-gap-group">
+      <ToggleButton size="sm" defaultSelected>
+        Comments
       </ToggleButton>
-      <ToggleButton icon={<Ruler />} isDisabled>
-        Ruler
+      <ToggleButton defaultSelected>Comments</ToggleButton>
+      <ToggleButton size="lg" defaultSelected>
+        Comments
       </ToggleButton>
     </div>
   );

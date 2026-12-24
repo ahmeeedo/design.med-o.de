@@ -17,7 +17,7 @@ keywords: [icon only button, close button]
 
 ## Overview
 
-An Icon Button is a square button with an icon instead of a label. It saves space where an action repeats or is known from its icon, such as close, edit or copy. Its name is set in code and shows as a tooltip, so every user gets the same words. It shares the styles of the Button and is built on React Aria, so it works the same with mouse, touch, keyboard and screen readers.
+An Icon Button is a square button with an icon instead of a label. It saves space where an action repeats or where everybody knows the icon, such as close, edit or copy. Its name shows as a tooltip, and screen readers say the same words.
 
 <UsageWhen />
 
@@ -25,44 +25,69 @@ An Icon Button is a square button with an icon instead of a label. It saves spac
 
 ### Anatomy
 
-<Example><IconAction variant="secondary" icon="link" label="Copy link" shortcut="Mod+Shift+C" /></Example>
-
-- Container: the square clickable area. Its fill comes from the variant; ghost has none until you hover or press it.
-- Icon: one Lucide icon in the center. It is decorative: the name comes from the label.
-- Tooltip: shows the name above the button, 8 px away. It opens after 500 ms of hover and at once on keyboard focus.
-- Shortcut (optional): the keys that run the action, dimmed after the name in the tooltip.
+<Anatomy
+  label="A large secondary Icon Button with a link icon. Its tooltip above says Copy link and shows the shortcut."
+  parts={[
+    { target: '.medo-button', name: 'Container', text: 'The square area people press. Its fill comes from the variant.', side: 'left' },
+    { target: '.medo-button__icon', name: 'Icon', text: 'One icon in the center. It is decorative, the name says what it does.', side: 'right' },
+    { target: '.medo-tooltip', name: 'Tooltip', text: 'Shows the name above the button, after a short hover and at once on keyboard focus.', side: 'left' },
+    { target: '.medo-tooltip__shortcut', name: 'Shortcut (optional)', text: 'The keys that run the action, after the name.', side: 'right' },
+  ]}
+>
+  <IconButtonAnatomy />
+</Anatomy>
 
 ### Sizes
 
-md is the default. The sizes are the heights of the Button, so an Icon Button lines up with the buttons next to it. The icon grows with the button: 16, 20 and 24 px.
+`md` is the default. The heights are the ones of the Button, so both line up in one row.
+
+<Measure
+  label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-button--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-button--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <IconButtonSizeSpec />
+</Measure>
 
 | Size | Width and height | Use for |
 | --- | --- | --- |
-| sm | 32 px | Dense areas: toolbars, table rows, card headers. |
-| md | 40 px | The default for pages, forms and dialogs. |
-| lg | 48 px | Touch-first layouts. |
+| `sm` | 32 px | Dense areas: toolbars, table rows, card headers. |
+| `md` | 40 px | The default for pages, forms and dialogs. |
+| `lg` | 48 px | Screens made for touch. |
 
-The media variants are 28 px at sm. Their hit area stays 44 px, so a small button on a thumbnail is still easy to hit.
+The two media variants are 28 px in `sm`. The area that reacts to touch stays 44 px, so a small button on a thumbnail is still easy to hit.
 
 ### Alignment and spacing
 
-An Icon Button is always a square: its width is its height, and it never stretches with its container.
+An Icon Button stands at the end of the object it acts on: at the end of a row, or in the top corner of a card or dialog.
 
-- Place it at the end of the object it acts on: the end of a row, the top right corner of a card or dialog.
-- Icon Buttons side by side are 4 px apart (`space-1`), as in the Bulk Action Bar and the file list of Upload.
-- Next to a Button with a label, keep 8 px (`space-2`), the gap of a Button group.
-- Keep 8 px free around a sm media button. Its hit area reaches that far beyond the circle.
-- Below 640 px it keeps its size and place. It does not go full width like a Button in a stacked Button group.
-- More than three in a row: keep the most used and move the rest into a Menu.
+<Measure
+  label="Two Icon Buttons side by side with a gap of 4 px."
+  lines={[{ kind: 'gap', from: '.medo-button:first-child', to: '.medo-button:last-child', axis: 'inline', token: 'space-1' }]}
+>
+  <IconButtonGapSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Icon Buttons side by side | 4 px | `space-1` |
+| Icon Button next to a Button with a label | 8 px | `space-2` |
+| Free room around a media button in `sm` | 8 px | `space-2` |
+
+- It keeps its size and place at every width, also on a phone.
+- Show at most three in a row. The others go into a [Menu](/docs/components/menu).
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Name (`aria-label`) | Not visible | Sentence case, a verb and its object: “Close dialog”, “Copy link”. In a list, add the object: “Delete Q3-Report.pdf”. |
-| Tooltip | `caption` | The name, unless you set your own text. A few words, at most one sentence. |
-| Shortcut | `caption` | Written as `Mod+K`. `Mod` shows as ⌘ on Apple devices and Ctrl elsewhere. |
-| Name of a link in a new tab | Not visible | The component adds “(opens in a new tab)”. Don’t write it into the label. |
+| Name | Not visible | Sentence case, a verb and its object: “Close dialog”, “Copy link”. |
+| Name in a list | Not visible | Says which object: “Delete Q3-Report.pdf”, not “Delete” in every row. |
+| Tooltip | `caption` | The name, unless you set your own text. At most one sentence. |
+| Shortcut | `caption` | Shows as ⌘ on Apple devices and as Ctrl elsewhere. |
 
 <DoDont>
   <Do caption="An icon that reads without its tooltip: a trash can deletes."><IconAction icon="delete" label="Delete Budget 2027" /></Do>
@@ -72,14 +97,25 @@ An Icon Button is always a square: its width is its height, and it never stretch
 ## Variants and states
 
 <Variants>
-  <Variant title="Ghost" body="The default. No fill until you hover or press it, so many of them fit in toolbars, table rows and headers."><IconAction icon="edit" label="Rename Q3-Report.pdf" /></Variant>
-  <Variant title="Secondary" body="A filled square for an action that stands alone and must be seen as a button, such as Download next to a title."><IconAction variant="secondary" icon="download" label="Download Q3-Report.pdf" /></Variant>
-  <Variant title="Primary" body="The one action that must stand out where a label does not fit. If there is room, use a Button with a label."><IconAction variant="primary" icon="add" label="Upload file" /></Variant>
-  <Variant title="Danger" body="A destructive action with high emphasis. In rows that repeat, use ghost with the same icon, so the list stays calm."><IconAction variant="danger" icon="delete" label="Delete Invoice 2041" /></Variant>
-  <Variant title="Media" body="On photos and video: a dark circle keeps the white icon readable on any image. sm is 28 px with a 44 px hit area."><MediaPhoto /></Variant>
-  <Variant title="Media ghost" body="Player controls on a gradient bar. It has no fill, so the gradient behind it carries the contrast."><MediaBar /></Variant>
-  <Variant title="Link" body="With href it renders a link in the same look. Use it for navigation that has no room for text, such as Help in a header."><IconAction variant="secondary" icon="external" label="Open Icon Button in Storybook" href="https://storybook.med-o.de/?path=/docs/components-actions-icon-button--docs" target="_blank" /></Variant>
+  <Variant title="Ghost" body="The default. Without a fill at rest, so many of them fit in toolbars, table rows and headers."><IconAction icon="edit" label="Rename Q3-Report.pdf" /></Variant>
+  <Variant title="Secondary" body="An action that stands alone and has to read as a button, such as Download next to a title."><IconAction variant="secondary" icon="download" label="Download Q3-Report.pdf" /></Variant>
+  <Variant title="Primary" body="The one action that must stand out where a label does not fit. If there is room, use a Button."><IconAction variant="primary" icon="add" label="Upload file" /></Variant>
+  <Variant title="Danger" body="A destructive action that stands alone. On rows that repeat, take Ghost, so the list stays calm."><IconAction variant="danger" icon="delete" label="Delete Invoice 2041" /></Variant>
+  <Variant title="Media" body="On photos and video. A dark circle keeps the white icon readable on any picture."><MediaPhoto /></Variant>
+  <Variant title="Media ghost" body="The controls of a player. Without a fill, so the dark gradient behind it has to carry the icon."><MediaBar /></Variant>
+  <Variant title="Leads to a page" body="With `href` it is a real link in the same look, for places without room for text, such as Help in a header."><IconAction variant="secondary" icon="external" label="Open Icon Button in Storybook" href="https://storybook.med-o.de/?path=/docs/components-actions-icon-button--docs" target="_blank" /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to press. Ghost shows the icon alone."><IconAction icon="edit" label="Rename" /></State>
+  <State name="Hover" text="A tint shows the area, and the tooltip opens. Touch has neither." target=".medo-button"><IconAction icon="edit" label="Rename" /></State>
+  <State name="Pressed" text="The tint gets stronger, and the button gives way a little." target=".medo-button"><IconAction icon="edit" label="Rename" /></State>
+  <State name="Focus" text="A ring shows where the keyboard is. The tooltip opens at once." target=".medo-button"><IconAction icon="edit" label="Rename" /></State>
+  <State name="Disabled" text="Can’t be pressed and shows no tooltip, so it can’t say why."><IconAction icon="edit" label="Rename" isDisabled /></State>
+  <State name="Pending" text="The action is running. A spinner takes the place of the icon."><IconAction icon="edit" label="Rename" isPending /></State>
+</States>
 
 ## Related
 

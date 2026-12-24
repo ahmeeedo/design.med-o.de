@@ -22,12 +22,22 @@ An inline link inherits the font of the text around it. A standalone link sets i
 | Element | Font size | Font weight | Token |
 | --- | --- | --- | --- |
 | Inline link | As the text around it | As the text around it | None |
-| Standalone link (md) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
-| Standalone link (sm) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Standalone link (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Standalone link (`sm`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
 
 ## Structure
 
 A link has no padding and no fixed width. The underline of an inline link gets thicker on hover; on a standalone link it only appears.
+
+<Measure
+  label="A standalone link in size md: 24 px high, with an icon of 16 px."
+  lines={[
+    { kind: 'size', target: '.medo-link', axis: 'block', token: 'space-6', place: 'left' },
+    { kind: 'size', target: '.medo-link__icon', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <Link variant="standalone" href="#" arrow>View all invoices</Link>
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
@@ -38,19 +48,19 @@ A link has no padding and no fixed width. The underline of an inline link gets t
 | Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
 | Focus ring | Offset | 2 / 0.125 | `space-0-5` |
 | Icon (inline) | Size | 1 em | None |
-| Icon (inline) | Margin before | 4 / 0.25 | `space-1` |
+| Icon (inline) | Margin start | 4 / 0.25 | `space-1` |
 | Standalone link | Min height | 24 / 1.5 | `space-6` |
 | Text, icon (standalone) | Gap | 4 / 0.25 | `space-1` |
-| Icon (standalone, md) | Size | 16 / 1 | `space-4` |
+| Icon (standalone, `md`) | Size | 16 / 1 | `space-4` |
 
 ## Sizes
 
-Two sizes, for standalone links only. Both keep the 24 px minimum height.
+Only a standalone link has sizes. Both keep the minimum height of 24 px.
 
 | Size | Label | Icon | Icon stroke | Min height |
 | --- | --- | --- | --- | --- |
-| sm | `label-sm` | 12 px (`space-3`) | 3 | 24 px (`space-6`) |
-| md | `label-md` | 16 px (`space-4`) | 2.5 | 24 px (`space-6`) |
+| `sm` | `label-sm` | 12 px (`space-3`) | 3 | 24 px (`space-6`) |
+| `md` | `label-md` | 16 px (`space-4`) | 2.5 | 24 px (`space-6`) |
 
 ## Classes and states
 

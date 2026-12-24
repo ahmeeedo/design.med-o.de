@@ -17,7 +17,7 @@ keywords: [flexbox, vertical spacing, layout]
 
 ## Overview
 
-A Stack places its children below or next to each other and sets the space between them. The gap is always one of the six spacing rules, never a free number, so content of the same kind is the same distance apart on every page. It is a plain flex container: it draws nothing and has no role of its own.
+A Stack places its children below or next to each other and sets the space between them. The gap is one of six rules, never a free number, so the same things are the same distance apart on every page.
 
 <UsageWhen />
 
@@ -25,63 +25,79 @@ A Stack places its children below or next to each other and sets the space betwe
 
 ### Anatomy
 
-<Example>
-  <Stack style={{ maxInlineSize: 'var(--medo-size-width-2xl)' }}>
+<Anatomy
+  label="A stack with a title, a text and a row of two buttons. The row is a stack of its own."
+  parts={[
+    { target: '.medo-stack', name: 'Stack', text: 'Fills the width of its parent. It draws nothing itself.', side: 'left', at: 0.5 },
+    { target: '.medo-text-heading-sm', name: 'Item', text: 'Every direct child: here the title, the text and the row of buttons.', at: 0.2 },
+    { target: '.medo-stack--horizontal', name: 'Nested Stack', text: 'A Stack as an item of another one, here with the buttons side by side.', side: 'right' },
+  ]}
+>
+  <Stack style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
     <p className="medo-text-heading-sm">Invite your team</p>
-    <p className="medo-text-body-md medo-text-secondary">Everyone you invite can view and edit the projects of this workspace.</p>
+    <p className="medo-text-body-md medo-text-secondary">Everyone you invite can view and edit the projects.</p>
     <Stack direction="horizontal">
       <Button>Invite</Button>
       <Button variant="secondary">Copy link</Button>
     </Stack>
   </Stack>
-</Example>
-
-- Stack: the container. It has no background, border or padding, so you only see what it does to its items.
-- Item: every direct child: here the title, the text and the row of buttons.
-- Gap: the space between two items. Here 16 px, the rule `content`.
-- Nested Stack: a Stack as an item of another one. Here the two buttons, side by side and 8 px apart, the rule `inline`.
+</Anatomy>
 
 ### Sizes
 
-A Stack has no size of its own: it fills the width of its parent and is as high as its items. What you choose is the gap, one of six spacing rules. `content` is the default of a vertical Stack, `inline` the default of a horizontal one. Three values stand for phones, from 640 px and from 1024 px.
+You choose the gap by how closely the items belong together. Three values stand for a phone, from 640 px and from 1024 px.
+
+<Measure
+  label="The same stack: 16 px between the title and the text, 8 px between the two buttons."
+  lines={[
+    { kind: 'gap', from: '.medo-text-heading-sm', to: '.medo-text-body-md', axis: 'block', token: 'layout-gap-content' },
+    { kind: 'gap', from: '.medo-button--primary', to: '.medo-button--secondary', axis: 'inline', token: 'layout-gap-inline', place: 'bottom' },
+  ]}
+>
+  <Stack style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <p className="medo-text-heading-sm">Invite your team</p>
+    <p className="medo-text-body-md medo-text-secondary">Everyone you invite can view and edit the projects.</p>
+    <Stack direction="horizontal">
+      <Button>Invite</Button>
+      <Button variant="secondary">Copy link</Button>
+    </Stack>
+  </Stack>
+</Measure>
 
 | Rule | Gap | Use for |
 | --- | --- | --- |
-| `inline` | 8 px | Items side by side in one group: buttons, tags, filters. |
-| `content` | 16 px | The parts of one block: heading, text, actions. |
+| `inline` | 8 px | Items side by side: buttons, tags, filters. The default of a horizontal Stack. |
+| `content` | 16 px | The parts of one block: heading, text, actions. The default of a vertical Stack. |
 | `fields` | 16, 24, 24 px | Form fields below each other. |
-| `items` | 16, 24, 24 px | Cards and tiles in a list. The same as the gutter of the layout grid. |
-| `group` | 32, 40, 48 px | Groups inside a section: subsections, fieldsets. |
+| `items` | 16, 24, 24 px | Cards and tiles in a list. |
+| `group` | 32, 40, 48 px | Groups inside a section. |
 | `section` | 48, 64, 96 px | The sections of a page. |
 
 ### Alignment and spacing
 
-A Stack adds space only between its items: it has no padding and no margin. The distance to its neighbors comes from the Stack around it.
+A Stack adds space only between its items. The distance to its neighbors comes from the Stack around it.
 
-- Width: a Stack fills its parent. Limit the width on the parent, for example with a Container, so every item gets the same measure.
-- Across the direction (`align`): items stretch by default, so in a vertical Stack a button is as wide as the Stack. Set `start` to keep each item at its own width, and `center` in a horizontal Stack when the items differ in height.
-- Along the direction (`justify`): items sit at the start. `between` moves the first and the last item to the edges, for a title with its action at the end of the row.
-- Side by side: items are 8 px apart (`layout-gap-inline`). With `wrap`, items that don’t fit go to the next line, and the lines are the same 8 px apart.
-- Below 640 px: the direction stays as it is, so set `wrap` on a horizontal Stack whose items may not fit. The rules `fields` and `items` shrink to 16 px, `group` to 32 px and `section` to 48 px.
+- Below each other, items are as wide as the Stack. With start alignment they keep their own width.
+- Side by side, center items that differ in height.
+- To put a title and its action at the two ends of a row, set the space between them.
+- The direction stays the same on a phone. Let a row wrap when its items may not fit.
 
 ## Content
 
-A Stack has no text of its own. These rules are for what you put inside it.
+A Stack has no text of its own. These rules say what goes inside.
 
-- Any item: every direct child is one item. Put parts that belong together into a nested Stack, so they stay together when the row wraps.
-- Headings and text: they keep their own text style and wrap inside the width of the Stack. In a horizontal Stack, text gets narrower before buttons and badges do.
-- Buttons and badges: side by side they keep their width. Below each other they stretch to the full width unless you set `align="start"`.
-- Form fields: one field per item, with `gap="fields"`. A field fills the Stack, so set the width once on the Stack, not on each field.
-- Optional items: leave out an item that has no content. An empty element still counts as an item and gets a gap on both sides.
+- Put parts that belong together into a Stack of their own, so they stay together when the row wraps.
+- Leave out an item that has nothing to show. An empty one still gets a gap.
+- Set the width of form fields once on the Stack, not on each field.
 
 <DoDont>
-  <Do caption={'Center items of different heights with `align="center"`.'}>
+  <Do caption="Items of different heights are centered in the row.">
     <Stack direction="horizontal" align="center">
       <Button variant="secondary">Filter</Button>
       <Badge>3 active</Badge>
     </Stack>
   </Do>
-  <Dont caption="Without `align`, the badge sticks to the top edge of the row.">
+  <Dont caption="Without an alignment, the badge sticks to the top edge.">
     <Stack direction="horizontal">
       <Button variant="secondary">Sort</Button>
       <Badge>By date</Badge>
@@ -92,20 +108,20 @@ A Stack has no text of its own. These rules are for what you put inside it.
 ## Variants and states
 
 <Variants>
-  <Variant title="Vertical" body="The default: items below each other, 16 px apart (content). Use it for the parts of one block, such as a title, a text and an action.">
+  <Variant title="Vertical" body="The default, for the parts of one block, such as a title, a text and an action.">
     <Stack>
       <p className="medo-text-label-md-strong">Q3-Report.pdf</p>
       <p className="medo-text-body-sm medo-text-secondary">PDF, 2.4 MB, edited today</p>
       <Button variant="secondary" size="sm">Download</Button>
     </Stack>
   </Variant>
-  <Variant title="Horizontal" body="Items next to each other, 8 px apart (inline). Use it for a few buttons, tags or filters that belong to one group.">
+  <Variant title="Horizontal" body="For a few buttons, tags or filters that belong together.">
     <Stack direction="horizontal">
       <Button variant="secondary">Share</Button>
       <Button variant="ghost">Export</Button>
     </Stack>
   </Variant>
-  <Variant title="Wrap" body="A horizontal Stack that continues on the next line when the space runs out. Use it when the number of items or the width is not fixed, as with tags.">
+  <Variant title="Wrap" body="The row goes on in the next line when the space runs out. For items whose number changes, such as tags.">
     <Stack direction="horizontal" wrap>
       <Badge>Design</Badge>
       <Badge>Research</Badge>
@@ -115,19 +131,19 @@ A Stack has no text of its own. These rules are for what you put inside it.
       <Badge>Marketing</Badge>
     </Stack>
   </Variant>
-  <Variant title="Space between" body="The first item at the start, the last at the end, with justify set to between. Use it for a title with its action in the same row.">
+  <Variant title="Space between" body="The first item at the start, the last at the end. For a title with its action in the same row.">
     <Stack direction="horizontal" justify="between" align="center" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
       <p className="medo-text-label-md-strong">Team members</p>
       <Button variant="secondary" size="sm">Add member</Button>
     </Stack>
   </Variant>
-  <Variant title="Form fields" body="Fields below each other with the rule fields: 16 px on phones, 24 px from 640 px. The Stack can be the form element itself.">
+  <Variant title="Form fields" body="Fields with the gap `fields`. The Stack can be the form itself.">
     <Stack as="form" gap="fields" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
       <TextField label="Project name" />
       <TextField label="Client" />
     </Stack>
   </Variant>
-  <Variant title="Nested" body="A Stack inside a Stack, the wider rule outside: here group between the two blocks and inline inside each. Use it to build a page from sections, groups and content.">
+  <Variant title="Nested" body="A Stack inside a Stack, with the wider gap outside: here `group` between the blocks and `inline` inside them.">
     <Stack gap="group">
       <Stack gap="inline">
         <p className="medo-text-label-md-strong">Profile</p>
@@ -141,11 +157,13 @@ A Stack has no text of its own. These rules are for what you put inside it.
   </Variant>
 </Variants>
 
+A Stack has no states.
+
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <RelatedComponent component="Grid" subtitle="Cards and tiles in columns. A Stack has one row or one column." />
-  <RelatedComponent component="Container" subtitle="Limits the width of the page and adds its margin. A Stack only spaces what is inside." />
-  <RelatedComponent component="Button" subtitle="Its Button group orders and spaces the buttons that finish a task." />
-  <RelatedComponent component="Form" subtitle="Validates and submits. It has no layout: space its fields with a Stack." />
+  <RelatedComponent component="Container" subtitle="Limits the width of the page and adds its margin." />
+  <RelatedComponent component="Button" subtitle="Its Button Group places the buttons that finish a task." />
+  <RelatedComponent component="Form" subtitle="Checks and sends the fields. A Stack sets the space between them." />
 </Grid>

@@ -6,7 +6,7 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { Download, ExternalLink, Link2, Maximize2, Pencil, Plus, SkipBack, SkipForward, Trash2, X, Zap } from 'lucide-react';
+import { Copy, Download, ExternalLink, Link2, Maximize2, Pencil, Plus, SkipBack, SkipForward, Trash2, X, Zap } from 'lucide-react';
 import { IconButton, type IconButtonProps } from '@med-o/ui/icon-button';
 
 const ICONS = {
@@ -61,6 +61,40 @@ export function MediaBar() {
       <IconButton variant="media-ghost" icon={<SkipBack />} aria-label="Previous video" />
       <IconButton variant="media-ghost" icon={<SkipForward />} aria-label="Next video" />
       <IconButton variant="media-ghost" icon={<Maximize2 />} aria-label="Show video in full screen" />
+    </div>
+  );
+}
+
+/** The parts at a glance. The tooltip is drawn with its own classes: the real one shows on hover and focus only. */
+export function IconButtonAnatomy() {
+  return (
+    <div className="medo-stack medo-stack--align-center medo-gap-inline">
+      <div className="medo-tooltip">
+        <span>Copy link</span>
+        <kbd className="medo-tooltip__shortcut">Ctrl ⇧ C</kbd>
+      </div>
+      <IconButton variant="secondary" size="lg" tooltip={false} icon={<Link2 />} aria-label="Copy link" />
+    </div>
+  );
+}
+
+/** The three sizes below each other, so each height line stands beside its own button. */
+export function IconButtonSizeSpec() {
+  return (
+    <div className="medo-stack medo-gap-group">
+      <IconButton variant="secondary" size="sm" icon={<Pencil />} aria-label="Rename" />
+      <IconButton variant="secondary" icon={<Pencil />} aria-label="Rename" />
+      <IconButton variant="secondary" size="lg" icon={<Pencil />} aria-label="Rename" />
+    </div>
+  );
+}
+
+/** Two buttons side by side, filled so the gap between them shows. */
+export function IconButtonGapSpec() {
+  return (
+    <div className="medo-stack medo-stack--horizontal" style={{ gap: 'var(--medo-space-1)' }}>
+      <IconButton variant="secondary" icon={<Copy />} aria-label="Duplicate" />
+      <IconButton variant="secondary" icon={<Trash2 />} aria-label="Delete" />
     </div>
   );
 }

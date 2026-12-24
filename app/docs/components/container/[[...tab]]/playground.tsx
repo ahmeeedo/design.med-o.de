@@ -8,8 +8,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Card } from '@med-o/ui/card';
-import { Container, Grid, Stack } from '@med-o/ui/layout';
+import { Container, Stack } from '@med-o/ui/layout';
 
 type Size = 'prose' | 'md' | 'lg' | 'xl' | 'full';
 type Align = 'center' | 'start';
@@ -52,6 +51,13 @@ const AREA: CSSProperties = {
   flex: 'auto',
   border: `${onScreen('var(--medo-border-width-thin)')} solid var(--medo-color-border-brand)`,
   borderRadius: onScreen('var(--medo-radius-sm)'),
+  background: 'var(--medo-color-surface-brand-muted)',
+};
+
+/** The same tint on a page in its real size. */
+const TINT: CSSProperties = {
+  border: 'var(--medo-border-width-thin) solid var(--medo-color-border-brand)',
+  borderRadius: 'var(--medo-radius-sm)',
   background: 'var(--medo-color-surface-brand-muted)',
 };
 
@@ -133,24 +139,12 @@ export function ContainerPlayground({ size = 'xl', align = 'center' }: { size?: 
   );
 }
 
-/** The typical case in its real size: the content area of a page, with a title and cards that share its edges. */
-export function ContainerAnatomy() {
+/** A narrow page in its real size, with the content area tinted. It has a fixed width, because it is measured. */
+export function ContainerSpec() {
   return (
-    <div style={{ ...VIEW, paddingBlock: 'var(--medo-layout-margin)' }}>
+    <div data-page="" style={{ ...VIEW, flex: 'none', inlineSize: 'var(--medo-size-width-2xl)', paddingBlock: 'var(--medo-space-6)' }}>
       <Container>
-        <Stack gap="items">
-          <Stack gap="inline">
-            <p className="medo-text-heading-md">Projects</p>
-            <p className="medo-text-body-md medo-text-secondary">Everything your team is working on.</p>
-          </Stack>
-          <Grid>
-            {['Roadmap 2027', 'Design review', 'Q4 budget'].map((title) => (
-              <Card key={title} title={title} headingLevel={4} subtitle="Updated today" density="compact">
-                Shared with 4 people.
-              </Card>
-            ))}
-          </Grid>
-        </Stack>
+        <div data-content="" style={{ ...TINT, blockSize: 'var(--medo-size-width-3xs)' }} />
       </Container>
     </div>
   );

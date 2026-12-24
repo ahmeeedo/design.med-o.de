@@ -5,15 +5,26 @@ excerpt: "The tokens behind the stack: the gap of every spacing rule in each lay
 
 ## Color
 
-A Stack sets no color: it has no background, no border and no shadow. Every color you see comes from its items.
+A Stack sets no color. It has no background, no border and no shadow.
 
 ## Typography
 
-A Stack sets no type: its items keep their own text styles.
+A Stack sets no type. Its items keep their own text styles.
 
 ## Structure
 
-A Stack is a flex container whose only measure is the gap. It has no padding, no margin and no fixed width or height.
+The gap is the only measure. A Stack has no padding, no margin and no fixed size.
+
+<Measure
+  label="A horizontal stack with three buttons, 8 px apart."
+  lines={[{ kind: 'gap', from: '.medo-button:nth-child(1)', to: '.medo-button:nth-child(2)', axis: 'inline', token: 'layout-gap-inline' }]}
+>
+  <Stack direction="horizontal">
+    <Button variant="secondary">Filter</Button>
+    <Button variant="secondary">Sort</Button>
+    <Button variant="secondary">Export</Button>
+  </Stack>
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
@@ -21,11 +32,11 @@ A Stack is a flex container whose only measure is the gap. It has no padding, no
 | Horizontal Stack | Gap | 8 / 0.5 | `layout-gap-inline` |
 | Every Stack | Min width | 0 | None |
 
-With `wrap`, the lines are as far apart as the items. The min width of 0 lets a Stack get narrower than its content inside another flex or grid layout, so a long item wraps instead of pushing the layout wider.
+When a row wraps, the lines are as far apart as the items. The min width of 0 lets a long text wrap instead of pushing the layout wider.
 
 ## Sizes
 
-One row per spacing rule, in px / rem. The token is `layout-gap-` plus the rule you pass to `gap`, and its value follows the layout mode.
+One row per rule, in px / rem. The screen sets the value.
 
 | Token | Below 640 px | From 640 px | From 1024 px |
 | --- | --- | --- | --- |
@@ -35,8 +46,6 @@ One row per spacing rule, in px / rem. The token is `layout-gap-` plus the rule 
 | `layout-gap-items` | 16 / 1 | 24 / 1.5 | 24 / 1.5 |
 | `layout-gap-group` | 32 / 2 | 40 / 2.5 | 48 / 3 |
 | `layout-gap-section` | 48 / 3 | 64 / 4 | 96 / 6 |
-
-`layout-gap-items` takes its value from `layout-gutter` and `layout-gap-section` from `layout-section`, so both change together with the layout grid.
 
 ## Classes and states
 

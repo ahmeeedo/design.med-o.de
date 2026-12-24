@@ -15,17 +15,18 @@ A single Toggle Button is one Tab stop. A group is one Tab stop too, and so is a
 
 ## For designers
 
-- Use an icon-only toggle only for icons people know, such as bold or bookmark. Its tooltip shows on hover and keyboard focus, not on touch, so there the icon has to explain itself.
-- Use a lg group in touch-first layouts. The items of a md segmented group are 32 px high, those of a lg group 40 px.
-- Give every group a name that says what its items choose: “Activity period”, “Alignment”. “Day”, “Week” and “Month” alone don’t say what they switch.
-- Place the toggle next to what it changes. The effect is immediate, and a screen reader says only that the button is pressed, not what changed elsewhere on the page.
-- Prefer an enabled toggle over a disabled one. Keyboard focus skips a disabled toggle, so people who use a screen reader may never find it.
+- Use an icon alone only when people know it, such as bold or bookmark. On touch there is no tooltip to help.
+- Use a group in `lg` on screens made for touch. In `md`, the items of a segmented group are only 32 px high.
+- Give every group a name that says what it changes: “Activity period”. “Day”, “Week” and “Month” alone don’t say it.
+- Place the button next to what it changes. A screen reader says that it is pressed, not what happened elsewhere.
+- Prefer a button that can be pressed. Tab skips a disabled one, so many people never find it.
 
 ## For developers
 
-- Give an icon-only toggle an `aria-label`. It is also the text of the tooltip, so set `tooltip={false}` only when the name is visible elsewhere.
-- Keep the `aria-label` the same in both states. A screen reader adds “pressed” itself, so a button that changes its name to “Unmute” says the opposite of what it means.
-- Name every group with `aria-label` or `aria-labelledby`. A segmented group, and a Toolbar group with `selectionMode="single"`, is a radio group to screen readers: they read its name first, and its items as radio buttons that are checked, not pressed.
+- Give a button without a visible label an `aria-label`. It is the text of the tooltip too.
+- Keep the `aria-label` the same in both states. Screen readers add “pressed”, so “Unmute, pressed” says the opposite.
+- Name every group with `aria-label` or `aria-labelledby`.
+- A group with exactly one item on is a radio group for screen readers. They say “checked” there, not “pressed”.
 
 ## Test results
 

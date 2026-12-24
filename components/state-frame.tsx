@@ -10,11 +10,20 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export function StateFrame({ className, name, attribute, target, children }: { className: string; name: string; attribute?: string; target?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!attribute || !target) return;
-    const element = ref.current?.querySelector(target);
-    if (!element) return console.error(`State "${name}": nothing is rendered for "${target}".`);
-    element.setAttribute(attribute, 'true');
-    return () => element.removeAttribute(attribute);
+    const frame = ref.current;
+    if (!frame || !attribute || !target) return;
+    const show = () => frame.querySelector(target)?.setAttribute(attribute, 'true');
+    show();
+    // A list of React Aria renders its items once more after the first paint, as new elements.
+    const observer = new MutationObserver(show);
+    observer.observe(frame, { childList: true, subtree: true });
+    const check = setTimeout(() => {
+      if (!frame.querySelector(target)) console.error(`State "${name}": nothing is rendered for "${target}".`);
+    }, 1000);
+    return () => {
+      observer.disconnect();
+      clearTimeout(check);
+    };
   }, [name, attribute, target]);
   return (
     <div ref={ref} className={className} inert>

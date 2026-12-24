@@ -13,17 +13,17 @@ excerpt: What the Icon Button does for accessibility, the keys it uses and how i
 
 ## For designers
 
-- Choose an icon that people know from other products: an X closes, a trash can deletes. On touch there is no tooltip, so the icon carries the meaning alone.
-- Name the object when the same button repeats: “Delete Q3-Report.pdf”, not “Delete” in every row. In a list of all buttons, a screen reader user can then tell them apart.
-- Use lg (48 px) in touch-first layouts. sm (32 px) is for dense areas that are used with a pointer.
-- On photos and video without a dark gradient, use `media`. Its dark circle keeps the white icon readable on any image; `media-ghost` has no fill and needs the gradient.
-- For an on/off action, such as bold or mute, use a Toggle Button. It tells screen readers whether it is pressed; an Icon Button that only swaps its icon does not.
-- Prefer an enabled button with a message over a disabled one. A disabled Icon Button takes no focus and shows no tooltip, so it cannot say what it would do or why it is off.
+- Choose an icon people know from other products. On touch there is no tooltip, so the icon has to explain itself.
+- Say which object an action belongs to when the button repeats. A screen reader can list all buttons, and “Delete” ten times helps nobody.
+- Use `lg` on screens made for touch. `sm` is for areas used with a pointer.
+- On photos and video, take Media. White on a bright picture is unreadable without the dark circle.
+- For on and off, such as mute, use a Toggle Button. It says whether it is pressed, a changed icon does not.
+- Prefer a button that can be pressed and then says what is missing. A disabled one takes no focus and shows no tooltip.
 
 ## For developers
 
-- Write `aria-label` in the language of the page. It is the name and the tooltip in one, so you translate one string.
-- If you set your own `tooltip` text, keep `aria-label` as the full name. A screen reader reads the name first; the tooltip only describes the button while it shows.
+- Write `aria-label` in the language of the page. It is the name and the tooltip in one.
+- With your own `tooltip` text, keep the full name in `aria-label`. Screen readers read the name first.
 
 ## Test results
 
