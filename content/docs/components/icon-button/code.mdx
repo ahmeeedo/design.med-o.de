@@ -68,9 +68,11 @@ export function SearchButton({ onOpen }: { onOpen: () => void }) {
 
 ## Notes
 
-- Use `onPress` instead of `onClick` and `isDisabled` instead of `disabled`.
-- Write `shortcut` in `aria-keyshortcuts` syntax, such as `Control+K`, or `Mod+K` for ⌘ on Apple devices and Ctrl elsewhere. It only shows and announces the keys: register the shortcut in your app.
-- To go to another page, pass `href`. The button renders a link, so screen readers announce a link; with `target="_blank"` it adds `rel="noopener noreferrer"` and “(opens in a new tab)” to the name.
-- While the action runs, set `isPending`. A spinner replaces the icon and the button keeps its size, so the layout does not move.
+- Use `onPress` instead of `onClick`, and `isDisabled` instead of `disabled`.
+- Write `shortcut` as `Control+K`, or as `Mod+K` for ⌘ on Apple devices and Ctrl elsewhere.
+- A `shortcut` only shows and announces the keys. Your app has to listen for them.
+- Pass `href` to lead to a page. The button is then a real link.
+- With `target="_blank"` the name gets “(opens in a new tab)” by itself. Leave it out of `aria-label`.
+- Set `isPending` while the action runs. The button keeps its size, so nothing around it moves.
 
 <StorybookCard />

@@ -13,23 +13,33 @@ A Container sets no type: text inside it keeps the style it has.
 
 ## Structure
 
-One element with a width limit and padding on both sides. The limit applies to the content and the page margin comes on top, so the box is at most 1344 px wide on desktop. Auto margins put it in the middle; start sets the left one to 0.
+One element with a width limit and padding on both sides. The limit counts for the content, and the page margin comes on top.
+
+<Measure
+  label="A container on a narrow page, with the page margin at both sides."
+  lines={[
+    { kind: 'padding', target: '.medo-container', side: 'left', token: 'layout-margin', place: 'bottom' },
+    { kind: 'padding', target: '.medo-container', side: 'right', token: 'layout-margin', place: 'bottom' },
+  ]}
+>
+  <ContainerSpec />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
-| Container | Width | 100 % | None |
+| Container | Width | 100% | None |
 | Content area | Max width | 1280 / 80 | `container-xl` |
-| Page margin, below 640 px | Padding left, right | 16 / 1 | `layout-margin` |
-| Page margin, from 640 px | Padding left, right | 24 / 1.5 | `layout-margin` |
-| Page margin, from 1024 px | Padding left, right | 32 / 2 | `layout-margin` |
-| Container | Margin left, right | Auto | None |
-| Container: start | Margin left | 0 | None |
+| Page margin, below 640 px | Padding start, end | 16 / 1 | `layout-margin` |
+| Page margin, from 640 px | Padding start, end | 24 / 1.5 | `layout-margin` |
+| Page margin, from 1024 px | Padding start, end | 32 / 2 | `layout-margin` |
+| Container | Margin start, end | Auto | None |
+| Container (start) | Margin start | 0 | None |
 
 ## Sizes
 
-Five sizes. Only the width limit changes; the padding is the same for all of them. The last column is the whole box on desktop: the limit plus the page margin of 32 px on each side.
+Only the width limit changes. The last column is the whole box from 1024 px on: the limit plus 32 px on each side.
 
-| Size | Max width, px / rem | Token | Box on desktop |
+| Size | Max width, px / rem | Token | Box, from 1024 px |
 | --- | --- | --- | --- |
 | `prose` | 680 / 42.5 | `container-prose` | 744 |
 | `md` | 768 / 48 | `container-md` | 832 |

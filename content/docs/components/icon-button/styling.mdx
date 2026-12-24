@@ -5,38 +5,71 @@ excerpt: "The tokens behind every part of the Icon Button: color, type, structur
 
 ## Color
 
-Ghost, the default. It has no fill at rest; hover and pressed lay a tint over the surface below.
+### Ghost
+
+Without a background at rest.
 
 | Element | Property | Token |
 | --- | --- | --- |
 | Container: hover | Background | `state-hover` |
 | Container: pressed | Background | `state-pressed` |
 | Icon | Text color | `text-primary` |
-| Focus ring | Box shadow (inset) | `focus-ring` |
-| Icon: disabled | Text color | `text-disabled` |
 
-The other variants fill the container. The media variants look the same in Light and Dark, because the image below them does not change.
+### Secondary
 
 | Element | Property | Token |
 | --- | --- | --- |
-| Secondary: container | Background | `action-secondary` |
-| Secondary: hover, pressed | Background | `action-secondary-hover`, `action-secondary-pressed` |
-| Secondary: icon | Text color | `text-primary` |
-| Primary: container | Background | `action-primary` |
-| Primary: hover, pressed | Background | `action-primary-hover`, `action-primary-pressed` |
-| Primary: icon | Text color | `text-on-action` |
-| Danger: container | Background | `action-danger` |
-| Danger: hover, pressed | Background | `action-danger-hover`, `action-danger-pressed` |
-| Danger: icon | Text color | `text-on-danger` |
-| Media: container | Background | `overlay-media` |
-| Media, media ghost: hover, pressed | Background (tint) | `state-hover-on-media`, `state-pressed-on-media` |
-| Media, media ghost: icon | Text color | `text-on-media` |
-| Secondary, primary, danger, media ghost: focus ring | Box shadow (inset) | `shadow-focus-ring-inset` |
-| Media: focus ring | Box shadow (outside) | `shadow-focus-ring` |
-| Every variant but ghost: disabled | Background | `action-disabled` |
-| Tooltip | Background | `surface-inverse` |
-| Tooltip: name | Text color | `text-inverse` |
-| Tooltip: shortcut | Text color | `text-inverse-secondary` |
+| Container | Background | `action-secondary` |
+| Container: hover | Background | `action-secondary-hover` |
+| Container: pressed | Background | `action-secondary-pressed` |
+| Icon | Text color | `text-primary` |
+
+### Primary
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `action-primary` |
+| Container: hover | Background | `action-primary-hover` |
+| Container: pressed | Background | `action-primary-pressed` |
+| Icon | Text color | `text-on-action` |
+
+### Danger
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `action-danger` |
+| Container: hover | Background | `action-danger-hover` |
+| Container: pressed | Background | `action-danger-pressed` |
+| Icon | Text color | `text-on-danger` |
+
+### Media and Media ghost
+
+They look the same in Light and Dark, because the picture below them does not change. Media ghost has no background at rest.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container (Media) | Background | `overlay-media` |
+| Container: hover | Tint | `state-hover-on-media` |
+| Container: pressed | Tint | `state-pressed-on-media` |
+| Icon | Text color | `text-on-media` |
+
+### Focus and disabled
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Ghost: focus | Box shadow (inset) | `focus-ring` |
+| Media: focus | Box shadow (outside) | `shadow-focus-ring` |
+| Every other variant: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Every variant but Ghost: disabled | Background | `action-disabled` |
+| Every variant: disabled | Text color | `text-disabled` |
+
+### Tooltip
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Surface | Background | `surface-inverse` |
+| Name | Text color | `text-inverse` |
+| Shortcut | Text color | `text-inverse-secondary` |
 
 ## Typography
 
@@ -48,32 +81,44 @@ The button has no visible text. The tooltip is the only text: one line where it 
 
 ## Structure
 
-Size md. The container is a square without padding; the icon sits in its center.
+Size `md`. The container is a square without padding, and the icon sits in its center.
+
+<Measure
+  label="An Icon Button in size md: 40 px high and wide, with an icon of 20 px."
+  lines={[
+    { kind: 'size', target: '.medo-button', axis: 'inline', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button__icon', axis: 'block', token: 'size-icon-md', place: 'left' },
+  ]}
+>
+  <IconAction variant="secondary" icon="edit" label="Rename" />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Width, height | 40 / 2.5 | `size-control-md` |
 | Container | Border radius | 8 / 0.5 | `radius-md` |
-| Container (media, media ghost) | Border radius | Full circle | `radius-full` |
+| Container (Media, Media ghost) | Border radius | Full | `radius-full` |
 | Icon | Size | 20 / 1.25 | `size-icon-md` |
 | Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
-| Hit area (media, media ghost at sm) | Beyond the circle, each side | 8 / 0.5 | `space-2` |
+| Touch area (Media in `sm`) | Beyond the circle | 8 / 0.5 | `space-2` |
+| Tooltip | Gap to the button | 8 / 0.5 | `space-2` |
 | Tooltip | Padding top, bottom | 4 / 0.25 | `space-1` |
-| Tooltip | Padding left, right | 8 / 0.5 | `space-2` |
+| Tooltip | Padding start, end | 8 / 0.5 | `space-2` |
 | Tooltip | Border radius | 4 / 0.25 | `radius-sm` |
 | Tooltip | Max width | 240 / 15 | `size-width-md` |
-| Tooltip: name, shortcut | Gap | 8 / 0.5 | `space-2` |
+| Name, shortcut | Gap | 8 / 0.5 | `space-2` |
 
 ## Sizes
 
-Three sizes. The container and the icon grow together; radius and focus ring stay the same.
+The container and the icon grow together. Radius and focus ring stay the same.
 
 | Size | Width and height | Icon |
 | --- | --- | --- |
-| sm | 32 px (`size-control-sm`) | 16 px (`size-icon-sm`) |
-| md | 40 px (`size-control-md`) | 20 px (`size-icon-md`) |
-| lg | 48 px (`size-control-lg`) | 24 px (`size-icon-lg`) |
-| sm (media, media ghost) | 28 px (`space-6`) + `space-1` | 16 px (`size-icon-sm`) |
+| `sm` | 32 px (`size-control-sm`) | 16 px (`size-icon-sm`) |
+| `md` | 40 px (`size-control-md`) | 20 px (`size-icon-md`) |
+| `lg` | 48 px (`size-control-lg`) | 24 px (`size-icon-lg`) |
+| `sm` (Media, Media ghost) | 28 px (`space-6` and `space-1`) | 16 px (`size-icon-sm`) |
 
 ## Classes and states
 

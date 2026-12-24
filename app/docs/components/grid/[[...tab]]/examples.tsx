@@ -103,3 +103,14 @@ export function GridSection({ headingInGrid = false }: { headingInGrid?: boolean
     </Stack>
   );
 }
+
+/** Four tiles in two columns, with a fixed width, because the image is measured. */
+export function GridSpec() {
+  return (
+    <Grid columns={2} style={{ inlineSize: 'var(--medo-size-width-2xl)' }}>
+      {tiles.map((title) => (
+        <Card key={title} title={title} headingLevel={4} density="compact" />
+      ))}
+    </Grid>
+  );
+}

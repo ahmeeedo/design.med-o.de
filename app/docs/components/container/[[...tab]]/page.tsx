@@ -5,18 +5,18 @@
 import { componentRoute } from '../../../../../components/component-route';
 import {
   ContainerAlignment,
-  ContainerAnatomy,
   ContainerFull,
   ContainerPage,
   ContainerPlayground,
   ContainerProse,
   ContainerSidebar,
   ContainerSizes,
+  ContainerSpec,
 } from './playground';
 
 const route = componentRoute(
   'container',
-  { ContainerAnatomy, ContainerSizes, ContainerAlignment, ContainerPage, ContainerProse, ContainerFull, ContainerSidebar },
+  { ContainerSpec, ContainerSizes, ContainerAlignment, ContainerPage, ContainerProse, ContainerFull, ContainerSidebar },
   { playground: { stage: ContainerPlayground } },
 );
 

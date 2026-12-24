@@ -3,9 +3,26 @@
  * page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { MenuActions, MenuDanger, MenuGroups, MenuPlayground } from './playground';
+import {
+  MenuActions,
+  MenuAnatomy,
+  MenuDanger,
+  MenuDisabledItem,
+  MenuGroups,
+  MenuNouns,
+  MenuPlayground,
+  MenuShortcuts,
+  MenuSizeSpec,
+  MenuStateItem,
+  MenuSubmenu,
+  MenuVerbs,
+} from './playground';
 
-const route = componentRoute('menu', { MenuActions, MenuGroups, MenuDanger }, { playground: { stage: MenuPlayground } });
+const route = componentRoute(
+  'menu',
+  { MenuAnatomy, MenuSizeSpec, MenuVerbs, MenuNouns, MenuActions, MenuGroups, MenuShortcuts, MenuSubmenu, MenuDisabledItem, MenuDanger, MenuStateItem },
+  { playground: { stage: MenuPlayground } },
+);
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

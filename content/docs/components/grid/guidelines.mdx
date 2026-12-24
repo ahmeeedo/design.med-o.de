@@ -17,7 +17,7 @@ keywords: [columns, layout, responsive grid]
 
 ## Overview
 
-A Grid arranges cards, tiles and page areas in equal columns. By default it fits as many columns as the width allows, so one grid works from phone to desktop without breakpoints. The gap between the items is always the spacing rule `items`: the same distance as the gutter of the layout grid.
+A Grid puts cards, tiles and page areas in equal columns. By default it fits as many columns as the width allows, so one grid works on a phone and on a desktop.
 
 <UsageWhen />
 
@@ -25,43 +25,60 @@ A Grid arranges cards, tiles and page areas in equal columns. By default it fits
 
 ### Anatomy
 
-<Example><GridProjects /></Example>
+<Anatomy
+  label="A grid with four cards in two columns and two rows."
+  parts={[
+    { target: '.medo-grid', name: 'Grid', text: 'Fills the width of its parent and sets the columns and the gap.', side: 'left', at: 0.5 },
+    { target: '.medo-grid > :nth-child(1)', name: 'Item', text: 'Every direct child takes one column: a card, a tile or a page area.' },
+    { target: '.medo-grid > :nth-child(2)', name: 'Column', text: 'All columns are equally wide.' },
+  ]}
+>
+  <GridSpec />
+</Anatomy>
 
-- Grid: the container. It fills the width of its parent and sets the columns and the gap.
-- Column: all columns are equally wide. Their number comes from the width, from `columns` or from the layout grid.
-- Gap: the space between the items, the same between columns and between rows. It comes from a spacing rule.
-- Item: every direct child takes one column: a Card, a tile or a page area. It stretches to the width of its column.
-- Grid item (optional): wraps a child that spans several columns or the whole row.
+On the layout grid, a Grid item wraps an area that takes several columns or the whole row.
 
 ### Sizes
 
-A Grid has one size: it fills the width of its parent. You don’t set a size: the columns decide how wide an item is. The default is as many columns as fit.
+A Grid fills its parent. You choose how it finds its columns.
 
 | Columns | Column width | Use for |
 | --- | --- | --- |
-| As many as fit (default) | At least 240 px (`size-width-md`). Set another minimum with `minItemSize`. | Cards and tiles whose number changes. |
-| A fixed number | With `columns={3}`: an equal share of the width, on every screen. | Content that always has the same count, such as three key figures. |
-| Layout grid | With `columns="layout"`: 4 columns below 640 px, 8 from 640 px and 12 from 1024 px. | Page areas, such as content and sidebar. |
+| As many as fit, the default | At least 240 px, or your own minimum | Cards and tiles whose number changes. |
+| A fixed number | An equal share, on every screen | Small items that always have the same count, such as three key figures. |
+| Layout grid | 4 columns, 8 from 640 px, 12 from 1024 px | Page areas, such as content and sidebar. |
 
 ### Alignment and spacing
 
-A Grid has no margin of its own. The Stack or Container around it sets the distance to its neighbors, for example the rule `group` between two groups of a section: 32 px below 640 px, 40 px from 640 px and 48 px from 1024 px (`layout-gap-group`).
+The gap is the same between columns and between rows.
 
-- Gap: items sit 16 px apart below 640 px and 24 px apart from 640 px, between columns and between rows (`layout-gap-items`).
-- Width: columns share the width equally. A row that is not full keeps its empty columns, so one or two cards are as wide as the cards in a full row.
-- Below 640 px, the default: two columns of 240 px and their 16 px gap need 496 px, so a phone shows one column. An item never gets wider than the grid, even when the grid is narrower than 240 px.
-- Below 640 px, a number of columns: the count stays, so the items get narrow. Use it only for small items.
-- Below 640 px, the layout grid: it has 4 columns, and an item that spans more fills the row. Content on 8 and a sidebar on 4 columns sit below each other.
+<Measure
+  label="Four cards in two columns with the same gap between the columns and between the rows."
+  lines={[
+    { kind: 'gap', from: '.medo-grid > :nth-child(1)', to: '.medo-grid > :nth-child(2)', axis: 'inline', token: 'layout-gap-items' },
+    { kind: 'gap', from: '.medo-grid > :nth-child(2)', to: '.medo-grid > :nth-child(4)', axis: 'block', token: 'layout-gap-items' },
+  ]}
+>
+  <GridSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Item to item | 16 px, from 640 px 24 px | `layout-gap-items` |
+
+- A row that is not full keeps its empty columns. One or two cards are as wide as in a full row.
+- On a phone the default shows one column.
+- A fixed number stays the same on a phone, so the items get narrow.
+- On the layout grid, content and sidebar stand below each other on a phone.
 
 ## Content
 
-A Grid has no text of its own. These rules apply to what you put inside it.
+A Grid has no text of its own. These rules say what goes inside.
 
-- Put one kind of item into a grid: cards with cards, tiles with tiles. Equal columns make the items look equally important.
-- Put the heading and the intro text of a section above the grid, not inside it. Every direct child becomes an item, so a heading inside takes a column.
-- Keep the content of the items similar in length. A row is as high as its tallest item, so one long card leaves empty space in the cards next to it.
-- Order the items by importance. The grid fills each row from the start, so the first item stays first in one column and in four.
-- Don’t refer to an item by its place, such as “the card on the right”. The number of columns changes with the width.
+- Put one kind of item into a grid. Equal columns make everything look equally important.
+- Put the heading above the grid. Inside, it would take a column.
+- Keep the texts similar in length. A row is as high as its tallest item.
+- Put the most important item first. It stays first with one column and with four.
 
 <DoDont>
   <Do caption="Put the heading above the grid."><GridSection /></Do>
@@ -71,16 +88,18 @@ A Grid has no text of its own. These rules apply to what you put inside it.
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Columns that fit" body="The default. The grid shows as many columns as fit, each at least 240 px wide, and moves the other items to the next row. Use it for cards and tiles. It needs no breakpoints."><GridProjects count={5} /></Variant>
-  <Variant title="Fixed columns" body="A set number of equal columns on every screen. Use it for content that always has the same count and stays readable in a narrow column, such as three key figures."><GridFigures /></Variant>
-  <Variant title="Layout grid" body="The 4, 8 or 12 columns of the page. Each area is a Grid item that says how many columns it spans, and a span is never wider than the grid: content on 8 and a sidebar on 4 columns sit side by side from 1024 px and below each other on a phone."><GridPageAreas /></Variant>
+  <Variant title="Columns that fit" body="The default, for cards and tiles. Items that don’t fit move to the next row."><GridProjects count={5} /></Variant>
+  <Variant title="Fixed columns" body="The same number of columns on every screen, for small items that always have the same count."><GridFigures /></Variant>
+  <Variant title="Layout grid" body="For the areas of a page. Each one says how many columns it takes, and never gets more than there are."><GridPageAreas /></Variant>
 </Variants>
+
+A Grid has no states.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Stack" subtitle="Elements of one block below or next to each other, without columns." />
-  <RelatedComponent component="Container" subtitle="Sets the width and the page margin of the content a grid sits in." />
+  <RelatedComponent component="Stack" subtitle="Elements of one block, below or next to each other." />
+  <RelatedComponent component="Container" subtitle="Sets the width and the margin of the page around a grid." />
   <RelatedComponent component="Card" subtitle="One topic with a title: the item most grids hold." />
   <RelatedComponent component="List View" subtitle="Rows to scan in order, not an overview in columns." />
 </Grid>

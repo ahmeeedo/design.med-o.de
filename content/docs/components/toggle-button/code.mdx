@@ -102,8 +102,9 @@ export function Formatting() {
 
 ## Notes
 
-- Read the state from `onChange`, which gets the new value. Set it with `isSelected`, or with `defaultSelected` when the button keeps its own state.
-- Put several groups into a `Toolbar` with its own `aria-label`. It makes them one Tab stop, and the arrow keys move across all groups.
-- A `shortcut` only shows the keys in the tooltip and sets `aria-keyshortcuts`. Register the shortcut in your app, so the keys do something.
+- `onChange` gets the new value. Set it with `isSelected`, or with `defaultSelected` when the button keeps its own state.
+- Put several groups into a `Toolbar` with an `aria-label`. It is one Tab stop, and the arrow keys move through all groups.
+- A `shortcut` only shows and announces the keys. Your app has to listen for them.
+- Set `fullWidth` on a segmented group to fill its container.
 
 <StorybookCard />

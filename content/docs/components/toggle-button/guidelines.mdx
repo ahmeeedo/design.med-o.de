@@ -17,7 +17,7 @@ keywords: [segmented control, button group, toggle]
 
 ## Overview
 
-A Toggle Button is a button that stays pressed: one press turns something on, the next press turns it off. It comes in three forms: a single button, a segmented group in which exactly one item is on, and a Toolbar group in which any combination can be on. It is built on React Aria, so the pressed state, the arrow keys in a group and screen readers work without extra code.
+A Toggle Button stays pressed: one press turns something on, the next one turns it off. It comes alone, in a segmented group where exactly one item is on, and in a Toolbar where any combination can be on.
 
 <UsageWhen />
 
@@ -25,50 +25,76 @@ A Toggle Button is a button that stays pressed: one press turns something on, th
 
 ### Anatomy
 
-<Example><ToggleAnatomy /></Example>
-
-- Container: the area you press. It has no fill when off and a tinted fill when on.
-- Icon (optional): before the label and decorative. Without a label it makes an icon-only toggle with a tooltip.
-- Label: names what the button turns on. One line.
-- Group container: the outlined frame of a segmented group. It holds the items; a Toolbar group has none.
-- Indicator: the fill of the selected item in a segmented group. It slides to the item you select; with reduced motion it changes at once.
+<Anatomy
+  label="A Toggle Button Pin that is on, and next to it a segmented group with Edit and Preview, where Edit is on."
+  parts={[
+    { target: '.medo-toggle', name: 'Container', text: 'The area people press. It gets a fill when the button is on.', side: 'left' },
+    { target: '.medo-button__icon', name: 'Icon (optional)', text: 'Before the label, or alone with a tooltip.' },
+    { target: '.medo-toggle', name: 'Label', text: 'Names what the button turns on, on one line.', side: 'bottom', at: 0.66 },
+    { target: '.medo-toggle-group', name: 'Group container', text: 'The frame around the items of a segmented group. A Toolbar has none.', side: 'right' },
+    { target: '.medo-toggle__indicator', name: 'Indicator', text: 'The fill of the item that is on. It slides to the next one.' },
+  ]}
+>
+  <ToggleAnatomy />
+</Anatomy>
 
 ### Sizes
 
-md is the default. In a group you set the size on the group, and every item follows it.
+`md` is the default. In a group you set the size once, and every item follows.
+
+<Measure
+  label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-button--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-button--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <ToggleSizeSpec />
+</Measure>
 
 | Size | Height | Use for |
 | --- | --- | --- |
-| sm | 32 px | Dense areas: card headers and the toolbars of tables. |
-| md | 40 px | The default, in a row with md Buttons. |
-| lg | 48 px | Touch-first layouts. |
+| `sm` | 32 px | Dense areas: card headers and the toolbars of tables. Not for groups. |
+| `md` | 40 px | The default, in a row with Buttons of the same size. |
+| `lg` | 48 px | Screens made for touch. |
 
-A group is md or lg. The items of a segmented group are one size smaller than the group, so the container itself has the height of a control; the items of a Toolbar group have the height of the group.
-
-| Group | Height | Items | Use for |
-| --- | --- | --- | --- |
-| md | 40 px | Segmented 32 px, Toolbar 40 px | The default, for pointer and keyboard. |
-| lg | 48 px | Segmented 40 px, Toolbar 48 px | Touch-first layouts. |
+A segmented group is as high as a control, so its items are one size smaller. The items of a Toolbar have the full height.
 
 ### Alignment and spacing
 
-A Toggle Button has the heights of a Button, so both line up in one row at the same size. Its width follows the label; an icon-only toggle is as wide as it is high.
+Place a group next to the content it changes: a view switch above the list, a Toolbar above the text.
 
-- Segmented group: the items sit 2 px apart (`space-0-5`) in a container with 4 px padding (`space-1`). The group is as wide as its items.
-- Toolbar group: the items sit 4 px apart (`space-1`) and have no container.
-- Toolbar: the groups sit 4 px apart (`space-1`) with a separator between them: a line 1 px wide and 24 px high (`size-icon-lg`) with a 4 px margin on each side.
-- Place a group next to the content it changes: a view switch above the list, a Toolbar above the text.
-- Below 640 px nothing changes on its own. A Toolbar wraps to a second row when its groups don’t fit. A segmented group never wraps; with `fullWidth` it fills its container and the items share the width equally.
+<Measure
+  label="A segmented group in size md: 40 px high, its items 32 px, 4 px padding and 2 px between the items."
+  lines={[
+    { kind: 'size', target: '.medo-toggle-group', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-toggle', axis: 'block', token: 'size-control-sm', place: 'left' },
+    { kind: 'gap', from: '.medo-toggle:nth-of-type(1)', to: '.medo-toggle:nth-of-type(2)', axis: 'inline', token: 'space-0-5' },
+    { kind: 'padding', target: '.medo-toggle-group', side: 'left', token: 'space-1', place: 'bottom' },
+  ]}
+>
+  <ToggleSegmented />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Items of a segmented group | 2 px | `space-0-5` |
+| Items to the frame of the group | 4 px | `space-1` |
+| Items of a Toolbar group | 4 px | `space-1` |
+| Line between two Toolbar groups | 8 px on each side | `space-1`, twice |
+
+- A segmented group never wraps. On a phone, let it fill the width, and the items share it equally.
+- A Toolbar wraps to a second row when its groups don’t fit.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `label-md` | Sentence case, 1–2 words, names what turns on: “Pin”, “Comments”. |
-| Label (lg) | `label-lg` | Same rules: lg only changes the size. |
-| Group item | `label-md` | One word where you can, and the same kind of word across the group: “Day”, “Week”, “Month”. |
-| Tooltip | `caption` | Icon only: the name of the toggle, taken from its `aria-label`: “Bold”. |
-| Shortcut | `caption` | Icon only: written as `Mod+B`. It shows after the name in the tooltip: ⌘ B on Apple devices and Ctrl B elsewhere. |
+| Label | `label-md`, in `lg` `label-lg` | Sentence case, 1–2 words, names what turns on: “Pin”, “Comments”. |
+| Group item | `label-md` | One word, and the same kind of word in the whole group: “Day”, “Week”, “Month”. |
+| Tooltip | `caption` | For an icon alone: the name of the button, such as “Bold”. |
+| Shortcut | `caption` | After the name in the tooltip. Shows as ⌘ on Apple devices and as Ctrl elsewhere. |
 
 <DoDont>
   <Do caption="Name what the button turns on."><ToggleNamesAction /></Do>
@@ -78,14 +104,24 @@ A Toggle Button has the heights of a Button, so both line up in one row at the s
 ## Variants and states
 
 <Variants>
-  <Variant title="Single" body="One on/off action, such as showing the comments of a document. Off it looks like a ghost button; on it has a tinted fill and brand-colored text."><ToggleSingle /></Variant>
-  <Variant title="Icon only" body="For icons people know, in dense areas. Its accessible name also shows as a tooltip on hover and keyboard focus."><ToggleIconOnly /></Variant>
-  <Variant title="Segmented" body="One container, and the fill slides to the item you select, so the eye follows the change. You can’t turn the selected item off: only pick another one."><ToggleSegmented /></Variant>
-  <Variant title="Segmented, icon only" body="The same group with icons instead of labels, for views with well-known icons such as list and grid. Every item has a name and a tooltip."><ToggleSegmentedIcons /></Variant>
-  <Variant title="Full width" body="The segmented group fills its container and the items share the width equally. Without it the group is as wide as its items."><ToggleFullWidth /></Variant>
-  <Variant title="Toolbar" body="Formatting options without a container, each group divided from the next by a separator. A group allows any combination, or exactly one, as for text alignment."><ToggleToolbar /></Variant>
-  <Variant title="Disabled" body="Not available right now. Off has no fill, on keeps a neutral fill, so the state stays visible."><ToggleDisabled /></Variant>
+  <Variant title="Single" body="One thing to turn on or off, such as the comments of a document."><ToggleSingle /></Variant>
+  <Variant title="Icon only" body="For icons people know, in dense areas. The name shows as a tooltip."><ToggleIconOnly /></Variant>
+  <Variant title="Segmented" body="Switches between views of the same content. Exactly one is on, and pressing it again changes nothing."><ToggleSegmented /></Variant>
+  <Variant title="Segmented, icon only" body="For views with well-known icons, such as list and grid. Every item has a name and a tooltip."><ToggleSegmentedIcons /></Variant>
+  <Variant title="Full width" body="The group fills its container, and the items share the width equally. For phones and narrow columns."><ToggleFullWidth /></Variant>
+  <Variant title="Toolbar" body="Options for one text or object, with a line between the groups. A group takes any combination, or exactly one, as for the alignment."><ToggleToolbar /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Off: no fill, quiet text."><ToggleButton>Pin</ToggleButton></State>
+  <State name="Hover" text="A tint shows the area. Touch has no hover." target=".medo-toggle"><ToggleButton>Pin</ToggleButton></State>
+  <State name="Pressed" text="The tint gets stronger, and the button gives way a little." target=".medo-toggle"><ToggleButton>Pin</ToggleButton></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-toggle"><ToggleButton>Pin</ToggleButton></State>
+  <State name="Selected" text="On: fill and text color change together."><ToggleButton defaultSelected>Pin</ToggleButton></State>
+  <State name="Disabled" text="Can’t be pressed. On keeps a gray fill, so the state stays visible."><ToggleButton defaultSelected isDisabled>Pin</ToggleButton></State>
+</States>
 
 ## Related
 
@@ -93,5 +129,5 @@ A Toggle Button has the heights of a Button, so both line up in one row at the s
   <RelatedComponent component="Button" subtitle="Runs an action once and does not stay pressed." />
   <RelatedComponent component="Switch" subtitle="Turns a setting on or off that is saved." />
   <RelatedComponent component="Tabs" subtitle="Switches between panels with different content, not views of the same content." />
-  <RelatedComponent component="Radio" subtitle="One choice from a list that is sent with a form." />
+  <RelatedComponent component="Radio" subtitle="One choice that is sent with a form." />
 </Grid>

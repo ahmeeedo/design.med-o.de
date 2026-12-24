@@ -17,7 +17,7 @@ keywords: [anchor, hyperlink, URL]
 
 ## Overview
 
-A Link takes you to another page, a place on the page or a file. Its text names the target. It is a real `<a href>` built on React Aria, so opening in a new tab, copying the address and your app’s router all work.
+A Link leads to another page, a place on the page or a file. Its text names the target. It is a real link, so people can open it in a new tab or copy its address.
 
 For the one step a page wants people to take, such as “Request a quote”, use a [Button](/docs/components/button). It leads to a page too, and it stands out.
 
@@ -27,47 +27,75 @@ For the one step a page wants people to take, such as “Request a quote”, use
 
 ### Anatomy
 
-<Example>
+<Anatomy
+  label="A sentence with the inline link billing terms, and below it the standalone link View all invoices with an arrow."
+  parts={[
+    { target: '.medo-link:not(.medo-link--standalone)', name: 'Text', text: 'Names the target, in the brand color.' },
+    { target: '.medo-link:not(.medo-link--standalone)', name: 'Underline', text: 'Always there on an inline link. On a standalone link it shows on hover.', side: 'right', at: 0.95 },
+    { target: '.medo-link--standalone .medo-link__icon', name: 'Icon (optional)', text: 'An arrow that leads on, or the external icon for another website. Decorative.', side: 'right' },
+  ]}
+>
   <Stack gap="content" align="start">
-    <p className="medo-text-body-md">Invoices are sent on the first day of each month. Read the <Link href="#">billing terms</Link>.</p>
+    <p className="medo-text-body-md">Read the <Link href="#">billing terms</Link>.</p>
     <Link variant="standalone" href="#" arrow>View all invoices</Link>
   </Stack>
-</Example>
+</Anatomy>
 
-- Text: names the target. It takes the brand text color.
-- Underline: always there on an inline link. On a standalone link it shows on hover and while pressed.
-- Icon (optional): after the text: an arrow on a standalone link that moves forward, the external icon on a link to another website. Decorative.
-- New tab text: hidden text, “(opens in a new tab)”, that screen readers read when the link opens a new tab.
+A link that opens a new tab also has a hidden text for screen readers: “(opens in a new tab)”.
 
 ### Sizes
 
-md is the default for standalone links. An inline link has no size of its own: it takes the size of the text around it.
+An inline link takes the size of the text around it. A standalone link has two sizes, and `md` is the default.
+
+<Measure
+  label="Two standalone links with an arrow: the icon is 12 px high in sm and 16 px in md."
+  lines={[
+    { kind: 'size', target: '.medo-link--sm .medo-link__icon', axis: 'block', token: 'space-3' },
+    { kind: 'size', target: '.medo-link--md .medo-link__icon', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <Stack gap="group" align="start">
+    <Link variant="standalone" size="sm" href="#" arrow>View all invoices</Link>
+    <Link variant="standalone" href="#" arrow>View all invoices</Link>
+  </Stack>
+</Measure>
 
 | Size | Text and icon | Use for |
 | --- | --- | --- |
-| sm | 12 px text, 12 px icon | Dense areas: card footers, table cells, next to captions. |
-| md | 14 px text, 16 px icon | The default for a link on its own line. |
+| `sm` | 12 px text, 12 px icon | Dense areas: card footers, table cells, next to captions. |
+| `md` | 14 px text, 16 px icon | The default for a link on its own line. |
 
-Both standalone sizes are at least 24 px high (`space-6`), so the target meets WCAG 2.5.8.
+Both are at least 24 px high, the smallest target that WCAG 2.5.8 allows.
 
 ### Alignment and spacing
 
-An inline link flows and wraps with its sentence. A standalone link sits on its own line, left-aligned with the content it belongs to: below a list or at the end of a card.
+An inline link flows and wraps with its sentence. A standalone link stands on its own line, at the start of the content it belongs to.
 
-- Icon: 4 px after the text (`space-1`).
-- Distance to neighbors: the link has no margin of its own, so the layout sets it. In a Stack that is 16 px (`layout-gap-content`) to the content above.
-- Width: as wide as its text and icon. A link never stretches to the width of its container.
-- Focus ring: 2 px wide, 2 px away from the text (`space-0-5`). Leave that room free around the link.
-- Below 640 px: nothing changes. An inline link wraps with its text, a standalone link keeps its size and its 24 px height.
+<Measure
+  label="A standalone link 16 px below a line of text."
+  lines={[{ kind: 'gap', from: 'p', to: '.medo-link', axis: 'block', token: 'layout-gap-content' }]}
+>
+  <Stack gap="content" align="start">
+    <p className="medo-text-body-md">Three invoices are open.</p>
+    <Link variant="standalone" href="#" arrow>View all invoices</Link>
+  </Stack>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Link to the content above | 16 px | `layout-gap-content` |
+| Text to its icon | 4 px | `space-1` |
+| Focus ring around the text | 2 px | `space-0-5` |
+
+A link is as wide as its text, also on a phone. It never fills the width of its container.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Text (inline) | As the text around it | The words of the sentence that name the target: “billing terms”. Never the whole sentence. |
-| Text (md) | `label-md` | Standalone links. Sentence case, 1–4 words, names the target: “View all projects”. |
-| Text (sm) | `label-sm` | Same rules: sm only changes the size. |
-| New tab text | Hidden | “(opens in a new tab)”, built in. Set `newTabLabel` only for a different wording. |
+| Inline link | As the text around it | The words that name the target: “billing terms”. Never the whole sentence. |
+| Standalone link (`md`) | `label-md` | Sentence case, 1–4 words, names the target: “View all projects”. |
+| Standalone link (`sm`) | `label-sm` | The same rules. Only the type is smaller. |
 
 <DoDont>
   <Do caption="Link the words that name the target."><p className="medo-text-body-md">Download the <Link href="#">invoice for March</Link>.</p></Do>
@@ -77,17 +105,27 @@ An inline link flows and wraps with its sentence. A standalone link sits on its 
 ## Variants and states
 
 <Variants>
-  <Variant title="Inline" body="A link inside running text. It is always underlined, so it stands out from the text without relying on color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></Variant>
-  <Variant title="Standalone" body="A link on its own line, such as “Back to overview” or a link in a list. The underline shows on hover."><Link variant="standalone" href="#">Back to overview</Link></Variant>
-  <Variant title="Standalone with arrow" body="A link that moves forward: to the full list, the next step, the details. Standalone links only."><Link variant="standalone" href="#" arrow>View all team members</Link></Variant>
-  <Variant title="External" body="A link to another website. The icon shows that you leave the product; together with a new tab, screen readers also hear “opens in a new tab”."><Link variant="standalone" href="https://example.com" target="_blank" external>Help center</Link></Variant>
+  <Variant title="Inline" body="A link inside running text. The underline makes it stand out for people who don’t see the color."><p className="medo-text-body-md">Change the address in your <Link href="#">account settings</Link>.</p></Variant>
+  <Variant title="Standalone" body="A link on its own line, such as “Back to overview” or an entry in a list."><Link variant="standalone" href="#">Back to overview</Link></Variant>
+  <Variant title="Standalone with arrow" body="A link that leads on: to the full list, the next step, the details."><Link variant="standalone" href="#" arrow>View all team members</Link></Variant>
+  <Variant title="External" body="A link to another website. The icon says that people leave the site."><Link variant="standalone" href="https://example.com" target="_blank" external>Help center</Link></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Underlined in running text."><Link href="#">billing terms</Link></State>
+  <State name="Hover" text="The color changes one step, and the underline gets thicker." target=".medo-link"><Link href="#">billing terms</Link></State>
+  <State name="Pressed" text="The color changes one more step." target=".medo-link"><Link href="#">billing terms</Link></State>
+  <State name="Focus" text="A ring around the text shows where the keyboard is." target=".medo-link"><Link href="#">billing terms</Link></State>
+  <State name="Disabled" text="Can’t be followed. Plain text that says why is almost always better."><Link href="#" isDisabled>billing terms</Link></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <RelatedComponent component="Button" subtitle="Starts an action or leads to the main step of a page." />
   <RelatedComponent component="Breadcrumbs" subtitle="Links to the levels above the current page." />
-  <RelatedComponent component="Navigation" subtitle="The links between the main pages: header, side navigation, tab bar." />
+  <RelatedComponent component="Navigation" subtitle="The links between the main pages, in a header or at the side." />
   <RelatedComponent component="Pagination" subtitle="Moves through a long list page by page." />
 </Grid>

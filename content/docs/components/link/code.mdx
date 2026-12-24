@@ -71,9 +71,10 @@ export function Providers({ children }: { children: ReactNode }) {
 
 ## Notes
 
-- Always set `href`. Without it the Link renders a `<span role="link">`, and opening in a new tab, copying the address and the context menu are gone.
-- Set `external` and `target="_blank"` together for another website. `external` only shows the icon; the hidden text and `rel="noopener noreferrer"` come from `target="_blank"`.
-- Leave `newTabLabel` empty unless your wording differs. The built-in text follows the language of the `I18nProvider`: English and German are built in.
-- Wrap your app in `RouterProvider` once. Internal paths then go through your router; without it every internal link loads the whole page again.
+- Always set `href`. Without it there is no real link, so nobody can open it in a new tab or copy its address.
+- For another website, set `external` and `target="_blank"` together. `external` only shows the icon.
+- With `target="_blank"` the link gets the hidden text and `rel="noopener noreferrer"` by itself.
+- Set `newTabLabel` only for another wording. The built-in text follows the language of the `I18nProvider`.
+- Wrap your app in `RouterProvider` once. Without it, every link inside the app loads the whole page again.
 
 <StorybookCard />

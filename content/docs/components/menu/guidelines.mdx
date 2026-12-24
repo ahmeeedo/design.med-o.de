@@ -17,7 +17,7 @@ keywords: [dropdown menu, dropdown, context menu, overflow menu, kebab menu, mor
 
 ## Overview
 
-A Menu holds the actions for one object behind a trigger, such as the “…” button of a file or a table row. It keeps actions out of the way that are needed now and then. It is built on React Aria, so arrow keys, type-ahead and screen readers work without extra code.
+A Menu holds the actions for one object behind a trigger, such as the “…” button of a file or a table row. It keeps actions out of the way that people need only now and then.
 
 <UsageWhen />
 
@@ -25,50 +25,98 @@ A Menu holds the actions for one object behind a trigger, such as the “…” 
 
 ### Anatomy
 
-<Example><MenuGroups /></Example>
-
-- Trigger: an Icon Button with an ellipsis by default. Its label names the object: “More actions for Budget 2027”.
-- Surface: the popover that holds the list. It opens next to the trigger.
-- Item: an icon and a verb label, one action each.
-- Shortcut (optional): the keys that run the action without the menu. Desktop only.
-- Group: related items, separated from the next group by a line.
+<Anatomy
+  label="A trigger with three dots and its open menu with Rename, Duplicate and, in a second group, Delete."
+  parts={[
+    { target: '.medo-button', name: 'Trigger', text: 'An Icon Button with three dots, unless you pass another button.' },
+    { target: '.medo-menu-popover', name: 'Surface', text: 'Holds the list. On a phone it is a Bottom Sheet.', side: 'left', at: 0.55 },
+    { target: '.medo-menu-item', name: 'Item', text: 'One action, with an icon and a verb.', side: 'left' },
+    { target: '.medo-menu-item__shortcut', name: 'Shortcut (optional)', text: 'The keys that run the action without the menu.', side: 'right' },
+    { target: '.medo-menu__section + .medo-menu__section', name: 'Group', text: 'Actions of one kind. A line separates it from the group before.', side: 'right', at: 0 },
+  ]}
+>
+  <MenuAnatomy />
+</Anatomy>
 
 ### Sizes
 
-The Menu has one size per device. You don’t set it: it follows the overlay.
+The device sets the size. You don’t choose it.
 
-| Overlay | Item | Icon | Use for |
-| --- | --- | --- | --- |
-| Popover | `body-sm`, 8 px padding | 16 px | Pointer and keyboard, from 640 px. |
-| Bottom Sheet | `body-md`, 12 px padding | 20 px | Touch, below 640 px. The larger items are easier to hit. |
+<Measure
+  label="Two items in the popover: the surface is 240 px wide, an item has 8 px padding and an icon of 16 px."
+  lines={[
+    { kind: 'size', target: '.medo-menu-popover', axis: 'inline', token: 'size-width-md' },
+    { kind: 'size', target: '.medo-menu-item__icon', axis: 'block', token: 'size-icon-sm', place: 'left' },
+    { kind: 'padding', target: '.medo-menu-item', side: 'left', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <MenuSizeSpec />
+</Measure>
+
+<Measure
+  label="Two items in the sheet of a phone: an item has 12 px padding and an icon of 20 px."
+  lines={[
+    { kind: 'size', target: '.medo-menu-item__icon', axis: 'block', token: 'size-icon-md', place: 'left' },
+    { kind: 'padding', target: '.medo-menu-item', side: 'left', token: 'space-3', place: 'bottom' },
+  ]}
+>
+  <MenuSizeSpec sheet />
+</Measure>
+
+| Overlay | Item | Use for |
+| --- | --- | --- |
+| Popover | 8 px padding, 16 px icon | Pointer and keyboard, from 640 px. |
+| Bottom Sheet | 12 px padding, 20 px icon | Touch, below 640 px. Larger items are easier to hit. |
 
 ### Alignment and spacing
 
-The popover is 240 px wide, at least 200 px and at most 320 px. A longer label wraps, so the whole action stays readable.
+The trigger stands at the end of the object it belongs to: at the end of a row, or in the top corner of a card. The menu opens below it and ends on the same edge.
 
-- Place the trigger at the end of the object it belongs to: the end of a row, the top right corner of a card.
-- Put the most used action first. Order the rest by how often they are used.
-- Put destructive items last, in their own group.
-- Use one submenu level at most. Below 640 px a submenu becomes a second view with a back button.
+| Element | Distance | Token |
+| --- | --- | --- |
+| Trigger to the surface | 4 px | `space-1` |
+| Item to item | 4 px | `space-1` |
+| Items to the edge of the surface | 4 px | `space-1` |
+
+- The surface is 240 px wide, and never wider than 320 px. A longer label wraps.
+- Put the action people use most first, and a destructive one last.
+- Use one submenu level at most. On a phone it opens as a second view with a way back.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Item label | `body-sm` | Sentence case, 1–3 words, starts with a verb: “Duplicate”. |
-| Item label, a dialog follows | `body-sm` | Ends with “…”: “Share…”, “Delete…”. |
-| Shortcut | `caption` | Written as `Mod+D`. `Mod` shows as ⌘ on Apple devices and Ctrl elsewhere. |
-| Sheet title | `heading-sm` | The object the actions apply to: “Q3-Report.pdf”. |
+| Item | `body-sm`, in the sheet `body-md` | Sentence case, 1–3 words, starts with a verb: “Duplicate”. |
+| Item that opens a dialog | The same | Ends with “…”: “Share…”, “Delete…”. |
+| Shortcut | `caption` | Shows as ⌘ on Apple devices and as Ctrl elsewhere. |
+| Title of the sheet | `heading-sm` | The object the actions belong to: “Q3-Report.pdf”. |
 
-<DoDont />
+<DoDont>
+  <Do caption="Every label starts with a verb, and the destructive action stands alone at the end."><MenuVerbs /></Do>
+  <Dont caption="Nouns leave open what happens, and the destructive action is easy to hit by accident."><MenuNouns /></Dont>
+</DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="Actions" body="A flat list for up to five actions. Every item has an icon and a verb label."><MenuActions /></Variant>
-  <Variant title="Groups" body="Related actions together, a line between the groups. Use groups from six items on, or when the actions differ in kind."><MenuGroups /></Variant>
-  <Variant title="Danger" body="A destructive action: red, last and in its own group. Confirm it in a dialog or offer Undo."><MenuDanger /></Variant>
+  <Variant title="Actions" body="A flat list for up to five actions."><MenuActions /></Variant>
+  <Variant title="Groups" body="Actions of one kind together. From six items on, or when the actions differ in kind."><MenuGroups /></Variant>
+  <Variant title="With shortcuts" body="Shows the keys for actions people repeat. On a phone they are left out."><MenuShortcuts /></Variant>
+  <Variant title="Submenu" body="Holds the targets of one action, such as the folders of “Move to…”. Not for actions that are only related."><MenuSubmenu /></Variant>
+  <Variant title="Disabled item" body="An action that is missing only right now keeps its place, so people learn where it is. Leave out what a person can never use."><MenuDisabledItem /></Variant>
+  <Variant title="Danger" body="A destructive action: red, last and in its own group. Ask before it runs, or offer Undo after it."><MenuDanger /></Variant>
 </Variants>
+
+### States
+
+An item shows these states.
+
+<States>
+  <State name="Default" text="Ready to press."><MenuStateItem /></State>
+  <State name="Hover" text="A tint shows the item. The arrow keys move the same tint." target=".medo-menu-item"><MenuStateItem /></State>
+  <State name="Pressed" text="The tint gets stronger." target=".medo-menu-item"><MenuStateItem /></State>
+  <State name="Disabled" text="Can’t be pressed, and the arrow keys skip it."><MenuStateItem isDisabled /></State>
+</States>
 
 ## Related
 

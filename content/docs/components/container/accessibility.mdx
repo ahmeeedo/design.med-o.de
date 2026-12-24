@@ -15,17 +15,17 @@ Inside it, Tab moves through the controls in the order of the code.
 
 ## For designers
 
-- Use prose for running text. Lines of about 70 characters are easier to follow from one line to the next.
-- Use the same size and alignment on all pages of one kind. Content then starts at the same place, which helps people who use a screen magnifier.
-- Design every page for the mobile layout mode too. At 400 % zoom a window of 1280 px shows it: full width with a 16 px margin.
-- Give every section inside a heading. A Container has no meaning for a screen reader, so the structure of the page can’t depend on width or position.
+- Use `prose` for running text. In short lines people find the start of the next line more easily.
+- Keep size and alignment the same on pages of one kind. With a screen magnifier, people then find the content where they expect it.
+- Design every page for a phone too. At 400% zoom, a window of 1280 px shows that layout.
+- Give every section inside a heading. A Container means nothing to a screen reader.
 
 ## For developers
 
-- Set `as` to the element that says what the area is, such as `nav`, `aside` or `section`. Screen readers announce these areas and let people jump to them, and `as` doesn’t change the look.
-- Name a container that is a `section` or a `nav` with `aria-labelledby` or `aria-label`. Without a name a `section` is not announced, and two `nav` elements need different names.
-- Give the main container the `id` your skip link points to: `<Container as="main" id="main">`. HTML attributes pass through to the element.
-- Check the page at 320 px wide, where the content area is 288 px. A child with a larger fixed width makes the page scroll sideways.
+- Set `as` to the element that says what the area is, such as `main`, `nav` or `aside`. The look stays the same.
+- Give a `section` or a `nav` a name with `aria-labelledby` or `aria-label`. Two `nav` elements need different names.
+- Give the main container the `id` your skip link points to: `<Container as="main" id="main">`.
+- Check the page at a width of 320 px. A child with a larger fixed width makes it scroll sideways.
 
 ## Test results
 

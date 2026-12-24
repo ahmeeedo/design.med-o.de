@@ -130,6 +130,10 @@ test('states: every state shows as a picture, the ones no prop can set too', asy
   expect(await states.evaluateAll((all) => all.every((state) => (state.firstElementChild as HTMLElement).inert))).toBe(true);
   const [grid, variants] = await Promise.all(['states', 'variants'].map((block) => page.locator(`[data-block="${block}"]`).first().boundingBox()));
   expect(grid!.width).toBe(variants!.width);
+  // The items of a menu are rendered once more after the first paint; the state still shows.
+  await page.goto('/docs/components/menu');
+  await expect(states.filter({ hasText: 'Hover' }).first().locator('.medo-menu-item')).toHaveAttribute('data-hovered');
+  await expect.poll(() => states.filter({ hasText: 'Hover' }).first().locator('.medo-menu-item').evaluate((item) => getComputedStyle(item).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
 });
 
 test('tables of one kind have the same columns on every page', async ({ page }) => {

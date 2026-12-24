@@ -13,16 +13,16 @@ excerpt: What the Link does for accessibility, the keys it uses and how it is te
 
 ## For designers
 
-- Give links with different targets different texts. A screen reader can list the links of a page without their sentences, so two “Learn more” links can’t be told apart.
-- Don’t underline text that is not a link. The underline is how people find inline links without relying on color.
-- Let the text carry the meaning, not the icon. The arrow and the external icon are hidden from screen readers.
-- Open a new tab only for another website, and show the external icon when you do. A new tab breaks the Back button, so people need to know before they follow the link.
-- Put standalone links on their own line in touch layouts. Their target is 24 px high: the minimum of WCAG 2.5.8 and smaller than a 40 px Button.
+- Give links with different targets different texts. Screen readers can list all links of a page, and two “Learn more” can’t be told apart.
+- Keep the underline for links. It is how people find them in a text without seeing the color.
+- Let the text carry the meaning. Arrow and external icon are hidden from screen readers.
+- Open a new tab only for another website. It takes the Back button away, so people should know before they follow.
+- Give standalone links a line of their own on touch. At 24 px they are easy to miss next to each other.
 
 ## For developers
 
-- For an action, use a Button with `variant="text"` and `onPress`, not a Link with a handler. A link promises a target, and screen readers announce it as one.
-- Don’t set `aria-label` on a link with visible text. It replaces the whole name, the hidden “(opens in a new tab)” included.
+- For an action, use a Button with `variant="text"`. A link promises a target, and screen readers announce it as one.
+- Leave out `aria-label` when the link has a text. It replaces the whole name, also the hidden “(opens in a new tab)”.
 
 ## Test results
 

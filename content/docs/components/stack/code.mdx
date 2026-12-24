@@ -60,7 +60,8 @@ export function Toolbar() {
 ## Notes
 
 - It renders on the server and needs no client component around it.
-- Leave out an item that has nothing to show. An empty element still gets a gap, and an empty `li` still counts as a list item.
-- Don’t switch `direction` in JavaScript by the window width. Use `wrap`: it follows the space the Stack really has, and the server renders the same HTML for every screen.
+- Leave out an item that has nothing to show. An empty element still gets a gap.
+- Use `wrap` instead of switching `direction` by the width of the window. It follows the room the Stack really has.
+- `align="start"` keeps items at their own width, and `justify="between"` moves the first and the last to the edges.
 
 <StorybookCard />
