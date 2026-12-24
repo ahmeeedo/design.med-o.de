@@ -110,7 +110,9 @@ function BulkBarExample({ variant = 'auto', count, objects, actions }: ExamplePr
 /** The typical bar: count, three actions, the menu with the fourth, and the clear button. */
 export function BulkBarAnatomy() {
   return (
+    <div style={{ display: 'flex', inlineSize: 'var(--medo-size-width-4xl)' }}>
     <BulkBarExample
+      variant="desktop"
       count={4}
       objects="files"
       actions={[
@@ -120,6 +122,24 @@ export function BulkBarAnatomy() {
         { label: 'Delete', onAction: run, variant: 'danger', icon: <Trash2 /> },
       ]}
     />
+    </div>
+  );
+}
+
+/** A short bar, as a picture for the measures. */
+export function BulkBarSpec() {
+  return (
+    <div style={{ display: 'flex', inlineSize: 'var(--medo-size-width-2xl)' }}>
+      <BulkBarExample
+        variant="desktop"
+        count={4}
+        objects="photos"
+        actions={[
+          { label: 'Share', onAction: run },
+          { label: 'Move', onAction: run },
+        ]}
+      />
+    </div>
   );
 }
 

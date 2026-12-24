@@ -92,9 +92,9 @@ export function BlogPages({
 
 ## Notes
 
-- Pass `totalItems`. Without it the full form has no summary, and nothing announces the new page.
-- Use `getPageHref` on websites. Every page, previous and next are then real links, so each page has a URL and the back button works.
-- Set the page to 1 in `onPageSizeChange`. The Pagination only reports the new size; the old page number can point past the end of the list.
-- Replace the built-in texts for other languages: `summary`, `pageSizeLabel`, `previousLabel`, `nextLabel`, `pageLabel` and `compactLabel`. English and German come with the package.
+- Pass `totalItems`. Without it there is no range, and screen readers hear nothing about the new page.
+- Use `getPageHref` on websites. Every page is then a real link.
+- Set the page to 1 in `onPageSizeChange`.
+- Texts for other languages are props, such as `summary` and `compactLabel`.
 
 <StorybookCard />

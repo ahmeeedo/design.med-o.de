@@ -143,9 +143,10 @@ export function HelpPages() {
 
 ## Notes
 
-- Links change the page through your router when the app has a `RouterProvider`.
-- Render `SideNav` and `BottomTabBar` both. Each one hides where the other takes over, at 640 px.
-- Keep the state of a collapsed `SideNav` per user, with `isCollapsed` and `onCollapsedChange`.
-- Set `isCurrent` on the one `NavItem` of the open page. It sets `aria-current="page"`, and a closed group that holds this item shows the mark in its place.
+- Wrap the app in a `RouterProvider`. The links then use your router.
+- Render `SideNav` and `BottomTabBar` both. Each one hides where the other takes over.
+- Set `isCurrent` on the link of the open page.
+- Pass `countLabel` with `count`, and `unread` only for something new.
+- Keep `isCollapsed` of the side navigation per person.
 
 <StorybookCard />

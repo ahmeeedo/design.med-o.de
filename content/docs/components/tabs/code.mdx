@@ -70,9 +70,9 @@ export function Settings() {
 
 ## Notes
 
-- Give every Tab a TabPanel with the same `id`. The selected tab points to its panel, and a missing panel leaves that reference empty.
-- Set `keyboardActivation="manual"` when a panel loads data or a tab is a link (`href`). The arrow keys then only move the focus, and Enter or Space selects: no load per key press.
-- Keep the selected tab in the URL with `selectedKey` and `onSelectionChange`. Reload, shared links and the back button then open the same view.
-- Leave `keepMounted` on for panels with fields, so input survives a switch. Set it to `false` only for heavy panels, such as large tables or charts.
+- Give every Tab a TabPanel with the same `id`.
+- Set `keyboardActivation="manual"` when a view loads data. The arrow keys then don’t load every view.
+- Keep the selected tab in the address of the page, with `selectedKey` and `onSelectionChange`.
+- Leave `keepMounted` on when a view has fields. Turn it off only for heavy views.
 
 <StorybookCard />

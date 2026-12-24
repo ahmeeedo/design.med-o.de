@@ -15,19 +15,18 @@ The keys apply to the interactive Table. A `StaticTable` takes no focus, unless 
 
 ## For designers
 
-- Put the value that identifies the record in the first column, such as the invoice number. It is the row header, so a screen reader reads it with every cell of the row.
-- Give every column a header, also the column of row actions. A header without visible text still names its cells for screen readers.
-- Show a status as a Badge with text and a dot. Color alone doesn’t reach everyone.
-- Name the object in the trigger of a row menu: “More actions for INV-2042”. In a table every row has such a trigger, and each one needs its own name.
-- Use standard density where people work with touch. Its rows are 48 px high, compact rows only 40 px.
-- Below 640 px, show records as List View cards instead of hiding columns. A hidden column takes information away from everyone who zooms or uses a phone.
+- Put what names the record into the first column. Screen readers read it with every cell of the row.
+- Give every column a header, also the one with the menus.
+- Show a status as a Badge with a word. A color alone does not reach everybody.
+- Name the record in its menu: “More actions for INV-2042”.
+- Don’t hide columns on a phone. Show the records as cards.
 
 ## For developers
 
-- Name the table: `aria-label` or `aria-labelledby` on Table, `caption` on `StaticTable`. With `captionHidden` the caption stays for screen readers when a heading above already names the table.
-- Set `isRowHeader` on the Column that identifies the record. In a `StaticTable`, write `<th scope="col">` in the header and `<th scope="row">` for the first cell of a row.
-- Give a cell without text a `textValue`: a skeleton, an avatar, a menu. Set `aria-busy="true"` on the Table while its rows load.
-- Keep the label of a header that shows no text in a `medo-visually-hidden` span, as for row actions. Don’t leave the Column empty.
+- Name the table with `aria-label`, a `StaticTable` with `caption`.
+- Set `isRowHeader` on the column that names the record.
+- Give a cell without text a `textValue`, and set `aria-busy="true"` while rows load.
+- Put the header of the menus into a `medo-visually-hidden` span.
 
 ## Test results
 

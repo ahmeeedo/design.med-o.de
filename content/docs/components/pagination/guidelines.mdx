@@ -17,7 +17,7 @@ keywords: [paging, pager, load more]
 
 ## Overview
 
-A Pagination splits a long list or table into pages and moves between them. It shows where you are, how much there is, and it gives every part of the list a place to come back to. Its items are buttons in apps and real links on websites, built on React Aria, inside a navigation region.
+Pagination splits a long list or table into pages. It shows where people are and how much there is.
 
 <UsageWhen />
 
@@ -25,79 +25,98 @@ A Pagination splits a long list or table into pages and moves between them. It s
 
 ### Anatomy
 
-<Example><PaginationRows label="Invoice pages" /></Example>
+<Anatomy
+  label="A pagination with the range 81 to 100 of 380, a field for the rows per page, and the pages 1, 4, 5, 6 and 19 between two arrows."
+  parts={[
+    { target: '.medo-pagination__summary', name: 'Range', text: 'Which rows people see, and how many there are.', side: 'left' },
+    { target: '.medo-pagination__size', name: 'Rows per page (optional)', text: 'A Select for how many rows a page has.', side: 'right' },
+    { target: '.medo-pagination__pages > li:first-child', name: 'Back and next', text: 'Can’t be pressed at the start and at the end.', side: 'bottom' },
+    { target: '.medo-pagination__pages > li:nth-child(2)', name: 'Page', text: 'The first and the last one always show.', side: 'bottom' },
+    { target: '.medo-pagination__pages [aria-current]', name: 'Current page', text: 'Has a background and a bold number.', side: 'bottom' },
+  ]}
+>
+  <PaginationSpec rows />
+</Anatomy>
 
-- Summary: the range on this page and the total: “81–100 of 380”. It shows when the Pagination knows the total.
-- Rows per page (optional): a small Select that changes how many rows a page holds.
-- Previous and next: two arrows around the page list. Each is disabled at its end of the list.
-- Page item: one page, shown as its number. First and last are always there.
-- Current page: the page item you are on: filled, with a bold number.
-- Ellipsis: stands for the pages that are left out. It is text, not a button.
-- Compact label: “Page 5 of 19” between the two arrows. Below 640 px it takes the place of everything else.
+Three dots stand for the pages in between. On a phone only “Page 5 of 19” between two arrows is left.
 
 ### Sizes
 
-`md` is the default. The size sets the page items and the arrows of the full form; the compact form is always 48 px.
+`md` is the default.
 
-| Size | Item | Use for |
+| Size | Page | Use for |
 | --- | --- | --- |
-| `md` | 40 px | The default, below tables and lists that are used with a pointer and keyboard. |
-| `lg` | 48 px | Touch-first layouts. Compact always uses it. |
+| `md` | 40 px | The default, below tables and lists. |
+| `lg` | 48 px | Screens made for touch. On a phone it is always this size. |
 
 ### Alignment and spacing
 
-The Pagination sits directly below the list or table it belongs to and is as wide as it. The summary is at the start, the page list at the end.
+Pagination stands right below its list and is as wide as it. The range is at the start, the pages at the end.
 
-- Leave 16 px (`layout-gap-content`) between the list and the Pagination.
-- Without a summary and rows per page, the page list sits at the start.
-- Page items are 4 px apart (`space-1`), so they read as one control.
-- Summary, rows per page and the page list are 24 px apart (`space-6`).
-- When the row gets too narrow, the page list moves below the summary, 16 px apart (`space-4`).
-- The page list never wraps. With seven items and both arrows it needs at least 392 px in `md` and 464 px in `lg`.
-- Below 640 px the Pagination becomes compact: previous, “Page 5 of 19” and next across the full width. Summary and rows per page are not shown.
-- In a panel narrower than the page list, set `variant="compact"` yourself.
+<Measure
+  label="The pages of a list: a page is 40 px high, and 4 px stand between two of them."
+  lines={[
+    { kind: 'size', target: '.medo-pagination__pages > li:first-child > *', axis: 'block', token: 'size-control-md', place: 'left' },
+    { kind: 'gap', from: '.medo-pagination__pages > li:nth-child(2)', to: '.medo-pagination__pages > li:nth-child(3)', axis: 'inline', token: 'space-1' },
+  ]}
+>
+  <PaginationSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| List to the Pagination | 16 px | `layout-gap-content` |
+| Pages | 4 px | `space-1` |
+| Range, rows per page and pages | 24 px | `space-6` |
+
+- Without enough room the pages move below the range.
+- In a panel narrower than 400 px use the short form.
 
 ## Content
 
-The texts are built in, in English and German. Replace them through the props when your product speaks another language.
-
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Summary | `body-sm` | Range, then total, with an en dash: “81–100 of 380”. |
-| Rows label | `body-sm` | “Rows per page”. Name the thing a page holds if it is not a row. |
-| Page item | `label-md` | The number alone. Screen readers hear “Page 5”. |
-| Current page | `label-md-strong` | The same number, bold. |
-| Ellipsis | `label-md` | “…”, built in. |
-| Compact label | `label-lg` | Page and total, in words: “Page 5 of 19”. |
+| Range | `body-sm` | Built in: “81–100 of 380”. |
+| Rows per page | `body-sm` | Built in. Change it when a page holds something else: “Files per page”. |
+| Page | `label-md` | Only the number. Screen readers say “Page 5”. |
+| Short form | `label-lg` | Built in: “Page 5 of 19”. |
 
 <DoDont>
-  <Do caption="Say what the two numbers are."><PaginationExample label="Order pages" variant="compact" defaultPage={5} totalPages={19} /></Do>
-  <Dont caption="Bare numbers can be a page, a row or a date."><PaginationShortLabel label="Delivery pages" /></Dont>
+  <Do caption="Say what the two numbers are.">
+    <PaginationExample label="Order pages" variant="compact" defaultPage={5} totalPages={19} />
+  </Do>
+  <Dont caption="Two numbers alone can also be a date.">
+    <PaginationShortLabel label="Delivery pages" />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Full" body="The default from 640 px: the summary and the page list. Use it below every table and list with more than one page. Below 640 px it turns compact on its own."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
-  <Variant title="With rows per page" body="A Select next to the summary sets how many rows a page holds. Use it in tables where people compare many rows. Your app goes back to page 1 when the size changes."><PaginationRows label="Payment pages" /></Variant>
-  <Variant title="Large" body={'Items of 48 px with 16 px numbers, `size="lg"`. Use it in touch-first layouts, such as a tablet at a counter.'}><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
-  <Variant title="Compact" body={'Previous, “Page 5 of 19” and next, with 48 px buttons. It is what you get below 640 px; set `variant="compact"` for narrow panels and cards on larger screens.'}><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
-  <Variant title="As links" body="With `getPageHref` every page, previous and next are real links. Use it on websites, such as search results: every page has a URL that can be shared, and the back button works. It looks the same as the buttons."><PaginationLinks label="Search result pages" /></Variant>
-  <Variant title="Up to seven pages" body="All pages show, without an ellipsis. With one page the Pagination shows nothing at all."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>
-  <Variant title="More than seven pages" body="The list keeps seven places. Near the start or the end it shows five pages in a row, in the middle the current page with one neighbor on each side. The first and the last page always show, and on the first page “Previous” is disabled.">
-    <Stack gap="content">
-      <PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} />
-      <PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} />
-    </Stack>
-    
-  </Variant>
+  <Variant title="Full" body="Below every table with more than one page."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
+  <Variant title="With rows per page" body="For tables where people compare many rows."><PaginationRows label="Payment pages" /></Variant>
+  <Variant title="Large" body="For screens made for touch, such as a tablet at a counter."><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
+  <Variant title="Short" body="On a phone by itself, and in narrow panels."><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
+  <Variant title="As links" body="For websites. Every page has its own address, and the back button works."><PaginationLinks label="Search result pages" /></Variant>
+  <Variant title="Few pages" body="Up to 7 pages all show. With one page nothing shows."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>
+  <Variant title="Many pages" body="The bar always has seven places, so it does not jump."><Stack gap="content"><PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} /><PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} /></Stack></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="Ready to press."><PaginationState /></State>
+  <State name="Hover" text="The background gets a gray tint. Touch has no hover." target=".medo-page-item"><PaginationState /></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-page-item"><PaginationState /></State>
+  <State name="Selected" text="The current page. A background and a bold number."><PaginationState isCurrent /></State>
+  <State name="Disabled" text="An arrow at the end of the list."><PaginationState arrow /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Table" subtitle="Shows the rows. The Pagination below it moves through them." />
-  <RelatedComponent component="List View" subtitle="A list of objects. It gets a Pagination or a “Load more” button." />
-  <RelatedComponent component="Button" subtitle="“Load more” for feeds: adds items instead of replacing them." />
-  <RelatedComponent component="Tabs" subtitle="Switches between different views, not pages of one list." />
+  <RelatedComponent component="Table" subtitle="Shows the rows above the Pagination." />
+  <RelatedComponent component="List View" subtitle="Shows a list of objects." />
+  <RelatedComponent component="Button" subtitle="Loads more below a list that keeps growing." />
+  <RelatedComponent component="Tabs" subtitle="Switch between different views." />
 </Grid>

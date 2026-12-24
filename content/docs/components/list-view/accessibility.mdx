@@ -13,19 +13,17 @@ excerpt: What the List View does for accessibility, the keys it uses and how it 
 
 ## For designers
 
-- Start every title with the word that tells the rows apart. A screen reader reads the title first, and it is what stays when the row gets narrow.
-- Treat the leading element as decoration. An Avatar or an icon tile helps to scan, but the title has to say what the row is without it.
-- Show a status as a Badge with text, not as a colored icon. Color alone doesn’t reach everyone.
-- Keep rows with buttons to two buttons, and give the row no action of its own. A press next to a button then can’t open something by mistake.
-- Remove a swiped row at once and offer “Undo” in a Toast for 8 s. A confirmation dialog after every swipe interrupts, and Undo also works with a keyboard.
-- Plan the “…” menu first and add swipe actions second. Mouse, keyboard and screen reader users only have the menu.
+- Start every title with the word that makes the difference. Screen readers read it first.
+- Say everything in the text. The picture at the start is decorative.
+- Show a status as a Badge with a word, not only as a color.
+- Offer two buttons per row at most, and nothing on the row itself. Nobody then opens it by mistake.
+- Put every swipe action into the menu too. Not everybody can swipe.
 
 ## For developers
 
-- Set `aria-label` on the List View: “Inbox”, “Team members”. The type lets you leave it out, but a list without a name is announced as an unnamed grid.
-- Name every control in a row after its row: `<MenuButton aria-label="More actions for Lea M." />`. The rows hold the same controls, so the object is the only thing that tells them apart.
-- Pass `decorative` to an Avatar in `leading`. The title already says the name, so it is not read twice.
-- Set `unreadLabel` when your product calls unread rows something else, such as “New”. Screen readers hear this word before the title.
+- Set `aria-label` on the list: “Inbox”.
+- Name each control after its row: “More actions for Lea M.”
+- Pass `decorative` to the Avatar. The title already has the name.
 
 ## Test results
 

@@ -70,7 +70,8 @@ export function TopicFilter() {
 
 ## Notes
 
-- Pass `onRemove` for removable values and take the keys it gets out of your list. Without it the tags have no remove button and Backspace does nothing.
-- Use `selectionMode` with `selectedKeys` and `onSelectionChange` for filters, and never together with `onRemove`. One group has one role, so a key press always means the same.
+- Take the keys from `onRemove` out of your list. Without `onRemove` there is no button.
+- Use `selectionMode` for filters, and never together with `onRemove`.
+- Set `removedMessage` for another text after removing.
 
 <StorybookCard />

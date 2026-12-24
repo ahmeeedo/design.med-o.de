@@ -75,3 +75,18 @@ export function StepperExample({ label, task, current: initial, layout, descript
     </div>
   );
 }
+
+/** Three steps at the full width, as a picture for the anatomy and the measures. */
+export function StepperSpec({ narrow }: { narrow?: boolean }) {
+  return (
+    <div style={{ inlineSize: `var(--medo-size-width-${narrow ? '2xl' : '4xl'})` }}>
+      <Stepper aria-label="Invoice example" current={1} layout="horizontal">
+        {TASKS.invoice.map((step) => (
+          <Step key={step.label} description={step.description} onPress={() => {}}>
+            {step.label}
+          </Step>
+        ))}
+      </Stepper>
+    </div>
+  );
+}

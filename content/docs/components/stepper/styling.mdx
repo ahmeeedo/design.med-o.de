@@ -48,6 +48,16 @@ Labels are sentence case and wrap instead of being cut. The current step is bold
 
 The horizontal layout. Markers, padding and gaps are fixed; the connectors take the remaining width.
 
+<Measure
+  label="The first step of a stepper: a marker of 24 px and 8 px to the text."
+  lines={[
+    { kind: 'size', target: '.medo-stepper__marker', axis: 'block', token: 'space-6', place: 'left' },
+    { kind: 'gap', from: '.medo-stepper__marker', to: '.medo-stepper__text', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <StepperSpec narrow />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Marker | Size | 24 / 1.5 | `space-6` |

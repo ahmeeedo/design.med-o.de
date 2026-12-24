@@ -36,6 +36,15 @@ The title is the only text of its own. View all is a text Button in size sm.
 
 Base style, a row in size md. The item width and the gaps are fixed; the height follows the tallest item.
 
+<Measure
+  label="A row of albums: 16 px between the title and the albums."
+  lines={[
+    { kind: 'gap', from: '.medo-carousel__header', to: '.medo-carousel__viewport', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <CarouselSpec narrow />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Item | Width | 320 / 20 | `size-width-xl` |
@@ -62,7 +71,7 @@ The aesthetic style changes these values:
 | Arrow | Size | 40 / 2.5 | `size-control-md` |
 | Image item, card, single slide | Border radius | 16 / 1 | `radius-xl` |
 | Indicator | Height | 40 / 2.5 | `size-control-md` |
-| Indicator | Padding left, right | 8 / 0.5 | `space-2` |
+| Indicator | Padding start, end | 8 / 0.5 | `space-2` |
 | Indicator | Border radius | Full | `radius-full` |
 
 ## Sizes

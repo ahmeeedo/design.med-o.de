@@ -34,6 +34,16 @@ Labels are sentence case and stay on one line. The weight is the same for every 
 
 Size `md`. Height, padding and gaps are fixed; the width of a tab follows its label. The thumb slides to the new tab in 0.52 s (`motion-spring-snappy`), and with reduced motion it appears there without a slide.
 
+<Measure
+  label="Tabs and their panel: 4 px between the edge of the track and a tab, and 16 px to the panel."
+  lines={[
+    { kind: 'padding', target: '.medo-tabs__list', side: 'top', token: 'space-1' },
+    { kind: 'gap', from: '.medo-tabs__list', to: '.medo-tabs__panel', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <TabsSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Tabs | Gap between track and panel | 16 / 1 | `space-4` |
@@ -42,7 +52,7 @@ Size `md`. Height, padding and gaps are fixed; the width of a tab follows its la
 | Track | Border radius | 8 / 0.5 | `radius-md` |
 | Track | Fade at a scrolling edge | 32 / 2 | `space-8` |
 | Tab | Height | 32 / 2 | `size-control-sm` |
-| Tab | Padding left, right | 12 / 0.75 | `space-3` |
+| Tab | Padding start, end | 12 / 0.75 | `space-3` |
 | Tab, thumb | Border radius | 4 / 0.25 | `radius-sm` |
 | Icon, label, count | Gap | 8 / 0.5 | `space-2` |
 | Icon | Size | 16 / 1 | `size-icon-sm` |

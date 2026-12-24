@@ -15,17 +15,15 @@ Links inside its items take the focus as usual.
 
 ## For designers
 
-- Introduce a list with a sentence or a heading that says what the items have in common. A list has no label of its own, so the text before it is its only context.
-- Keep a list to 2–7 items. A screen reader announces the number of items first, and a longer list is hard to keep in mind.
-- Name the feature in a feature list, not its absence: “Single sign-on (SSO)”, not “No single sign-on”. The cross and the hidden “Not included:” already say that it is missing.
-- Don’t rely on the check and the cross alone. The icons are hidden from screen readers, so the label has to make sense without them.
-- Stop at two levels. Every level is announced as a list inside a list, and the markers only tell two levels apart: dot and ring, “1.” and “a.”.
-- Keep the term of a Description list to one to three words. Term and value are read as a pair, and a long term wraps over several lines in its third of the width.
+- Say before a List what its points have in common. It has no title of its own.
+- Use 2 to 7 points. People can’t remember more.
+- Name what is missing: “Single sign-on”. Screen readers say “Not included” before it.
+- Use two levels at most.
 
 ## For developers
 
-- Use List and ListItem instead of paragraphs that start with a dash. Only real `ul` and `ol` elements tell a screen reader how many items follow and let users jump from list to list.
-- The hidden “Not included:” comes from the messages of the MessagesProvider, in English and German. Set `excludedLabel` on the item when a list needs another wording.
+- Use `List` and `ListItem`, not lines that start with a dash. Screen readers then say how many points follow.
+- Set `excludedLabel` when a List needs other words than “Not included”.
 
 ## Test results
 

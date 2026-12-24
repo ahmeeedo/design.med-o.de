@@ -60,6 +60,16 @@ Title and meta stay on one line. An unread row uses the strong style of the same
 
 A row with a description. Padding and gaps are fixed; the width follows the container and the height follows the lines.
 
+<Measure
+  label="A row: a picture of 40 px, and 12 px to the text."
+  lines={[
+    { kind: 'size', target: '.medo-avatar', axis: 'block', token: 'size-control-md', place: 'left' },
+    { kind: 'gap', from: '.medo-list-row__leading', to: '.medo-list-row__content', axis: 'inline', token: 'space-3', place: 'top' },
+  ]}
+>
+  <ListViewSpec />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Row | Padding start | 16 / 1 | `space-4` |
@@ -75,7 +85,7 @@ A row with a description. Padding and gaps are fixed; the width follows the cont
 | Divider | Width | 1 / 0.0625 | `border-width-thin` |
 | List (`card`) | Border width | 1 / 0.0625 | `border-width-thin` |
 | List (`card`) | Border radius | 12 / 0.75 | `radius-lg` |
-| Empty state | Padding left, right | 16 / 1 | `space-4` |
+| Empty state | Padding start, end | 16 / 1 | `space-4` |
 | Icon tile | Border radius | 8 / 0.5 | `radius-md` |
 | Icon tile | Icon size | 20 / 1.25 | `size-icon-md` |
 | List card | Padding | 16 / 1 | `space-4` |

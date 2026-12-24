@@ -70,9 +70,9 @@ export function Invoice() {
 
 ## Notes
 
-- Set `type="number"` for steps. It renders an `ol`, and `start` continues the count after a paragraph. Don’t type the numbers into the text.
-- Put a second level inside a ListItem, after its text. A List directly inside a List is invalid HTML, and it gets neither the indent nor the level 2 marker.
-- Use `excluded` only in a List with `type="check"`. In the other types it changes nothing: no cross, no muted text and no hidden prefix.
-- Put only DescriptionItems into a DescriptionList. Each one renders a `div` with a `dt` and a `dd`, the only grouping a `dl` allows.
+- Don’t type numbers. `type="number"` counts, and `start` sets the first number.
+- Put a second level into a `ListItem`, after its text.
+- `excluded` works only with `type="check"`.
+- Put only `DescriptionItem` into a `DescriptionList`.
 
 <StorybookCard />

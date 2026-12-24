@@ -141,3 +141,28 @@ export function TagDisabled() {
 export function TagEmpty() {
   return <Removable label="Topics" empty="No topics" initial={[{ id: 'onboarding', name: 'Onboarding' }]} />;
 }
+
+/** One tag, for the states. */
+export function TagState({ isSelected, isDisabled }: { isSelected?: boolean; isDisabled?: boolean }) {
+  return (
+    <TagGroup aria-label="State example" selectionMode="multiple" defaultSelectedKeys={isSelected ? ['open'] : []} disabledKeys={isDisabled ? ['open'] : []}>
+      <Tag id="open">Open</Tag>
+    </TagGroup>
+  );
+}
+
+/** Both sizes below each other, for the measures. */
+export function TagSizes() {
+  return (
+    <div className="medo-stack medo-gap-content">
+      <TagGroup aria-label="Small example" size="sm" onRemove={() => {}}>
+        <Tag id="budget">Budget</Tag>
+        <Tag id="draft">Draft</Tag>
+      </TagGroup>
+      <TagGroup aria-label="Medium example" onRemove={() => {}}>
+        <Tag id="budget">Budget</Tag>
+        <Tag id="draft">Draft</Tag>
+      </TagGroup>
+    </div>
+  );
+}

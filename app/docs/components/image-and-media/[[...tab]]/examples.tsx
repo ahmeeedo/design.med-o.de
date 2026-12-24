@@ -15,6 +15,8 @@ const FILES = {
   day: { src: '/examples/landscape-day.jpg', width: 800, height: 534 },
   night: { src: '/examples/landscape-night.jpg', width: 800, height: 534 },
   card: { src: '/og.png', width: 1200, height: 630 },
+  /** No image: shows what stays when a file fails. */
+  broken: { src: 'data:image/png;base64,AAAA', width: 800, height: 534 },
 } as const;
 
 /** Fills the example frame, as an image fills its column. */
@@ -68,8 +70,8 @@ export function ImageExample({
 export function MediaAnatomy() {
   return (
     <div style={COLUMN}>
-      <Figure caption="The ridge trail an hour after sunrise, seen from the valley station." credit="© Lena Hartmann">
-        <Image {...FILES.day} alt="Sun above green hills, a rocky ridge on the right" ratio="16:9" badge={<Badge size="sm">Tour of the month</Badge>} />
+      <Figure caption="Seen from the valley station." credit="© Lena Hartmann">
+        <Image {...FILES.day} alt="Sun above green hills, a rocky ridge on the right" ratio="16:9" badge={<Badge size="sm">New</Badge>} overlay={{ title: 'Ridge trail', meta: 'Tour, 4 h 30 min' }} />
       </Figure>
     </div>
   );

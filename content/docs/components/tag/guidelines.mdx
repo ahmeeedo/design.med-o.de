@@ -17,7 +17,7 @@ keywords: [chip, pill, filter chip]
 
 ## Overview
 
-A Tag is a compact pill that holds one value. Tags come in a group with one of two roles: values that people remove with the x, or filters that people turn on and off. The group is built on the React Aria TagGroup, so arrow keys, removal with the keyboard and screen readers work without extra code.
+A Tag holds one value. There are two kinds: values that people take away with the ×, and filters that they turn on and off.
 
 <UsageWhen />
 
@@ -25,66 +25,107 @@ A Tag is a compact pill that holds one value. Tags come in a group with one of t
 
 ### Anatomy
 
-<Example><TagAnatomy /></Example>
-
-- Group label: says what the tags are: “Shared with”. Without a visible label the group needs an `aria-label`.
-- Container: the pill. It holds one value and is as wide as its content.
-- Icon (optional): before the label and decorative. A selected filter shows a check in its place.
-- Label: the value, on one line. Over 200 px it is cut and shows in full in a tooltip.
-- Remove button: the x of a removable tag. A filter tag has none: the whole tag toggles.
-- Description (optional): helper text below the tags.
+<Anatomy
+  label="Three tags with the names of people below the label Shared with. Each has an icon and a button to remove it. A description stands below."
+  parts={[
+    { target: '.medo-field__label', name: 'Label', text: 'Says what the Tags are.', side: 'left' },
+    { target: '.medo-tag', name: 'Tag', text: 'One value. It is as wide as its text.', side: 'left' },
+    { target: '.medo-tag__icon', name: 'Icon (optional)', text: 'The same for all Tags. A filter that is on shows a check instead.', at: 0.5 },
+    { target: '.medo-tag:last-child .medo-tag__remove', name: 'Remove button', text: 'Only for values. A filter is pressed as a whole.', side: 'right' },
+    { target: '.medo-field__description', name: 'Description (optional)', text: 'One sentence below.', side: 'bottom', at: 0.4 },
+  ]}
+>
+  <TagAnatomy />
+</Anatomy>
 
 ### Sizes
 
-md is the default. You set the size on the group, and every tag follows it.
+`md` is the default. All Tags of a group have one size.
+
+<Measure
+  label="The two sizes below each other: sm is 24 px high and md 32 px."
+  lines={[
+    { kind: 'size', target: '.medo-tag--sm', axis: 'block', token: 'space-6', place: 'left' },
+    { kind: 'size', target: '.medo-tag--md', axis: 'block', token: 'space-8', place: 'left' },
+  ]}
+>
+  <TagSizes />
+</Measure>
 
 | Size | Height | Use for |
 | --- | --- | --- |
-| `sm` | 24 px | Dense areas such as table toolbars. A Combobox of size sm or md shows its values in it. |
-| `md` | 32 px | The default, and the size for touch: filters above a list, values of a Combobox of size lg. |
+| `sm` | 24 px | Toolbars, for pointer and keyboard. |
+| `md` | 32 px | The default, also for touch. |
 
 ### Alignment and spacing
 
-A group sits left-aligned below its label, next to the content it belongs to: filters above the list they filter, values in or below the field that adds them.
+Tags stand below their label and start on the same edge. Filters are above the list they change.
 
-- Tags sit 8 px apart (`space-2`). When they don’t fit in one row they wrap, and the rows are also 8 px apart.
-- The label, the tags and the description are 8 px apart (`space-2`).
-- A tag is as wide as its label. The label ends at 200 px (`size-width-sm`) with an ellipsis, so one long value can’t push the others out of the row.
-- Inside a tag, the icon, the label and the remove button are 4 px apart (`space-1`).
-- Below 640 px nothing changes on its own: the group takes the width of its container and wraps into more rows. Use md there, so every tag is 32 px high.
+<Measure
+  label="Two tags: 32 px high, and 8 px between them."
+  lines={[
+    { kind: 'size', target: '.medo-tag--md', axis: 'block', token: 'space-8', place: 'left' },
+    { kind: 'gap', from: '.medo-tag--md:nth-child(1)', to: '.medo-tag--md:nth-child(2)', axis: 'inline', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <TagSizes />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Tags, also in the next row | 8 px | `space-2` |
+| Label, Tags and description | 8 px | `space-2` |
+| Icon, text and remove button | 4 px | `space-1` |
+
+- Without enough room the Tags wrap.
+- A text is cut at 200 px. A Tooltip shows the rest.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `label-md` | Sentence case, 1–3 words, names the value: “Invoices”, “Anna Weber”. No verb and no period. |
-| Label (sm) | `label-sm` | Same rules: sm only changes the size. |
-| Group label | `label-md` | Says what the tags are, without a colon: “Shared with”, “Filter by status”. |
-| Description | `body-sm` | One sentence that explains the group: “These people can open the file.” |
-| Empty state | `body-sm` | Two or three words that say nothing is there: “No labels”. |
+| Tag | `label-md`, in `sm` `label-sm` | A value, 1–3 words, no verb: “Invoices”. |
+| Label | `label-md` | What the Tags are, no colon: “Shared with”. |
+| Description | `body-sm` | One sentence. |
+| No Tags | `body-sm` | 2–3 words: “No labels”. |
 
 <DoDont>
-  <Do caption="Name the value."><TagNamesValue /></Do>
-  <Dont caption="A verb makes a tag read like a button."><TagNamesAction /></Dont>
+  <Do caption="Name the value.">
+    <TagNamesValue />
+  </Do>
+  <Dont caption="A verb looks like a button.">
+    <TagNamesAction />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants>
-  <Variant title="Removable" body="Values that people chose, such as the labels of a file or the options picked in a multiple Combobox. The x removes one, and so do Backspace and Delete. A removed tag fades and gives up its place, so the others close up."><TagRemovable /></Variant>
-  <Variant title="Filter, multiple" body="Filters that combine. The whole tag toggles; a selected tag shows a check and the brand tint. With more than one filter on, offer “Clear filters” next to the group."><TagFilterMultiple /></Variant>
-  <Variant title="Filter, single" body="Filters that exclude each other: selecting one turns the other off. Pressing the selected tag again turns it off, so the list can also be unfiltered."><TagFilterSingle /></Variant>
-  <Variant title="With icon" body="A leading icon says what kind of value the tags hold, such as people. Use the same icon for the whole group or none at all."><TagIcons /></Variant>
-  <Variant title="Long label" body="A label over 200 px is cut. The whole label shows in a tooltip after 500 ms of hover and at once on keyboard focus or a tap; Esc hides it."><TagLongLabel /></Variant>
-  <Variant title="Disabled" body="A tag that can’t be removed or toggled right now, such as an owner that a file must keep. It turns gray and the arrow keys skip it."><TagDisabled /></Variant>
-  <Variant title="Empty" body="When the last tag is removed, the group shows a short text instead of nothing, so the list reads as empty and not as broken. Remove the tag to see it."><TagEmpty /></Variant>
+  <Variant title="Values to remove" body="What people chose before, such as labels."><TagRemovable /></Variant>
+  <Variant title="Several filters" body="They work together. Offer “Clear filters” next to them."><TagFilterMultiple /></Variant>
+  <Variant title="One filter" body="A new one turns the other off."><TagFilterSingle /></Variant>
+  <Variant title="With icons" body="Say what kind of value it is, such as a person."><TagIcons /></Variant>
+  <Variant title="Long text" body="Cut at 200 px. A Tooltip shows it all."><TagLongLabel /></Variant>
+  <Variant title="One is fixed" body="A gray Tag can’t be removed, such as the owner."><TagDisabled /></Variant>
+  <Variant title="None left" body="A short text says so. Remove the Tag to see it."><TagEmpty /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="A filter that is off."><TagState /></State>
+  <State name="Hover" text="The background gets a gray tint. Touch has no hover." target=".medo-tag"><TagState /></State>
+  <State name="Pressed" text="The tint gets darker." target=".medo-tag"><TagState /></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-tag"><TagState /></State>
+  <State name="Selected" text="A filter that is on: a check and the brand color."><TagState isSelected /></State>
+  <State name="Disabled" text="Can’t be pressed, and the arrow keys skip it."><TagState isDisabled /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Badge" subtitle="Shows a status or a count. It takes no focus and can’t be removed or selected." />
-  <RelatedComponent component="Combobox" subtitle="Chooses the values from a list. With multiple selection it shows them as removable tags." />
-  <RelatedComponent component="Toggle Button" subtitle="Switches a view or a format in a toolbar, not a filter on a list." />
-  <RelatedComponent component="Checkbox" subtitle="Several choices in a form that are sent together, each with a full label." />
+  <RelatedComponent component="Badge" subtitle="Shows a status. Nobody can press it." />
+  <RelatedComponent component="Combobox" subtitle="Finds the values and shows them as Tags." />
+  <RelatedComponent component="Toggle Button" subtitle="Turns a view or a format on and off." />
+  <RelatedComponent component="Checkbox" subtitle="Offers several choices in a form." />
 </Grid>

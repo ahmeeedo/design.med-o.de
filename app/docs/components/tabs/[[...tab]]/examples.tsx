@@ -141,7 +141,7 @@ export function TabsFullWidth() {
       fullWidth
       width="var(--medo-size-width-2xl)"
       views={[
-        { id: 'summary', label: 'Summary', panel: '86 % of the sprint is done.' },
+        { id: 'summary', label: 'Summary', panel: '86% of the sprint is done.' },
         { id: 'tasks', label: 'Tasks', panel: '31 of 36 tasks closed.' },
         { id: 'time', label: 'Time', panel: '212 of 240 planned hours used.' },
       ]}
@@ -175,9 +175,32 @@ export function TabsOverflow() {
         { id: 'board', label: 'Board', panel: '9 tasks in progress, 4 in review.' },
         { id: 'timeline', label: 'Timeline', panel: '3 milestones until the launch.' },
         { id: 'documents', label: 'Documents', panel: '14 documents, 2 changed this week.' },
-        { id: 'budget', label: 'Budget', panel: '62 % of the budget is spent.' },
+        { id: 'budget', label: 'Budget', panel: '62% of the budget is spent.' },
         { id: 'access', label: 'Access', panel: '12 members and 3 guests.' },
       ]}
     />
+  );
+}
+
+/** Two tabs, for the states. */
+export function TabsState({ isDisabled }: { isDisabled?: boolean }) {
+  return (
+    <TabSet
+      label="State example"
+      disabledKeys={isDisabled ? ['files'] : []}
+      views={[
+        { id: 'tasks', label: 'Tasks', panel: '' },
+        { id: 'files', label: 'Files', panel: '' },
+      ]}
+    />
+  );
+}
+
+/** Tabs at a fixed width, as a picture for the anatomy and the measures. */
+export function TabsSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', display: 'flex' }}>
+      <TabsAnatomy />
+    </div>
   );
 }

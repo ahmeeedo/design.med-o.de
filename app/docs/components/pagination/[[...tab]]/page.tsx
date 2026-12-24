@@ -3,12 +3,10 @@
  * component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { PaginationExample, PaginationLinks, PaginationRows, PaginationShortLabel } from './examples';
+import { PaginationExample, PaginationLinks, PaginationRows, PaginationShortLabel, PaginationSpec, PaginationState } from './examples';
 import { PaginationPlayground } from './playground';
 
-const route = componentRoute(
-  'pagination',
-  { PaginationExample, PaginationRows, PaginationLinks, PaginationShortLabel },
+const route = componentRoute('pagination', { PaginationExample, PaginationLinks, PaginationRows, PaginationShortLabel, PaginationSpec, PaginationState },
   { playground: { stage: PaginationPlayground, controls: ['variant', 'size', 'onPageSizeChange'] } },
 );
 

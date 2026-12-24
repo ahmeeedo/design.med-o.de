@@ -13,18 +13,17 @@ excerpt: What the Carousel does for accessibility, the keys it uses and how it i
 
 ## For designers
 
-- Put nothing on slide 2 and later that people must see. Most people never move past the first slide.
-- Give every carousel a title that names the set: “New releases”. It is also the name of the region, and two regions on a page need different names.
-- Write alt text for slides that are only an image, such as “Cover of Blonde by Frank Ocean”. A tile with a visible title takes a decorative image (`alt=""`), so the name is not read twice.
-- Keep controls and text off the images. The arrows and dots sit outside the content, so they stay readable on any photo.
-- Use autoplay only for a marketing hero, at 5 s per slide or more. Moving content distracts and is hard to read for many people.
-- Keep the items to one kind and one size. Mixed items make the row jump and are harder to scan.
+- Put nothing important after the first item. Most people never see it.
+- Give every Carousel a title of its own. Screen readers list them by name.
+- Describe pictures that stand alone: “Cover of Blonde by Frank Ocean”.
+- Keep text and buttons off the pictures. They are hard to read there.
+- Let it move by itself only at the top of a marketing page. Moving content disturbs many people.
 
 ## For developers
 
-- Pass `title`, or `aria-label` when there is no visible title. Without a name, screen readers do not list it among the regions of the page.
-- Set `headingLevel` to fit the page outline. The title is an h2 by default.
-- Test with reduced motion turned on: arrows and dots then jump without animation, and autoplay waits for Play; then the slides change without animation.
+- Pass `title`, or an `aria-label` without one.
+- Set `headingLevel` to match the page.
+- Give a picture next to its title `alt=""`. The name is then read once.
 
 ## Test results
 

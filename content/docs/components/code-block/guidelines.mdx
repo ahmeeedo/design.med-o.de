@@ -17,9 +17,9 @@ keywords: [code snippet, syntax highlighting, copy code]
 
 ## Overview
 
-A Code Block shows code that people read and copy: an install command, a setup step, the usage of a component. It is a `<figure>` with real text in `<pre><code>` and a copy button with a visible label, and long lines scroll instead of wrapping. Syntax colors come from `highlight()` in `@med-o/ui/highlight`: you call it at build time or in a server component and pass the result as `tokens`, so the highlighter never reaches the browser. `CodeBlockTabs` shows the same code in variants, one tab each.
+A Code Block shows code that people read and copy: a command, a setting or the use of a component. A button copies all of it.
 
-The Code Block is Experimental: its API can still change in a minor release. See [Versioning and support](/docs/guides/versioning-and-support).
+It is Experimental, so its API can still change in a minor release. Read [Versioning and support](/docs/guides/versioning-and-support) first.
 
 <UsageWhen />
 
@@ -27,63 +27,88 @@ The Code Block is Experimental: its API can still change in a minor release. See
 
 ### Anatomy
 
-<Example><CodeBlockAnatomy /></Example>
-
-- Container: a `<figure>` on `surface-subtle` with a border and large radius. It holds the header and the code.
-- Title (optional): the file name or the language, as the `<figcaption>`. It also names the scroll area for screen readers.
-- Copy button: a small ghost Button with a visible label. It copies the code exactly as written, without line numbers.
-- Code area: the `<pre>`: one block per line. It scrolls sideways when a line is wider than the block.
-- Line numbers (optional): CSS before each line. They are not copied and not read.
-- Marked line (optional): a line on `surface-brand-muted`, for the one or two lines the text talks about.
+<Anatomy
+  label="A code block with a file name, a copy button and numbered lines. One of the lines is marked."
+  parts={[
+    { target: '.medo-code-block__title', name: 'Title (optional)', text: 'The file the code belongs to.', side: 'left' },
+    { target: '.medo-code-block__header .medo-button', name: 'Copy button', text: 'Copies the code without the line numbers.', side: 'right' },
+    { target: '.medo-code-block__code', name: 'Code', text: 'One line below the other. Long lines scroll.', side: 'left', at: 0.3 },
+    { target: '.medo-code-block__line[data-highlighted]', name: 'Marked line (optional)', text: 'The line the text talks about.', side: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-4xl)' }}>
+    <CodeBlockAnatomy />
+  </div>
+</Anatomy>
 
 ### Sizes
 
-The Code Block has one size: code in `code-sm` (12 px) and a 32 px copy button. You don’t set it: the header follows from the title or the tabs.
+A Code Block has one size and three forms.
 
-| Form | Header | Code area | Use for |
-| --- | --- | --- | --- |
-| Title | 40 px | 16 px padding | Code that belongs in a file. |
-| No title | none | 12 px top and bottom | A one-line command. The copy button sits in the corner. |
-| Tabs | 48 px | 16 px padding | The same code in 2 to 4 variants. |
+| Form | Header | Use for |
+| --- | --- | --- |
+| With a title | 40 px | Code for a file. |
+| Without a title | None | A command in one line. The button is in the corner. |
+| With tabs | 48 px | The same code in 2 to 4 versions. |
 
 ### Alignment and spacing
 
-The block takes the full width of its container; its height follows the lines. It has no margin of its own, so the layout around it sets the distance.
+A Code Block fills its container. Title, tabs and code start on one line.
 
-- In running text, place it 16 px (`layout-gap-content`) below the paragraph that introduces it: the default gap of `medo-prose`.
-- Lines and the header share one inset of 16 px (`space-4`), so the title, the tabs and the code start on one line.
-- A line wider than the block scrolls sideways; it never wraps, because wrapped code can change its meaning.
-- Below 640 px nothing changes but the room: long lines scroll, a long title ends with “…”, and the tab list scrolls.
+<Measure
+  label="A code block: 16 px around the lines of code."
+  lines={[
+    { kind: 'padding', target: '.medo-code-block__code', side: 'top', token: 'space-4' },
+    { kind: 'padding', target: '.medo-code-block__line', side: 'left', token: 'space-4', place: 'bottom' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-2xl)' }}>
+    <CodeBlockAnatomy />
+  </div>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Code to the edge | 16 px, without a title 12 px at the top | `space-4`, `space-3` |
+| Text above to the block | 16 px | `layout-gap-content` |
+
+- A long line never wraps, because that can change what it means. It scrolls to the side.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `label-sm` | The path from the project root: “app/layout.tsx”. Without a file: the tool or language, “Terminal”. |
-| Code | `code-sm` | Complete and short. It runs when copied. Placeholders instead of real data: example.com, “your-api-key”. |
-| Tab label | `label-md` | 1–2 words that name the variant: “npm”, “Next.js”. |
-| Copy label | `label-md` | Set by the library: “Copy”, then “Copied” for 2 s. |
-| Name | None | Without a title, `aria-label` names the code: “Install command”. |
+| Title | `label-sm` | The path of the file: “app/layout.tsx”. Without a file the tool: “Terminal”. |
+| Code | `code-sm` | Complete and short, so it works after copying. No real data. |
+| Tab | `label-md` | The version, 1–2 words: “npm”. |
+| Copy button | `label-md` | Built in: “Copy”, then “Copied”. |
 
 <DoDont>
-  <Do caption="Show the import, so the code works when copied."><CodeBlockComplete /></Do>
-  <Dont caption="A fragment that fails when it is pasted."><CodeBlockFragment /></Dont>
+  <Do caption="Show everything the code needs to work.">
+    <CodeBlockComplete />
+  </Do>
+  <Dont caption="It does not work after copying.">
+    <CodeBlockFragment />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Title" body="The file name in the header tells the reader where the code goes. Use it whenever the file matters."><CodeBlockTitled /></Variant>
-  <Variant title="No title" body="For a short command, the copy button moves into the corner. Name the code with `aria-label`."><CodeBlockBare /></Variant>
-  <Variant title="Tabs" body="`CodeBlockTabs` shows the same code in variants: npm, pnpm and yarn. The copy button copies the selected tab."><CodeBlockInstallTabs /></Variant>
-  <Variant title="Line numbers and a marked line" body="Line numbers help when the text refers to a line. Mark the one or two lines it explains with `highlightLines`."><CodeBlockMarked /></Variant>
-  <Variant title="Long lines" body="A line wider than the block scrolls sideways. The code area then takes focus, so you can scroll it with the arrow keys."><CodeBlockLongLine /></Variant>
+  <Variant title="With a title" body="People see where the code goes."><CodeBlockTitled /></Variant>
+  <Variant title="Without a title" body="For a short command."><CodeBlockBare /></Variant>
+  <Variant title="With tabs" body="The same command for npm, pnpm and yarn. The button copies the one people see."><CodeBlockInstallTabs /></Variant>
+  <Variant title="Numbers and a marked line" body="When the text talks about a certain line."><CodeBlockMarked /></Variant>
+  <Variant title="Long line" body="Scrolls to the side, also with the arrow keys."><CodeBlockLongLine /></Variant>
 </Variants>
+
+A Code Block has no states of its own.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Inline Code" subtitle="A name or value inside a sentence, not a block to copy." />
-  <RelatedComponent component="Tabs" subtitle="Switches between views of content. Code Block tabs switch variants of one piece of code." />
-  <RelatedComponent component="Button" subtitle="The copy button is a small ghost Button with a visible label." />
+  <RelatedComponent component="Inline Code" subtitle="Marks a name or a value in a sentence." />
+  <RelatedComponent component="Tabs" subtitle="Switch between views of the same thing." />
+  <RelatedComponent component="Button" subtitle="Runs an action, such as copying." />
+  <RelatedComponent component="Image & Media" subtitle="Shows a screenshot, when code does not help." />
 </Grid>

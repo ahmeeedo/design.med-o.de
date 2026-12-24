@@ -38,6 +38,16 @@ The title is a real heading. Its level comes from `headingLevel`; its look stays
 
 Standard density. The width follows the column and the height follows the content; padding, gaps and radius are fixed. The focus ring is a 2 px halo and a 2 px ring around the card.
 
+<Measure
+  label="A card: 24 px padding, and 16 px between the title and the text."
+  lines={[
+    { kind: 'gap', from: '.medo-card__header', to: '.medo-card__body', axis: 'block', token: 'space-4' },
+    { kind: 'gap', from: '.medo-card__body', to: '.medo-card__footer', axis: 'block', token: 'space-4', place: 'left' },
+  ]}
+>
+  <CardAnatomy />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Border width | 1 / 0.0625 | `border-width-thin` |

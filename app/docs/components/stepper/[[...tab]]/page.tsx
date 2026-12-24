@@ -3,12 +3,10 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { StepperExample } from './examples';
+import { StepperExample, StepperSpec } from './examples';
 import { StepperPlayground } from './playground';
 
-const route = componentRoute(
-  'stepper',
-  { StepperExample },
+const route = componentRoute('stepper', { StepperExample, StepperSpec },
   { playground: { stage: StepperPlayground, controls: ['layout', 'descriptions'] } },
 );
 

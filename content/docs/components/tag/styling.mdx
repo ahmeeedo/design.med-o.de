@@ -37,20 +37,30 @@ Labels are sentence case and stay on one line. A label wider than 200 px ends in
 
 | Element | Font size | Font weight | Token |
 | --- | --- | --- | --- |
-| Label (md) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
-| Label (sm) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Label (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Label (`sm`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
 | Group label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
 | Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
 
 ## Structure
 
-Size md. Height, padding and gap are fixed; the width follows the label up to 200 px.
+Size `md`. Height, padding and gap are fixed; the width follows the label up to 200 px.
+
+<Measure
+  label="Two tags: 32 px high, and 8 px between them."
+  lines={[
+    { kind: 'size', target: '.medo-tag--md', axis: 'block', token: 'space-8', place: 'left' },
+    { kind: 'gap', from: '.medo-tag--md:nth-child(1)', to: '.medo-tag--md:nth-child(2)', axis: 'inline', token: 'space-2', place: 'bottom' },
+  ]}
+>
+  <TagSizes />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Container | Height | 32 / 2 | `space-8` |
-| Container | Padding left, right | 12 / 0.75 | `space-3` |
-| Container, removable | Padding right | 4 / 0.25 | `space-1` |
+| Container | Padding start, end | 12 / 0.75 | `space-3` |
+| Container, removable | Padding end | 4 / 0.25 | `space-1` |
 | Container | Border radius | Full | `radius-full` |
 | Icon, label, remove | Gap | 4 / 0.25 | `space-1` |
 | Label | Max width | 200 / 12.5 | `size-width-sm` |

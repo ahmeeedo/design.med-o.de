@@ -5,23 +5,10 @@
  * Storybook.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import {
-  TagAnatomy,
-  TagDisabled,
-  TagEmpty,
-  TagFilterMultiple,
-  TagFilterSingle,
-  TagIcons,
-  TagLongLabel,
-  TagNamesAction,
-  TagNamesValue,
-  TagRemovable,
-} from './examples';
+import { TagAnatomy, TagDisabled, TagEmpty, TagFilterMultiple, TagFilterSingle, TagIcons, TagLongLabel, TagNamesAction, TagNamesValue, TagRemovable, TagSizes, TagState } from './examples';
 import { TagPlayground } from './playground';
 
-const route = componentRoute(
-  'tag',
-  { TagAnatomy, TagNamesValue, TagNamesAction, TagRemovable, TagFilterMultiple, TagFilterSingle, TagIcons, TagLongLabel, TagDisabled, TagEmpty },
+const route = componentRoute('tag', { TagAnatomy, TagDisabled, TagEmpty, TagFilterMultiple, TagFilterSingle, TagIcons, TagLongLabel, TagNamesAction, TagNamesValue, TagRemovable, TagSizes, TagState },
   { playground: { stage: TagPlayground, controls: ['size', 'selectionMode'] } },
 );
 

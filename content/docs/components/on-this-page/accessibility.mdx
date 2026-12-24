@@ -13,15 +13,14 @@ excerpt: What On This Page does for accessibility, the keys it uses and how it i
 
 ## For designers
 
-- Use the exact words of the section headings. A screen reader user then hears the same name in the list and at the target.
-- Keep the title “On this page” unless the page has its own word for its parts. The title is also the name of the region in the landmarks list.
-- Show one variant at a time. Two regions with the same name are listed twice and read twice.
-- Keep the current section marked by bar, weight and color together. Color alone would not reach everyone.
-- List one heading level only. A flat list is quick to scan and to move through with Tab.
+- Use the exact words of the headings. People then hear the same in the list and on the page.
+- List only one level of headings. A short list is faster to go through.
+- Show only one of the two forms. Otherwise screen readers read the list twice.
 
 ## For developers
 
-- Hide the variant you don’t show with `display: none`, so it also leaves the accessibility tree.
+- Hide the other form with `display: none`, so screen readers skip it too.
+- Set `scroll-margin-top` on the sections when a header stays at the top. It would cover the heading.
 
 ## Test results
 

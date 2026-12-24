@@ -3,12 +3,10 @@
  * a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { TableAnatomy, TableContent, TableEmpty, TableInvoices, TableLoading, TablePlans, TableUnits } from './examples';
+import { TableAnatomy, TableContent, TableEmpty, TableError, TableInvoices, TableLoading, TablePlans, TableRowAction, TableSpec, TableState, TableUnits } from './examples';
 import { TablePlayground } from './playground';
 
-const route = componentRoute(
-  'table',
-  { TableAnatomy, TableInvoices, TableLoading, TableEmpty, TablePlans, TableUnits, TableContent },
+const route = componentRoute('table', { TableAnatomy, TableContent, TableEmpty, TableError, TableInvoices, TableLoading, TablePlans, TableRowAction, TableSpec, TableState, TableUnits },
   { playground: { stage: TablePlayground } },
 );
 

@@ -13,16 +13,15 @@ excerpt: What Breadcrumbs do for accessibility, the keys they use and how they a
 
 ## For designers
 
-- Use the same words for the last item and the page title. The two confirm each other, for sighted users and for screen reader users who hear “current page”.
-- Put the breadcrumbs in the same place on every page, above the title. People who jump between landmarks then find the “Breadcrumb” region where they expect it.
-- Keep page names short. A label over 200 px is cut, and its full name shows in a Tooltip on hover and focus only: touch users don’t get it.
-- Use `md` where people use touch. Its links are 28 px high; `sm` is 24 px, the smallest target WCAG 2.2 allows.
-- Show the house icon only when the first level is the start page. For a path that starts at a section, use text: a house for “Projects” misleads everyone who sees it.
-- Don’t replace the page title with the breadcrumbs. The current page in the path is text, not a heading, so the page still needs its `h1`.
+- Use the same words for the last level and the page title. People then know that they are in the right place.
+- Put the Breadcrumbs in the same place on every page.
+- Keep page names short. On touch nobody can see the rest of a cut name.
+- Show the house only for the start page. For a section use text.
 
 ## For developers
 
-- Set `aria-label` when a page has a second breadcrumb, such as “Breadcrumb, file browser”. Two navigation regions with the same name can’t be told apart.
+- Keep the page title as an `h1`. The current page in the path is only text.
+- Set `aria-label` when a page has a second path: “Breadcrumb, files”.
 
 ## Test results
 

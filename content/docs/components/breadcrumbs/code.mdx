@@ -72,10 +72,9 @@ export function FolderPath({
 
 ## Notes
 
-- Pass the whole path in `items`, the top level first and the current page last, without `href`. The last item is always rendered as the current page, with `aria-current="page"`.
-- Give every level its own `label`. The “…” menu identifies the hidden levels by their label.
-- Leave `layout="auto"` on pages. Set `full` or `back` only when the container decides, not the viewport: `back` in a narrow side panel, for example.
-- Don’t set `aria-label` and `moreLabel` on every breadcrumb to translate it. The texts “Breadcrumb” and “Show 2 more levels” are built in for English and German and follow the locale; for another language, set them once in a `MessagesProvider`.
-- Pass the path on every page. With fewer than two items Breadcrumbs render nothing, so the start page needs no special case.
+- Pass the whole path in `items`, and the current page last, without `href`.
+- Give every level its own `label`.
+- Leave `layout` at `auto`. Set `back` only for a narrow panel on a wide screen.
+- Pass the path on every page. With one level nothing shows.
 
 <StorybookCard />

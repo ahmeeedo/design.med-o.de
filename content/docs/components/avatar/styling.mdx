@@ -42,18 +42,28 @@ Initials are capitals on one line, with a line height of 1, so they sit in the m
 
 | Element | Font size | Font weight | Token |
 | --- | --- | --- | --- |
-| Initials (xs) | 9 px / 0.5625 rem | Semibold (600) | `typography-avatar-xs` |
-| Initials (sm) | 10 px / 0.625 rem | Semibold (600) | `typography-avatar-sm` |
-| Initials (md) | 12 px / 0.75 rem | Semibold (600) | `typography-avatar-md` |
-| Initials (lg) | 15 px / 0.9375 rem | Semibold (600) | `typography-avatar-lg` |
-| Initials (xl) | 20 px / 1.25 rem | Semibold (600) | `typography-avatar-xl` |
+| Initials (`xs`) | 9 px / 0.5625 rem | Semibold (600) | `typography-avatar-xs` |
+| Initials (`sm`) | 10 px / 0.625 rem | Semibold (600) | `typography-avatar-sm` |
+| Initials (`md`) | 12 px / 0.75 rem | Semibold (600) | `typography-avatar-md` |
+| Initials (`lg`) | 15 px / 0.9375 rem | Semibold (600) | `typography-avatar-lg` |
+| Initials (`xl`) | 20 px / 1.25 rem | Semibold (600) | `typography-avatar-xl` |
 | Initials (2xl) | 28 px / 1.75 rem | Semibold (600) | `typography-avatar-2xl` |
 | “+N” (md, lg) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
 | “+N” (xs, sm) | 11 px / 0.6875 rem | Medium (500) | `typography-label-xs` |
 
 ## Structure
 
-Size md. Width and height are the same and fixed; an Avatar has no padding and no margin.
+Size `md`. Width and height are the same and fixed; an Avatar has no padding and no margin.
+
+<Measure
+  label="An avatar next to a name: 40 px high, and 8 px to the name."
+  lines={[
+    { kind: 'size', target: '.medo-avatar', axis: 'block', token: 'space-10', place: 'left' },
+    { kind: 'gap', from: '.medo-avatar', to: '.medo-text-label-md', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <AvatarPerson name="Jonas Bauer" colorKey="u-1045" detail="Accounting" />
+</Measure>
 
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |

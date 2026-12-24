@@ -77,7 +77,8 @@ export function ProductTour() {
 
 ## Notes
 
-- Set `ratio`, or `width` and `height` with `ratio="original"`. Without them the frame holds 3:2 while the file loads and jumps to the ratio of the file after it.
-- Store the choice from `onConsent(remember)` per provider in your consent manager and pass it back as `isConsented`. The embed then loads at once for users who agreed, without a second click.
+- Pass `width` and `height` with the ratio `original`. The page then does not jump.
+- Save the choice from `onConsent` per company, and pass it back as `isConsented`.
+- Set `priority` on the largest picture at the top. All others load when people scroll to them.
 
 <StorybookCard />

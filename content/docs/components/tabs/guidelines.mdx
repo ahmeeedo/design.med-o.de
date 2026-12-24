@@ -17,7 +17,9 @@ keywords: [tab bar, segmented control, views]
 
 ## Overview
 
-Tabs switch between views of the same context, such as the overview, the activity and the settings of one project, and show one panel at a time. The tabs sit in a track, and the selected tab is a raised thumb that slides to the tab you select. Tabs are built on React Aria, so arrow keys and screen readers work without extra code. Panels stay mounted while they are hidden, so what someone typed in one tab is still there when they come back.
+Tabs switch between views of the same thing, such as the tasks and the files of a project. One view shows at a time.
+
+What people typed in one view is still there when they come back.
 
 <UsageWhen />
 
@@ -25,64 +27,93 @@ Tabs switch between views of the same context, such as the overview, the activit
 
 ### Anatomy
 
-<Example><TabsAnatomy /></Example>
-
-- Track: the tab list. It holds 2 to 6 tabs in one row and never wraps.
-- Tab: one view. Its label is a noun of one or two words.
-- Thumb: the raised surface behind the selected tab. It slides to the tab you select.
-- Icon (optional): before the label. It is decorative, so the label carries the meaning.
-- Count (optional): the number of items that wait in the tab, as a neutral Badge count. It hides at 0.
-- Panel: the content of the selected tab, directly below the track.
+<Anatomy
+  label="Three tabs called Details, Comments and Files with icons. Details is selected, and Comments has the count 4. The panel is below."
+  parts={[
+    { target: '.medo-tabs__list', name: 'Track', text: 'Holds 2 to 6 tabs in one row.', side: 'left' },
+    { target: '.medo-tab__thumb', name: 'Selected tab', text: 'A raised surface. It slides to the tab people press.', at: 0.8 },
+    { target: '.medo-tab__icon', name: 'Icon (optional)', text: 'On every tab or on none. Decorative.', at: 0.5 },
+    { target: '.medo-badge-count', name: 'Count (optional)', text: 'How many things are waiting there.' },
+    { target: '.medo-tabs__panel', name: 'Panel', text: 'The content of the selected tab.', side: 'left' },
+  ]}
+>
+  <TabsSpec />
+</Anatomy>
 
 ### Sizes
 
-`md` is the default. Below 640 px tabs are always `lg`, whatever you set, because the larger tabs are easier to hit.
+`md` is the default.
 
-| Size | Tab | Track | Use for |
-| --- | --- | --- | --- |
-| `md` | 32 px | 40 px | Pointer and keyboard, from 640 px: pages, cards and dialogs. |
-| `lg` | 40 px | 48 px | Touch-first layouts. Automatic below 640 px. |
+| Size | Tab | Use for |
+| --- | --- | --- |
+| `md` | 32 px | The default, for pages, cards and dialogs. |
+| `lg` | 40 px | Screens made for touch. On a phone it is always this size. |
 
 ### Alignment and spacing
 
-The track sits directly above its panel, 16 px apart (`space-4`), and starts at the left edge of the content it switches. Place it below the title of the object the views belong to, so it is clear what the tabs change.
+Tabs stand right above their panel and below the title of what they belong to. They start on the same edge as the content.
 
-- Width: the track is as wide as its tabs and never wider than its container. With `fullWidth` it fills the container and the tabs share the width equally. Use it in narrow containers, such as a card or a dialog.
-- Inside the track: the tabs are 4 px apart and the track has 4 px padding (`space-1`). Icon, label and count are 8 px apart (`space-2`).
-- Not enough room: the track scrolls sideways and fades over 32 px (`space-8`) at an edge that still has tabs. Tabs never wrap, and the selected tab scrolls into view.
-- Below 640 px: up to 3 tabs fill the width. From 4 tabs on they keep their width and the track scrolls.
+<Measure
+  label="Tabs and their panel: 4 px between the edge of the track and a tab, and 16 px to the panel."
+  lines={[
+    { kind: 'padding', target: '.medo-tabs__list', side: 'top', token: 'space-1' },
+    { kind: 'gap', from: '.medo-tabs__list', to: '.medo-tabs__panel', axis: 'block', token: 'space-4' },
+  ]}
+>
+  <TabsSpec />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Tabs to the panel | 16 px | `space-4` |
+| Tabs | 4 px | `space-1` |
+| Icon, label and count | 8 px | `space-2` |
+
+- In a card or a dialog the tabs can share the whole width.
+- Without enough room the tabs scroll to the side. They never wrap.
+- On a phone up to 3 tabs share the width.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `label-md` | Sentence case, 1–2 words, a noun: “Activity”. It stays on one line. |
-| Label (`lg`) | `label-lg` | Same rules: `lg` only changes the size. |
-| Count | `label-xs` | A number. Above 99 it shows “99+”. |
-| Count label | Not visible | What the number counts, for screen readers: “3 new”. |
-| List label | Not visible | Names the tab list when no visible heading does: “Project”. |
+| Label | `label-md`, in `lg` `label-lg` | A noun, 1–2 words: “Activity”. |
+| Count | `label-xs` | A number. From 100 it shows “99+”. |
+| Text for screen readers | Not visible | What the number counts: “3 new”. |
 
 <DoDont>
-  <Do caption="Name what the panel holds, in one word where you can."><TabsNouns /></Do>
-  <Dont caption="A label that reads like an action. A tab shows a view and runs nothing, and long labels push tabs out of sight."><TabsSentences /></Dont>
+  <Do caption="Name what the view holds.">
+    <TabsNouns />
+  </Do>
+  <Dont caption="A verb sounds like an action, and long labels push other tabs out of sight.">
+    <TabsSentences />
+  </Dont>
 </DoDont>
 
 ## Variants and states
 
 <Variants layout="full">
-  <Variant title="Labels" body="The default: a label on every tab. Use it when the nouns are clear on their own, which is most of the time."><TabsLabels /></Variant>
-  <Variant title="Icons" body="An icon before each label helps when people scan the same tabs many times a day. Give every tab an icon or none, so the labels stay in line."><TabsIcons /></Variant>
-  <Variant title="Counts" body="A count shows how many items wait in a tab, such as new comments. A tab with nothing waiting shows no count, so set `count` only where the number tells people to look."><TabsCounts /></Variant>
-  <Variant title="Full width" body="With `fullWidth` the tabs share the width of their container. Use it in a card, a dialog or a side panel, where a short track would leave a gap next to it."><TabsFullWidth /></Variant>
-  <Variant title="Disabled" body="A disabled tab stays visible, but it cannot be selected and the arrow keys skip it. Use it when the view exists and is closed for now; hide a tab that someone can never use."><TabsDisabled /></Variant>
-  <Variant title="Not enough space" body="When the tabs don’t fit, the track scrolls sideways and fades at the edge that still has tabs. This happens on its own. Shorten the labels or drop a tab before you rely on it."><TabsOverflow /></Variant>
+  <Variant title="Labels" body="The default."><TabsLabels /></Variant>
+  <Variant title="With icons" body="For tabs people use many times a day."><TabsIcons /></Variant>
+  <Variant title="With counts" body="When something waits in a view. At 0 the count disappears."><TabsCounts /></Variant>
+  <Variant title="Whole width" body="In a card, a dialog or a side panel."><TabsFullWidth /></Variant>
+  <Variant title="Too many tabs" body="They scroll to the side by themselves. Better use shorter labels or fewer tabs."><TabsOverflow /></Variant>
 </Variants>
+
+### States
+
+<States>
+  <State name="Default" text="The selected tab is raised, the others are flat."><TabsState /></State>
+  <State name="Hover" text="The tab gets a tint. Touch has no hover." target=".medo-tab:last-child"><TabsState /></State>
+  <State name="Focus" text="A ring shows where the keyboard is. The arrow keys change the tab." target=".medo-tab:last-child"><TabsState /></State>
+  <State name="Disabled" text="The view exists but is closed for now."><TabsState isDisabled /></State>
+</States>
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Toggle Button" subtitle="A segmented group switches the view mode of the same content, such as list or grid." />
-  <RelatedComponent component="Navigation" subtitle="Goes to other pages. Tabs stay in one context." />
-  <RelatedComponent component="Stepper" subtitle="Steps in a fixed order. Tabs can be opened in any order." />
-  <RelatedComponent component="Accordion" subtitle="Sections stacked on the page, several open at once." />
+  <RelatedComponent component="Toggle Button" subtitle="Changes how the same content looks, such as list or grid." />
+  <RelatedComponent component="Navigation" subtitle="Leads to other pages." />
+  <RelatedComponent component="Stepper" subtitle="Shows steps in a fixed order." />
+  <RelatedComponent component="Accordion" subtitle="Shows sections below each other, several open at once." />
 </Grid>

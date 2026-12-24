@@ -39,23 +39,33 @@ Links are sentence case and wrap when they are long. The current section is set 
 
 Padding and gaps are fixed; the height follows the links, the width follows the container.
 
+<Measure
+  label="A list of sections: 16 px between the title and the first link, and 12 px between the line and the text."
+  lines={[
+    { kind: 'gap', from: '.medo-on-this-page__title', to: '.medo-on-this-page__list', axis: 'block', token: 'space-4' },
+    { kind: 'padding', target: 'li:last-child .medo-on-this-page__link', side: 'left', token: 'space-3', place: 'bottom' },
+  ]}
+>
+  <OnThisPageAnatomy />
+</Measure>
+
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Rail | Gap, title to list | 16 / 1 | `space-4` |
 | Line | Width | 1 / 0.0625 | `border-width-thin` |
 | Current bar | Width | 2 / 0.125 | `border-width-thick` |
 | Link | Padding top, bottom | 6 / 0.375 | `space-1-5` |
-| Link | Padding left, right | 12 / 0.75 | `space-3` |
+| Link | Padding start, end | 12 / 0.75 | `space-3` |
 | Disclosure link | Border radius | 4 / 0.25 | `radius-sm` |
 | Focus ring | Width | 2 / 0.125 | `focus-ring-width` |
 | Disclosure | Border | 1 / 0.0625 | `border-width-thin` |
 | Disclosure | Border radius | 12 / 0.75 | `radius-lg` |
 | Button | Padding top, bottom | 12 / 0.75 | `space-3` |
-| Button | Padding left, right | 16 / 1 | `space-4` |
+| Button | Padding start, end | 16 / 1 | `space-4` |
 | Button | Gap, title to chevron | 12 / 0.75 | `space-3` |
 | Chevron | Size | 20 / 1.25 | `size-icon-md` |
 | Disclosure list | Padding top, bottom | 12 / 0.75 | `space-3` |
-| Disclosure list | Padding left, right | 16 / 1 | `space-4` |
+| Disclosure list | Padding start, end | 16 / 1 | `space-4` |
 
 ## Sizes
 

@@ -15,19 +15,17 @@ Tab moves into the group and lands on one tag, and from a removable tag on to it
 
 ## For designers
 
-- Give every group a visible label that says what the tags are: “Shared with”, “Filter by status”. Without it, a row of pills has no meaning out of context.
-- Offer “Clear filters” next to a filter group as soon as more than one filter is on. Turning each filter off on its own takes one press per tag.
-- Use `sm` tags only where a pointer is the main input. The tag is then 24 px high, the smallest target that still meets WCAG 2.5.8.
-- Keep a label under 200 px. A longer one is cut, and sighted users must hover or focus the tag to read the rest.
-- Use the leading icon for the kind of value only, such as a person or a file. It is hidden from screen readers, and a selected filter replaces it with the check.
-- Don’t show a status with a tag. A tag takes focus and looks like something to press: a Badge does neither.
+- Give every group a visible label: “Filter by status”. Without it nobody knows what the Tags mean.
+- Offer “Clear filters” as soon as two are on.
+- Use `md` where people use touch.
+- Keep a text under 200 px. Otherwise people have to point at it to read it.
+- Use a Badge for a status. A Tag looks as if people can press it.
 
 ## For developers
 
-- Set `label` on the Tag group, or `aria-label` when the context already shows a visible label. The group is announced by this name.
-- Don’t set `aria-label` on a tag to shorten or change its name. The remove button is named after the text of its tag, “Remove Design”, so both must say the same.
-- Set `removedMessage` when the announcement after a removal needs its own wording. The default is “Design removed”, in English or German by the language of the page.
-- Set `renderEmptyState` on a removable group. When the last tag is removed, focus moves to the group, and its text, “No labels”, is what a screen reader then reads.
+- Without a `label` set `aria-label` on the group.
+- Don’t set `aria-label` on a Tag. The remove button uses its text: “Remove Design”.
+- Set `renderEmptyState`. The focus goes to this text when the last Tag is gone.
 
 ## Test results
 

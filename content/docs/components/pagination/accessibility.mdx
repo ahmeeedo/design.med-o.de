@@ -13,17 +13,15 @@ excerpt: What the Pagination does for accessibility, the keys it uses and how it
 
 ## For designers
 
-- Give the list a heading above it. After a page change it is the place the focus goes to, and it tells screen reader users which list they are in.
-- Keep the summary in the full form. It is the text a screen reader hears after a change, and it shows everyone how much is left.
-- Use `lg` in touch-first layouts. Its 48 px items are easier to hit than the 40 px of `md`; the compact form always uses them.
-- Don’t mark the current page by color alone when you theme it. It has a fill and a bold number, and the bold number still shows where the fill is hard to see.
-- Use the compact form in a panel narrower than 392 px. The page list doesn’t wrap, so it would be cut off or scroll sideways there.
-- For a feed, show a “Load more” Button with the count above it (“Showing 20 of 47”). Page numbers mean nothing in a list that keeps growing.
+- Give the list a heading. After a new page people start there.
+- Keep the range visible. Screen readers read it after a new page.
+- Use `lg` on screens made for touch.
+- For a list that keeps growing use a button “Load more”, with the number above it. Pages mean nothing there.
 
 ## For developers
 
-- In `onChange`, scroll to the top of the list and focus its heading (`tabIndex={-1}`). If you leave the focus alone, the Pagination keeps it on the current page or on the other arrow, so it is never lost when “Next” becomes disabled.
-- Name each Pagination with `aria-label` when a page has more than one (“Invoice pages”). Navigation regions with the same name can’t be told apart in the list of landmarks.
+- In `onChange`, scroll to the start of the list and move the focus to its heading.
+- Set `aria-label` when a page has more than one: “Invoice pages”.
 
 ## Test results
 
