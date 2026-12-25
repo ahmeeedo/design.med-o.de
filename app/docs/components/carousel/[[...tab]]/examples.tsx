@@ -38,11 +38,8 @@ const cover = (name: string) => `/example-pictures/${name}.svg`;
 /** A row fills its frame; a single slide gets the width of a large card, so a square cover stays in view. */
 export const ROW = { flex: 'auto', minInlineSize: 0 } as const;
 export const SINGLE = { flex: '0 1 var(--medo-size-width-xl)', minInlineSize: 0 } as const;
-/** The width of a single slide with its controls. */
-const PANEL = {
-  inlineSize: 'var(--medo-size-width-2xl)',
-  maxInlineSize: '100%',
-} as const;
+/** The stage takes the width it gets. */
+const PANEL = { inlineSize: '100%' } as const;
 
 /** One album: the cover and, below it, title and artist. The title names the album, so the cover is decorative. */
 function AlbumTile({ title, artist, name }: { title: string; artist: string; name: string }) {
@@ -60,6 +57,12 @@ function AlbumTile({ title, artist, name }: { title: string; artist: string; nam
 /** The albums as tiles, for a row. */
 export const albumTiles = () => ALBUMS.map((album) => <AlbumTile key={album.cover} title={album.title} artist={album.artist} name={album.cover} />);
 
+/** The albums with their names on the cover, for the large style: it sets the format of the pictures itself. */
+export const albumPictures = (count: number = ALBUMS.length) =>
+  ALBUMS.slice(0, count).map((album) => (
+    <Image key={album.cover} src={cover(album.cover)} alt="" ratio="1:1" loading="eager" overlay={{ title: album.title, meta: album.artist }} />
+  ));
+
 /** The covers alone, for single slides. Each one says which album it is. */
 export const albumCovers = (count: number = ALBUMS.length) =>
   ALBUMS.slice(0, count).map((album) => (
@@ -72,7 +75,16 @@ type Shared = Pick<CarouselProps, 'variant' | 'itemSize' | 'headingLevel'>;
 export function CarouselAlbums({ title, viewAll, ...props }: Shared & { title: string; viewAll?: string }) {
   return (
     <Carousel title={title} viewAll={viewAll ? { href: '#', label: viewAll } : undefined} style={ROW} {...props}>
-      {albumTiles()}
+      {props.variant === 'aesthetic' ? albumPictures() : albumTiles()}
+    </Carousel>
+  );
+}
+
+/** The large style for one slide at a time: a stage over the whole width. */
+export function CarouselStage({ label }: { label: string }) {
+  return (
+    <Carousel aria-label={label} layout="single" variant="aesthetic" style={ROW}>
+      {albumPictures(5)}
     </Carousel>
   );
 }
@@ -109,7 +121,7 @@ export function CarouselAutoplay() {
     <Stack gap="content" align="center" style={{ flex: 'auto', minInlineSize: 0 }}>
       <div style={PANEL}>
         <Carousel key={String(on)} aria-label="Albums of the week" layout="single" variant="aesthetic" autoplay={on}>
-          {albumCovers(4)}
+          {albumPictures(4)}
         </Carousel>
       </div>
       <Button variant="secondary" size="sm" onPress={() => setOn(!on)}>

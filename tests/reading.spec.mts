@@ -490,3 +490,12 @@ test('playground code: an option that is no value of the prop is not written as 
   await page.goto('/docs/components/tooltip?placement=end');
   await expect(code).toHaveText(/placement="end"/);
 });
+
+test('an iPhone keeps the size of code: the build keeps the property only Safari knows', async ({ page, request }) => {
+  // Safari on an iPhone enlarges the text of blocks wider than the screen. No browser here does, so this reads the CSS.
+  await page.goto('/docs/components/code-block');
+  const files = await page.locator('link[rel="stylesheet"]').evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href));
+  const css = (await Promise.all(files.map(async (file) => (await request.get(file)).text()))).join('');
+  expect(css).toMatch(/html\{[^}]*-webkit-text-size-adjust:100%/);
+  expect(css).toMatch(/\.medo-code-block\{[^}]*-webkit-text-size-adjust:100%/);
+});

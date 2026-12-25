@@ -122,8 +122,8 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 | No data yet | A page Empty State of type `first-use` says what will appear and offers the next step: “Browse products”. |
 | Page cannot load | A page Empty State of type `error` says what happened and that nothing is lost, with “Try again”. A failed part of a page is an Alert instead. |
 | Opening a record | A Drawer opens over the list. Esc or “Done” closes it, and the focus returns to the row. |
-| Saving the profile | A Toast confirms the result for 5 s: “Profile saved”. |
-| Some of several fail | The ones that worked leave the list with a Toast and “Undo” for 8 s. The failed ones stay selected, and a danger Alert names them and the reason, with “Try again”. |
+| Saving the profile | A Toast confirms the result for 5 s: “Profile saved”. When it fails, the Toast stays and offers “Retry”. |
+| Some of several fail | The ones that worked leave the list with a Toast and “Undo” for 8 s. The failed ones stay selected, and a second Toast says how many, with “Retry”. |
 | The window crosses 640 px | Only the frame and the list change; search, filters and selection are kept. |
 
 ## Content

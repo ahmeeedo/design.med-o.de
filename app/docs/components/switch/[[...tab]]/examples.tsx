@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Switch } from '@med-o/ui/switch';
+import { ExampleToasts } from '../../../../../components/example-toasts';
 
 /** A group that fills the example frame, as a settings panel does in a product: a switch with its label at the start needs the width. */
 function Panel({ label, children }: { label: string; children: ReactNode }) {
@@ -55,5 +56,32 @@ export function SwitchSaving() {
     >
       Auto-save
     </Switch>
+  );
+}
+
+/** Saving fails: the switch stays where it was, and a Toast says so and offers another try. The second try works. */
+export function SwitchSaveFailed() {
+  const [on, setOn] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const failed = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const save = (value: boolean) => {
+    setSaving(true);
+    timer.current = setTimeout(async () => {
+      setSaving(false);
+      if (failed.current) return setOn(value);
+      failed.current = true;
+      const { toast } = await import('@med-o/ui/toast');
+      toast('Could not save “Version history”', { persistent: true, action: { label: 'Retry', onAction: () => save(value) } });
+    }, 1200);
+  };
+  return (
+    <>
+      <Switch isSelected={on} isLoading={saving} onChange={save}>
+        Version history
+      </Switch>
+      <ExampleToasts />
+    </>
   );
 }

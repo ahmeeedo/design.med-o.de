@@ -3,10 +3,10 @@
  * page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { CarouselAlbums, CarouselAutoplay, CarouselCovers, CarouselPlaylists, CarouselSpec } from './examples';
+import { CarouselAlbums, CarouselAutoplay, CarouselCovers, CarouselPlaylists, CarouselSpec, CarouselStage } from './examples';
 import { CarouselPlayground } from './playground';
 
-const route = componentRoute('carousel', { CarouselAlbums, CarouselAutoplay, CarouselCovers, CarouselPlaylists, CarouselSpec },
+const route = componentRoute('carousel', { CarouselAlbums, CarouselAutoplay, CarouselCovers, CarouselPlaylists, CarouselSpec, CarouselStage },
   {
     // The title is free text and stays in Storybook.
     playground: { stage: CarouselPlayground, controls: ['layout', 'variant', 'itemSize', 'autoplay'] },

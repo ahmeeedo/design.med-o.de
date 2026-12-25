@@ -10,6 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { Button } from '@med-o/ui/button';
 import { FieldErrors, Form } from '@med-o/ui/form';
 import { TextField } from '@med-o/ui/text-field';
+import { ExampleToasts } from '../../../../../components/example-toasts';
 
 /** As wide as a single-column form, and narrower when the example frame is. */
 const WIDTH = { flex: '0 1 var(--medo-size-width-2xl)', minInlineSize: 0 } as const;
@@ -102,14 +103,7 @@ export function FormSpec() {
 export function FormFieldErrors() {
   return (
     <ExampleForm save={() => wait(600)} submit="Send invite" pending="Sending…" saved="Invite sent." fill>
-      <TextField
-        label="Work email"
-        name="work-email"
-        type="email"
-        isRequired
-        autoComplete="off"
-        errorMessage="Enter the email address of the new member."
-      />
+      <TextField label="Work email" name="work-email" type="email" isRequired autoComplete="off" errorMessage="Enter the email address of the new member." />
     </ExampleForm>
   );
 }
@@ -152,21 +146,24 @@ export function FormWholeError() {
   );
 }
 
-/** Saving fails for another reason (the connection): the built-in message, the input stays. */
+/** Saving fails for another reason (the connection): the built-in message as a Toast, the input stays. */
 export function FormSaveFailed() {
   return (
-    <ExampleForm
-      save={async () => {
-        await wait(600);
-        throw new Error('Network');
-      }}
-      submit="Rename team"
-      pending="Renaming…"
-      saved="Team renamed."
-      fill
-    >
-      <TextField label="Team name" name="team-name" isRequired autoComplete="off" defaultValue="Billing" />
-    </ExampleForm>
+    <>
+      <ExampleForm
+        save={async () => {
+          await wait(600);
+          throw new Error('Network');
+        }}
+        submit="Rename team"
+        pending="Renaming…"
+        saved="Team renamed."
+        fill
+      >
+        <TextField label="Team name" name="team-name" isRequired autoComplete="off" defaultValue="Billing" />
+      </ExampleForm>
+      <ExampleToasts />
+    </>
   );
 }
 
