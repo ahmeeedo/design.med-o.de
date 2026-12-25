@@ -64,6 +64,37 @@ export function Gallery() {
 }
 ```
 
+### The aesthetic style
+
+`variant="aesthetic"` is for websites. It sets the format of the pictures itself, and `overlay` puts the text on them. With `layout="single"` the same pictures stand on a stage.
+
+```tsx
+import { Carousel } from '@med-o/ui/carousel';
+import { Image } from '@med-o/ui/image';
+
+export function Stories() {
+  return (
+    <Carousel title="Stories" variant="aesthetic">
+      <Image
+        src="/stories/harbor.jpg"
+        alt=""
+        overlay={{ title: 'The harbor', meta: 'A morning in the north' }}
+      />
+      <Image
+        src="/stories/market.jpg"
+        alt=""
+        overlay={{ title: 'The market', meta: 'What grows in spring' }}
+      />
+      <Image
+        src="/stories/night.jpg"
+        alt=""
+        overlay={{ title: 'The night train', meta: 'Twelve hours to the sea' }}
+      />
+    </Carousel>
+  );
+}
+```
+
 ## Props
 
 <PropsTables />

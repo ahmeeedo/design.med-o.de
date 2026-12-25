@@ -62,7 +62,7 @@ export function SignUp() {
             email: 'This email address is already registered. Sign in instead.',
           });
         }
-        // Everything else shows “could not save” above the fields.
+        // Everything else shows “could not save” as a Toast with Retry.
         if (!response.ok) throw new Error('Sign-up failed');
       }}
     >

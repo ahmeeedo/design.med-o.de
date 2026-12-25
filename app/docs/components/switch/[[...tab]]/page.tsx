@@ -4,10 +4,10 @@
  */
 import { Switch } from '@med-o/ui/switch';
 import { componentRoute } from '../../../../../components/component-route';
-import { SwitchSaving, SwitchSettingsList } from './examples';
+import { SwitchSaveFailed, SwitchSaving, SwitchSettingsList } from './examples';
 import { SwitchPlayground } from './playground';
 
-const route = componentRoute('switch', { Switch, SwitchSettingsList, SwitchSaving }, { playground: { stage: SwitchPlayground } });
+const route = componentRoute('switch', { Switch, SwitchSettingsList, SwitchSaving, SwitchSaveFailed }, { playground: { stage: SwitchPlayground } });
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

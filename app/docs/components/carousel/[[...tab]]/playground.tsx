@@ -6,7 +6,7 @@
 'use client';
 
 import { Carousel } from '@med-o/ui/carousel';
-import { ROW, SINGLE, albumCovers, albumTiles } from './examples';
+import { ROW, SINGLE, albumCovers, albumPictures, albumTiles } from './examples';
 
 interface Values {
   layout?: 'single' | 'row';
@@ -17,6 +17,7 @@ interface Values {
 
 export function CarouselPlayground({ layout = 'row', variant, itemSize, autoplay }: Values) {
   const single = layout === 'single';
+  const large = variant === 'aesthetic';
   return (
     <Carousel
       key={`${layout}-${autoplay}`}
@@ -27,9 +28,9 @@ export function CarouselPlayground({ layout = 'row', variant, itemSize, autoplay
       itemSize={itemSize}
       autoplay={autoplay}
       viewAll={single ? undefined : { href: '#', label: 'View all new releases' }}
-      style={single ? SINGLE : ROW}
+      style={single && !large ? SINGLE : ROW}
     >
-      {single ? albumCovers(5) : albumTiles()}
+      {large ? albumPictures(single ? 5 : undefined) : single ? albumCovers(5) : albumTiles()}
     </Carousel>
   );
 }

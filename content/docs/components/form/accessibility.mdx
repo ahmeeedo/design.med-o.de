@@ -17,13 +17,14 @@ The Form adds one key: Enter in a single-line field submits it. Tab moves throug
 
 - Say in every message how to go on: “Sign in instead”, “Ask for a new one”. Nobody then has to guess.
 - Keep the button enabled while fields are empty. A disabled button can’t say what is missing.
-- Show an error at its field, not in a list above the form. People then don’t have to search for the field.
+- Show an error at its field, not in a list above the form. The focus goes to the first error, and screen readers say how many there are.
 - Split a long form into steps. Fewer fields at once also means fewer errors at once.
 
 ## For developers
 
 - Mark required fields with `isRequired`. The label shows it, and screen readers say it.
 - Don’t reset the form after an error. People then only fix what is wrong.
+- Put a `ToastRegion` into the app. Without it a failed save shows an Alert above the fields.
 
 ## Test results
 

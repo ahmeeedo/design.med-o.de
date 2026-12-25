@@ -5,7 +5,7 @@ excerpt: "The tokens behind every part of the carousel: color, type, structure a
 
 ## Color
 
-The Carousel colors only its title and its indicator. The arrows and Pause are secondary Icon Buttons and keep their own colors; the items bring theirs.
+The Carousel colors only its title, its indicator and the bar of the stage. The arrows and Pause are Icon Buttons and keep their own colors; the items bring theirs.
 
 | Element | Property | Token |
 | --- | --- | --- |
@@ -16,8 +16,13 @@ The Carousel colors only its title and its indicator. The arrows and Pause are s
 | Dot: current | Background | `text-primary` |
 | Dot: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
 | Counter | Text color | `text-secondary` |
+| Dot: current (aesthetic) | Background | `action-primary` |
 | Counter (aesthetic) | Text color | `text-primary` |
-| Indicator (aesthetic) | Background | `surface-subtle` |
+| Line (aesthetic row) | Background | `border-default` |
+| Line (aesthetic row) | Part in view | `action-primary` |
+| Bar (stage) | Background | `surface-raised` |
+| Bar (stage), round arrow | Border | `border-default` |
+| Bar (stage) | Box shadow | `shadow-elevation-2` |
 | Viewport: focus | Box shadow | `shadow-focus-ring` |
 
 ## Typography
@@ -27,7 +32,11 @@ The title is the only text of its own. View all is a text Button in size sm.
 | Element | Font size | Font weight | Token |
 | --- | --- | --- | --- |
 | Title | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
-| Title (aesthetic) | 30 px / 1.875 rem | Semibold (600) | `typography-heading-xl` |
+| Title (aesthetic) | 36 px / 2.25 rem | Semibold (600) | `typography-display-md` |
+| Title (aesthetic), on a phone | 30 px / 1.875 rem | Semibold (600) | `typography-heading-xl` |
+| Name on a picture (gallery) | 24 px / 1.5 rem | Semibold (600) | `typography-heading-lg` |
+| Name on a picture (stage) | 30 px / 1.875 rem | Semibold (600) | `typography-heading-xl` |
+| Line below the name | 16 px / 1 rem | Regular (400) | `typography-body-md` |
 | View all | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
 | Counter | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
 | Counter (aesthetic) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
@@ -66,17 +75,22 @@ The aesthetic style changes these values:
 | Element | Property | px / rem | Token |
 | --- | --- | --- | --- |
 | Items | Gap | 20 / 1.25 | `space-5` |
-| Header, items, footer | Gap | 24 / 1.5 | `space-6` |
+| Header, items, line | Gap | 24 / 1.5 | `space-6` |
+| Slide and bar (stage) | Gap | 16 / 1 | `space-4` |
 | Arrows | Gap | 12 / 0.75 | `space-3` |
 | Arrow | Size | 40 / 2.5 | `size-control-md` |
-| Image item, card, single slide | Border radius | 16 / 1 | `radius-xl` |
-| Indicator | Height | 40 / 2.5 | `size-control-md` |
-| Indicator | Padding start, end | 8 / 0.5 | `space-2` |
-| Indicator | Border radius | Full | `radius-full` |
+| Picture, card | Border radius | 24 / 1.5 | `radius-xl` `space-2` |
+| Picture | Padding of the text | 24 / 1.5 | `space-6` |
+| Bar (stage) | Padding | 4 / 0.25 | `space-1` |
+| Arrow, bar, line | Border radius | Full | `radius-full` |
+| Line | Height | 4 / 0.25 | `space-1` |
+| Dot: current | Width | 32 / 2 | `space-8` |
+
+The style sets the format of the pictures: 3:4 in a row, 16:9 on the stage and 4:5 on the stage of a phone.
 
 ## Sizes
 
-Three item widths for rows. A single slide fills the carousel; below 640 px it leaves 32 px (`space-8`) and the gap for the next slide to peek in.
+Three item widths for rows. A single slide of the base style fills the carousel; below 640 px it leaves 32 px (`space-8`) and the gap for the next slide to peek in.
 
 | Size | Item width | Below 640 px |
 | --- | --- | --- |

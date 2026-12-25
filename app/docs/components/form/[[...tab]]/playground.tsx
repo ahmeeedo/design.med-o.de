@@ -10,6 +10,7 @@ import { Alert } from '@med-o/ui/alert';
 import { Button } from '@med-o/ui/button';
 import { FieldErrors, Form } from '@med-o/ui/form';
 import { TextField } from '@med-o/ui/text-field';
+import { ExampleToasts } from '../../../../../components/example-toasts';
 
 /**
  * A fake server: “taken@example.com” is registered, invite code “OLD” has expired (an error of the whole form), the
@@ -80,6 +81,7 @@ export function FormPlayground() {
               {isPending ? 'Creating account…' : 'Create account'}
             </Button>
           </div>
+          <ExampleToasts />
         </>
       )}
     </Form>

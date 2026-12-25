@@ -42,6 +42,8 @@ It is Experimental, so its API can still change in a minor release. Read [Versio
 
 With one item at a time, dots or a number stand below it.
 
+There are two styles. The base style is compact and made for apps. The aesthetic style is made for websites: large pictures with the text on them. Use one style per page.
+
 ### Sizes
 
 `md` is the default. You choose the width of an item.
@@ -52,7 +54,7 @@ With one item at a time, dots or a number stand below it.
 | `md` | 320 px, on a phone 280 px | Cards with a picture and a text. |
 | `lg` | 400 px, on a phone 300 px | Large pictures. |
 
-One item at a time always fills the width.
+In the base style one item at a time fills the width. In the aesthetic style it takes about three quarters, so its neighbors show on both sides.
 
 ### Alignment and spacing
 
@@ -73,16 +75,17 @@ A Carousel fills its container. Title and first item start on the same edge as t
 | Title, row and dots | 16 px | `space-4` |
 | Arrows | 8 px | `space-2` |
 
-- The large style for marketing pages has more room: 20 px and 24 px.
+- The aesthetic style has more room: 20 px between the items, on a phone 16 px, and 24 px to the title and the line.
 - On a page over the whole width the row can run to the edge of the screen.
 
 ## Content
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Title | `heading-md`, in the large style `heading-xl` | What is in the row: “New releases”. |
+| Title | `heading-md`, in the aesthetic style `display-md` | What is in the row: “New releases”. |
 | Link | `label-md` | Where it leads: “View all new releases”. |
 | Number | `label-sm` | Built in: “3 / 12”. |
+| Name on a picture | `heading-lg`, `heading-xl` | 1–3 words, with one short line below. Only in the aesthetic style. |
 
 <DoDont>
   <Do caption="Say what is in the row.">
@@ -100,7 +103,8 @@ A Carousel fills its container. Title and first item start on the same edge as t
   <Variant title="Row of cards" body="When each item needs a few words."><CarouselPlaylists title="Made for you" headingLevel={4} /></Variant>
   <Variant title="One at a time" body="For pictures of one thing, with dots below."><CarouselCovers label="Featured albums" count={5} /></Variant>
   <Variant title="Many pictures" body="From 8 on, a number replaces the dots."><CarouselCovers label="Top albums this week" /></Variant>
-  <Variant title="Large" body="For marketing pages. Use one style per page."><CarouselAlbums title="Albums to know" variant="aesthetic" headingLevel={4} /></Variant>
+  <Variant title="Gallery" body="The aesthetic style for a row. Tall pictures with the text on them. A line shows how far people are."><CarouselAlbums title="Albums to know" variant="aesthetic" headingLevel={4} /></Variant>
+  <Variant title="Stage" body="The aesthetic style for one at a time. The neighbors are smaller and dimmed, and a press on one brings it to the middle."><CarouselStage label="Albums on stage" /></Variant>
   <Variant title="Moves by itself" body="Only at the top of a marketing page. It has a button to stop it, and it waits while people point at it."><CarouselAutoplay /></Variant>
 </Variants>
 

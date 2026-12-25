@@ -32,9 +32,9 @@ In the Playground, the email `taken@example.com` is already registered, the invi
 ### Anatomy
 
 <Anatomy
-  label="A form after a failed save: a red alert, a field for the billing email with an error, a field for the order number and the button Save billing details."
+  label="A form with errors: a red alert, a field for the billing email with an error, a field for the order number and the button Save billing details."
   parts={[
-    { target: '.medo-form__error', name: 'Error of the form', text: 'Only after a failed save, for a problem that belongs to no field.', side: 'right', at: 0.5 },
+    { target: '.medo-form__error', name: 'Error of the form', text: 'Only for a problem that belongs to no field.', side: 'right', at: 0.5 },
     { target: '.medo-field', name: 'Fields', text: 'Each with its own label and help.', side: 'left', at: 0.4 },
     { target: '.medo-field__error', name: 'Error of a field', text: 'Below the field it belongs to.', side: 'right' },
     { target: '.medo-button', name: 'Submit button', text: 'Sends the form, and says so while it is saved.', side: 'left' },
@@ -77,7 +77,7 @@ Put the fields into one column of about 400 px. People then read from top to bot
 | Error of a field | `body-sm` | How to fix it: “Enter your work email.” |
 | Error from the server | `body-sm` | What happened and what to do: “Already registered. Sign in instead.” |
 | Error of the form | `label-md` | One sentence with a way out: “This invite has expired. Ask for a new one.” |
-| Saving failed | `label-md` | Built in: “Could not save. Your input is kept. Try again.” |
+| Saving failed | `body-sm` | Built in, as a Toast: “Could not save. Your input is kept. Try again.” |
 | Submit button | `label-md` | The result: “Create account”. While it saves: “Creating account…”. |
 
 <DoDont>
@@ -93,7 +93,7 @@ Press the button in each example to see what happens.
   <Variant title="Error of a field" body="The browser finds it before anything is sent. The first field with an error gets the focus."><FormFieldErrors /></Variant>
   <Variant title="Error from the server" body="Shows at the field too. It goes away when people change the field and leave it."><FormServerError /></Variant>
   <Variant title="Error of the form" body="For a problem that belongs to no field, such as an expired invitation."><FormWholeError /></Variant>
-  <Variant title="Saving failed" body="For example without a connection. What people typed stays, so they can try again."><FormSaveFailed /></Variant>
+  <Variant title="Saving failed" body="For example without a connection. A Toast says so and offers Retry. What people typed stays."><FormSaveFailed /></Variant>
   <Variant title="Saving" body="The button says what happens, and a second press does nothing."><FormPending /></Variant>
 </Variants>
 
