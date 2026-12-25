@@ -3,7 +3,7 @@ title: Accessibility
 excerpt: What the components do for WCAG 2.2 AA, how it is checked, and what stays your job.
 type: overview
 area: foundations
-order: 6
+order: 7
 related:
   - /docs/guides/screen-reader-testing
   - /docs/guides/versioning-and-support
@@ -21,7 +21,7 @@ med.o targets WCAG 2.2 AA in Light and Dark, and the components carry most of th
 Every component handles these topics the same way, so a screen built from them starts accessible.
 
 - **Keyboard:** every action works with the keyboard, in the patterns of the ARIA Authoring Practices: arrow keys inside lists and groups, `Esc` closes. The keys of each component are on its Accessibility tab.
-- **Focus:** the focus is always visible on keyboard use: a 2 px `focus/ring` with a `focus/halo` between ring and element, at least 3 : 1 on any surface. Dialogs and sheets keep the focus inside and return it to the trigger.
+- **Focus:** the focus is always visible on keyboard use: a 2 px `focus-ring` with a `focus-halo` between ring and element, at least 3 : 1 on any surface. Dialogs and sheets keep the focus inside and return it to the trigger.
 - **Names:** roles, states and names reach screen readers. An icon-only control needs a label.
 - **Announcements:** results, removals, uploads, counts and page changes are announced politely, without moving the focus. Toasts are announced as they appear; an Alert with `announce` speaks danger and warning at once.
 - **Contrast:** text reaches 4.5 : 1, control boundaries and the focus ring 3 : 1, in Light and Dark.
@@ -32,12 +32,12 @@ Every component handles these topics the same way, so a screen built from them s
 
 The system cannot know these parts of your screen, so each one is a rule for your app.
 
-- Give every page one `h1` and headings in order, because screen reader users move by headings.
-- Use landmarks (`header`, `nav`, `main`) and put `SkipLink` first, so keyboard users jump past the header in one step.
+- Give every page one `h1` and headings in order, because people with a screen reader move by headings.
+- Use landmarks (`header`, `nav`, `main`) and put `SkipLink` first, so people with a keyboard jump past the header in one step.
 - Set the language of the page in `lang` and the same locale in the `I18nProvider`, so screen readers pronounce the texts and the components speak the same language.
 - Write a label for every field, alt text for every image that carries content, and link texts that name the target.
 - Move the focus after a change: to the list heading after a page change, to the next item after a delete. Otherwise the focus is lost on an element that is gone.
-- Avoid time limits. Where one is needed, let users extend it (WCAG 2.2.1).
+- Avoid time limits. Where one is needed, let people extend it (WCAG 2.2.1).
 
 `SkipLink` points to `#main` and takes its text from the locale, “Skip to content” in English.
 
@@ -70,7 +70,7 @@ The tokens and components follow these settings of the system and the browser wi
 | Setting | Effect |
 | --- | --- |
 | `prefers-color-scheme` | Light or Dark, unless `data-theme` is set. |
-| `prefers-reduced-motion` | Movement becomes a short fade (`motion/duration/fast`); spinners slow down, skeletons stand still. |
+| `prefers-reduced-motion` | Movement becomes a short fade (`motion-duration-fast`); spinners slow down, skeletons stand still. |
 | `prefers-contrast: more` | Stronger secondary text and borders. The numbers are in [Theming](/docs/guides/theming). |
 | `forced-colors` | The high contrast mode of the system: focus, selection and borders use system colors. |
 | Text size | Sizes are in rem, so text and controls grow with the text size set in the browser. |

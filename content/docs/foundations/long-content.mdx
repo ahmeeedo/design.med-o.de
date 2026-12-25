@@ -3,7 +3,7 @@ title: Long content
 excerpt: "Real names are long, German words are longer: the layout makes room, and nothing people need is cut."
 type: overview
 area: foundations
-order: 8
+order: 9
 related:
   - /docs/foundations/content
   - /docs/foundations/typography
@@ -13,7 +13,7 @@ related:
 keywords: [truncate, ellipsis, overflow, wrapping]
 ---
 
-Long text takes another line in med.o, and the page never scrolls sideways. This page shows where the components wrap, where they cut, and what to do in your own layouts. Every rule holds down to 320 px: the width of a small phone, and of a desktop window at 400 % zoom (WCAG 1.4.10 Reflow).
+Long text takes another line in med.o, and the page never scrolls sideways. This page shows where the components wrap, where they cut, and what to do in your own layouts. Every rule holds down to 320 px: the width of a small phone, and of a desktop window at 400% zoom (WCAG 1.4.10 Reflow).
 
 ## Principles
 
@@ -22,7 +22,7 @@ Wrap by default and cut only where a second line would break the layout. Each ru
 | Rule | Why |
 | --- | --- |
 | Wrap by default | Text in content, forms, alerts, dialogs and tables takes another line. The line grows, the page keeps its width. |
-| Never cut what people must read to act | Errors and warnings, field labels and help texts, amounts and numbers, consent and legal texts, the answers on a check page. A cut word here leads to a wrong decision. |
+| Never cut what people must read to act | Errors and warnings, field labels and descriptions, amounts and numbers, consent and legal texts, the answers on a check page. A cut word here leads to a wrong decision. |
 | Cut only in one-line places | Breadcrumbs, tags, list titles, the value of a Select, file names, the app header title. A second line there would push the layout apart. |
 | Keep the whole text reachable | Where text is cut, people reach the rest with the mouse, the keyboard and touch: a Tooltip on hover and focus, or the next view (a list row opens the record). A `title` attribute alone does not count, because it needs a mouse. |
 | Give screen readers all of it | Cutting is visual only. The accessible name is always the full text. |
@@ -33,8 +33,8 @@ Only a few component parts cut their text, each at a fixed place. Everything els
 
 | Component, part | What is cut | Where the full text is |
 | --- | --- | --- |
-| Breadcrumbs, label | One line, cut at 200 px (`size/width/sm`) | A Tooltip on hover and focus |
-| Tag, label | One line, cut at 200 px (`size/width/sm`) | A Tooltip on hover and focus; a tap focuses the tag |
+| Breadcrumbs, label | One line, cut at 200 px (`size-width-sm`) | A Tooltip on hover and focus |
+| Tag, label | One line, cut at 200 px (`size-width-sm`) | A Tooltip on hover and focus; a tap focuses the tag |
 | Navigation, side navigation as a rail | The labels are hidden | A Tooltip on hover and focus |
 | List View, row | The title on one line, the description on one line, or two with `lines={3}` | The record the row opens. Keep the key value (amount, count) in its own part. It is never cut. |
 | Select, chosen value | One line | The list when it opens; its options wrap |
@@ -157,8 +157,8 @@ Docs pages, legal texts and help articles get one class on their container, `med
 
 | Element | Look |
 | --- | --- |
-| `h2`, `h3`, `h4` | `heading/lg`, `heading/sm`, `label/lg-strong` |
-| Paragraphs and lists | `body/md` in `text/primary` |
+| `h2`, `h3`, `h4` | `heading-lg`, `heading-sm`, `label-lg-strong` |
+| Paragraphs and lists | `body-md` in `text-primary` |
 | `ul`, `ol` | Like List: bullets and numbers |
 | `a` | Like an inline Link |
 | `code` | Like Inline Code |
@@ -167,11 +167,11 @@ Docs pages, legal texts and help articles get one class on their container, `med
 - Long words and URLs in prose break instead of widening the page; headings keep their words whole.
 - Elements with a class keep their own look, so components such as Code Block, Table and Alert sit in prose as they are.
 - Wide children such as code blocks and tables scroll in their own frame, not the column.
-- Headings leave 80 px (`space/20`) for a sticky header when a link jumps to them.
+- Headings leave 80 px (`space-20`) for a sticky header when a link jumps to them.
 
 ## Testing
 
-Test every screen that shows user data with the same difficult set. Short sample names hide the problems that real names bring.
+Test every screen that shows data people typed with the same difficult set. Short sample names hide the problems that real names bring.
 
 | Case | Example |
 | --- | --- |

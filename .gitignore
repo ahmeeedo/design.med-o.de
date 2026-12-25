@@ -7,9 +7,10 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Written by scripts/page-dates.mjs, scripts/facts.mjs, scripts/previews.mjs and scripts/example-code.mjs before every build
+# Written by scripts/page-dates.mjs, scripts/example-pictures.mjs, scripts/facts.mjs, scripts/previews.mjs and scripts/example-code.mjs before every build
 generated/
 public/example-code/
+public/example-pictures/
 public/playground-pictures/
 
 # Playwright

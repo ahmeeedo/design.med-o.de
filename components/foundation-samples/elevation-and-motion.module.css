@@ -157,7 +157,7 @@
   }
 }
 
-/* Reduced motion: no sliding – the dot cross-fades into its new place, as components do with motion/duration/fast. */
+/* Reduced motion: no sliding – the dot cross-fades into its new place, as components do with motion-duration-fast. */
 @media (prefers-reduced-motion: reduce) {
   .rail {
     transition: none;

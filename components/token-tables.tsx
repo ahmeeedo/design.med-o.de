@@ -1,7 +1,7 @@
 /**
  * Token tables for foundation pages (Figma Foundation · Colors · Tokens 134:4781): one StaticTable variant="content"
  * per section, server-rendered from @med-o/design-tokens. Usage is the first sentence of the token's own
- * description. Nothing here reaches the browser.
+ * description. Only the copy of a token name reaches the browser.
  *
  * Color groups: Light · Dark · Token · Light → Dark · Usage. The swatches show the token itself in a data-theme
  * scope, so they are never a copied color; Light → Dark names the palette steps behind the token, or the value for
@@ -12,14 +12,19 @@
  */
 import { StaticTable } from '@med-o/ui';
 import { Swatch } from './color-samples';
+import { TokenName } from './token-name';
 import { getTokenGroup, type DocToken } from './tokens';
 
-/** "neutral/50" → "neutral-50", as the palette steps are written in Figma and in class names. */
-const step = (ref: string) => ref.replaceAll('/', '-');
+/** The name of a token, with a copy of its CSS variable on press, as in the tables of the component pages. */
+export const TokenNameCell = ({ token }: { token: DocToken }) => (
+  <td className="medo-table__cell--code" translate="no">
+    <TokenName name={token.name} cssVar={token.cssVar} isColor={false} />
+  </td>
+);
 
 function lightToDark(token: DocToken) {
   if (!token.ref) return String(token.light);
-  return `${step(token.ref)} / ${step(token.darkRef ?? token.ref)}`;
+  return `${token.ref} / ${token.darkRef ?? token.ref}`;
 }
 
 /** The first sentence of a description: the rest explains details the token table does not need. */
@@ -44,14 +49,14 @@ export interface TokenTableProps {
   groups: string[];
   /** Names the table for screen readers, e.g. "Surface tokens". */
   label: string;
-  /** Only tokens whose name starts with one of these, e.g. ['size/icon'] from the size group. */
+  /** Only tokens whose name starts with one of these, e.g. ['size-icon'] from the size group. */
   only?: string[];
 }
 
 export async function TokenTable({ groups, label, only }: TokenTableProps) {
   const all = (await Promise.all(groups.map(getTokenGroup)))
     .flatMap((group) => group.tokens)
-    .filter((t) => !only || only.some((prefix) => t.name === prefix || t.name.startsWith(`${prefix}/`)));
+    .filter((t) => !only || only.some((prefix) => t.name === prefix || t.name.startsWith(`${prefix}-`)));
   const colors = all.filter((t) => t.type === 'color');
   if (!colors.length) return <ValueTable tokens={all} label={label} groups={groups} />;
   const tokens = colors;
@@ -76,7 +81,7 @@ export async function TokenTable({ groups, label, only }: TokenTableProps) {
             <td>
               <Swatch token={token} theme="dark" />
             </td>
-            <td className="medo-table__cell--code">{token.name}</td>
+            <TokenNameCell token={token} />
             <td className="medo-table__cell--code medo-text-secondary">{lightToDark(token)}</td>
             <td className="medo-text-secondary">{usage(token.description)}</td>
           </tr>
@@ -101,7 +106,7 @@ function ValueTable({ tokens, label, groups }: { tokens: DocToken[]; label: stri
       <tbody>
         {tokens.map((token) => (
           <tr key={token.name}>
-            <td className="medo-table__cell--code">{token.name}</td>
+            <TokenNameCell token={token} />
             <td className="medo-table__cell--code medo-text-secondary">{valueOf(token)}</td>
             <td className="medo-text-secondary">{usage(token.description)}</td>
           </tr>

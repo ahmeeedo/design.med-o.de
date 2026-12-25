@@ -213,10 +213,10 @@ The German texts follow three rules; use them for your own German texts, so the 
 
 ## Pitfalls
 
-- No `I18nProvider` in an app with one language: the texts follow the browser, so some users get German texts in an English app. Pin the locale.
+- No `I18nProvider` in an app with one language: the texts follow the browser, so some people get German texts in an English app. Pin the locale.
 - No `I18nProvider` with server rendering: the server renders English, and the browser switches to its own language after hydration. Pin the locale, so both render the same.
 - `MessagesProvider` without a matching locale: the texts are French, but dates and numbers still follow the browser. Set `locale="fr-FR"` on the `I18nProvider` as well.
-- One `MessagesProvider` in an app with several languages: it wins over the built-in languages for every locale, so German users get your French texts. Pass the messages that belong to the current locale, and leave the provider out for English and German.
+- One `MessagesProvider` in an app with several languages: it wins over the built-in languages for every locale, so people in Germany get your French texts. Pass the messages that belong to the current locale, and leave the provider out for English and German.
 - A text with a number as a plain string, such as `more: 'Show more levels'`: TypeScript rejects it, because the text is a function. Return the string from the function and use the number in it.
 - A different language on `<html lang>` than in the provider: a screen reader reads German texts with English pronunciation. Change both together.
 

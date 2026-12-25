@@ -17,7 +17,7 @@ keywords: [collapse, expander, disclosure, FAQ]
 
 ## Overview
 
-An Accordion is a group of sections that open and close in place. It keeps a long page short: people scan the titles and open only what they need. Several sections can be open at once, and the user decides which. It is built on React Aria, and every header is a button inside a real heading, so it works with keyboard and screen readers without extra code.
+An Accordion is a group of sections that open and close in place. It keeps a long page short: people scan the titles and open only what they need. Several sections can be open at once, and people decide which. It is built on React Aria, and every header is a button inside a real heading, so it works with keyboard and screen readers without extra code.
 
 <UsageWhen />
 
@@ -75,7 +75,7 @@ An Accordion is a group of sections that open and close in place. It keeps a lon
 An Accordion fills the width of its container and has no margin of its own. Place it in the content column.
 
 <Measure
-  label="One open section in size md: 12 px between icon, text, badge and chevron, and the panel text 48 px from the left edge."
+  label="One open section in size md: 12 px between icon, text, badge and chevron, and the panel text 48 px from the start edge."
   lines={[
     { kind: 'gap', from: '.medo-accordion__icon', to: '.medo-accordion__text', axis: 'inline', token: 'space-3' },
     { kind: 'gap', from: '.medo-accordion__badge', to: '.medo-accordion__chevron', axis: 'inline', token: 'space-3' },
@@ -91,16 +91,16 @@ An Accordion fills the width of its container and has no margin of its own. Plac
 | Icon, text, badge and chevron | 12 px apart | `space-3` |
 | Header padding in `md` | 12 px above and below, 16 px at the sides | `space-3`, `space-4` |
 | Header padding in `lg` | 20 px above and below, 24 px at the sides | `space-5`, `space-6` |
-| Panel text from the left edge | 16 px in `md`, 24 px in `lg` | The side padding of the header |
-| Panel text from the left edge, with an icon | 48 px in `md`, 60 px in `lg` | Side padding, icon and gap |
+| Panel text from the start edge | 16 px in `md`, 24 px in `lg` | The side padding of the header |
+| Panel text from the start edge, with an icon | 48 px in `md`, 60 px in `lg` | Side padding, icon and gap |
 | “Expand all” to the group | 8 px | `space-2` |
 | Corner radius of the group | 12 px | `radius-lg` |
 
 - The sections touch: only a line separates them. The first and the last one take the radius of the group.
 - The text takes the room that is left, so the badge and the chevron always sit at the end.
 - A long title wraps. The icon stays on its first line; the badge and the chevron are centered on the header.
-- The panel starts at the left edge of the title. Give all sections of a group an icon or none, so the panels line up.
-- “Expand all” sits above the group at the right. It appears when a group has more than 6 sections and several may be open.
+- The panel starts in line with the title. Give all sections of a group an icon or none, so the panels line up.
+- “Expand all” sits above the group at the end. It appears when a group has more than 6 sections and several may be open.
 - Below 640 px nothing changes: the group keeps its padding and the text wraps earlier.
 
 ## Content

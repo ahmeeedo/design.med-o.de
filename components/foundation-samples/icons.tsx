@@ -65,7 +65,7 @@ const px = (value: string | number) => {
 
 /** The three icon sizes, each next to the text it pairs with; the lg sample stands alone, as in an Icon Button. */
 export async function IconSizes() {
-  const tokens = await Promise.all(SIZES.map(({ size }) => tokenByName(`size/icon/${size}`)));
+  const tokens = await Promise.all(SIZES.map(({ size }) => tokenByName(`size-icon-${size}`)));
   return (
     <Grid minItemSize="var(--medo-size-width-md)">
       {SIZES.map(({ size, text, label, pairs }, index) => (

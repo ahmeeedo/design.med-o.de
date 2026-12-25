@@ -3,7 +3,7 @@ title: Spacing & sizes
 excerpt: Six spacing rules for the space between elements, one 4 px scale for the space inside them, and fixed steps for sizes, radii and the layout.
 type: foundation
 area: foundations
-order: 3
+order: 4
 figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
 related:
   - /docs/components/stack
@@ -49,7 +49,7 @@ Rules nest from the page inwards: a page holds sections, a section holds groups,
 
 ## The 4 px scale
 
-One scale holds the padding inside components and the steps behind the rules. The step number times 4 px is the value: `space/4` is 16 px, `space/0-5` is 2 px. In Tailwind one step is exactly `space/1`, so `p-4` is `space/4`.
+One scale holds the padding inside components and the steps behind the rules. The step number times 4 px is the value: `space-4` is 16 px, `space-0-5` is 2 px. In Tailwind one step is exactly `space-1`, so `p-4` is `space-4`.
 
 <SpaceScale />
 
@@ -57,25 +57,25 @@ One scale holds the padding inside components and the steps behind the rules. Th
 
 Controls and icons come in three sizes each. Buttons, fields and selects of one size share one height, so they line up in a row.
 
-<SizeScale prefix="size/control" label="Control heights" />
+<SizeScale prefix="size-control" label="Control heights" />
 
-<SizeScale prefix="size/icon" label="Icon sizes" />
+<SizeScale prefix="size-icon" label="Icon sizes" />
 
 A Button with a label takes the small icon in sizes sm and md and the medium icon in lg. An Icon Button takes the icon of its own size: sm with sm, md with md, lg with lg.
 
 ## Widths
 
-Components in the page take the width of their container: the layout decides, not the component. Only three kinds have a width of their own, from the `size/width` steps:
+Components in the page take the width of their container: the layout decides, not the component. Only three kinds have a width of their own, from the `size-width` steps:
 
 - Floating layers: Dialog, Drawer, Popover, Menu, Tooltip, Toast, Listbox and the quick search.
 - Limits that cut long text: Tag and Breadcrumbs.
 - App regions: the side navigation.
 
-The twelve steps run from `size/width/3xs` to `size/width/6xl`; Tokens lists each with the components that use it.
+The twelve steps run from `size-width-3xs` to `size-width-6xl`; Tokens lists each with the components that use it.
 
 ## Radius
 
-The larger the element, the larger its radius: small parts inside a component take `radius/sm`, controls `radius/md`, containers `radius/lg`. The Guidelines tab has the whole list under “Radius by element”.
+The larger the element, the larger its radius: small parts inside a component take `radius-sm`, controls `radius-md`, containers `radius-lg`. The Guidelines tab has the whole list under “Radius by element”.
 
 <RadiusScale />
 
@@ -89,9 +89,9 @@ Place page areas on the grid with `Grid columns="layout"` and `GridItem span`. A
 
 ## Breakpoints and layout modes
 
-Five breakpoints, three layout modes. The layout tokens switch at `breakpoint/sm` and `breakpoint/lg`; the other breakpoints are for your own media queries.
+Five breakpoints, three layout modes. The layout tokens switch at `breakpoint-sm` and `breakpoint-lg`; the other breakpoints are for your own media queries.
 
-<LayoutModes only={['layout/columns', 'layout/gutter', 'layout/margin', 'layout/section']} label="Layout values per mode" />
+<LayoutModes only={['layout-columns', 'layout-gutter', 'layout-margin', 'layout-section']} label="Layout values per mode" />
 
 Below 640 px several components change their form (Dialog, Popover, Select and Pagination among them) with the same query as the mobile layout mode, `MOBILE_QUERY` in `@med-o/ui`.
 
@@ -101,18 +101,18 @@ A Container centers the content, limits its width and adds the page margin on bo
 
 | Size | Token | For |
 | --- | --- | --- |
-| prose | `container/prose` | Running text: articles, docs, legal pages. |
-| md | `container/md` | Narrow pages: a single form, settings. |
-| lg | `container/lg` | Pages with a sidebar or a two-column layout. |
-| xl | `container/xl` | The default: dashboards, lists, landing pages. |
+| prose | `container-prose` | Running text: articles, docs, legal pages. |
+| md | `container-md` | Narrow pages: a single form, settings. |
+| lg | `container-lg` | Pages with a sidebar or a two-column layout. |
+| xl | `container-xl` | The default: dashboards, lists, landing pages. |
 | full | None | The whole width, for maps, boards and wide tables. |
 
 ## Accessibility
 
 <List type="check" size="md">
-  <ListItem>The smallest control, `size/control/sm`, is 32 px high: above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
+  <ListItem>The smallest control, `size-control-sm`, is 32 px high: above the 24 px target size of WCAG 2.5.8. On phones and touch screens fields take `lg` (48 px), whose 16 px text also stops mobile browsers from zooming in.</ListItem>
   <ListItem>Space, sizes and the layout values are in rem, so they grow with the text size people set in their browser. Radius, border widths and containers stay in px.</ListItem>
   <ListItem>Breakpoints count in em inside the media queries. With a font size of 24 px in the browser, the mobile mode applies below 960 px instead of 640 px, so larger text gets the layout that has room for it.</ListItem>
-  <ListItem>At 400 % zoom a 1280 px window is 320 px wide: the mobile mode applies and content reflows into one column without sideways scrolling (WCAG 1.4.10).</ListItem>
+  <ListItem>At 400% zoom a 1280 px window is 320 px wide: the mobile mode applies and content reflows into one column without sideways scrolling (WCAG 1.4.10).</ListItem>
   <ListItem>Space groups content only for the eye. Give the groups real structure too: headings, lists and fieldsets, with the `as` prop of Stack and Grid.</ListItem>
 </List>

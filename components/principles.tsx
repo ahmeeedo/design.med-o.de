@@ -6,7 +6,7 @@
  *     <Principle title="Styles, not values">A text style bundles family, size, weight and line height.</Principle>
  *   </Principles>
  *
- * The Colors page shows its principles with their colors: <ColorSample surface="surface/subtle" titleAs="h3"
+ * The Colors page shows its principles with their colors: <ColorSample surface="surface-subtle" titleAs="h3"
  * chips={[…]} /> inside <Principles>, which has the look of these cards. Server component.
  */
 import type { ReactNode } from 'react';

@@ -8,6 +8,9 @@
  * arrows, check marks or emoji; a comma, a colon, a period or a word says the same. Code and quoted interface texts are
  * left alone, and so is a range between numbers (Oct 1 – 14). The rule is on the Content page, under Punctuation.
  * Curly apostrophes: don’t, not don't. Quotation marks and apostrophes in code stay straight.
+ * One word per thing: people, press, description, start and end, 64%, ⌘ K. The list is on the Content page, under Word
+ * list. Code, quoted texts, link targets and the search keywords are left alone.
+ * Tokens have hyphens (`surface-raised`), as in the code. The slash of Figma stands only where a page explains it.
  * No version typed by hand: a version of the packages is a fact, `{facts.version}` (scripts/facts.mjs), also in code.
  * The one exception is the release that Versioning & support quotes as an example.
  * And a note, not an error: list items that are hard to scan – more than 25 words, or more than two code terms. A
@@ -40,6 +43,31 @@ const MARKS = [
 ];
 /** The line without what the marks rule leaves alone: inline code and texts in “…”, which quote an interface as it is. */
 const plain = (line) => line.replace(/`[^`]*`/g, '').replace(/“[^”]*”/g, '');
+
+/** Words the text does without, with the word to write instead, and lines that may have them. Keep in step with the Content page. */
+const WORDS = [
+  [/\busers?\b(?! (?:area|email|guide|id|name)\b)/i, '“user”: write people'],
+  [/\bclick(?:s|ed|ing)?\b/i, '“click”: write press, it is true for the mouse, a finger and the keyboard', /<TooltipSpecimen>/],
+  [/\btap(?:s|ped)?\b/i, '“tap”: write press', /[Tt]ouch|[Pp]hone|finger|[Ss]wipe|Tag\b/],
+  [/\bhelp(?:er)? texts?\b/i, '“help text”: write description'],
+  [/\d %/, 'a space before the percent sign: write 64%', /\| Percent \|/],
+  [/\b(?:Cmd|Command|Ctrl|Control) ?(?:\+|\/)/, 'a shortcut in another form: write ⌘ K or Ctrl K'],
+  [/\bButton group\b/, 'the name of the component: write Button Group'],
+];
+/** The line without what the word rule leaves alone, besides code and quotes: link targets, the icon called user. */
+const wording = (line) => (/^keywords:/.test(line) ? '' : plain(line).replace(/\]\([^)]*\)/g, ']').replace(/\b(?:icon|href|src|id)="[^"]*"/g, ''));
+/** A token in the notation of Figma: surface/raised, text/*. Read from the installed package. */
+const FAMILIES = new Set(
+  JSON.parse(readFileSync('node_modules/@med-o/design-tokens/dist/docs/tokens.light.json', 'utf8')).flatMap(({ name }) => {
+    const parts = name.replace(/^typography\//, '').split('/');
+    return parts.slice(1).map((_, i) => parts.slice(0, i + 2).join('/')).concat(`${parts[0]}/*`);
+  }),
+);
+const slashed = (line) => (line.replace(/\]\([^)]*\)/g, ']').match(/(?<![\w/.@-])[a-z][a-z0-9-]*(?:\/[a-z0-9*-]+)+/g) ?? []).find((name) => FAMILIES.has(name));
+/** The pages that explain the names in Figma. */
+const FIGMA = /\/(?:for-designers|tokens)\.mdx$/;
+/** A row of a Styling table names the sides start and end: “| Header | Padding left |”. */
+const SIDES = /^\|[^|]*\|[^|]*(?:[Pp]adding|[Mm]argin|[Bb]order|[Dd]istance)[^|]*\b(?:left|right)\b/;
 
 /** A straight apostrophe inside a word. The Content page shows one as the wrong example. */
 const STRAIGHT = /(?<=\p{L})'(?=\p{L})/u;
@@ -76,6 +104,11 @@ function check(file, source) {
     for (const [pattern, message] of BANNED) if (pattern.test(line)) problems.push(`${file}:${i + 1}: ${message}`);
     const prose = plain(line);
     for (const [pattern, message] of MARKS) if (pattern.test(prose)) problems.push(`${file}:${i + 1}: ${message}`);
+    const worded = wording(line);
+    for (const [pattern, message, unless] of WORDS) if (pattern.test(worded) && !unless?.test(worded)) problems.push(`${file}:${i + 1}: ${message}`);
+    const slash = FIGMA.test(file) ? undefined : slashed(line);
+    if (slash) problems.push(`${file}:${i + 1}: ${slash} with a slash: write ${slash.replaceAll('/', '-')}`);
+    if (file.endsWith('/styling.mdx') && SIDES.test(line)) problems.push(`${file}:${i + 1}: left or right in a Styling table: write start or end`);
     if (STRAIGHT.test(prose) && !SHOWS_STRAIGHT.test(line)) problems.push(`${file}:${i + 1}: a straight apostrophe: write ’`);
     const item = listItem(line);
     if (!item) return;
@@ -133,6 +166,22 @@ function check(file, source) {
   finds(PAGE, "The label's color.", 'straight apostrophe');
   finds(PAGE, '| Apostrophe | The curly one. | don’t | don\'t |');
   finds(PAGE, 'Write `it\'s` in code.');
+  // Words: found in running text, left alone in quotes, code, link targets, keywords and set names.
+  finds(PAGE, 'The user decides.', 'write people');
+  finds(PAGE, 'A click opens it.', 'write press');
+  finds(PAGE, 'A tap opens it.', 'write press');
+  finds(PAGE, 'On a phone a tap opens it.');
+  finds(PAGE, 'Put it in the help text.', 'write description');
+  finds(PAGE, 'At 64 % of the width.', 'write 64%');
+  finds(PAGE, 'Press Ctrl + K.', '⌘ K or Ctrl K');
+  finds(PAGE, 'Buttons of a Button group.', 'write Button Group');
+  finds(PAGE, 'The [NVDA user guide](https://example.com/userGuide), “Click here”, `user`, <Field icon="user" /> and the user name.');
+  finds(PAGE, 'keywords: [user photo, click]');
+  finds('content/docs/components/button/styling.mdx', '| Header | Padding left | 16 | `space-4` |', 'write start or end');
+  finds(PAGE, 'Take `surface/raised`.', 'write surface-raised');
+  finds(PAGE, 'A text/* color.', 'write text-*');
+  finds(PAGE, '`surface-raised` in [Colors](/docs/foundations/colors), and/or 24/7.');
+  finds('content/docs/foundations/tokens.mdx', 'In Figma `surface/raised`.');
   finds(PAGE, 'Version 0.23.0 lists 49 components.', 'typed by hand');
   finds(PAGE, '```json\n"@med-o/ui": "^0.23.0"\n```', 'typed by hand');
   finds(PAGE, 'Version {facts.version}, from 0.9.0, takes 0.25 s and 4 / 0.25, on iOS 27.0.1.');

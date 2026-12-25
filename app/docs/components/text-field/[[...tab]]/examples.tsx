@@ -9,7 +9,7 @@ import { useState, type ReactNode } from 'react';
 import { Copy, Eye, EyeOff, Link2, Mail } from 'lucide-react';
 import { InputAction, TextField, type InputSize } from '@med-o/ui/text-field';
 
-/** The width of a form column for one field: 320 px (size/width/xl), less in a narrow frame. */
+/** The width of a form column for one field: 320 px (size-width-xl), less in a narrow frame. */
 export function FieldWidth({ children }: { children: ReactNode }) {
   return <div style={{ flexBasis: 'var(--medo-size-width-xl)', minInlineSize: 'var(--medo-space-0)' }}>{children}</div>;
 }

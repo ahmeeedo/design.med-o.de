@@ -5,7 +5,8 @@
  *
  *   <ComponentOverview />                              the components by group, with a preview and the status.
  *   <AreaPages area="guides" />                        the pages of an area.
- *   <AreaPages area="foundations" type="foundation" /> only the pages of one type.
+ *   <AreaPages area="foundations" type="foundation" /> only the pages of one type; `first` puts a page of another
+ *                                                      type before them, `without` leaves one out.
  *
  * The previews are pictures: the HTML that scripts/previews.mjs has drawn with the installed package, and token
  * samples for the foundations. They take no focus and are hidden from screen readers; the card's title is the link.
@@ -13,7 +14,7 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { Badge, Card, Grid } from '@med-o/ui';
+import { Badge, Card, Code, Grid } from '@med-o/ui';
 import { Accessibility, Bell, Heart, Search, Settings, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentPicture } from './component-picture';
@@ -45,6 +46,7 @@ const swatch = (token: string) => <span key={token} className={styles.swatch} st
 
 /** One picture per foundation, made of the tokens it is about. */
 const FOUNDATION_PREVIEWS: Record<string, ReactNode> = {
+  tokens: <Code>surface-raised</Code>,
   colors: ['surface-brand-bold', 'feedback-info-solid', 'feedback-success-solid', 'feedback-warning-solid', 'feedback-danger-solid'].map(swatch),
   typography: <span className="medo-text-display-lg">Aa</span>,
   'spacing-and-sizes': ['2', '4', '6', '8', '12'].map((step) => (
@@ -93,8 +95,18 @@ export async function ComponentOverview() {
   );
 }
 
-export async function AreaPages({ area, type }: { area: DocPage['area']; type?: DocPage['type'] }) {
-  const pages = (await pagesOf(area)).filter((page) => !type || page.type === type);
+interface AreaPagesProps {
+  area: DocPage['area'];
+  type?: DocPage['type'];
+  /** The slug of a page that stands first, whatever its type. */
+  first?: string;
+  /** The slug of a page that stands elsewhere. */
+  without?: string;
+}
+
+export async function AreaPages({ area, type, first, without }: AreaPagesProps) {
+  const all = await pagesOf(area);
+  const pages = [...all.filter((page) => page.slug === first), ...all.filter((page) => (!type || page.type === type) && page.slug !== first && page.slug !== without)];
   if (!pages.length) throw new Error(`<AreaPages area="${area}"> lists no page`);
   return (
     <div data-pagefind-ignore="all">

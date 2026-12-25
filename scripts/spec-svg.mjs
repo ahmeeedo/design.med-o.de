@@ -15,31 +15,31 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-/** Light value (as Figma exports it) → token. The spec images' own colors: markers and redlines in text/brand. */
+/** Light value (as Figma exports it) → token. The spec images' own colors: markers and redlines in text-brand. */
 const COLORS = {
-  '#005f54': 'action/primary',
-  '#004d44': 'text/brand',
-  '#0f172b': 'text/primary',
-  '#45556c': 'text/secondary',
-  '#62748e': 'border/strong',
-  '#90a1b9': 'text/disabled',
-  '#e2e8f0': 'border/default',
-  '#c10007': 'text/danger',
-  '#f1f5f9': 'surface/subtle',
-  '#f8fafc': 'surface/canvas',
-  '#96bbb3': 'action/selected-pressed',
+  '#005f54': 'action-primary',
+  '#004d44': 'text-brand',
+  '#0f172b': 'text-primary',
+  '#45556c': 'text-secondary',
+  '#62748e': 'border-strong',
+  '#90a1b9': 'text-disabled',
+  '#e2e8f0': 'border-default',
+  '#c10007': 'text-danger',
+  '#f1f5f9': 'surface-subtle',
+  '#f8fafc': 'surface-canvas',
+  '#96bbb3': 'action-selected-pressed',
 };
-/** Black with an opacity is the overlay on media (the pause button on a video): overlay/media, opacity dropped. */
-const BLACK = 'overlay/media';
+/** Black with an opacity is the overlay on media (the pause button on a video): overlay-media, opacity dropped. */
+const BLACK = 'overlay-media';
 /**
  * White by role, from the names of the layers around it (Figma exports them as ids): text and icons on a button are
- * text/on-action, on a video or image overlay text/on-media; everything else is surface/default.
+ * text-on-action, on a video or image overlay text-on-media; everything else is surface-default.
  */
 const WHITE_ROLES = [
-  [/^Button(_\d+)?$/, 'text/on-action'],
-  [/^(Video player|Pause|Play)(_\d+)?$/, 'text/on-media'],
+  [/^Button(_\d+)?$/, 'text-on-action'],
+  [/^(Video player|Pause|Play)(_\d+)?$/, 'text-on-media'],
 ];
-const WHITE_DEFAULT = 'surface/default';
+const WHITE_DEFAULT = 'surface-default';
 /** Figma's export background: the frame's canvas behind the image, not part of it. */
 const CANVAS = '#f5f5f5';
 

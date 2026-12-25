@@ -1,9 +1,9 @@
 /*
- * Theme compare (Figma 67:2257): a framed area (border/default, radius/xl) where both theme copies lie on top of
- * each other, each on its own surface/canvas. The scene is a grid instead of the design's free positions: the sign-up
+ * Theme compare (Figma 67:2257): a framed area (border-default, radius-xl) where both theme copies lie on top of
+ * each other, each on its own surface-canvas. The scene is a grid instead of the design's free positions: the sign-up
  * card, the two small panels beside it and the alert below – the same parts, aligned to the spacing rules. The
  * badges sit 24 px from the corners. The picture is the slider's track; the handle on the divider is its thumb (44 px,
- * surface/raised, a 2 px action/primary ring and the grip icon) and shows the focus ring when the keyboard moves it.
+ * surface-raised, a 2 px action-primary ring and the grip icon) and shows the focus ring when the keyboard moves it.
  * Below 640 px the Settings card replaces the scene (Figma 79:2562).
  */
 .compare {

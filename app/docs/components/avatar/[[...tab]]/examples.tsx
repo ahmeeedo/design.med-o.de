@@ -13,7 +13,7 @@ const SIZES: AvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 /** The team of the examples, with the user id that picks the color of the initials. The first one has a photo. */
 const TEAM = [
-  { name: 'Lea Meyer', colorKey: 'u-1040', src: '/examples/landscape-day.jpg' },
+  { name: 'Lea Meyer', colorKey: 'u-1040', src: '/example-pictures/portrait.svg' },
   { name: 'Anna Dietrich', colorKey: 'u-1044' },
   { name: 'Sven Becker', colorKey: 'u-1042' },
   { name: 'Jonas Bauer', colorKey: 'u-1045' },

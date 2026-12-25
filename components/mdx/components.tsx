@@ -224,7 +224,7 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
     PropsTables: () => <PropsTables entries={entries} />,
     Playground: () => <PlaygroundBlock page={doc.slug} entry={entry} components={components} options={playground} />,
     UsageWhen: () => <UsageWhen entry={entry} />,
-    DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules}>{children}</DoDont>,
+    DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules} self={entry.name}>{children}</DoDont>,
     ClassesAndStates: () => <ClassesAndStates entry={entry} />,
     A11yNotes: () => <A11yNotes entry={entry} />,
     KeyboardTable: ({ focus }: { focus?: boolean }) => <KeyboardTable entry={entry} focus={focus} />,

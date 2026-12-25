@@ -3,7 +3,7 @@ title: Colors
 excerpt: Roles that components use. Each token switches between Light and Dark.
 type: foundation
 area: foundations
-order: 1
+order: 2
 figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System?node-id=3-7096
 related:
   - /docs/guides/styling
@@ -21,10 +21,10 @@ keywords: [palette, dark mode, contrast, color tokens]
 Color is quiet and carries meaning. Most of a screen is neutral, the brand color marks what you can do, and status colors say what happened, in Light and Dark, and in your own brand.
 
 <Principles>
-  <ColorSample surface="surface/subtle" title="Neutral first" titleAs="h3" chips={['slate/50', 'slate/100', 'slate/200', 'slate/500', 'slate/900']} body="Surfaces and text use the neutral palette. Content leads, color supports it." />
-  <ColorSample surface="surface/subtle" title="Brand for action" titleAs="h3" chips={['brand/100', 'brand/400', 'brand/600', 'brand/800']} body="The primary color marks what you can do: buttons, links, selection, brand surfaces." />
-  <ColorSample surface="surface/subtle" title="Meaning, not decoration" titleAs="h3" chips={['green/600', 'amber/500', 'red/600', 'sky/600']} body="Success, warning, danger and info only show status, always with an icon and text." />
-  <ColorSample surface="surface/subtle" title="Your brand, every theme" titleAs="h3" chips={['brand/600', 'violet/600', 'pink/600', 'sky/700']} body="Change the primary tokens and every component follows, in Light and Dark. Check the text pairs of your ramp: the Theming guide shows how." />
+  <ColorSample surface="surface-subtle" title="Neutral first" titleAs="h3" chips={['slate-50', 'slate-100', 'slate-200', 'slate-500', 'slate-900']} body="Surfaces and text use the neutral palette. Content leads, color supports it." />
+  <ColorSample surface="surface-subtle" title="Brand for action" titleAs="h3" chips={['brand-100', 'brand-400', 'brand-600', 'brand-800']} body="The primary color marks what you can do: buttons, links, selection, brand surfaces." />
+  <ColorSample surface="surface-subtle" title="Meaning, not decoration" titleAs="h3" chips={['green-600', 'amber-500', 'red-600', 'sky-600']} body="Success, warning, danger and info only show status, always with an icon and text." />
+  <ColorSample surface="surface-subtle" title="Your brand, every theme" titleAs="h3" chips={['brand-600', 'violet-600', 'pink-600', 'sky-700']} body="Change the primary tokens and every component follows, in Light and Dark. Check the text pairs of your ramp: the Theming guide shows how." />
 </Principles>
 
 ## Color layers
@@ -54,20 +54,20 @@ Plus white, black and their transparent steps (white-alpha, black-alpha, slate-a
 
 ## Layering model
 
-Surfaces stack from the page inwards: at most three levels. Floating layers use surface/raised with elevation, not a darker color.
+Surfaces stack from the page inwards: at most three levels. Floating layers use surface-raised with elevation, not a darker color.
 
 <LayeringModel />
 
-1. Page: surface/canvas.
-2. Container: surface/default: cards, panels, inputs.
-3. Inset: surface/subtle: table headers, code blocks, hover rows.
+1. Page: surface-canvas.
+2. Container: surface-default: cards, panels, inputs.
+3. Inset: surface-subtle: table headers, code blocks, hover rows.
 
 ## Implementing color
 
 | Term | Definition |
 | --- | --- |
 | Theme | Light or Dark. It follows the system setting; `data-theme` on the root element overrides it. |
-| Token | A named color with one value per theme, for example surface/default. |
+| Token | A named color with one value per theme, for example surface-default. |
 | Role | What the token is for: surface, text, border, action, state, feedback. |
 | Value | The palette color behind the token, per theme: white in Light, neutral-900 in Dark. |
 
@@ -77,17 +77,17 @@ Filled controls have their own hover and pressed tokens. Transparent ones lay a 
 
 | State | Filled controls | Transparent controls |
 | --- | --- | --- |
-| Hover | `action/*-hover` | `state/hover` |
-| Pressed | `action/*-pressed` | `state/pressed` |
-| Selected | `action/selected + text/brand` | `action/selected + text/brand` |
-| Focus | `focus/ring on focus/halo` | `focus/ring on focus/halo` |
-| Disabled | `action/disabled + text/disabled` | `text/disabled` |
+| Hover | `action-*-hover` | `state-hover` |
+| Pressed | `action-*-pressed` | `state-pressed` |
+| Selected | `action-selected + text-brand` | `action-selected + text-brand` |
+| Focus | `focus-ring on focus-halo` | `focus-ring on focus-halo` |
+| Disabled | `action-disabled + text-disabled` | `text-disabled` |
 
 ## Accessibility
 
 <List type="check" size="md">
   <ListItem>Every text pair under “Text on backgrounds” on the Guidelines tab reaches 4.5 : 1 in Light and Dark. The token build checks them and fails below.</ListItem>
-  <ListItem>Control boundaries use border/strong: at least 3 : 1 on content surfaces.</ListItem>
+  <ListItem>Control boundaries use border-strong: at least 3 : 1 on content surfaces.</ListItem>
   <ListItem>The focus ring keeps 3 : 1 on any surface, because the halo sits between ring and element.</ListItem>
-  <ListItem>text/disabled is only for disabled elements. It is exempt from contrast and never used for readable content.</ListItem>
+  <ListItem>text-disabled is only for disabled elements. It is exempt from contrast and never used for readable content.</ListItem>
 </List>

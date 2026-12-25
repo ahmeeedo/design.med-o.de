@@ -7,7 +7,7 @@
  * No React and no imports: scripts/check-content.mjs loads this file directly in Node.
  */
 
-export type PageType = 'guide' | 'pattern' | 'foundation' | 'component' | 'overview';
+export type PageType = 'guide' | 'reference' | 'pattern' | 'foundation' | 'component' | 'overview';
 
 /** Page types whose content is a folder with one MDX file per tab. The first tab is the page route itself. */
 export type TabbedType = 'component' | 'foundation';
@@ -52,7 +52,9 @@ const free: SectionRule = { free: true };
 /** Keyed by page type, or by "type/tab" for the tabbed types. */
 export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
   overview: free,
+  // Two kinds of guide: one task from start to end, and facts to look up under headings of their own.
   guide: sections('Goal', 'Steps', 'Examples', 'Pitfalls', 'Related'),
+  reference: sections('Overview', 'Pitfalls', 'Related'),
   pattern: sections(
     'Overview',
     'Anatomy',

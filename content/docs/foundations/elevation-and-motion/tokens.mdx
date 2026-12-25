@@ -7,13 +7,13 @@ excerpt: Every shadow, layer, motion, opacity and blur token with its value and 
 
 Four levels for surfaces above the page, each two layers. The colors are the shadow color tokens below, so the same offsets turn darker in Dark.
 
-<ShadowTokens prefix="shadow/elevation" label="Elevation tokens" />
+<ShadowTokens prefix="shadow-elevation" label="Elevation tokens" />
 
 ## Focus ring
 
 The focus ring as a shadow, outside the element or inside its edge. Combine it with the element’s elevation, ring first.
 
-<ShadowTokens prefix="shadow/focus" label="Focus ring tokens" />
+<ShadowTokens prefix="shadow-focus" label="Focus ring tokens" />
 
 ## Shadow colors
 
@@ -31,13 +31,13 @@ The `z-index` of each layer, bottom to top.
 
 For transitions with an easing. The two perceptual durations belong to the springs.
 
-<TokenTable groups={['motion']} only={['motion/duration']} label="Duration tokens" />
+<TokenTable groups={['motion']} only={['motion-duration']} label="Duration tokens" />
 
 ## Easings
 
 Enter for what appears, exit for what leaves, standard for changes in place.
 
-<TokenTable groups={['motion']} only={['motion/easing']} label="Easing tokens" />
+<TokenTable groups={['motion']} only={['motion-easing']} label="Easing tokens" />
 
 ## Springs
 
@@ -53,6 +53,6 @@ For parts that recede on purpose, never for a disabled state.
 
 ## Blur
 
-blur/media behind a translucent bar, blur/image on an image itself.
+blur-media behind a translucent bar, blur-image on an image itself.
 
 <TokenTable groups={['blur']} label="Blur tokens" />

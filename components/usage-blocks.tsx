@@ -7,15 +7,15 @@
 import { Grid, List, ListItem } from '@med-o/ui';
 import type { ManifestComponent } from './manifest';
 import { Heading } from './heading';
-import { RichText } from './rich-text';
+import { LinkedText } from './related-component';
 
 /** The marks are hidden from screen readers, so each list is named by its heading. */
-function Items({ items, type, labelledBy }: { items: string[]; type: 'check' | 'cross'; labelledBy: string }) {
+function Items({ items, type, labelledBy, self }: { items: string[]; type: 'check' | 'cross'; labelledBy: string; self: string }) {
   return (
     <List type={type} size="md" aria-labelledby={labelledBy}>
       {items.map((item) => (
         <ListItem key={item}>
-          <RichText text={item} />
+          <LinkedText text={item} self={self} />
         </ListItem>
       ))}
     </List>
@@ -33,7 +33,7 @@ export function UsageWhen({ entry }: { entry: ManifestComponent }) {
           <Heading level={3} id="when-to-use" className="medo-text-heading-sm">
             When to use
           </Heading>
-          <Items items={when} type="check" labelledBy="when-to-use" />
+          <Items items={when} type="check" labelledBy="when-to-use" self={entry.name} />
         </div>
       )}
       {whenNot.length > 0 && (
@@ -41,7 +41,7 @@ export function UsageWhen({ entry }: { entry: ManifestComponent }) {
           <Heading level={3} id="when-not-to-use" className="medo-text-heading-sm">
             When not to use
           </Heading>
-          <Items items={whenNot} type="cross" labelledBy="when-not-to-use" />
+          <Items items={whenNot} type="cross" labelledBy="when-not-to-use" self={entry.name} />
         </div>
       )}
     </Grid>

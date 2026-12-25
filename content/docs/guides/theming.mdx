@@ -62,7 +62,7 @@ export function getTheme(): Theme {
 }
 ```
 
-The switch itself can be a segmented Toggle Button group with the three choices.
+The switch itself can be a segmented Toggle Button Group with the three choices.
 
 ```tsx title="ThemeSwitch.tsx" lineNumbers
 'use client';
@@ -166,13 +166,13 @@ Nine pairs decide for a ramp that gets darker with each step: when they pass, ev
 
 | Tokens | Light | Dark | For |
 | --- | --- | --- | --- |
-| `action/primary, -hover, -pressed` | `600`, `700`, `800` | `400`, `300`, `200` | Filled buttons, checkboxes, switches, sliders |
-| `text/brand, -hover, -pressed` | `700`, `800`, `900` | `300`, `200`, `100` | Links and brand text |
-| `action/selected, -hover, -pressed` | `100`, `200`, `300` | `900`, `800`, `700` | Selected toggle buttons, table rows and navigation items |
-| `surface/brand-subtle, brand-muted` | `50`, `100` | `950`, `900` | Brand surfaces with the normal text colors |
-| `surface/brand-bold` | `600` | `700` | Heroes and calls to action |
-| `text/on-brand-secondary` | `100` | `100` | Secondary text on the bold brand surface |
-| `border/brand` | `200` | `800` | Borders of brand surfaces |
+| `action-primary, -hover, -pressed` | `600`, `700`, `800` | `400`, `300`, `200` | Filled buttons, checkboxes, switches, sliders |
+| `text-brand, -hover, -pressed` | `700`, `800`, `900` | `300`, `200`, `100` | Links and brand text |
+| `action-selected, -hover, -pressed` | `100`, `200`, `300` | `900`, `800`, `700` | Selected toggle buttons, table rows and navigation items |
+| `surface-brand-subtle, brand-muted` | `50`, `100` | `950`, `900` | Brand surfaces with the normal text colors |
+| `surface-brand-bold` | `600` | `700` | Heroes and calls to action |
+| `text-on-brand-secondary` | `100` | `100` | Secondary text on the bold brand surface |
+| `border-brand` | `200` | `800` | Borders of brand surfaces |
 
 ### Check the ramp with a script
 
@@ -257,8 +257,8 @@ The system setting “Increase contrast” strengthens secondary text and border
 
 | Token | With higher contrast | Light | Dark |
 | --- | --- | --- | --- |
-| `text/secondary` | `neutral-700` in Light, `neutral-300` in Dark | 8.58 : 1 | 9.83 : 1 |
-| `border/default` | The value of `border/strong` | 3.94 : 1 | 5.56 : 1 |
+| `text-secondary` | `neutral-700` in Light, `neutral-300` in Dark | 8.58 : 1 | 9.83 : 1 |
+| `border-default` | The value of `border-strong` | 3.94 : 1 | 5.56 : 1 |
 
 In forced colors mode the components use system colors for focus rings and borders, so your brand does not show there.
 

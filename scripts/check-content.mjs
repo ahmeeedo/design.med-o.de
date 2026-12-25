@@ -24,12 +24,13 @@ const fails = (type, tab, headings, ...expected) =>
 for (const [type, tabs] of Object.entries(TABS)) {
   for (const tab of tabs) assert.ok(CONTENT_SCHEMA[`${type}/${tab.slug}`], `schema for ${type}/${tab.slug}`);
 }
-for (const type of ['guide', 'pattern', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
+for (const type of ['guide', 'reference', 'pattern', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
 
 // Complete, with an extra section between required ones.
 passes('component', 'styling', ['Color', 'Typography', 'Structure', 'Sizes', 'Classes and states']);
 passes('component', 'styling', ['Color', 'Typography', 'Dark mode', 'Structure', 'Sizes', 'Classes and states']);
 passes('guide', undefined, ['Goal', 'Steps', 'Examples', 'Pitfalls', 'Related']);
+passes('reference', undefined, ['Overview', 'Browsers', 'Releases', 'Pitfalls', 'Related']);
 
 // Missing and misplaced sections name the section and the expected order.
 fails('component', 'styling', ['Color', 'Typography', 'Sizes', 'Classes and states'], 'missing section "Structure"', 'Color, Typography, Structure, Sizes, Classes and states');

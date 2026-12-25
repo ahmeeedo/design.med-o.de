@@ -22,7 +22,7 @@ Search takes people from a term to the result they need: a search page to compar
     <List type="check" size="md" aria-label="When to use">
       <ListItem>Content too large to browse: help center articles, files, people, records.</ListItem>
       <ListItem>A search page with results, filters and sort.</ListItem>
-      <ListItem>Quick search (Cmd / Ctrl + K) to open pages and objects from anywhere in an app.</ListItem>
+      <ListItem>Quick search (⌘ K or Ctrl K) to open pages and objects from anywhere in an app.</ListItem>
     </List>
   </div>
   <div>
@@ -56,7 +56,7 @@ Search is built from library components; the parts below name the component each
 2. Search field: Search field `lg`, named by a label or `aria-label`.
 3. Type tabs: Tabs with a count per type: All, Pages, Files, People.
 4. Result heading: the count and the term, such as 7 results for “invoice”, in a polite status.
-5. Filter bar: a Select `sm` per filter, a Select for the sort and, where hits have images, a Toggle Button group for list or grid.
+5. Filter bar: a Select `sm` per filter, a Select for the sort and, where hits have images, a Toggle Button Group for list or grid.
 6. Active filters: removable Tags in a Tag group, with a text Button “Clear all”.
 7. Results: one Search result per hit in a list, with Pagination below it.
 
@@ -114,14 +114,14 @@ Show an Empty State with `type="no-results"` and `size="section"` in place of th
 
 ### Quick search
 
-Render one `QuickSearch` for the whole app; every trigger opens the same dialog. It listens for Cmd / Ctrl + K itself (`shortcut`, on by default) and ignores the keys while the focus is in another field.
+Render one `QuickSearch` for the whole app; every trigger opens the same dialog. It listens for ⌘ K or Ctrl K itself (`shortcut`, on by default) and ignores the keys while the focus is in another field.
 
 - While the field is empty, show Recent and Suggested as `ListBoxSection`s. While people type, group the hits by type, at most 5 per group, each an `Option` with an icon and the path as its `description`.
 - Suggestions and hits replace each other: give their sections different ids, and each section and option a `key` equal to its `id`.
 - `onAction` opens the highlighted hit, `onSearch` takes Enter without a highlighted hit, and `allResultsHref` links the footer to the search page with the same term.
 - When the server filters, set `clientFilter={false}` and `isLoading` while the hits are on their way.
 
-The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props can still change in a minor release, so wrap it in one component of your own. Narrower screens take an Icon Button with `shortcut="Mod+K"` and the name “Search”. The search in the header of this site is a Quick search: press Cmd / Ctrl + K on this page to try it. It lists the docs pages while the field is empty and groups the hits by area.
+The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props can still change in a minor release, so wrap it in one component of your own. Narrower screens take an Icon Button with `shortcut="Mod+K"` and the name “Search”. The search in the header of this site is a Quick search: press ⌘ K or Ctrl K on this page to try it. It lists the docs pages while the field is empty and groups the hits by area.
 
 ## Behavior
 
@@ -155,7 +155,7 @@ The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props 
 | --- | --- |
 | Enter | Submits the search. In Quick search: opens the highlighted hit. |
 | Esc | In the Search field: clears it. In Quick search: closes it, also with text in the field. |
-| Cmd / Ctrl + K | Opens Quick search. |
+| ⌘ K or Ctrl K | Opens Quick search. |
 | Up arrow, Down arrow | In Quick search: moves through the hits while the focus stays in the field. |
 | Tab / Shift + Tab | On the search page: moves through the field, the tabs, the filters and one stop per result. |
 

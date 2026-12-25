@@ -1,6 +1,6 @@
 /*
  * Example frames on component pages (Figma Component · Guidelines 106:3625): a live component centered on
- * surface/default inside a border, alone or as a tile with a label below. Tokens only; the library has no frame for
+ * surface-default inside a border, alone or as a tile with a label below. Tokens only; the library has no frame for
  * live examples, so this is the closest documented case.
  */
 .frame {

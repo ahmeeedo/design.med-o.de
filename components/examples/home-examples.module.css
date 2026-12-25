@@ -1,6 +1,6 @@
 /*
  * Home examples (Figma 37:3194): the tabs join the hero grid of app/home.module.css – the switch under the intro
- * (caption, then the tab list, space/4 above and space/2 between), the panel in the second column.
+ * (caption, then the tab list, space-4 above and space-2 between), the panel in the second column.
  */
 .tabs {
   display: contents;

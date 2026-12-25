@@ -52,7 +52,7 @@ The page has a frame that stays and a content area that changes with each page.
 
 1. Skip link: `SkipLink`, the first focusable element. It jumps over the navigation to the content.
 2. Side navigation: `SideNav` with one `NavItem` per page; the account pages sit in a `NavGroup`. An item that needs attention shows a count (“2 open”). Below 640 px the `BottomTabBar` takes its place.
-3. App header: `AppHeader` with the page title, which is the h1 and the same name as the current item, and the page actions: notifications as an Icon Button and the user’s Avatar.
+3. App header: `AppHeader` with the page title, which is the h1 and the same name as the current item, and the page actions: notifications as an Icon Button and the Avatar of the account.
 4. Content: a `Container` with the page’s sections, `section` apart.
 5. Records: a Table with search and filters in its toolbar, the result count and active filters above it, and Pagination in its footer. A record opens in a Drawer.
 
@@ -147,7 +147,7 @@ Below 640 px the same page swaps its frame and its list, and keeps its state.
 
 <List type="check" size="md">
   <ListItem>Landmarks: one header, one navigation and one `main` per page; the skip link jumps to `main`.</ListItem>
-  <ListItem>After a page change the focus moves to the content, so keyboard and screen reader users start there.</ListItem>
+  <ListItem>After a page change the focus moves to the content, so people with a keyboard or a screen reader start there.</ListItem>
   <ListItem>Exactly one h1, the page title in the AppHeader; sections use h2.</ListItem>
   <ListItem>The result count is a polite live region, and removing a filter Tag is announced.</ListItem>
   <ListItem>A loading Table sets `aria-busy` and keeps its header; its skeleton cells have a hidden “Loading”.</ListItem>

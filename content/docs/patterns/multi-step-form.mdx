@@ -53,7 +53,7 @@ A multi-step form is one Stepper above one step at a time; the last step shows e
 1. Stepper: the steps in order. Done steps are links back, the current step is marked, upcoming steps are plain text.
 2. Step heading: the name of the step, the same words as in the Stepper. It takes the focus after every step change.
 3. Step form: one Form per step with that step’s fields, so Continue checks only them.
-4. Buttons: Continue first, then Back, in a Button group with the context `content`.
+4. Buttons: Continue first, then Back, in a Button Group with the context `content`.
 5. Check your answers: one Card per step with its answers in a Description list and a Change button.
 6. Confirmation: a heading and a success Alert that say what happened and what happens next.
 
@@ -131,7 +131,7 @@ Render a new Form for each step (a `key` per step) and keep the answers of all s
 
 ### Buttons
 
-Put Continue and Back in a Button group with the context `content`: at the start, main action first, as [Button](/docs/components/button) says for a form on a page. Back is a secondary Button and appears from the second step on. On the last step the primary Button names the result (“Create account”) and is pending by itself while the Form saves.
+Put Continue and Back in a Button Group with the context `content`: at the start, main action first, as [Button](/docs/components/button) says for a form on a page. Back is a secondary Button and appears from the second step on. On the last step the primary Button names the result (“Create account”) and is pending by itself while the Form saves.
 
 ### Check your answers
 

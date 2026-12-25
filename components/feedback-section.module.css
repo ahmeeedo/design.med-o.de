@@ -1,5 +1,5 @@
 /*
- * Feedback box (Figma Site/Feedback 120:3529): surface/subtle with a border and radius/lg, padding space/6. Below
+ * Feedback box (Figma Site/Feedback 120:3529): surface-subtle with a border and radius-lg, padding space-6. Below
  * 640 px it stacks, the button under the text at its own width (Mobile layout).
  */
 .box {

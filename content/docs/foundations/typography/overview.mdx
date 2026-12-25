@@ -3,7 +3,7 @@ title: Typography
 excerpt: DM Sans for every text, DM Mono for code, and one set of text styles that bundles size, weight, line height and letter spacing.
 type: foundation
 area: foundations
-order: 2
+order: 3
 figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
 related:
   - /docs/foundations/colors
@@ -47,13 +47,13 @@ Display styles are for the hero of a landing or overview page: one per screen. T
 
 ### Headings
 
-Headings name pages, sections, dialogs and cards. heading/xl and heading/lg use snug tracking (−0.01 em); the smaller ones use none.
+Headings name pages, sections, dialogs and cards. heading-xl and heading-lg use snug tracking (−0.01 em); the smaller ones use none.
 
 <TypeScale only={['heading']} />
 
 ### Body
 
-Body styles are for text people read. body/md is the default: `body` and `medo-prose` start with it, and running text never goes below body/sm.
+Body styles are for text people read. body-md is the default: `body` and `medo-prose` start with it, and running text never goes below body-sm.
 
 <TypeScale only={['body']} />
 
@@ -71,27 +71,27 @@ Caption is for short metadata: a tooltip, a timestamp, a shortcut in a menu. Ove
 
 ### Code
 
-Code styles set DM Mono. Code Block and code cells in tables use code/sm; inline Code takes 0.875 em of the text around it, so it matches body/md and body/sm.
+Code styles set DM Mono. Code Block and code cells in tables use code-sm; inline Code takes 0.875 em of the text around it, so it matches body-md and body-sm.
 
 <TypeScale only={['code']} />
 
 ## Sizes and line heights
 
-Every size is in rem and every line height is a ratio, so text and its spacing scale together. A person who sets 20 px as the browser’s text size gets body/md at 20 / 30 px: the layout follows, nothing is cut.
+Every size is in rem and every line height is a ratio, so text and its spacing scale together. A person who sets 20 px as the browser’s text size gets body-md at 20 / 30 px: the layout follows, nothing is cut.
 
 | Part | How it is built |
 | --- | --- |
-| Size | One of 11 `font/size` tokens, from `2xs` (11 px) to `6xl` (64 px). |
-| Line height | A unitless ratio, for example 1.5 for body/md. It lands on a multiple of 4 px at the default text size. |
-| Weight | One of 4 `font/weight` tokens: regular, medium, semibold, bold. |
-| Letter spacing | `font/tracking`: tight for display, snug for heading/xl and heading/lg, normal for everything else. |
-| Family | `font/family/sans` or, for code only, `font/family/mono`. |
+| Size | One of 11 `font-size` tokens, from `2xs` (11 px) to `6xl` (64 px). |
+| Line height | A unitless ratio, for example 1.5 for body-md. It lands on a multiple of 4 px at the default text size. |
+| Weight | One of 4 `font-weight` tokens: regular, medium, semibold, bold. |
+| Letter spacing | `font-tracking`: tight for display, snug for heading-xl and heading-lg, normal for everything else. |
+| Family | `font-family-sans` or, for code only, `font-family-mono`. |
 
 ## Accessibility
 
 <List type="check" size="md">
-  <ListItem>Text follows the browser’s text size, because every size is in rem. Leave heights to the content, so text at 200 % (WCAG 1.4.4) is never cut.</ListItem>
-  <ListItem>Text people read to act is at least 14 px (body/sm). The 11 and 12 px styles are for short metadata only.</ListItem>
+  <ListItem>Text follows the browser’s text size, because every size is in rem. Leave heights to the content, so text at 200% (WCAG 1.4.4) is never cut.</ListItem>
+  <ListItem>Text people read to act is at least 14 px (body-sm). The 11 and 12 px styles are for short metadata only.</ListItem>
   <ListItem>Every text color reaches 4.5 : 1 on the surfaces it is made for. See “Text on backgrounds” on the Colors page.</ListItem>
   <ListItem>The heading element follows the page outline, and the style follows the visual rank. One h1 per page, levels in order.</ListItem>
   <ListItem>No text is set in capitals: they are harder to read and look like shouting.</ListItem>

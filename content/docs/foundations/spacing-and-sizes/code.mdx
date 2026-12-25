@@ -5,7 +5,7 @@ excerpt: The spacing, size and layout tokens as CSS variables and classes, Tailw
 
 ## CSS
 
-Every token is a CSS variable: `--medo-` plus the token name with dashes. `space/4` is `--medo-space-4`, `space/0-5` is `--medo-space-0-5`, `layout/gap/items` is `--medo-layout-gap-items`. The layout variables change their value at 640 and 1024 px by themselves.
+Every token is a CSS variable: `--medo-` plus the token name. `space-4` is `--medo-space-4`, `space-0-5` is `--medo-space-0-5`, `layout-gap-items` is `--medo-layout-gap-items`. The layout variables change their value at 640 and 1024 px by themselves.
 
 ```css title="styles/panel.css" lineNumbers
 .panel {
@@ -17,7 +17,7 @@ Every token is a CSS variable: `--medo-` plus the token name with dashes. `space
   border-radius: var(--medo-radius-lg);
 }
 
-/* Media queries cannot read variables: write the value of breakpoint/sm in em, 640 / 16. */
+/* Media queries cannot read variables: write the value of breakpoint-sm in em, 640 / 16. */
 @media (min-width: 40em) {
   .panel {
     flex-direction: row;
@@ -30,9 +30,9 @@ Without React, the layout components are classes in `@med-o/ui/styles.css`:
 | Class | Does |
 | --- | --- |
 | `medo-stack` | A vertical stack with the gap `content`. Add `medo-stack--horizontal` for a row with `inline`. |
-| `medo-grid` | As many columns as fit, each at least `size/width/md` wide, with the gap `items`. |
+| `medo-grid` | As many columns as fit, each at least `size-width-md` wide, with the gap `items`. |
 | `medo-grid--layout` | The layout grid of 4, 8 or 12 columns. Children take `medo-grid__item` and `--medo-grid-span`. |
-| `medo-container` | Centered, `container/xl` wide, with the page margin. Sizes: `medo-container--prose`, `--md`, `--lg`, `--full`. |
+| `medo-container` | Centered, `container-xl` wide, with the page margin. Sizes: `medo-container--prose`, `--md`, `--lg`, `--full`. |
 | `medo-gap-*` | Any spacing rule on any flex or grid container: `medo-gap-inline` to `medo-gap-section`. |
 
 ```html title="settings.html" lineNumbers
@@ -46,7 +46,7 @@ Without React, the layout components are classes in `@med-o/ui/styles.css`:
 
 ## Tailwind
 
-The theme maps the tokens to classes. One spacing step is `space/1`, so the number in a class is the step of the scale.
+The theme maps the tokens to classes. One spacing step is `space-1`, so the number in a class is the step of the scale.
 
 | Tokens | Classes |
 | --- | --- |
@@ -66,7 +66,7 @@ The theme maps the tokens to classes. One spacing step is `space/1`, so the numb
 For layout code that runs in the browser: media queries in JavaScript and measurements. Values are resolved; the layout tokens hold the mobile values.
 
 ```ts title="layout.ts" lineNumbers
-// matchMedia cannot read CSS variables: write the value of breakpoint/sm in em, 640 / 16.
+// matchMedia cannot read CSS variables: write the value of breakpoint-sm in em, 640 / 16.
 const tablet = window.matchMedia('(min-width: 40em)');
 
 // The JavaScript tokens hold the mobile values of the layout. Read the current one from CSS.

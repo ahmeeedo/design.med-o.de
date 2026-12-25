@@ -1,5 +1,5 @@
 /*
- * Example wall (Figma 37:2319): three columns of at least 320 px (size/width/xl) one `items` gap apart, the cards
+ * Example wall (Figma 37:2319): three columns of at least 320 px (size-width-xl) one `items` gap apart, the cards
  * inside one `items` gap apart; the first column starts 32 px lower and the third 24 px lower than the second, as in
  * the design. The columns grow with the screen, so the wall always reaches its right edge: at 1440 px the third
  * column is cut by the screen, on wider screens all three widen. Below 1024 px the Carousel row replaces it.
