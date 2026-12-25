@@ -1,7 +1,7 @@
 /*
  * Spacing & sizes samples: bars, shapes, the layout grid and the mock page whose gaps show as brand stripes. Every
  * length is a token variable, so a sample shows the value of the current layout mode. Only tokens; the media
- * queries repeat the layout mode widths (breakpoint/sm 640, breakpoint/lg 1024), because a media query cannot read a
+ * queries repeat the layout mode widths (breakpoint-sm 640, breakpoint-lg 1024), because a media query cannot read a
  * variable.
  */
 

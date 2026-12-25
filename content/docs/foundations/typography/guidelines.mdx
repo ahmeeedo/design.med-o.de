@@ -8,44 +8,44 @@ Pick the style by the role of the text, not by the size you want. The components
 
 | Role | Style | In the library |
 | --- | --- | --- |
-| Hero title of a landing page | `display/xl` … `display/md` | None |
-| Page title of a content page: docs, website, legal text | `display/lg`, below 640 px `display/md` | None |
-| Page title of an app screen | `heading/xl` | Carousel title (aesthetic) |
-| Section heading on a content page | `heading/xl`, below 640 px `heading/lg` | h2 in `medo-prose` |
-| Section heading on an app screen | `heading/lg` | None |
-| Subsection heading; title of a dialog, drawer or empty state | `heading/md`, in running text below 640 px `heading/sm` | h3 in `medo-prose`, Dialog, Drawer, Empty State, app header |
-| Title of a card | `heading/sm` | Card, Accordion, Alert Dialog |
-| Running text | `body/md` | `medo-prose`, List md, large inputs |
-| Supporting text, table cells, help texts | `body/sm` | Card body, field descriptions, Table, inputs |
-| Button and field labels | `label/md` | Button, field labels, Link (standalone) |
-| Badges, small links, column headers | `label/sm` | Badge, Link sm, Table column headers |
+| Hero title of a landing page | `display-xl` … `display-md` | None |
+| Page title of a content page: docs, website, legal text | `display-lg`, below 640 px `display-md` | None |
+| Page title of an app screen | `heading-xl` | Carousel title (aesthetic) |
+| Section heading on a content page | `heading-xl`, below 640 px `heading-lg` | h2 in `medo-prose` |
+| Section heading on an app screen | `heading-lg` | None |
+| Subsection heading; title of a dialog, drawer or empty state | `heading-md`, in running text below 640 px `heading-sm` | h3 in `medo-prose`, Dialog, Drawer, Empty State, app header |
+| Title of a card | `heading-sm` | Card, Accordion, Alert Dialog |
+| Running text | `body-md` | `medo-prose`, List md, large inputs |
+| Supporting text, table cells, descriptions | `body-sm` | Card body, field descriptions, Table, inputs |
+| Button and field labels | `label-md` | Button, field labels, Link (standalone) |
+| Badges, small links, column headers | `label-sm` | Badge, Link sm, Table column headers |
 | Tooltips, timestamps, shortcuts, option descriptions | `caption` | Tooltip, Breadcrumbs, Menu shortcuts, Listbox descriptions |
 | Group label of options | `overline` | Listbox sections, Navigation sections |
-| Code samples and code values | `code/md` | Code Block, code cells in Table |
+| Code samples and code values | `code-md` | Code Block, code cells in Table |
 
 ## Headings
 
-The element follows the page outline, and the style follows the visual rank. A dialog title is `heading/md` whatever its level; a card in a section is an h3 in `heading/sm`.
+The element follows the page outline, and the style follows the visual rank. A dialog title is `heading-md` whatever its level; a card in a section is an h3 in `heading-sm`.
 
-- Use one h1 per page and keep the levels in order: a screen reader user moves through the page by its headings.
+- Use one h1 per page and keep the levels in order: people with a screen reader move through the page by its headings.
 - Set the level where the component asks for it, such as `headingLevel` on Card, and keep the component’s style.
 - Keep headings short: one line on a phone where you can. A heading that wraps keeps its line height; never tighten it by hand.
 
 ## Running text
 
-Running text is `body/md` on `text/primary`, in a column of at most 680 px (`Container size="prose"`, `--medo-container-prose`). Longer lines are harder to follow back to the next one.
+Running text is `body-md` on `text-primary`, in a column of at most 680 px (`Container size="prose"`, `--medo-container-prose`). Longer lines are harder to follow back to the next one.
 
 - Wrap long text in `medo-prose`: it sets h2, h3, h4, paragraphs, lists, links and inline code, with the content gap between them.
-- Emphasize with weight: `<strong>` or `body/sm-strong`, never with a color or capitals.
+- Emphasize with weight: `<strong>` or `body-sm-strong`, never with a color or capitals.
 - Keep one style per paragraph. A second size in the middle of a text breaks its line grid.
 
 ## Small text
 
-The 11 px (`label/xs`) and 12 px styles (`label/sm`, `caption`, `overline`, `code/sm`) are for short metadata only: counters, timestamps, badges, table meta. Never use them for running text, descriptions or anything people must read to act; use `body/sm` (14 px) or larger there.
+The 11 px (`label-xs`) and 12 px styles (`label-sm`, `caption`, `overline`, `code-sm`) are for short metadata only: counters, timestamps, badges, table meta. Never use them for running text, descriptions or anything people must read to act; use `body-sm` (14 px) or larger there.
 
 ## Text colors
 
-Text outside components (a caption, a category line, secondary text) takes its color from a class: one per `text/*` token, such as `medo-text-secondary`. Combine it with a text style; both follow Light and Dark.
+Text outside components (a caption, a category line, secondary text) takes its color from a class: one per `text-*` token, such as `medo-text-secondary`. Combine it with a text style; both follow Light and Dark.
 
 | Class | For |
 | --- | --- |
@@ -53,11 +53,11 @@ Text outside components (a caption, a category line, secondary text) takes its c
 | `medo-text-secondary` | Supporting information: captions, dates, descriptions. |
 | `medo-text-brand`, `medo-text-danger` | Text that carries the brand or an error, always with words that say it. |
 | `medo-text-disabled` | Disabled elements only; it is exempt from contrast. |
-| `medo-text-on-brand`, `medo-text-on-brand-secondary` | Text on `surface/brand-bold`. |
-| `medo-text-inverse`, `medo-text-inverse-secondary` | Text on `surface/inverse`. |
+| `medo-text-on-brand`, `medo-text-on-brand-secondary` | Text on `surface-brand-bold`. |
+| `medo-text-inverse`, `medo-text-inverse-secondary` | Text on `surface-inverse`. |
 | `medo-text-on-action`, `medo-text-on-danger`, `medo-text-on-media` | Text on filled actions, danger and media. |
 
-- What people must read to act stays `text/primary`; `text/secondary` is for what they may skip.
+- What people must read to act stays `text-primary`; `text-secondary` is for what they may skip.
 - Hover and pressed tones have no class: they belong to the components that react.
 - Use only the pairs under “Text on backgrounds” on the Colors page; each reaches 4.5 : 1 in Light and Dark.
 
@@ -82,7 +82,7 @@ Text styles do not change with the theme; only the text colors do. Size, weight 
     do: [
       'Use a text style class or token for every text.',
       'Choose the heading level by the outline and the style by the rank.',
-      'Use body/sm or larger for anything people must read to act.',
+      'Use body-sm or larger for anything people must read to act.',
       'Write labels and headings in sentence case.',
     ],
     dont: [
@@ -93,8 +93,8 @@ Text styles do not change with the theme; only the text colors do. Size, weight 
     ],
   }}
 >
-  <Do caption="A help text in body/sm: 14 px, comfortable to read before you act." frame={false}><TypeSample textStyle="body/sm" text="Use at least 8 characters, with one number." /></Do>
-  <Dont caption="The same help text in caption: 12 px is for metadata, not for what people must read to act." frame={false}><TypeSample textStyle="caption" text="Use at least 8 characters, with one number." /></Dont>
+  <Do caption="A description in body-sm: 14 px, comfortable to read before you act." frame={false}><TypeSample textStyle="body-sm" text="Use at least 8 characters, with one number." /></Do>
+  <Dont caption="The same description in caption: 12 px is for metadata, not for what people must read to act." frame={false}><TypeSample textStyle="caption" text="Use at least 8 characters, with one number." /></Dont>
 </DoDont>
 
 ## Related

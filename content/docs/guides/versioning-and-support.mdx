@@ -1,7 +1,7 @@
 ---
 title: Versioning & support
 excerpt: What you can rely on, which browsers work, what a release may change and how ready each component is.
-type: guide
+type: reference
 area: guides
 order: 4
 related:
@@ -11,17 +11,17 @@ related:
 keywords: [browser support, semver, releases, deprecation]
 ---
 
-## Goal
+## Overview
 
-You know what an update can change before you install it, and which browsers and components you can build on. The version number, the changelog and the status of a component each make one promise, and an update is safe when you check all three.
+This page says what you can rely on: which browsers work, what an update may change and how ready a component is.
 
-`@med-o/ui` and `@med-o/design-tokens` are released together and always share one version number. Version {facts.version} lists {facts.components} components: {facts.stable} Stable, {facts.beta} Beta and {facts.experimental} Experimental. Use Beta and Stable components in products, and Experimental ones when you can follow an API change in the next minor release.
+`@med-o/ui` and `@med-o/design-tokens` always come out together, with the same version number. Version {facts.version} has {facts.components} components: {facts.stable} Stable, {facts.beta} Beta and {facts.experimental} Experimental.
 
-## Steps
+Use Stable and Beta components in products. Use Experimental ones when you can follow a change of their API.
 
-### Check the browsers of your product
+## Browsers
 
-The packages make three separate promises about browsers: what is supported, what is the minimum and what is tested. Compare them with the browsers your users have.
+Supported, minimum and tested are three different promises. Compare them with the browsers of the people who use your app.
 
 | Promise | Browsers | What it means |
 | --- | --- | --- |
@@ -29,16 +29,27 @@ The packages make three separate promises about browsers: what is supported, wha
 | Minimum | Chrome and Edge 117, Safari 17.5, Firefox 129, Samsung Internet 24 | The components work from these versions on. Older versions are not supported. |
 | Tested | Chromium in Light and Dark, WebKit and Firefox in Light | Every story runs there on every pull request. Real mobile devices are not tested. |
 
-Four enhancements depend on one browser feature each. A browser without the feature shows the component without the enhancement and without an error.
+Four details need a newer browser feature. Without it the component works all the same.
 
-| Enhancement | Browser feature | Without it |
+| Detail | Browser feature | Without it |
 | --- | --- | --- |
 | Entry animations, for example of an alert or a field message | `@starting-style` | The element appears at once. |
 | A text area grows with its text, from 3 to 8 rows | `field-sizing` | It stays 3 rows high and scrolls. |
 | The browser search finds text in closed accordion sections | `hidden="until-found"` | The search skips closed sections. |
 | Toasts move in a view transition when one comes or goes | `document.startViewTransition` | They change place at once. |
 
-### Install both packages in the same version
+## Releases
+
+The third number is a patch, the second a minor and the first a major release. From 1.0 on, a minor release breaks nothing.
+
+| Release | Example | May contain |
+| --- | --- | --- |
+| Patch | {facts.nextPatch}, later 1.2.1 | Bug fixes only. |
+| Minor while 0.x | {facts.nextMinor} | New features and breaking changes, each marked “Breaking:”. |
+| Minor from 1.0 | 1.3.0 | New features only. Nothing you use stops working. |
+| Major | 2.0.0 | Breaking changes, each with how to update. |
+
+### One version for both packages
 
 `@med-o/ui` depends on exactly its own version of `@med-o/design-tokens`, so install and update both in one command.
 
@@ -46,7 +57,7 @@ Four enhancements depend on one browser feature each. A browser without the feat
 
 `npm ls @med-o/design-tokens` lists every copy in the project. One copy is right: with two, your CSS imports other token values than the components are built with.
 
-### Choose the version range
+### The version range
 
 The range in `package.json` decides which releases an install takes on its own. While the packages are 0.x, `^{facts.version}` allows patch releases only: {facts.nextPatch}, but not {facts.nextMinor}. The package managers write this range by default.
 
@@ -63,9 +74,9 @@ A patch release holds bug fixes only, so take it without a check. Fixes go into 
 
 Releases have no fixed day. A version is published when its changes are merged and every test passed for that commit. The changelog lists {facts.releases} releases from {facts.firstVersion} on {facts.firstDate} to {facts.version} on {facts.latestDate}: {facts.minorReleases} minor and {facts.patchReleases} patch.
 
-### Read the breaking changes before a minor update
+### Breaking changes
 
-A minor release can break your code while the packages are 0.x, and the changelog marks each such change with “Breaking:”. Open the Changelog, set the filter to Breaking and read every entry between your version and the new one. Each entry ends with a sentence that starts with “Update:” and says what to do.
+While the packages are 0.x, a minor release can break your code. The changelog marks each such change with “Breaking:”. Before you update, open the [Changelog](/docs/overview/changelog), set the filter to Breaking and read every entry between your version and the new one. Each entry ends with a sentence that starts with “Update:” and says what to do.
 
 {facts.breakingReleases} of the {facts.releases} releases hold a breaking change, {facts.breakingChanges} changes in total. Many of them are new built-in texts, which concern you only when you pass your own language to `MessagesProvider`.
 
@@ -74,40 +85,6 @@ Install the new version, then run your type check. A renamed prop, a removed val
 ```bash
 npx tsc --noEmit
 ```
-
-### Replace deprecated APIs
-
-Nothing is removed without a warning: a prop, component or token is first marked `@deprecated` with its replacement, and the changelog lists it. Your editor strikes the name through, so you see it where you use it.
-
-A deprecated API keeps working for at least one more minor version while the packages are 0.x, and until the next major version from 1.0 on. A renamed token keeps its old name as an alias for the same time. The removal comes in a later release and is marked “Breaking:” like every other breaking change.
-
-### Check the status of your components
-
-Every component has one of four statuses, and the status says how far its checks have come. The sidebar shows a badge next to every component that is not Stable, and each component page shows the status at the top. The status comes with the package, in its manifest, so it changes only with a release.
-
-| Status | What it means | What it promises |
-| --- | --- | --- |
-| Experimental | New, for trying out and for feedback. | The API can still change in a minor release, marked “Breaking:” in the changelog. |
-| Beta | Complete and tested automatically: every state, axe in Light and Dark, WebKit and Firefox, screenshots. | The API has settled, and the component is ready for products. The manual checks for Stable are still open. |
-| Stable | Passes the whole checklist, including a test with real screen readers. | It changes only by the rules for breaking changes. |
-| Deprecated | Will be removed. The page names the replacement. | It keeps working for the time a deprecated API does. |
-
-A component moves from Experimental to Beta when its API has settled and every automatic check passes. It moves to Stable when the whole checklist holds, and the changelog says so, for example “`Button` is Stable”.
-
-## Examples
-
-### What a release may contain
-
-The third number is a patch, the second a minor and the first a major release. Strict semantic versioning starts with 1.0, so the same word promises more from then on.
-
-| Release | Example | May contain |
-| --- | --- | --- |
-| Patch | {facts.nextPatch}, later 1.2.1 | Bug fixes only. |
-| Minor while 0.x | {facts.nextMinor} | New features and breaking changes, each marked “Breaking:”. |
-| Minor from 1.0 | 1.3.0 | New features only. Nothing you use stops working. |
-| Major | 2.0.0 | Breaking changes, each with how to update. |
-
-### A breaking change in the changelog
 
 A breaking entry names what changed and then what to do. This one is from 0.9.0, and “types only” says that nothing changes at runtime.
 
@@ -127,6 +104,25 @@ _Released 2026-11-08_
 ```
 
 Each package ships its changelog as `CHANGELOG.md`. The Updates page shows the breaking changes of the latest releases first, under “Before you update”.
+
+### Deprecated parts
+
+Nothing is removed without a warning: a prop, component or token is first marked `@deprecated` with its replacement, and the changelog lists it. Your editor strikes the name through, so you see it where you use it.
+
+It keeps working for at least one more minor version while the packages are 0.x, and until the next major version from 1.0 on. A renamed token keeps its old name as an alias for the same time. The removal comes in a later release and is marked “Breaking:” like every other breaking change.
+
+## Status of a component
+
+The status says how far the checks of a component have come. It stands at the top of its page, and the sidebar marks the Experimental ones. A status changes only with a release.
+
+| Status | What it means | What it promises |
+| --- | --- | --- |
+| Experimental | New, for trying out and for feedback. | The API can still change in a minor release, marked “Breaking:” in the changelog. |
+| Beta | Complete and tested automatically: every state, axe in Light and Dark, WebKit and Firefox, screenshots. | The API has settled, and the component is ready for products. The manual checks for Stable are still open. |
+| Stable | Passes the whole checklist, including a test with real screen readers. | It changes only by the rules for breaking changes. |
+| Deprecated | Will be removed. The page names the replacement. | It keeps working for the time a deprecated API does. |
+
+A component moves from Experimental to Beta when its API has settled and every automatic check passes. It moves to Stable when the whole checklist holds, and the changelog says so, for example “`Button` is Stable”.
 
 ### What Stable requires
 
@@ -168,7 +164,7 @@ Node.js 24 runs the file as it is. With {facts.version} it prints `stable` for B
 node scripts/component-status.ts
 ```
 
-### What the packages need
+## What the packages need
 
 `@med-o/ui` needs React 19 and a project that loads ESM. `@med-o/design-tokens` has no dependencies of its own.
 
@@ -185,13 +181,11 @@ A CI run every Monday builds a fresh Vite app and a fresh Next.js app with the n
 
 ## Pitfalls
 
-- Two different versions, such as `@med-o/ui` {facts.version} with `@med-o/design-tokens` {facts.previousMinor}: the package manager installs a second copy of the tokens for the components, and your CSS still imports the older one. Update both in one command.
-- `npm update` for a fix while the packages are 0.x: it stays inside {facts.minorVersion}, and fixes go into the latest version only. Install `@latest` after you read the breaking changes.
-- A minor update without the changelog while the packages are 0.x: {facts.breakingReleases} of the {facts.releases} releases changed something you may use. Set the filter to Breaking first.
-- Beta read as “not ready”: a Beta component is complete and tested automatically, and {facts.beta} of the {facts.components} components are Beta. Use it, and test your main flows with a screen reader, because that check is still open.
-- An Experimental component used directly on many screens: its API can change in the next minor release. Wrap it in one component of your own, so a change has one place.
-- The automatic tests as proof for phones: they run in desktop engines, and real mobile devices are not tested. Test your main flows on a phone before a release.
-- A deprecated name left in the code: it keeps working for at least one more minor version, and then its removal breaks the build. Replace it in the update that marks it.
+- **Two versions:** With different versions of the two packages, your CSS reads other token values than the components. Update both in one command.
+- **`npm update` for a fix:** It stays inside {facts.minorVersion}, but fixes go into the latest version. Read the breaking changes, then install `@latest`.
+- **Experimental on many screens:** Its API can change in the next minor release. Wrap it in one component of your own, so a change has one place.
+- **Tests as proof for phones:** They run in desktop browsers. Try your main tasks on a real phone before a release.
+- **A deprecated name that stays:** Its removal breaks your build later. Replace it in the update that marks it.
 
 ## Related
 

@@ -1,6 +1,6 @@
 /**
  * The docs tree (Figma Site/Sidebar 123:4710): a filter field above one NavGroup per docs area, the current page
- * marked, a status badge on pages that are not stable. Pages that name a group (the components) stand in a group of
+ * marked, a status badge on pages that are Experimental or Deprecated. Pages that name a group (the components) stand in a group of
  * their own on the second level, so a long area shows its groups first: the one with the current page is open, the
  * others open on a click. The filter opens the groups with a match and hides the rest. Used in the docs sidebar, its
  * tablet drawer and the mobile menu. The tree comes from the content files (getDocsTree); `onNavigate` lets an
@@ -49,8 +49,9 @@ export function DocsNav({ areas, onNavigate }: { areas: DocsArea[]; onNavigate?:
   }, [pathname]);
 
   const item = (page: Page) => {
-    // Stable pages carry nothing, as in the Figma sidebar.
-    const badge = page.status && page.status !== 'stable' ? STATUS[page.status] : undefined;
+    // Only what needs care: Experimental and Deprecated. Most pages are Beta, and a badge on nearly every line says
+    // nothing; the status of every component is at the top of its page.
+    const badge = page.status && page.status !== 'stable' && page.status !== 'beta' ? STATUS[page.status] : undefined;
     return (
       <NavItem
         key={page.href}

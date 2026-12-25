@@ -11,14 +11,14 @@ keywords: [validation, sign-up, contact form]
 
 ## Overview
 
-Collect data the user types or chooses (contact, sign-up, settings, checkout) and send it once.
+Collect data people type or choose (contact, sign-up, settings, checkout) and send it once.
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <div>
     ### When to use
 
     <List type="check" size="md" aria-label="When to use">
-      <ListItem>Collect data the user types or chooses: contact, sign-up, settings, checkout.</ListItem>
+      <ListItem>Collect data people type or choose: contact, sign-up, settings, checkout.</ListItem>
     </List>
   </div>
   <div>
@@ -63,7 +63,7 @@ Group related choices in a Radio group or Checkbox group with its own label. Wit
 
 ### Submit
 
-Put the submit button below the last field, in line with the fields, and name it with the result: “Send message”, “Create account”. A second button, such as Cancel, stands after it in a Button group with the context `content`. A form in a Dialog follows the order of its footer; [Button](/docs/components/button) lists every place. Never disable it while the form is incomplete, because people then cannot tell what is missing.
+Put the submit button below the last field, in line with the fields, and name it with the result: “Send message”, “Create account”. A second button, such as Cancel, stands after it in a Button Group with the context `content`. A form in a Dialog follows the order of its footer; [Button](/docs/components/button) lists every place. Never disable it while the form is incomplete, because people then cannot tell what is missing.
 
 ## Behavior
 
@@ -78,7 +78,7 @@ Put the submit button below the last field, in line with the fields, and name it
 
 ## Content
 
-- Give every field a visible label, and put help text below the label, never in the placeholder.
+- Give every field a visible label, and put the description below the field, never in the placeholder.
 - Mark the few optional fields, or all required ones, not both.
 - Write error messages that say how to fix the problem: “Enter a valid email address”.
 - Name the submit button with the result: “Send message”, “Create account”.
@@ -109,7 +109,7 @@ Put the submit button below the last field, in line with the fields, and name it
     dont: [
       'Disable submit until the form is valid. Let people submit and show what is missing.',
       'Validate while someone is still typing.',
-      'Clear what the user entered after an error.',
+      'Clear what people entered after an error.',
       'Collect errors in a summary above a long form. Show them at the fields.',
     ],
   }}
@@ -121,7 +121,7 @@ Put the submit button below the last field, in line with the fields, and name it
   <Card title="Multi-step form" subtitle="Long forms split into steps." href="/docs/patterns/multi-step-form" density="compact" />
   <RelatedComponent component="Text Field" title="Field" subtitle="Label, input and help or error text." />
   <RelatedComponent component="Radio" title="Radio group" subtitle="Pick one of 2–4 visible options." />
-  <RelatedComponent component="Button" title="Button group" subtitle="The submit and cancel buttons." />
+  <RelatedComponent component="Button" title="Button Group" subtitle="The submit and cancel buttons." />
 </Grid>
 
 ## References

@@ -23,7 +23,7 @@ const problems = [
       .flatMap((file) =>
         readFileSync(file, 'utf8')
           .split('\n')
-          .flatMap((line, i) => (/background(Color)?:[^,}]*--medo-color-surface-default/.test(line) ? [`${file}:${i + 1}: paints surface/default – the example frame already is that surface; remove the box`] : [])),
+          .flatMap((line, i) => (/background(Color)?:[^,}]*--medo-color-surface-default/.test(line) ? [`${file}:${i + 1}: paints surface-default – the example frame already is that surface; remove the box`] : [])),
       ),
   ),
 ];

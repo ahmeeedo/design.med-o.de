@@ -1,6 +1,6 @@
 /*
- * Docs hero (Figma Site/Page header 104:2063, used in 106:3625 and 121:2152): a box in surface/canvas with a border
- * and radius/xl. Below 640 px the padding and the excerpt step down one size, as in the Mobile layout; the title is
+ * Docs hero (Figma Site/Page header 104:2063, used in 106:3625 and 121:2152): a box in surface-canvas with a border
+ * and radius-xl. Below 640 px the padding and the excerpt step down one size, as in the Mobile layout; the title is
  * PageTitle, which steps down on its own.
  */
 .hero {

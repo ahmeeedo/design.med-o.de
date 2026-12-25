@@ -7,7 +7,7 @@
 
 import { Avatar, type AvatarProps, type AvatarStatus } from '@med-o/ui/avatar';
 
-const PHOTO = '/examples/landscape-day.jpg';
+const PHOTO = '/example-pictures/portrait.svg';
 
 /** One account: a person as a circle, an organization as a square. Without the photo the initials show. */
 export function AvatarPlayground({

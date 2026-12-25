@@ -1,0 +1,78 @@
+---
+title: Tokens
+excerpt: "The names behind every color, space and shadow: how they are built, and what they look like in CSS, Tailwind and Figma."
+type: overview
+area: foundations
+order: 1
+related:
+  - /docs/foundations/colors
+  - /docs/foundations/spacing-and-sizes
+  - /docs/guides/theming
+  - /docs/guides/styling
+keywords: [design tokens, variables, CSS variables, naming, primitive, alias, semantic]
+---
+
+A token is a name for a design decision. `surface-raised` says “the background of a card”, not “white”. In Dark it has another value, and with your brand maybe a third one, but the name stays. So a screen that uses names needs no change when a value changes.
+
+med.o has {facts.tokens} tokens. You need to know only a few of them, because the components already use the right ones.
+
+## Three levels
+
+Every color goes through three levels. Use the last one. The other two are there so that a value stands in one place only.
+
+| Level | Example | Says | Use it |
+| --- | --- | --- | --- |
+| Primitive | `brand-600` | Which color it is. | Never in a product. |
+| Alias | `primary-600` | Which role the color has. | Only to set [your own brand](/docs/guides/theming). |
+| Semantic | `action-primary` | What the color is for. | Always. |
+
+`action-primary` points to `primary-600`, and that points to `brand-600`. Whoever changes the brand changes the alias, and all buttons follow.
+
+Spaces, sizes, radii and motion have no alias, because a brand mostly changes its colors.
+
+## How a name is built
+
+A name goes from the general to the specific, with a hyphen between the parts. Read it from the start, and it tells you where to look.
+
+| Part | Says | `action-primary-hover` | `size-control-md` |
+| --- | --- | --- | --- |
+| Family | What kind of value it is. | `action` | `size` |
+| Purpose | What it is for. | `primary` | `control` |
+| Step or state | Which one of them. | `hover` | `md` |
+
+- Numbers in `space-4` count steps of 4 px: `space-4` is 16 px, `space-6` is 24 px.
+- Sizes go from `xs` to `5xl`. `md` is the default where there is one.
+- `on` names the text on a filled surface: `text-on-brand` stands on `surface-brand-bold`.
+
+## One name, three forms
+
+The name is always the same. Only the start changes with the place where you write it.
+
+| Token | CSS variable | Tailwind class |
+| --- | --- | --- |
+| `surface-raised` | `--medo-color-surface-raised` | `bg-surface-raised` |
+| `text-secondary` | `--medo-color-text-secondary` | `text-text-secondary` |
+| `space-4` | `--medo-space-4` | `p-4`, `gap-4` |
+| `radius-lg` | `--medo-radius-lg` | `rounded-lg` |
+| `body-md` | `--medo-typography-body-md` | `text-body-md` |
+
+- Only colors have `color` in the variable.
+- A text style is easiest as a class, such as `medo-text-body-md`. It works without Tailwind too.
+- In the tables of this site, press a token to copy its CSS variable.
+- In Figma a slash takes the place of the hyphen, such as `surface/raised`, because Figma makes its folders from it.
+
+## Find the right token
+
+Start with what you want to do, and choose the name that says it. When two names seem to fit, take the one with the purpose and not the one with the matching color.
+
+| I need | Family | Page |
+| --- | --- | --- |
+| A background | `surface-*` | [Colors](/docs/foundations/colors) |
+| A text color | `text-*` | [Colors](/docs/foundations/colors) |
+| A line or an outline | `border-*` | [Colors](/docs/foundations/colors) |
+| Space between elements | `layout-gap-*` | [Spacing & sizes](/docs/foundations/spacing-and-sizes) |
+| Space inside an element | `space-*` | [Spacing & sizes](/docs/foundations/spacing-and-sizes) |
+| A text style | `heading-*`, `body-*`, `label-*` | [Typography](/docs/foundations/typography) |
+| A shadow, a duration, a curve | `shadow-elevation-*`, `motion-*` | [Elevation & motion](/docs/foundations/elevation-and-motion) |
+
+If no token fits, look at the component that comes closest and take its tokens. Each component page lists them on its Styling tab.

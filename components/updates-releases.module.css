@@ -1,6 +1,6 @@
 /*
  * A release on Updates (Figma 69:1135): a line on top, one `group` gap below it, the version and date in a 240 px
- * column (size/width/md) one `items` gap from the changes. Below 640 px the version sits above its changes (79:2856).
+ * column (size-width-md) one `items` gap from the changes. Below 640 px the version sits above its changes (79:2856).
  */
 .release {
   display: grid;

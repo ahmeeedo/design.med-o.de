@@ -5,7 +5,7 @@
  * value is never typed by hand. No React; runs in server components and scripts only.
  *
  * Grouping: color tokens group by the second path segment (color/slate/50 → slate, color/text/primary → text); all
- * other tokens by the first (space/4 → space, typography/display/xl → typography), because their second segment is the
+ * other tokens by the first (space-4 → space, typography-display-xl → typography), because their second segment is the
  * token itself. Groups keep the order of the Light file.
  */
 import { readFile } from 'node:fs/promises';
@@ -14,17 +14,24 @@ import { z } from 'zod';
 
 const DIR = 'node_modules/@med-o/design-tokens/dist/docs';
 
+/**
+ * The site writes every token with hyphens (`surface-raised`), as in its CSS variable and its classes. The package
+ * names the groups of Figma with slashes (surface/raised), also inside the descriptions.
+ */
+const hyphens = (name: string) => name.replaceAll('/', '-');
+const TokenRef = z.string().transform(hyphens);
+
 const Token = z.looseObject({
-  /** slate/50, space/4 – the name the docs use. */
-  name: z.string(),
+  /** slate-50, space-4 – the name the docs use. */
+  name: TokenRef,
   /** ["color", "slate", "50"] */
   path: z.array(z.string()).min(1),
   type: z.string(),
   /** --medo-color-slate-50 */
   cssVar: z.string(),
   value: z.union([z.string(), z.number()]),
-  /** The token this one points to (info/600), for semantic tokens. */
-  ref: z.string().optional(),
+  /** The token this one points to (info-600), for semantic tokens. */
+  ref: TokenRef.optional(),
   description: z.string().optional(),
 });
 
@@ -37,7 +44,7 @@ const Contrast = z.looseObject({
     z.looseObject({
       name: z.string(),
       use: z.string(),
-      pairs: z.array(z.looseObject({ surface: z.string(), text: z.string(), contrast: Ratios })),
+      pairs: z.array(z.looseObject({ surface: TokenRef, text: TokenRef, contrast: Ratios })),
     }),
   ),
 });
@@ -113,6 +120,13 @@ async function load(): Promise<TokenDocs> {
     doc.ref ??= token.ref;
     doc.description ??= token.description;
     if (token.ref && token.ref !== doc.ref) doc.darkRef = token.ref;
+  }
+
+  // Descriptions name other tokens as the package does: text/primary, or a family such as layout/gap.
+  const names = [...byName.keys()];
+  const known = (name: string) => names.some((n) => n === name || n.startsWith(`${name}-`) || n === `typography-${name}`);
+  for (const doc of byName.values()) {
+    doc.description = doc.description?.replace(/[a-z][a-z-]*(?:\/[a-z0-9-]+)+/g, (match) => (known(hyphens(match)) ? hyphens(match) : match));
   }
 
   const contrastGroups = contrast.groups.map((group) => ({

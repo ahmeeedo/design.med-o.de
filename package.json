@@ -5,7 +5,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "generate": "node scripts/page-dates.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs && node scripts/overlay-pictures.mjs",
+    "generate": "node scripts/page-dates.mjs && node scripts/example-pictures.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts.mjs && node scripts/previews.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/example-code.mjs && node scripts/overlay-pictures.mjs",
     "predev": "npm run generate",
     "dev": "next dev",
     "prebuild": "npm run generate",

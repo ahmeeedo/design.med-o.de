@@ -1,5 +1,5 @@
 /*
- * Brand logos keep their own proportions: 32 px high (space/8), or as high as an icon in a button (size/icon/md). The
+ * Brand logos keep their own proportions: 32 px high (space-8), or as high as an icon in a button (size-icon-md). The
  * black and the white file switch with the theme, with the same dark rule as the tokens (see site-logo.module.css).
  */
 .logo {

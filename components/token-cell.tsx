@@ -1,7 +1,7 @@
 /**
  * The table cells of component pages: a cell that holds only the name of a design token (`surface-raised`, `space-4`)
  * becomes a TokenName, with the color before a color token and a copy on click. Every other cell stays as
- * content.tsx renders it. The tables write the names without the prefix, as the token docs do in Figma.
+ * content.tsx renders it. The tables write the names without the prefix `--medo-color-` or `--medo-`.
  */
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Code } from '@med-o/ui';
@@ -11,9 +11,9 @@ import { getTokenDocs, type DocToken } from './tokens';
 
 let tokens: Promise<Map<string, DocToken>> | undefined;
 
-/** Every token by the name the tables use: "surface/raised" is `surface-raised`. */
+/** Every token by its name. */
 const tokensByName = () =>
-  (tokens ??= getTokenDocs().then(({ groups }) => new Map(groups.flatMap((group) => group.tokens).map((token) => [token.name.replaceAll('/', '-'), token]))));
+  (tokens ??= getTokenDocs().then(({ groups }) => new Map(groups.flatMap((group) => group.tokens).map((token) => [token.name, token]))));
 
 const PlainCell = contentComponents.td as (props: { children?: ReactNode }) => ReactNode;
 

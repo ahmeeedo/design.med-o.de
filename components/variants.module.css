@@ -1,6 +1,6 @@
 /*
- * Variants (components/variants.tsx). Rows: the example in a column of size/width/xl (320 px) with the text beside
- * it, layout/gap/content between rows. Full: title and text above an example as wide as the column, layout/gap/group
+ * Variants (components/variants.tsx). Rows: the example in a column of size-width-xl (320 px) with the text beside
+ * it, layout-gap-content between rows. Full: title and text above an example as wide as the column, layout-gap-group
  * between variants. Tokens only.
  */
 .listOfRows,

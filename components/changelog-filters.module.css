@@ -1,7 +1,7 @@
 /*
  * Changelog filters (Figma 145:5698): the search field takes the row, the package select a fixed 240 px
- * (size/width/md) next to it; below 640 px the select moves under the field at full width. The empty state is
- * 400 px (size/width/2xl) at the start of the column, as in 145:6977.
+ * (size-width-md) next to it; below 640 px the select moves under the field at full width. The empty state is
+ * 400 px (size-width-2xl) at the start of the column, as in 145:6977.
  */
 .search {
   display: flex;

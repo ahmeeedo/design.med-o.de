@@ -15,7 +15,7 @@ keywords: [confirm, undo, remove]
 
 ## Overview
 
-Delete what can be restored at once and offer Undo; ask first only when the result cannot be taken back or affects other people. A question before every deletion trains people to press “Delete” without reading, so the one question that matters gets the same click.
+Delete what can be restored at once and offer Undo; ask first only when the result cannot be taken back or affects other people. A question before every deletion trains people to press “Delete” without reading, so the one question that matters gets the same press.
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <div>
@@ -48,7 +48,7 @@ Delete what can be restored at once and offer Undo; ask first only when the resu
 
 ## Anatomy
 
-1. Delete action: where the user starts: a Menu item “Delete…” behind the row’s “…” Icon Button, a `danger` action in the Bulk Action Bar, a swipe action of a List View row, or a Danger Button in a settings section (“Delete account”).
+1. Delete action: where people start: a Menu item “Delete…” behind the row’s “…” Icon Button, a `danger` action in the Bulk Action Bar, a swipe action of a List View row, or a Danger Button in a settings section (“Delete account”).
 2. Selection and count: for several objects: the checkboxes of a Table or List View and the count of the Bulk Action Bar, “4 selected”.
 3. Confirmation: only when the deletion cannot be undone. An Alert Dialog with the `danger` tone holds the question, the consequence, Cancel and Delete.
 4. Result: a Toast that names what was deleted, with “Undo” when it can be restored.
@@ -62,7 +62,7 @@ Put Delete last in a Menu, in its own group, with `variant="danger"` and the tra
 
 ### Undo with a Toast
 
-Remove the object from the view at once and call `toast()` with an Undo action. With an action the toast stays 8 s instead of 5 s. Move the object to a trash or mark it as deleted on the server right away, rather than waiting for the toast to close: a closed tab would otherwise keep a file the user deleted.
+Remove the object from the view at once and call `toast()` with an Undo action. With an action the toast stays 8 s instead of 5 s. Move the object to a trash or mark it as deleted on the server right away, rather than waiting for the toast to close: a closed tab would otherwise keep a file that was deleted.
 
 ```ts title="delete-file.ts" lineNumbers
 import { toast } from '@med-o/ui/toast';
@@ -104,7 +104,7 @@ export async function deleteFile(file: StoredFile, list: FileList) {
 }
 ```
 
-Offer the same way back outside the toast, such as “Restore” in the trash. The toast leaves after 8 s, which can be over before a keyboard or screen reader user reaches it.
+Offer the same way back outside the toast, such as “Restore” in the trash. The toast leaves after 8 s, which can be over before people with a keyboard or a screen reader reach it.
 
 ### Confirm with an Alert Dialog
 
@@ -162,7 +162,7 @@ Give a List View row a swipe action with `swipeActions.end`: swiping toward the 
 | Delete, can be restored | The object leaves the list at once. A Toast “Q3-Report.pdf deleted” with Undo stays 8 s; hover, focus and a hidden window pause it. |
 | Undo | The object returns to its old place. The toast closes, and the focus goes back to where it was. |
 | Toast gone | The object stays in the trash and can be restored there. |
-| Delete, cannot be restored | The Alert Dialog opens with the focus on Cancel. A click on the scrim does nothing. |
+| Delete, cannot be restored | The Alert Dialog opens with the focus on Cancel. A press on the scrim does nothing. |
 | Deleting | The Delete button is pending; a second press is ignored. The dialog closes when the request is done. |
 | Deleted | A Toast without Undo confirms it for 5 s: “Website relaunch deleted”. |
 | Error | In the dialog: it stays open and an error text below the message says what failed. Deleted at once: the object comes back, and a Toast “Could not delete Q3-Report.pdf” stays until it is closed, with Retry. |

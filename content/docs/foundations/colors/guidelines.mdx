@@ -8,10 +8,10 @@ At most three levels: page, container, inset.
 
 | Level | Token | For |
 | --- | --- | --- |
-| Page | `surface/canvas` | The page background. |
-| Container | `surface/default` | Cards, inputs, panels. |
-| Inset | `surface/subtle` | Table headers, hover rows, code blocks. |
-| Floating | `surface/raised` | Dropdowns, dialogs, popovers, always with elevation. |
+| Page | `surface-canvas` | The page background. |
+| Container | `surface-default` | Cards, inputs, panels. |
+| Inset | `surface-subtle` | Table headers, hover rows, code blocks. |
+| Floating | `surface-raised` | Dropdowns, dialogs, popovers, always with elevation. |
 
 ## Text on backgrounds
 
@@ -19,19 +19,19 @@ Use only these combinations. Each pair reaches 4.5 : 1 in Light and Dark.
 
 | Background | Text | Checked |
 | --- | --- | --- |
-| `surface/canvas, default, raised, subtle` | `text/primary, text/secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
-| `surface/brand-subtle, brand-muted` | `text/primary, text/secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
-| `surface/brand-bold` | `text/on-brand, text/on-brand-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
-| `surface/inverse` | `text/inverse, text/inverse-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
-| `action/primary, -hover, -pressed` | `text/on-action` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `surface-canvas, default, raised, subtle` | `text-primary, text-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `surface-brand-subtle, brand-muted` | `text-primary, text-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `surface-brand-bold` | `text-on-brand, text-on-brand-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `surface-inverse` | `text-inverse, text-inverse-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `action-primary, -hover, -pressed` | `text-on-action` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
 
 ## Brand surfaces
 
 brand-subtle highlights an area and keeps the normal text colors. brand-bold is for heroes and calls to action and takes only the on-brand text.
 
 <Grid minItemSize="var(--medo-size-width-lg)">
-  <ColorSample surface="surface/brand-subtle" title="New in 0.10" body="Code block with syntax colors." caption="surface/brand-subtle, text/primary, text/secondary" />
-  <ColorSample surface="surface/brand-bold" title="New in 0.10" titleColor="text/on-brand" body="Code block with syntax colors." bodyColor="text/on-brand-secondary" caption="surface/brand-bold, text/on-brand, text/on-brand-secondary" />
+  <ColorSample surface="surface-brand-subtle" title="New in 0.10" body="Code block with syntax colors." caption="surface-brand-subtle, text-primary, text-secondary" />
+  <ColorSample surface="surface-brand-bold" title="New in 0.10" titleColor="text-on-brand" body="Code block with syntax colors." bodyColor="text-on-brand-secondary" caption="surface-brand-bold, text-on-brand, text-on-brand-secondary" />
 </Grid>
 
 ## Light and Dark
@@ -48,18 +48,18 @@ Every semantic token switches with the theme. Design once in Light; Dark follows
   rules={{
     do: [
       'Use semantic tokens only.',
-      'Use border/strong for control boundaries.',
+      'Use border-strong for control boundaries.',
       'Pair feedback colors with an icon and text.',
     ],
     dont: [
       'Use palette colors in products.',
-      'Use border/default around inputs: it is decorative.',
+      'Use border-default around inputs: it is decorative.',
       'Show status by color alone.',
     ],
   }}
 >
-  <Do caption="A checked pair: readable in Light and Dark." frame={false}><ColorSample variant="example" surface="surface/brand-subtle" body="text/primary on surface/brand-subtle" /></Do>
-  <Dont caption="An unchecked pair: may fall below 4.5 : 1. Use text/on-brand." frame={false}><ColorSample variant="example" surface="surface/brand-bold" titleColor="text/secondary" body="text/secondary on surface/brand-bold" failing /></Dont>
+  <Do caption="A checked pair: readable in Light and Dark." frame={false}><ColorSample variant="example" surface="surface-brand-subtle" body="text-primary on surface-brand-subtle" /></Do>
+  <Dont caption="An unchecked pair: may fall below 4.5 : 1. Use text-on-brand." frame={false}><ColorSample variant="example" surface="surface-brand-bold" titleColor="text-secondary" body="text-secondary on surface-brand-bold" failing /></Dont>
 </DoDont>
 
 ## Related

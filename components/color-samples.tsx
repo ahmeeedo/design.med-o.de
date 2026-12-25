@@ -1,7 +1,7 @@
 /**
  * Color samples for foundation pages, server-rendered: a swatch for one token in a given theme, a panel that shows a
  * surface with its text colors, a palette ramp and the flow of the three color layers (Figma Foundation · Colors).
- * Tokens are named as in the token docs ("surface/brand-bold", "slate/50"); an unknown name fails the build, so a
+ * Tokens are named as in the token docs ("surface-brand-bold", "slate-50"); an unknown name fails the build, so a
  * renamed token never shows an empty sample. Colors come only from the token variables; see color-samples.module.css.
  */
 import { Children, type CSSProperties, type ReactNode } from 'react';
@@ -27,7 +27,7 @@ export function Swatch({ token, theme }: { token: DocToken; theme: 'light' | 'da
 }
 
 export interface ColorSampleProps {
-  /** The background token, e.g. "surface/brand-bold". */
+  /** The background token, e.g. "surface-brand-bold". */
   surface: string;
   /**
    * tile: a card-like panel with title and text · example: one centered line on a larger panel, exposed as an image
@@ -38,9 +38,9 @@ export interface ColorSampleProps {
   /** A real heading (h3) when the title names a topic; a paragraph when it is sample content. Default p. */
   titleAs?: 'h3' | 'p';
   body: string;
-  /** Token of the title (tile) or of the one line (example). Default text/primary. */
+  /** Token of the title (tile) or of the one line (example). Default text-primary. */
   titleColor?: string;
-  /** Token of the body text in a tile. Default text/secondary. */
+  /** Token of the body text in a tile. Default text-secondary. */
   bodyColor?: string;
   /** Palette or semantic tokens shown as a row of chips above the title. */
   chips?: string[];
@@ -57,7 +57,7 @@ export async function ColorSample({
   title,
   titleAs: Title = 'p',
   body,
-  titleColor = 'text/primary',
+  titleColor = 'text-primary',
   bodyColor,
   chips = [],
   caption,
@@ -66,7 +66,7 @@ export async function ColorSample({
   const [surfaceToken, textToken, secondaryToken, chipTokens] = await Promise.all([
     tokenByName(surface),
     tokenByName(titleColor),
-    tokenByName(bodyColor ?? (variant === 'example' ? titleColor : 'text/secondary')),
+    tokenByName(bodyColor ?? (variant === 'example' ? titleColor : 'text-secondary')),
     Promise.all(chips.map(tokenByName)),
   ]);
   const style = { ...tokenVar('--surface', surfaceToken), ...tokenVar('--text', textToken), ...tokenVar('--secondary', secondaryToken) };
@@ -153,9 +153,9 @@ export function ColorFlow({ children }: { children: ReactNode }) {
 
 /** The levels of the layering model: marker, name and token, from the page inwards. */
 const LAYERS = [
-  { name: 'Page', token: 'surface/canvas' },
-  { name: 'Container', token: 'surface/default' },
-  { name: 'Inset', token: 'surface/subtle' },
+  { name: 'Page', token: 'surface-canvas' },
+  { name: 'Container', token: 'surface-default' },
+  { name: 'Inset', token: 'surface-subtle' },
 ];
 
 /**

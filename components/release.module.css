@@ -1,6 +1,6 @@
 /*
- * Site/Release (Figma 145:5698, 145:6280): a framed box (border/default, radius/lg) with a header row and one row per
- * group, a line between them. Rows: 16/24 padding; the type column is 96 px (space/24); the changes take the rest,
+ * Site/Release (Figma 145:5698, 145:6280): a framed box (border-default, radius-lg) with a header row and one row per
+ * group, a line between them. Rows: 16/24 padding; the type column is 96 px (space-24); the changes take the rest,
  * their badges sit on the right. Below 640 px the type sits above its changes and the badges below each summary –
  * no Mobile screen exists, so this keeps the order and the parts of the desktop layout.
  */

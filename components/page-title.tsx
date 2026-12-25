@@ -1,6 +1,6 @@
 /**
- * The title of a page – the h1 – in one style on every page type of this site: display/lg, display/md below 640 px,
- * the style of a content page (Typography, "Choosing a style"; an app screen uses heading/xl). The home page keeps
+ * The title of a page – the h1 – in one style on every page type of this site: display-lg, display-md below 640 px,
+ * the style of a content page (Typography, "Choosing a style"; an app screen uses heading-xl). The home page keeps
  * its hero title.
  */
 import type { ComponentProps, ReactNode } from 'react';

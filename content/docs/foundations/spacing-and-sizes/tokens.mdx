@@ -13,25 +13,25 @@ The 4 px scale for padding inside components. Values are rem; the px column assu
 
 The six gaps between elements. They change with the layout mode, so each has three values.
 
-<LayoutModes only={['layout/gap']} label="Spacing rule tokens per layout mode" />
+<LayoutModes only={['layout-gap']} label="Spacing rule tokens per layout mode" />
 
 ## Layout grid
 
 Columns, gutter, page margin and the space between page sections, per layout mode.
 
-<LayoutModes only={['layout/columns', 'layout/gutter', 'layout/margin', 'layout/section']} label="Layout grid tokens per layout mode" />
+<LayoutModes only={['layout-columns', 'layout-gutter', 'layout-margin', 'layout-section']} label="Layout grid tokens per layout mode" />
 
 ## Controls and icons
 
 Heights of buttons, fields and selects, and the sizes of the icons in them.
 
-<TokenTable groups={['size']} only={['size/control', 'size/icon']} label="Control and icon size tokens" />
+<TokenTable groups={['size']} only={['size-control', 'size-icon']} label="Control and icon size tokens" />
 
 ## Widths
 
 Only for floating layers, text limits and app regions. Components in the page take the width of their container.
 
-<TokenTable groups={['size']} only={['size/width']} label="Width tokens" />
+<TokenTable groups={['size']} only={['size-width']} label="Width tokens" />
 
 ## Radius
 
@@ -47,7 +47,7 @@ Border widths of controls and containers, and the width of the focus ring and of
 
 ## Breakpoints
 
-The layout modes start at `breakpoint/sm` and `breakpoint/lg`. Media queries cannot read variables, so write the value there, in em: 640 px is `40em`. The query then follows the font size of the browser.
+The layout modes start at `breakpoint-sm` and `breakpoint-lg`. Media queries cannot read variables, so write the value there, in em: 640 px is `40em`. The query then follows the font size of the browser.
 
 <TokenTable groups={['breakpoint']} label="Breakpoint tokens" />
 

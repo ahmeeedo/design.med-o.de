@@ -8,12 +8,12 @@ Choose the rule by how the elements belong together. Two elements of one group t
 
 | When the elements are … | Rule | For example |
 | --- | --- | --- |
-| Side by side in one group | `inline` | Buttons of a Button group, tags, filters, an icon and its label. |
+| Side by side in one group | `inline` | Buttons of a Button Group, tags, filters, an icon and its label. |
 | The parts of one block | `content` | Heading, text and actions; the paragraphs of a card. |
 | Form fields below each other | `fields` | Text fields, selects and checkbox groups in a form. |
 | Cards or tiles in a grid or list | `items` | A grid of cards. The same as the gutter of the layout grid. |
 | Groups inside a section | `group` | Subsections, fieldsets, a block of cards under its heading. |
-| Sections of a page | `section` | Hero, features, FAQ. The same as `layout/section`. |
+| Sections of a page | `section` | Hero, features, FAQ. The same as `layout-section`. |
 
 - A heading belongs to what follows it: below it is `content`, above it the gap of its level, `group` or `section`.
 - Set the gap on the parent: Stack, Grid or a `medo-gap-*` class. A margin on one child breaks the rule for every other child.
@@ -26,11 +26,11 @@ Components bring their padding, so you add none around them. Your own blocks tak
 
 | Element | Padding | Token |
 | --- | --- | --- |
-| Card, standard | 24 px | `space/6` |
-| Card, compact | 16 px | `space/4` |
-| Dialog body, at the sides | 24 px | `space/6` |
-| Button sm, md, lg, at the sides | 12, 16, 20 px | `space/3`, `space/4`, `space/5` |
-| Menu, around its items | 4 px | `space/1` |
+| Card, standard | 24 px | `space-6` |
+| Card, compact | 16 px | `space-4` |
+| Dialog body, at the sides | 24 px | `space-6` |
+| Button sm, md, lg, at the sides | 12, 16, 20 px | `space-3`, `space-4`, `space-5` |
+| Menu, around its items | 4 px | `space-1` |
 
 Padding belongs to a component, gaps to a layout. Never use a spacing rule as padding: it grows with the screen, and the component would change its size at 640 px.
 
@@ -40,12 +40,12 @@ Use md for controls unless the area asks for another size. All controls of one r
 
 | Size | Height | Use it for |
 | --- | --- | --- |
-| sm | `size/control/sm` | Dense areas: toolbars, table rows, filters. |
-| md | `size/control/md` | The default in forms, dialogs and pages. |
-| lg | `size/control/lg` | Phones and touch screens, and a page’s main call to action. |
+| sm | `size-control-sm` | Dense areas: toolbars, table rows, filters. |
+| md | `size-control-md` | The default in forms, dialogs and pages. |
+| lg | `size-control-lg` | Phones and touch screens, and a page’s main call to action. |
 
 - On phones, fields take lg: their 16 px text stops mobile browsers from zooming in on focus.
-- Icons follow the control: `size/icon/sm` in sm and md buttons with a label, `size/icon/md` in lg. An Icon Button takes the icon of its own size.
+- Icons follow the control: `size-icon-sm` in sm and md buttons with a label, `size-icon-md` in lg. An Icon Button takes the icon of its own size.
 
 ## Radius by element
 
@@ -53,14 +53,14 @@ The larger the element, the larger its radius. A nested element takes the outer 
 
 | Element | Token | Examples |
 | --- | --- | --- |
-| Small parts inside a component | `radius/sm` | Menu items, Checkbox, Badge, Tooltip, the focus ring of a Link. |
-| Controls and small floating layers | `radius/md` | Button, Text Field, Select, Popover, Menu. |
-| Containers | `radius/lg` | Card, Dialog, Drawer, Table, Code Block. |
-| Sheets from the edge of the screen | `radius/xl` | The top corners of a Bottom Sheet, Carousel. |
-| Pills and circles | `radius/full` | Tag, Switch, Avatar, the thumb of a Slider. |
-| Edges that meet the screen | `radius/none` | A full-screen Dialog on a phone. |
+| Small parts inside a component | `radius-sm` | Menu items, Checkbox, Badge, Tooltip, the focus ring of a Link. |
+| Controls and small floating layers | `radius-md` | Button, Text Field, Select, Popover, Menu. |
+| Containers | `radius-lg` | Card, Dialog, Drawer, Table, Code Block. |
+| Sheets from the edge of the screen | `radius-xl` | The top corners of a Bottom Sheet, Carousel. |
+| Pills and circles | `radius-full` | Tag, Switch, Avatar, the thumb of a Slider. |
+| Edges that meet the screen | `radius-none` | A full-screen Dialog on a phone. |
 
-Menu shows the nesting rule: the menu has `radius/md` (8 px) and 4 px padding, so its items take `radius/sm` (4 px).
+Menu shows the nesting rule: the menu has `radius-md` (8 px) and 4 px padding, so its items take `radius-sm` (4 px).
 
 ## Page width
 
@@ -87,7 +87,7 @@ Spacing and sizes are the same in Light and Dark: no space, size, radius or layo
       'Take every gap between elements from a spacing rule.',
       'Set the gap on the parent with Stack, Grid or `medo-gap-*`.',
       'Take padding inside your own components from the 4 px scale.',
-      'Take widths of floating layers from `size/width`.',
+      'Take widths of floating layers from `size-width`.',
     ],
     dont: [
       'Pick a value from the scale or a free number for a gap.',

@@ -143,7 +143,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · theme · GitHub · resources menu | SiteHeader, QuickSearch trigger |
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
-| Content | Fixed sections of the page type, max width `container/prose` for text, examples up to `container/lg` | Container, Stack |
+| Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
 | On this page | The page's sections, current one marked; a rail from 1440 px, a disclosure under the hero below | OnThisPage |
 | Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
 
@@ -177,7 +177,7 @@ One sheet with the page links on top. On docs pages it adds a toggle Contents | 
 - [ ] SideNav: a filter field above the tree
 - [ ] "On this page" as a component (rail and disclosure), today only in Storybook's DocBlocks
 
-Already added to the design system while designing: Code block (Figma and `@med-o/ui`, with the code/* tokens and `@med-o/ui/highlight`), Card "Show body", a Carousel whose viewport grows with its cards, the Tag label in every variant, and the icons skip-back, skip-forward, package, shopping-bag and music. Brand logos on Updates come from the brands' press kits and live in the docs repo.
+Already added to the design system while designing: Code block (Figma and `@med-o/ui`, with the code-* tokens and `@med-o/ui/highlight`), Card "Show body", a Carousel whose viewport grows with its cards, the Tag label in every variant, and the icons skip-back, skip-forward, package, shopping-bag and music. Brand logos on Updates come from the brands' press kits and live in the docs repo.
 
 Docs-only components (docs Figma file, not in the library): Site/Page header, Site/Feedback, Site/Card link, Spec/Marker and Spec/Redline, plus code samples for the guides; Site/Sidebar has one variant per docs area. Every one has a Desktop and a Mobile layout where it differs. Still missing in the library: a header cell and a code cell for _Table cell – docs tables use plain auto layout until then.
 
@@ -198,6 +198,7 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Pattern | Overview (when, when not, decision table) · Anatomy · Building it (one block per part) · Behavior (validation, loading, errors, empty, mobile, with timings) · Content · Accessibility · Rules (do and don't) · Related · References | Linked components and their status |
 | Foundation | Four tabs after Carbon, each ending with Feedback. Overview: the model (for Colors: layers, layering model in Light and Dark, terms, interaction states, accessibility) · Guidelines: free sections for the combinations (for Colors: surfaces, text on backgrounds, brand surfaces), then Light and Dark, do and don't, related · Tokens: every group as a table (Light, Dark, token, Light → Dark, usage) · Code: CSS, Tailwind, JavaScript | All token values and contrast pairs |
 | Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
+| Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
 
 Site pages (Home, Showcase, Updates) have their own fixed layouts from Figma. Updates reads the changelogs of both packages, so nothing is written twice.
 

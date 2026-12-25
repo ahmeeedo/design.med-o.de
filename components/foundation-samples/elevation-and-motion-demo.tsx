@@ -2,7 +2,7 @@
  * The motion replay of the Elevation & motion foundation: one dot per curve, moved across its track when the reader
  * presses Play and back on the next press. Nothing moves on page load. The curves and their durations come in as CSS
  * variables from MotionCurves (elevation-and-motion.tsx), so this file holds no token values. With reduced motion the
- * dots do not slide: they appear at the other end with a short cross-fade (motion/duration/fast), as the components do.
+ * dots do not slide: they appear at the other end with a short cross-fade (motion-duration-fast), as the components do.
  */
 'use client';
 
@@ -11,7 +11,7 @@ import { Button } from '@med-o/ui';
 import styles from './elevation-and-motion.module.css';
 
 export interface MotionCurve {
-  /** The curve's token name, e.g. motion/spring/smooth. */
+  /** The curve's token name, e.g. motion-spring-smooth. */
   name: string;
   /** Duration and curve as CSS variables: "var(--medo-motion-duration-slow) var(--medo-motion-easing-standard)". */
   timing: string;

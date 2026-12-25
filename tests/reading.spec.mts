@@ -8,7 +8,7 @@ import { expect, test, type Page } from '@playwright/test';
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 const TEXT_PAGE = '/docs/overview/getting-started';
-/** container/prose: the longest line that still reads well. */
+/** container-prose: the longest line that still reads well. */
 const PROSE = 680;
 
 const fontSize = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontSize);
@@ -91,7 +91,7 @@ test('do and don’t: equal frames side by side, each side in one piece on a pho
 
 test('variants: rows keep a column for the example, full variants use the width', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
-  // Rows: the example is 320 px wide (size/width/xl), the text stands beside it.
+  // Rows: the example is 320 px wide (size-width-xl), the text stands beside it.
   await page.goto('/docs/components/button');
   const row = page.locator('[data-block="variants"] [data-part="variant"]').first();
   const [example, text] = await row.evaluate((el) => [...el.children].map((child) => child.getBoundingClientRect().toJSON() as DOMRect));

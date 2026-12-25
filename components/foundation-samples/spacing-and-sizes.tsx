@@ -9,6 +9,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Grid, Stack, StaticTable, type SpacingRule } from '@med-o/ui';
 import { getTokenDocs, getTokenGroup, type DocToken } from '../tokens';
+import { TokenNameCell } from '../token-tables';
 import styles from './spacing-and-sizes.module.css';
 
 const PACKAGE = 'node_modules/@med-o/design-tokens';
@@ -47,7 +48,7 @@ function resolve(file: ModeFile, keys: string[], tokens: Map<string, DocToken>, 
   const ref = /^\{(.+)\}$/.exec(value)?.[1]?.split('.');
   if (!ref) return toPx(value);
   if (ref[0] === 'layout') return resolve(file, ref, tokens, mode);
-  const token = tokens.get(ref.join('/'));
+  const token = tokens.get(ref.join('-'));
   if (!token) throw new Error(`${PACKAGE}/src/layout/${mode}.json: ${keys.join('.')} points to an unknown token ${value}`);
   return toPx(token.light);
 }
@@ -77,7 +78,7 @@ async function layoutRows(only?: string[]): Promise<LayoutRow[]> {
     await Promise.all(MODES.map(async (mode) => [mode, JSON.parse(await readPackageFile(`src/layout/${mode}.json`)) as ModeFile])),
   ) as Record<Mode, ModeFile>;
   const rows = (await getTokenGroup('layout')).tokens
-    .filter((t) => !only || only.some((prefix) => t.name === prefix || t.name.startsWith(`${prefix}/`)))
+    .filter((t) => !only || only.some((prefix) => t.name === prefix || t.name.startsWith(`${prefix}-`)))
     .map((token) => ({
       token,
       values: Object.fromEntries(MODES.map((mode) => [mode, resolve(files[mode], token.path, tokens, mode)])) as Record<Mode, number>,
@@ -103,7 +104,7 @@ function ruleUse(description = '') {
 
 /** The six spacing rules: what each is for, its value in Mobile · Tablet · Desktop, and a bar at today's width. */
 export async function SpacingRules() {
-  const rows = await layoutRows(['layout/gap']);
+  const rows = await layoutRows(['layout-gap']);
   return (
     <StaticTable variant="content" caption="The six spacing rules" captionHidden>
       <thead>
@@ -131,7 +132,7 @@ export async function SpacingRules() {
 }
 
 export interface LayoutModesProps {
-  /** Only tokens whose name starts with one of these, e.g. ['layout/gap']. Default: every layout token. */
+  /** Only tokens whose name starts with one of these, e.g. ['layout-gap']. Default: every layout token. */
   only?: string[];
   /** Names the table for screen readers. */
   label: string;
@@ -159,7 +160,7 @@ export async function LayoutModes({ only, label }: LayoutModesProps) {
       <tbody>
         {rows.map((row) => (
           <tr key={row.token.name}>
-            <td className="medo-table__cell--code">{row.token.name}</td>
+            <TokenNameCell token={row.token} />
             {MODES.map((mode) => (
               <td key={mode} className="medo-table__cell--code medo-text-secondary">
                 {show(row, mode)}
@@ -189,7 +190,7 @@ export async function SpaceScale() {
       <tbody>
         {tokens.map((token) => (
           <tr key={token.name}>
-            <td className="medo-table__cell--code">{token.name}</td>
+            <TokenNameCell token={token} />
             <td className="medo-table__cell--code medo-text-secondary">{pxOf(token)}</td>
             <td>
               <span aria-hidden="true" className={styles.bar} style={{ inlineSize: `var(${token.cssVar})` }} />
@@ -202,12 +203,12 @@ export async function SpaceScale() {
 }
 
 async function tokensFor(prefix: string, group: string) {
-  const tokens = (await getTokenGroup(group)).tokens.filter((t) => t.name.startsWith(`${prefix}/`));
-  if (!tokens.length) throw new Error(`Spacing sample: no tokens start with ${prefix}/`);
+  const tokens = (await getTokenGroup(group)).tokens.filter((t) => t.name.startsWith(`${prefix}-`));
+  if (!tokens.length) throw new Error(`Spacing sample: no tokens start with ${prefix}-`);
   return tokens;
 }
 
-/** Squares as large as each token of one size group, e.g. prefix="size/control" or "size/icon". */
+/** Squares as large as each token of one size group, e.g. prefix="size-control" or "size-icon". */
 export async function SizeScale({ prefix, label }: { prefix: string; label: string }) {
   const tokens = await tokensFor(prefix, 'size');
   return (
@@ -241,9 +242,9 @@ export async function RadiusScale() {
 
 /** The layout grid at the current width: as many columns as the mode has, with its gutter, and a line naming both. */
 export async function LayoutGrid() {
-  const [rows, starts] = await Promise.all([layoutRows(['layout/columns', 'layout/gutter', 'layout/margin']), allTokens().then(modeStarts)]);
+  const [rows, starts] = await Promise.all([layoutRows(['layout-columns', 'layout-gutter', 'layout-margin']), allTokens().then(modeStarts)]);
   const value = (name: string, mode: Mode) => rows.find((r) => r.token.name === name)!.values[mode];
-  const most = Math.max(...MODES.map((mode) => value('layout/columns', mode)));
+  const most = Math.max(...MODES.map((mode) => value('layout-columns', mode)));
   return (
     <div className={styles.frame}>
       <Grid columns="layout" aria-hidden="true" className={styles.grid}>
@@ -257,7 +258,7 @@ export async function LayoutGrid() {
         const start = starts[mode];
         return (
           <p key={mode} className={`medo-text-body-sm medo-text-secondary ${styles[mode]}`}>
-            {`${MODE_LABELS[mode]}${start ? ` (from ${pxOf(start)})` : ''}: ${value('layout/columns', mode)} columns, ${px(value('layout/gutter', mode))} gutter, ${px(value('layout/margin', mode))} page margin.`}
+            {`${MODE_LABELS[mode]}${start ? ` (from ${pxOf(start)})` : ''}: ${value('layout-columns', mode)} columns, ${px(value('layout-gutter', mode))} gutter, ${px(value('layout-margin', mode))} page margin.`}
           </p>
         );
       })}

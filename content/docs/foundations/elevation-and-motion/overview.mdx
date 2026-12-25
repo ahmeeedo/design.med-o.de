@@ -3,7 +3,7 @@ title: Elevation & motion
 excerpt: "How surfaces float, stack, fade and move: shadows, layers, opacity, blur and motion tokens, in Light and Dark."
 type: foundation
 area: foundations
-order: 4
+order: 5
 figma: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
 related:
   - /docs/foundations/colors
@@ -14,39 +14,39 @@ keywords: [shadow, z-index, animation, transition, layers]
 
 ## Elevation and motion in med.o
 
-Most of a screen is flat, and only what floats above the page casts a shadow. Motion is short and has a reason: it answers a tap, shows where a layer comes from and where it goes.
+Most of a screen is flat, and only what floats above the page casts a shadow. Motion is short and has a reason: it answers a press, shows where a layer comes from and where it goes.
 
 <Principles>
   <Principle title="Flat by default" subtitle="Content sits on the page.">Cards, fields and tables need no shadow: borders and surfaces separate them. Elevation is for layers above the page.</Principle>
   <Principle title="Higher means on top" subtitle="Four levels.">The level grows with the layer: a menu at 2, a toast at 3, a dialog at 4. A shadow never decorates.</Principle>
-  <Principle title="Feedback within 100 ms" subtitle="Hover, pressed, focus.">Color and opacity change in `motion/duration/fast`, so the interface answers before the reader wonders.</Principle>
+  <Principle title="Feedback within 100 ms" subtitle="Hover, pressed, focus.">Color and opacity change in `motion-duration-fast`, so the interface answers before the reader wonders.</Principle>
   <Principle title="Movement is physical" subtitle="Springs, short exits.">What moves settles with a spring, and exits are shorter than entries. With reduced motion, nothing slides.</Principle>
 </Principles>
 
 ## Elevation levels
 
-Four shadow tokens lift a surface above the page. Floating surfaces use surface/raised with a level, never a darker color.
+Four shadow tokens lift a surface above the page. Floating surfaces use surface-raised with a level, never a darker color.
 
 <ElevationLevels />
 
 | Token | For |
 | --- | --- |
-| `shadow/elevation/1` | A little above its neighbors: the Elevated Card, the selection indicator of Tabs, the Slider thumb. |
-| `shadow/elevation/2` | Anchored overlays: Menu, Popover, Tooltip, the lists of Select and Combobox, the dropdowns of Navigation. |
-| `shadow/elevation/3` | Bars and messages above the content: Toast, Bulk Action Bar. |
-| `shadow/elevation/4` | Modal layers: Dialog, Drawer, Bottom Sheet. |
+| `shadow-elevation-1` | A little above its neighbors: the Elevated Card, the selection indicator of Tabs, the Slider thumb. |
+| `shadow-elevation-2` | Anchored overlays: Menu, Popover, Tooltip, the lists of Select and Combobox, the dropdowns of Navigation. |
+| `shadow-elevation-3` | Bars and messages above the content: Toast, Bulk Action Bar. |
+| `shadow-elevation-4` | Modal layers: Dialog, Drawer, Bottom Sheet. |
 
 ## How a shadow is built
 
-Each level has two layers: a soft, close one (shadow/ambient) and a directional one below the surface (shadow/key for levels 1 and 2, shadow/key-strong for 3 and 4). The colors are tokens, so a shadow switches with the theme.
+Each level has two layers: a soft, close one (shadow-ambient) and a directional one below the surface (shadow-key for levels 1 and 2, shadow-key-strong for 3 and 4). The colors are tokens, so a shadow switches with the theme.
 
 - In Light, the shadow colors are transparent slate steps, so the shadow stays cool and soft on white.
-- In Dark, they are transparent black at 40 to 60 %, because a light shadow would not show on dark surfaces.
-- In Dark, surface/raised is also lighter than the page (neutral-800 on neutral-950), so height reads even where a shadow is hard to see.
+- In Dark, they are transparent black at 40 to 60%, because a light shadow would not show on dark surfaces.
+- In Dark, surface-raised is also lighter than the page (neutral-800 on neutral-950), so height reads even where a shadow is hard to see.
 
 ## Focus ring
 
-The focus ring is a shadow too: a 2 px ring (focus/ring) on a 2 px halo (focus/halo) outside the element, `shadow/focus/ring`. Inside an element whose edge is clipped, such as a Button, `shadow/focus/ring-inset` draws a 2 px ring with a 1 px halo inside the edge.
+The focus ring is a shadow too: a 2 px ring (focus-ring) on a 2 px halo (focus-halo) outside the element, `shadow-focus-ring`. Inside an element whose edge is clipped, such as a Button, `shadow-focus-ring-inset` draws a 2 px ring with a 1 px halo inside the edge.
 
 Combine it with the element’s elevation in one `box-shadow`, ring first: a focused Toast or link Card keeps its shadow.
 
@@ -56,15 +56,15 @@ Layers decide what lies on top when two elements overlap. Each layer is a `z-ind
 
 | Token, bottom to top | Used by |
 | --- | --- |
-| `layer/base` | The page content. |
-| `layer/raised` | No library component. For an element that must overlap its neighbors in the page. |
-| `layer/dropdown` | Menu, the lists of Select and Combobox, the dropdowns of Navigation. |
-| `layer/sticky` | Site Header, App Header and the Tab Bar. |
-| `layer/overlay` | No library component. Modal layers bring their scrim on layer/modal. |
-| `layer/modal` | Dialog, Drawer, Bottom Sheet and the full-screen menu, each with its scrim. |
-| `layer/popover` | Popover. |
-| `layer/toast` | Toast, Bulk Action Bar. |
-| `layer/tooltip` | Tooltip and the skip link. |
+| `layer-base` | The page content. |
+| `layer-raised` | No library component. For an element that must overlap its neighbors in the page. |
+| `layer-dropdown` | Menu, the lists of Select and Combobox, the dropdowns of Navigation. |
+| `layer-sticky` | Site Header, App Header and the Tab Bar. |
+| `layer-overlay` | No library component. Modal layers bring their scrim on layer-modal. |
+| `layer-modal` | Dialog, Drawer, Bottom Sheet and the full-screen menu, each with its scrim. |
+| `layer-popover` | Popover. |
+| `layer-toast` | Toast, Bulk Action Bar. |
+| `layer-tooltip` | Tooltip and the skip link. |
 
 Menu, Popover, Tooltip and the lists of Select and Combobox open at the end of the page. React Aria positions them and puts them above every layer, so a menu opened from a Dialog lies above it.
 
@@ -76,16 +76,16 @@ Three durations, three easings and two springs cover every transition. Press Pla
 
 | Token | For |
 | --- | --- |
-| `motion/duration/fast` | 100 ms: feedback (hover, pressed, focus) and every exit of an anchored overlay. |
-| `motion/duration/normal` | 250 ms: fades, overlays fading in, content swaps and the exit of modal layers. |
-| `motion/duration/slow` | 350 ms: larger fades and the fallback where a spring cannot be used. |
-| `motion/easing/standard` | State changes and movement within the view, where no spring is used. |
-| `motion/easing/enter` | Elements appearing: a fast start and a long, soft landing. |
-| `motion/easing/exit` | Elements leaving: they accelerate out. |
-| `motion/spring/smooth` | Everything that moves: sheets, drawers, dialogs, toasts, accordions, swipes. No overshoot, settles in 0.68 s. |
-| `motion/spring/snappy` | Small controls: switch thumb, tab indicator, checkbox and radio marks, slider thumb. A hint of overshoot, settles in 0.52 s. |
+| `motion-duration-fast` | 100 ms: feedback (hover, pressed, focus) and every exit of an anchored overlay. |
+| `motion-duration-normal` | 250 ms: fades, overlays fading in, content swaps and the exit of modal layers. |
+| `motion-duration-slow` | 350 ms: larger fades and the fallback where a spring cannot be used. |
+| `motion-easing-standard` | State changes and movement within the view, where no spring is used. |
+| `motion-easing-enter` | Elements appearing: a fast start and a long, soft landing. |
+| `motion-easing-exit` | Elements leaving: they accelerate out. |
+| `motion-spring-smooth` | Everything that moves: sheets, drawers, dialogs, toasts, accordions, swipes. No overshoot, settles in 0.68 s. |
+| `motion-spring-snappy` | Small controls: switch thumb, tab indicator, checkbox and radio marks, slider thumb. A hint of overshoot, settles in 0.52 s. |
 
-A spring is a CSS `linear()` curve that belongs to its settle time: use `motion/spring/smooth` with `motion/spring/smooth-duration`, never with another duration.
+A spring is a CSS `linear()` curve that belongs to its settle time: use `motion-spring-smooth` with `motion-spring-smooth-duration`, never with another duration.
 
 ## Motion in the components
 
@@ -93,14 +93,14 @@ The components follow one pattern: they enter with a spring or the enter easing 
 
 | What | In and out |
 | --- | --- |
-| Feedback: hover, pressed, focus | Color and shadow change in `motion/duration/fast` with `motion/easing/standard`. Pressed shows at once and fades out on release. |
-| Anchored overlays: Menu, Popover, Tooltip, Select | In: they grow from their trigger, scaling from 96 % with `motion/spring/snappy` and fading in `motion/duration/normal` with `motion/easing/enter`. Out: `motion/duration/fast` with `motion/easing/exit`. |
-| Modal layers: Dialog, Drawer, Bottom Sheet | In: the scrim fades in `motion/duration/normal`; the Dialog settles from 96 %, Drawer and Bottom Sheet slide in, with `motion/spring/smooth`. Out: `motion/duration/normal` with `motion/easing/exit`. |
-| Small controls: Switch, Tabs, Checkbox, Radio, Slider | Their marks, thumbs and indicators move with `motion/spring/snappy`, both ways. |
+| Feedback: hover, pressed, focus | Color and shadow change in `motion-duration-fast` with `motion-easing-standard`. Pressed shows at once and fades out on release. |
+| Anchored overlays: Menu, Popover, Tooltip, Select | In: they grow from their trigger, scaling from 96% with `motion-spring-snappy` and fading in `motion-duration-normal` with `motion-easing-enter`. Out: `motion-duration-fast` with `motion-easing-exit`. |
+| Modal layers: Dialog, Drawer, Bottom Sheet | In: the scrim fades in `motion-duration-normal`; the Dialog settles from 96%, Drawer and Bottom Sheet slide in, with `motion-spring-smooth`. Out: `motion-duration-normal` with `motion-easing-exit`. |
+| Small controls: Switch, Tabs, Checkbox, Radio, Slider | Their marks, thumbs and indicators move with `motion-spring-snappy`, both ways. |
 
 ## Reduced motion
 
-With the system setting “Reduce motion” on (`prefers-reduced-motion: reduce`), nothing slides or scales. Overlays and messages cross-fade in `motion/duration/fast`, so a state never jumps, and color fades stay as they are.
+With the system setting “Reduce motion” on (`prefers-reduced-motion: reduce`), nothing slides or scales. Overlays and messages cross-fade in `motion-duration-fast`, so a state never jumps, and color fades stay as they are.
 
 The components bring this rule with them. Anything you animate yourself needs the same media query.
 

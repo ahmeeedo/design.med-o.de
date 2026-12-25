@@ -35,7 +35,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     // The theme script may set data-theme before React hydrates.
-    <html lang="en" suppressHydrationWarning>
+    // An iPhone enlarges the text of blocks wider than its screen, such as code. The next design system release turns
+    // that off in its base.css, then the style can go.
+    <html lang="en" style={{ WebkitTextSizeAdjust: '100%' }} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

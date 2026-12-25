@@ -131,7 +131,7 @@
 
 /*
  * Layering model: two stages, Light and Dark, each a page surface with a container and an inset inside it. Every level
- * names itself with a numbered marker and its token; the marker is action/primary with text/on-action, as the markers
+ * names itself with a numbered marker and its token; the marker is action-primary with text-on-action, as the markers
  * of the spec images. Side by side from 640 px, stacked below.
  */
 .layering {

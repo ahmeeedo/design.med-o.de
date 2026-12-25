@@ -1,6 +1,6 @@
 /**
- * The Carousel on its docs page: the examples of the MDX, all from one music app. The covers are the files in
- * public/examples/covers/, one per album. Every carousel on the page has its own title or label, so no two regions
+ * The Carousel on its docs page: the examples of the MDX, all from one music app with
+ * invented albums. Every carousel on the page has its own title or label, so no two regions
  * are called the same. Autoplay never starts with the page: its example has a button that turns it on.
  */
 'use client';
@@ -12,17 +12,17 @@ import { Carousel, type CarouselProps } from '@med-o/ui/carousel';
 import { Image } from '@med-o/ui/image';
 import { Stack } from '@med-o/ui/layout';
 
-/** Albums as released, named artist-album like their cover files. */
+/** Invented albums. The covers are drawn for them by scripts/example-pictures.mjs. */
 export const ALBUMS = [
-  { title: 'Blonde', artist: 'Frank Ocean', cover: 'frank-ocean-blonde' },
-  { title: 'Astroworld', artist: 'Travis Scott', cover: 'travis-scott-astroworld' },
-  { title: 'After Hours', artist: 'The Weeknd', cover: 'theweeknd-after-hours' },
-  { title: 'Currents', artist: 'Tame Impala', cover: 'tame-impala-currents' },
-  { title: 'Her Loss', artist: 'Drake & 21 Savage', cover: 'drake-her-loss' },
-  { title: 'Honestly, Nevermind', artist: 'Drake', cover: 'drake-honestly-nevermind' },
-  { title: 'Dangerous Summer', artist: 'Yeat', cover: 'yeat-dangerous-summer' },
-  { title: 'Octane', artist: 'Don Toliver', cover: 'don-toliver-octane' },
-  { title: 'Habibti', artist: 'Drake', cover: 'drake-habibti' },
+  { title: 'Slow Tide', artist: 'Nora Vale', cover: 'slow-tide' },
+  { title: 'Paper Moons', artist: 'The Lanterns', cover: 'paper-moons' },
+  { title: 'North Avenue', artist: 'Milo Hart', cover: 'north-avenue' },
+  { title: 'Small Rooms', artist: 'Quiet Company', cover: 'small-rooms' },
+  { title: 'Glass River', artist: 'Ada Lindt', cover: 'glass-river' },
+  { title: 'Half Awake', artist: 'Sunday Static', cover: 'half-awake' },
+  { title: 'First Snow', artist: 'Jonas Bauer Trio', cover: 'first-snow' },
+  { title: 'Upstairs', artist: 'Mia & Tom', cover: 'upstairs' },
+  { title: 'Garden Tapes', artist: 'Nora Vale', cover: 'garden-tapes' },
 ] as const;
 
 const PLAYLISTS = [
@@ -33,7 +33,7 @@ const PLAYLISTS = [
   ['Throwbacks', '50 songs, 3 h 12 min', 'Your favorites from five years ago.'],
 ] as const;
 
-const cover = (name: string) => `/examples/covers/${name}.jpg`;
+const cover = (name: string) => `/example-pictures/${name}.svg`;
 
 /** A row fills its frame; a single slide gets the width of a large card, so a square cover stays in view. */
 export const ROW = { flex: 'auto', minInlineSize: 0 } as const;

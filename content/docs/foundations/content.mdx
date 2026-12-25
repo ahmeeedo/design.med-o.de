@@ -3,7 +3,7 @@ title: Content
 excerpt: "Short, clear, helpful: texts that say what happens and what to do, in one voice across the app."
 type: overview
 area: foundations
-order: 7
+order: 8
 related:
   - /docs/guides/languages
   - /docs/patterns/form
@@ -44,7 +44,7 @@ A button names the result of pressing it, and a link names where it goes. People
 
 - Start a button with the verb and keep it to two or three words. A longer action belongs in the text above it.
 - Write the same verb on the button that the title or message uses: a dialog titled “Discard changes?” has the button “Discard”, not “OK”.
-- Give every icon-only action its name in `aria-label`. [Icon Button](/docs/components/icon-button) requires it and shows it as the tooltip, so sighted users read the same name that a screen reader speaks.
+- Give every icon-only action its name in `aria-label`. [Icon Button](/docs/components/icon-button) requires it and shows it as the tooltip, so everybody reads the name that a screen reader speaks.
 - Write the link text for the link alone, because screen readers list links out of context. A link that opens a new tab gets “(opens in a new tab)” from the components; don’t write it again.
 
 ## Same thing, same word
@@ -61,12 +61,25 @@ One action has one word in the whole app. When “Remove” and “Delete” bot
 | Delete | Destroys data for good. | Your own texts only, see [Delete](/docs/patterns/delete) |
 | Dismiss | Hides a message; it may come back later. | “Dismiss” on Alert |
 
-## Labels and help text
+### Word list
+
+The texts about med.o use the words in the first column. Use them in your own guidelines too. A check of this site fails when a page uses the other word.
+
+| Write | Not | Why |
+| --- | --- | --- |
+| people | “users” | It names persons, not accounts. |
+| press | “click”, “tap” | It is true for the mouse, a finger and the keyboard. |
+| description | “help text” | The text below a field has this name in the code too. |
+| start, end | “left”, “right” | In Arabic and Hebrew the sides are swapped. |
+| 64% | “64 %” | English has no space there. German has one. |
+| ⌘ K, Ctrl K | “Cmd + K” | The components show the keys this way. |
+
+## Labels and descriptions
 
 Every field has a visible label that names what goes in it, as a noun: “Email address”, “Start date”. A placeholder is not a label, because it disappears as soon as someone types.
 
 - Keep labels to one to three words, without a colon at the end.
-- Put the expected format or range in the help text under the field (`description`), never only in the placeholder: “Up to 10 files, PDF or PNG.”
+- Put the expected format or range in the description under the field, never only in the placeholder: “Up to 10 files, PDF or PNG.”
 - Write a placeholder only as an example of a value, and keep it short. The built-in placeholders are “Select…” and “Search…”.
 - Mark the few optional fields, or all required ones, not both. The [Form](/docs/patterns/form) pattern has the full rules.
 
@@ -188,7 +201,7 @@ For another tone, such as “du”, pass your own texts with `MessagesProvider`;
 
 <Grid minItemSize="var(--medo-size-width-lg)">
   <Card title="Languages" subtitle="Built-in texts, dates and numbers per locale." href="/docs/guides/languages" density="compact" />
-  <Card title="Form" subtitle="Labels, help text and error messages in context." href="/docs/patterns/form" density="compact" />
+  <Card title="Form" subtitle="Labels, descriptions and error messages in context." href="/docs/patterns/form" density="compact" />
   <Card title="Long content" subtitle="Long names, translations and truncation." href="/docs/foundations/long-content" density="compact" />
   <Card title="Accessibility" subtitle="Names, announcements and readable text." href="/docs/foundations/accessibility" density="compact" />
 </Grid>

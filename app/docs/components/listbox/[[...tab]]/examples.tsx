@@ -16,7 +16,7 @@ interface ExampleProps {
 }
 
 /**
- * The surface around a list: surface/raised with a border and a shadow, like the popover of Select and Combobox.
+ * The surface around a list: surface-raised with a border and a shadow, like the popover of Select and Combobox.
  * It fills the example frame up to 280 px, so it also fits the narrow frame of a variant row.
  */
 export function ListPanel({ children }: { children: ReactNode }) {

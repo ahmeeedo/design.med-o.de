@@ -1,8 +1,8 @@
 /*
  * The Playground (Figma Component · Guidelines 106:3998): a stage that shows the component, centered, and a bar below
- * on surface/subtle. From 640 px the bar holds the main choice at the start and the button for the other settings at
+ * on surface-subtle. From 640 px the bar holds the main choice at the start and the button for the other settings at
  * the end; below 640 px only the button, across the width, as the settings open in a sheet there. Tokens only.
- * The stage keeps a fixed minimum height (size/width/md, 240), so the page does not jump when a setting changes the
+ * The stage keeps a fixed minimum height (size-width-md, 240), so the page does not jump when a setting changes the
  * component's size. The code for the stage follows as a block of its own (components/playground.tsx).
  */
 .playground {
@@ -10,7 +10,7 @@
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-lg);
   background: var(--medo-color-surface-default);
-  /* When it moves to the top of the window, it stops below the header (space/16) with a gap. */
+  /* When it moves to the top of the window, it stops below the header (space-16) with a gap. */
   scroll-margin-block-start: calc(var(--medo-space-16) + var(--medo-space-4));
 }
 
@@ -61,7 +61,7 @@
   display: none;
 }
 
-/* A Select in the bar: its label before it, the field as wide as in Figma (200, size/width/sm). */
+/* A Select in the bar: its label before it, the field as wide as in Figma (200, size-width-sm). */
 .select {
   inline-size: calc(var(--medo-size-width-sm) + var(--medo-space-16));
   max-inline-size: 100%;
