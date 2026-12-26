@@ -51,7 +51,7 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
           await page.goto(url);
           // Hydrated: React adds its fiber key to hydrated elements. Then the fonts, so the layout is final.
           await page.waitForFunction(() => {
-            const header = document.querySelector('header');
+            const header = document.querySelector('header, main');
             return !!header && Object.keys(header).some((key) => key.startsWith('__reactFiber'));
           });
           await page.evaluate(() => document.fonts.ready.then(() => undefined));

@@ -1,0 +1,92 @@
+---
+title: Filter a list
+excerpt: "Let people narrow a long list until only what they need is left, and always show them how to get back."
+type: task
+area: patterns
+order: 5
+keywords: [facets, filters, sort, table filter]
+related:
+  [/docs/patterns/search, /docs/patterns/loading-empty-error, /docs/components/select, /docs/components/tag, /docs/components/table, /docs/components/bottom-sheet]
+---
+
+## Try it
+
+Choose the status “Returned” and then the year 2025. No order is left, and the list tells you how to get back.
+
+<Example>
+  <OrderFilter />
+</Example>
+
+## When to use
+
+| Situation | What to do |
+| --- | --- |
+| A list with more than about 20 entries that have something in common, such as a status | Offer filters. |
+| 1 or 2 filters | Put them above the list, on a phone too. |
+| 3 or 4 filters | Put them in one row. On a phone, a button “Filters” opens them in a Bottom Sheet. |
+| 5 filters or more | Put them in a column beside the list, on a phone also in a Bottom Sheet. |
+| People know the name of what they want | Add a Search Field in front of the filters. |
+
+## Building it
+
+### The filters
+
+Use a Select per filter and set `clearable`, so people can take back a choice where they made it. Start with “All”, and offer only values that exist in the list.
+
+### Apply at once
+
+The list follows every choice, without a button. Only the Bottom Sheet on a phone needs one, because it covers the list. Name that button with the result: “Show 12 orders”.
+
+### What is active
+
+Show one Tag per active filter with its name and value, and “Clear all” after them. So people see why the list is short, even when the filters are out of view.
+
+### The number
+
+Say how many entries are left, right above the list. It is the fastest answer to the question whether a filter helped.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| A filter changes | The list, the number and the tags follow. The page stays where it is. |
+| A Tag is removed | Its filter goes back to “All”. |
+| Nothing is left | An Empty State says so and offers “Clear filters”. The filters stay in view. |
+| The list has several pages | It goes back to the first page. |
+| People share the page or come back | The filters are in the address, so the same list opens. |
+| The answer takes a while | Gray rows take the place of the list. The filters stay usable. |
+
+## Content
+
+| Text | Rule | Example |
+| --- | --- | --- |
+| Filter | Name the property. | “Status” |
+| Tag | The property and the value. | “Status: Returned” |
+| Number | With its noun, also for one. | “1 order”, “28 orders” |
+| Nothing left | Say why. | “No orders match your filters” |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>The number has `role="status"`, so screen readers hear what a filter did.</ListItem>
+  <ListItem>The group of tags has a name: “Active filters”.</ListItem>
+  <ListItem>The focus stays on the filter people just changed.</ListItem>
+  <ListItem>A Badge says its status in words and not only with a color.</ListItem>
+</List>
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Apply a filter as soon as it is chosen.',
+      'Show every active filter as a Tag.',
+      'Offer a way back when nothing is left.',
+    ],
+    dont: [
+      'Hide the filters when nothing is left. People need them to get back.',
+      'Offer values that lead nowhere.',
+      'Put 5 filters in one row. It wraps and pushes the list down.',
+    ],
+  }}
+/>

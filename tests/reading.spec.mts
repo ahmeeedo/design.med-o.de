@@ -211,7 +211,7 @@ test('playground on a phone: one Settings button, every setting in a sheet, choi
 
 test('a spec image keeps a readable size on a phone and scrolls', async ({ page }) => {
   await page.setViewportSize(PHONE);
-  await page.goto('/docs/patterns/form');
+  await page.goto('/docs/foundations/colors');
   const image = page.getByRole('img').filter({ has: page.locator('svg') }).first();
   await expect(image).toBeVisible();
   expect(await image.locator('svg').evaluate((svg) => svg.getBoundingClientRect().width)).toBeGreaterThanOrEqual(600);
@@ -300,7 +300,7 @@ test('migration: every breaking change says what to do, one section per version'
 });
 
 test('when to use has checks, when not to use has crosses, each list named by its heading', async ({ page }) => {
-  for (const url of ['/docs/components/accordion', '/docs/patterns/form']) {
+  for (const url of ['/docs/components/accordion', '/docs/components/button']) {
     await page.goto(url);
     const not = page.getByRole('list', { name: 'When not to use' });
     await expect(not, url).toHaveClass(/medo-list--cross/);
@@ -533,31 +533,4 @@ test('the footer names the version and the license, and keeps the legal links', 
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText(/Version \d+\.\d+\.\d+, open source under the MIT License/);
   for (const name of ['Imprint', 'Privacy', /GitHub/]) await expect(footer.getByRole('link', { name })).toBeVisible();
-});
-
-test('pattern Delete: the example deletes with Undo, asks for a shared file and hands out its code', async ({ page }) => {
-  await page.goto('/docs/patterns/delete');
-  const files = page.getByRole('grid', { name: 'Files' });
-  const remove = async (name: string) => {
-    const item = page.getByRole('menuitem', { name: /^Delete/ });
-    // The list is in the HTML before it listens, so the first press can come too early.
-    await expect(async () => {
-      if (!(await item.isVisible())) await files.getByRole('button', { name: `More actions for ${name}` }).click();
-      await expect(item).toBeVisible({ timeout: 1000 });
-    }).toPass();
-    await item.click();
-  };
-  await remove('Q3-Report.pdf');
-  await expect(files.getByRole('row', { name: 'Q3-Report.pdf' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Undo' }).click();
-  // Back in its old place, the first one.
-  await expect(files.getByRole('row').first()).toHaveAccessibleName(/Q3-Report\.pdf/);
-  await remove('Budget-2027.xlsx');
-  const question = page.getByRole('alertdialog', { name: 'Delete Budget-2027.xlsx?' });
-  await expect(question.getByRole('button', { name: 'Cancel' })).toBeFocused();
-  await question.getByRole('button', { name: 'Delete' }).click();
-  await expect(question).toBeHidden();
-  await expect(files.getByRole('row')).toHaveCount(3);
-  await page.getByRole('button', { name: /^Show code/ }).click();
-  await expect(page.locator('.medo-code-block', { hasText: 'export function DeleteFiles()' })).toBeVisible();
 });

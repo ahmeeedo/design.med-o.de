@@ -7,7 +7,7 @@
  * No React and no imports: scripts/check-content.mjs loads this file directly in Node.
  */
 
-export type PageType = 'guide' | 'reference' | 'pattern' | 'task' | 'foundation' | 'component' | 'overview';
+export type PageType = 'guide' | 'reference' | 'task' | 'screen' | 'foundation' | 'component' | 'overview';
 
 /** Page types whose content is a folder with one MDX file per tab. The first tab is the page route itself. */
 export type TabbedType = 'component' | 'foundation';
@@ -55,19 +55,10 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
   // Two kinds of guide: one task from start to end, and facts to look up under headings of their own.
   guide: sections('Goal', 'Steps', 'Examples', 'Pitfalls', 'Related'),
   reference: sections('Overview', 'Pitfalls', 'Related'),
-  pattern: sections(
-    'Overview',
-    'Anatomy',
-    'Building it',
-    'Behavior',
-    'Content',
-    'Accessibility',
-    'Rules',
-    'Related',
-    'References',
-  ),
-  // A pattern for one task (delete, filter, save): the working example first, then its rules. Replaces 'pattern' page by page.
+  // A pattern for one task (delete, filter, save): the working example first, then its rules.
   task: sections('Try it', 'When to use', 'Building it', 'Behavior', 'Content', 'Accessibility', "Do and don’t"),
+  // A pattern for a whole screen: the running page first, then its parts and where their rules stand.
+  screen: sections('Try it', 'What it is made of', 'On a phone', 'Behavior', "Do and don’t"),
   'foundation/overview': free,
   // The combinations come first under their own headings (Surfaces, Text on backgrounds …), as in Figma 132:4909.
   'foundation/guidelines': sections('Light and Dark', "Do and don’t", 'Related'),

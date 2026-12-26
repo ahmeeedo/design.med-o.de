@@ -24,7 +24,7 @@ const fails = (type, tab, headings, ...expected) =>
 for (const [type, tabs] of Object.entries(TABS)) {
   for (const tab of tabs) assert.ok(CONTENT_SCHEMA[`${type}/${tab.slug}`], `schema for ${type}/${tab.slug}`);
 }
-for (const type of ['guide', 'reference', 'pattern', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
+for (const type of ['guide', 'reference', 'task', 'screen', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
 
 // Complete, with an extra section between required ones.
 passes('component', 'styling', ['Color', 'Typography', 'Structure', 'Sizes', 'Classes and states']);

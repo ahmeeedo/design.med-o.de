@@ -32,6 +32,9 @@ const AREA_IDS = AREAS.map((a) => a.id) as [AreaId, ...AreaId[]];
 /** The groups of the Components area in sidebar order. A component page names its group; the pages of a group follow each other in `order`. */
 export const COMPONENT_GROUPS = ['Layout', 'Actions', 'Forms', 'Overlays', 'Feedback', 'Navigation', 'Data display'] as const;
 
+/** The groups of the Patterns area: what a page is about decides, not its front matter. */
+const PATTERN_GROUPS: Partial<Record<PageType, string>> = { task: 'Tasks', screen: 'Screens' };
+
 const STATUSES = ['experimental', 'beta', 'stable', 'deprecated'] as const;
 
 export type Status = (typeof STATUSES)[number];
@@ -60,8 +63,8 @@ const PageFrontMatter = z.discriminatedUnion('type', [
   z.strictObject({ ...common, type: z.literal('overview'), link: HeroLink.optional(), feedback: FeedbackText.optional() }),
   z.strictObject({ ...common, type: z.literal('guide'), figma: z.url().optional() }),
   z.strictObject({ ...common, type: z.literal('reference'), figma: z.url().optional() }),
-  z.strictObject({ ...common, type: z.literal('pattern'), figma: z.url().optional() }),
   z.strictObject({ ...common, type: z.literal('task') }),
+  z.strictObject({ ...common, type: z.literal('screen') }),
   z.strictObject({ ...common, type: z.literal('foundation'), figma: z.url() }),
   z.strictObject({
     ...common,
@@ -290,7 +293,7 @@ export async function getDocsTree(): Promise<DocsArea[]> {
         // The overview stands first and is current on its own URL only, not on the pages below it.
         p.slug === INDEX
           ? { label: `All ${area.label.toLowerCase()}`, href: p.href, exact: true }
-          : { label: p.title, href: p.href, status: p.status, group: p.group },
+          : { label: p.title, href: p.href, status: p.status, group: p.group ?? PATTERN_GROUPS[p.type] },
       ),
   })).filter((area) => area.pages.length > 0);
 }

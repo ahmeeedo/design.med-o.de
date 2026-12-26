@@ -17,7 +17,7 @@ import { createProcessor } from '@mdx-js/mdx';
 import { highlight } from '@med-o/ui/highlight';
 import * as prettier from 'prettier';
 import ts from 'typescript';
-import { exampleFrames, hasNoCode } from '../components/example-frames.ts';
+import { exampleFrames, hasNoCode, screenOf } from '../components/example-frames.ts';
 import { getComponents } from '../components/manifest.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -25,6 +25,7 @@ const CONTENT = join(ROOT, 'content/docs/components');
 const ROUTES = join(ROOT, 'app/docs/components');
 const PATTERNS = join(ROOT, 'content/docs/patterns');
 const PATTERN_EXAMPLES = join(ROOT, 'components/patterns');
+const SCREENS = join(ROOT, 'components/screens');
 const OUT = join(ROOT, 'public/example-code');
 /** Fits the code block of the content column without scrolling sideways. */
 const FORMAT = { parser: 'typescript', singleQuote: true, printWidth: 84 };
@@ -200,10 +201,12 @@ async function writePage(name, file, sources) {
   const examples = {};
   for (const [index, frame] of exampleFrames(processor.parse(text)).entries()) {
     const children = frame.children ?? [];
-    if (!children.length || hasNoCode(frame)) continue;
-    const jsx = text.slice(children[0].position.start.offset, children.at(-1).position.end.offset).trim();
+    const screen = screenOf(frame);
+    if ((!children.length && !screen) || hasNoCode(frame)) continue;
+    const jsx = screen ? `<${screen} />` : text.slice(children[0].position.start.offset, children.at(-1).position.end.offset).trim();
     try {
-      const code = (await prettier.format(codeOf(sources, jsx), FORMAT)).trimEnd();
+      // The screens link to each other below /screens/ on this site, and below / in an app.
+      const code = (await prettier.format(codeOf(sources, jsx).replaceAll("'/screens/", "'/"), FORMAT)).trimEnd();
       examples[index + 1] = { code, tokens: await highlight(code, 'tsx') };
       total += 1;
     } catch (error) {
@@ -218,7 +221,7 @@ for (const { name } of readdirSync(CONTENT, { withFileTypes: true }).filter((ent
   await writePage(name, `content/docs/components/${name}/guidelines.mdx`, routeFiles(name));
 }
 for (const name of readdirSync(PATTERNS).filter((file) => file !== 'index.mdx').map((file) => file.replace(/\.mdx$/, ''))) {
-  await writePage(`pattern-${name}`, `content/docs/patterns/${name}.mdx`, [join(PATTERN_EXAMPLES, `${name}.tsx`)]);
+  await writePage(`pattern-${name}`, `content/docs/patterns/${name}.mdx`, [PATTERN_EXAMPLES, SCREENS].map((dir) => join(dir, `${name}.tsx`)));
 }
 
 /* The stages of the Playgrounds that are compositions, as modules of their own, for scripts/overlay-pictures.mjs. */

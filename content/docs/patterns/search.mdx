@@ -1,209 +1,97 @@
 ---
 title: Search
-excerpt: "Lead people from a term to the right result: a search field, results with every match in bold, filters that fit the screen, and Quick search from anywhere."
-type: pattern
+excerpt: "Lead people from a word to the right page: a field, results with every match in bold, and a way on when nothing is found."
+type: task
 area: patterns
 order: 4
-keywords: [filter, results page, facets]
+keywords: [results page, quick search, command palette]
+related:
+  [/docs/patterns/filter-a-list, /docs/patterns/loading-empty-error, /docs/components/search, /docs/components/tabs, /docs/components/pagination, /docs/components/empty-state]
 ---
 
-## Overview
+## Try it
 
-Search takes people from a term to the result they need: a search page to compare all hits with filters and sort, and Quick search to jump to a page, file or person from anywhere.
+Search for “invoice”, then for a word that is not there, such as “banana”.
 
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <div>
-    ### When to use
+<Example>
+  <HelpSearch />
+</Example>
 
-    <List type="check" size="md" aria-label="When to use">
-      <ListItem>Content too large to browse: help center articles, files, people, records.</ListItem>
-      <ListItem>A search page with results, filters and sort.</ListItem>
-      <ListItem>Quick search (⌘ K or Ctrl K) to open pages and objects from anywhere in an app.</ListItem>
-    </List>
-  </div>
-  <div>
-    ### When not to use
+## When to use
 
-    <List type="cross" size="md" aria-label="When not to use">
-      <ListItem>A short list that is already on the screen: filter it in place, without a results page.</ListItem>
-      <ListItem>One value for a form field from a long list: a Combobox.</ListItem>
-    </List>
-  </div>
-</Grid>
-
-### Which pattern
-
-| Situation | Use |
+| Situation | What to do |
 | --- | --- |
-| Find any content and compare the hits | Search page |
-| Open a page, file or person whose name you know | Quick search |
-| Narrow a list on the screen while you type | A Search field with the funnel icon, no results page |
-| Pick one value for a form field | Combobox |
-| Up to 4 filters | A filter bar above the results |
-| 5 or more filters | A sidebar from 640 px, a Bottom Sheet below |
-
-## Anatomy
-
-Search is built from library components; the parts below name the component each one uses. The live search page, the filters and Quick search run on the [Storybook page of the pattern](https://storybook.med-o.de/?path=/docs/patterns-search--docs).
-
-### The search page
-
-1. Search landmark: a `<search>` element around the field and the type tabs, so screen readers can jump to it.
-2. Search field: Search field `lg`, named by a label or `aria-label`.
-3. Type tabs: Tabs with a count per type: All, Pages, Files, People.
-4. Result heading: the count and the term, such as 7 results for “invoice”, in a polite status.
-5. Filter bar: a Select `sm` per filter, a Select for the sort and, where hits have images, a Toggle Button Group for list or grid.
-6. Active filters: removable Tags in a Tag group, with a text Button “Clear all”.
-7. Results: one Search result per hit in a list, with Pagination below it.
-
-### One result
-
-1. Leading: the type icon, an Avatar for a person or an image for media.
-2. Path: where the hit lives, such as “Help center › Billing”.
-3. Title: the link to the hit, with the term in bold.
-4. Snippet: the text around the match, at most 2 lines.
-5. Meta: a type Badge `sm` (“PDF”) and a line such as “Updated 3 days ago”.
-
-### The Quick search dialog
-
-1. Trigger: the Quick search trigger, a button in the look of a field, from 1280 px; an Icon Button below.
-2. Dialog: a modal 640 px wide (`size-width-5xl`) and at most 560 px high (`size-width-4xl`), near the top of the screen.
-3. Field: a Search field `lg` that has the focus when the dialog opens.
-4. List: Listbox sections: Recent and Suggested while the field is empty, the hits grouped by type while you type.
-5. Footer: the up and down arrow keys, Enter and Esc as hints, and a link to all results on the search page.
+| People look for something and want to compare what they find | Use a search page. |
+| They know the name and want to go there right away | Use Quick search. Press ⌘ K or Ctrl K on this page to try it. |
+| They narrow a list that is already on the screen | Read [Filter a list](/docs/patterns/filter-a-list). |
+| They pick one value for a field | Use a Combobox. |
 
 ## Building it
 
-### Search field
+### The field
 
-Put `SearchField` with `size="lg"` in a `<search>` element above the results, as wide as the content. Run the search in `onSubmit`, which fires on Enter, and keep the term in the field afterwards, so people see what the results belong to. Write the term, the filters, the sort and the page into the URL, such as `?q=invoice&type=pdf&page=2`, so a link can be shared and the back button returns to the same results.
+Put a large Search Field above the results, inside a `<search>` element. Run the search when people press Enter, and keep their words in the field, so they see what the results belong to.
 
-### Type tabs
+Write the words, the filters and the page number into the address, such as `?q=invoice&page=2`. Then people can share the link, and the back button leads to the same results.
 
-Split the results by type with Tabs, one `Tab` per type with its `count`; the count hides at 0. The results are the panel of the selected tab, so the tab list stays in the search landmark and the list follows it. Below 640 px up to 3 tabs fill the width, and more scroll sideways.
+### The results
 
-### Results
+Put one Search Result per hit into a list with the class `medo-search-results` and hand it the words as `query`. It makes every match bold. The title is the link, and the path above it says where the hit comes from.
 
-Put the hits in `<ul role="list" className="medo-search-results">` with one `SearchResult` per `<li>`. Pass the term as `query`: every match in the title and the snippet turns bold. The title is the only link and covers the whole hit, so each hit is one tab stop.
+### Different kinds of results
 
-- `variant="base"` has a divider between hits and the title in the brand color: for long lists in apps.
-- `variant="aesthetic"` has no divider, a larger title and a rounded hover surface: for fewer, richer hits, such as a help center.
-- A person takes an Avatar in `leading`, sized `lg` on its own. Media takes a 4:3 image, 120 px wide (`size-width-2xs`), 160 px in `aesthetic` (`size-width-xs`).
-- Set `headingLevel` to match the page outline. The default is `h3`, below the result heading.
-- For hits that are mostly images, offer a grid view: one Card with media per hit, in columns of at least 240 px (`size-width-md`).
+When people search for pages, files and people at once, split the results with Tabs and show the number in each tab.
 
-### Filters
+### Nothing found
 
-With up to 4 filters, put them in one row above the results: a Select `sm` per filter, 8 px apart (`layout-gap-inline`), and the sort Select at the end of the row. Desktop filters apply at once, and the count in the heading follows.
-
-From 5 filters, move them into a sidebar 280 px wide (`size-width-lg`): an `<aside>` named by its heading “Filters”, with one Accordion item per group and the first groups open. An open panel is already a group named by its title, so checkboxes go straight into it; radios keep a Radio group for the arrow keys. Add the number of hits to each option, such as “PDF (1)”, so people see what a filter leaves.
-
-Show every active filter as a removable Tag in a Tag group named “Active filters”, with a text Button “Clear all” next to it.
-
-### Filters on mobile
-
-Below 640 px, one secondary Button `sm` with the funnel icon and the number of active filters, “Filters (2)”, opens a Bottom Sheet titled “Filters”. It holds the same Accordion groups with Checkbox and Radio `lg` for touch. Its footer has one full-width Button `lg` that applies the filters, closes the sheet and names the result: “Show 3 results”.
-
-### No results
-
-Show an Empty State with `type="no-results"` and `size="section"` in place of the list. Its title names the term, its description says what to try, and its action is the way out, such as “Clear filters”. When a close spelling has hits, put “Did you mean …” with a Link above it.
+Never leave people at a dead end. Repeat their words, say what they can try, and offer one button that leads on.
 
 ### Quick search
 
-Render one `QuickSearch` for the whole app; every trigger opens the same dialog. It listens for ⌘ K or Ctrl K itself (`shortcut`, on by default) and ignores the keys while the focus is in another field.
-
-- While the field is empty, show Recent and Suggested as `ListBoxSection`s. While people type, group the hits by type, at most 5 per group, each an `Option` with an icon and the path as its `description`.
-- Suggestions and hits replace each other: give their sections different ids, and each section and option a `key` equal to its `id`.
-- `onAction` opens the highlighted hit, `onSearch` takes Enter without a highlighted hit, and `allResultsHref` links the footer to the search page with the same term.
-- When the server filters, set `clientFilter={false}` and `isLoading` while the hits are on their way.
-
-The trigger from 1280 px is `QuickSearchTrigger`. It is Experimental: its props can still change in a minor release, so wrap it in one component of your own. Narrower screens take an Icon Button with `shortcut="Mod+K"` and the name “Search”. The search in the header of this site is a Quick search: press ⌘ K or Ctrl K on this page to try it. It lists the docs pages while the field is empty and groups the hits by area.
+Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K by itself. As long as the field is empty, show what people opened last. While they type, show up to 5 hits per kind.
 
 ## Behavior
 
 | Moment | What happens |
 | --- | --- |
-| Typing on the search page | Nothing is searched yet. Enter runs the search. |
-| Searching | Skeleton rows in the shape of the results take the place of the list, and the heading says “Searching …”. The term stays in the field. |
-| Results | The heading names the count and the term, and screen readers hear it. The URL holds the term, the filters, the sort and the page. |
-| Changing a filter | Desktop: the results and the count update at once, and a Tag appears. Mobile: the filters apply with the button of the sheet. |
-| No results | An Empty State names the term and offers a way out. |
-| Search fails | An Empty State with `type="error"` says what happened and offers “Try again”. The term and the filters stay. |
-| Next page | The list scrolls to its top, and the focus moves to the result heading. |
-| Typing in Quick search | Hits appear while people type. Ask the server 300 ms after the last key, as the site search here does, so not every letter sends a request. |
-| Quick search loading | A row “Loading results…” shows below the list, and earlier hits stay. “No results” never shows while it loads. |
-| Quick search finds nothing | “No results for …” with a hint, and, with `onSearch`, a button “Search all content for …”. |
-| Esc in Quick search | The dialog closes at once, also with text in the field, and the focus returns to the trigger. The × in the field clears the text. |
-| Below 640 px | Quick search opens full screen with “Cancel”, without the footer of hints and all results. Pagination turns compact. |
+| Typing on the search page | Nothing yet. Enter starts the search. |
+| Typing in Quick search | The hits follow. Wait 300 ms after the last key before you ask the server. |
+| Searching takes a while | Gray rows in the shape of the results take their place. |
+| Results | The heading names the number and the words. |
+| Next page | The list starts at its top, and the focus goes to the heading. |
+| The search fails | An Empty State says so and offers “Try again”. The words stay in the field. |
 
 ## Content
 
-- Write the placeholder as a hint on what people find, such as “Search pages, files, people…”. It is gone with the first letter, so it is never the only name.
-- Name the count and the term in the result heading: 7 results for “invoice”. Write “1 result” in the singular.
-- Say what was searched when nothing is found, and what to try: “Check the spelling or remove some filters.”
-- Name the button of the filter sheet with the result, “Show 3 results”, not “Apply”, so people know what they get before the sheet closes.
-- Write the path from the general to the specific, with “›” between the levels: “Help center › Billing”.
-- Keep the type labels short, one word each: Page, PDF, Video, Person.
+| Text | Rule | Example |
+| --- | --- | --- |
+| Label | Say what is searched. | “Search the help center” |
+| Heading | The number and the words. | “3 results for “invoice”” |
+| Path | From the whole to the part. | “Help › Billing” |
+| Nothing found | Repeat the words and say what to try. | “Check the spelling, or try a more general word.” |
 
 ## Accessibility
 
-| Key | Action |
-| --- | --- |
-| Enter | Submits the search. In Quick search: opens the highlighted hit. |
-| Esc | In the Search field: clears it. In Quick search: closes it, also with text in the field. |
-| ⌘ K or Ctrl K | Opens Quick search. |
-| Up arrow, Down arrow | In Quick search: moves through the hits while the focus stays in the field. |
-| Tab / Shift + Tab | On the search page: moves through the field, the tabs, the filters and one stop per result. |
-
 <List type="check" size="md">
-  <ListItem>The `<search>` element makes the search area a landmark, and the field has a label or an `aria-label`.</ListItem>
-  <ListItem>The result count is a polite status, so screen readers hear it after every search without losing their place.</ListItem>
-  <ListItem>Matches are bold, never only a color, so people who cannot tell the color apart still find them.</ListItem>
-  <ListItem>Each result is one link with its title as the name.</ListItem>
-  <ListItem>Quick search is a modal: Esc closes it, and the focus returns to the trigger.</ListItem>
-  <ListItem>The Quick search trigger is a button named by its text, “Search…”, with the shortcut in `aria-keyshortcuts`.</ListItem>
-  <ListItem>While hits load, a status row says so, and the result region is `aria-busy`.</ListItem>
+  <ListItem>`<search>` makes the area a landmark, so screen readers can jump to it.</ListItem>
+  <ListItem>The heading stands in an element with `role="status"`, so screen readers hear the number without losing their place.</ListItem>
+  <ListItem>Matches are bold and not only colored.</ListItem>
+  <ListItem>Every hit is one link, named by its title.</ListItem>
 </List>
 
-## Rules
+## Do and don’t
 
 <DoDont
   rules={{
     do: [
-      'Put the search area in a `<search>` element.',
-      'Keep the term, the filters, the sort and the page in the URL.',
-      'Show the number of results and every match in bold.',
-      'Keep the term in the field after the search.',
-      'Offer a way out when nothing is found: other words, fewer filters.',
+      'Keep the words in the field after the search.',
+      'Say how much was found.',
+      'Keep the search in the address of the page.',
     ],
     dont: [
-      'Show “No results” without a way forward. People are left at a dead end.',
-      'Mark matches by color alone. People who cannot see the color miss them.',
-      'Put 5 or more filters in a row above the results: the row wraps and pushes the results down.',
-      'Show “No results” while hits are still loading. People give up on a search that would have found something.',
+      'End with “No results”. Always offer a next step.',
+      'Say that nothing was found while the search is still running.',
+      'Mark matches with a color alone. Not everybody sees it.',
     ],
   }}
 />
-
-## Related
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <RelatedComponent component="Search" title="Search field and result" subtitle="The field for the term, one hit, and Quick search." />
-  <RelatedComponent component="Empty State" subtitle="What the page shows when nothing is found, with a way out." />
-  <RelatedComponent component="Tabs" subtitle="The result types with their counts." />
-  <RelatedComponent component="Tag" subtitle="The active filters, each one removable." />
-  <RelatedComponent component="Accordion" subtitle="The filter groups in the sidebar and in the sheet." />
-  <RelatedComponent component="Bottom Sheet" subtitle="The filters below 640 px." />
-  <RelatedComponent component="Pagination" subtitle="Splits a long list of results into pages." />
-  <Card title="Form" subtitle="Fields that collect data and send it once." href="/docs/patterns/form" density="compact" />
-</Grid>
-
-## References
-
-<Stack gap="inline">
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 4.1.3 Status messages</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 1.4.1 Use of color</Link>
-  <Link href="https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html" variant="standalone" size="md" external target="_blank">WCAG 2.2: 2.4.5 Multiple ways</Link>
-  <Link href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search" variant="standalone" size="md" external target="_blank">MDN: The search element</Link>
-  <Link href="https://react-spectrum.adobe.com/react-aria/Autocomplete.html" variant="standalone" size="md" external target="_blank">React Aria: Autocomplete</Link>
-</Stack>

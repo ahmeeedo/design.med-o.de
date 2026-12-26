@@ -83,7 +83,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   const outline: { id: string; label: string }[] = [];
   const usedBlocks: string[] = [];
   // Live examples stand on the Guidelines tab of a component and on a pattern; scripts/example-code.mjs has written their code.
-  const examplePage = doc.type === 'component' && doc.tab?.slug === 'guidelines' ? doc.slug : doc.type === 'task' ? `pattern-${doc.slug}` : undefined;
+  const examplePage = doc.type === 'component' && doc.tab?.slug === 'guidelines' ? doc.slug : doc.type === 'task' || doc.type === 'screen' ? `pattern-${doc.slug}` : undefined;
   const { default: Content } = await evaluate(doc.file, {
     ...runtime,
     remarkPlugins: [remarkGfm, ...(examplePage ? [[remarkExampleCode, { page: examplePage }] as [typeof remarkExampleCode, { page: string }]] : [])],

@@ -1,0 +1,104 @@
+---
+title: Save changes
+excerpt: "Let people see whether their changes are saved, and never lose any without asking."
+type: task
+area: patterns
+order: 3
+keywords: [edit, unsaved changes, autosave, settings]
+related:
+  [/docs/patterns/form, /docs/components/switch, /docs/components/toast, /docs/components/alert-dialog, /docs/components/dialog]
+---
+
+## Try it
+
+Change the name and press “All settings” without saving. Then save it and try again.
+
+<Example>
+  <ProfileSettings />
+</Example>
+
+## When to use
+
+| Situation | What to do |
+| --- | --- |
+| Several fields that belong together, such as a profile | Save them with one button. |
+| One setting that is on or off | Use a Switch that takes effect at once, without a button. |
+| A long text or a drawing people work on for hours | Save by itself every few seconds and say so: “Saved at 10:24”. |
+| A few fields in a Dialog | Save with the button of the Dialog. It asks about lost changes itself. |
+
+Don’t mix the first two in one group. If a switch stands between fields with a save button, nobody knows whether it already counts.
+
+## Building it
+
+### The save button
+
+Put “Save changes” below the fields it belongs to. It stays active even when nothing has changed. A press then does no harm, but a gray button makes people wonder what is wrong.
+
+### What is not saved yet
+
+Compare the fields with the last saved version. As long as they differ, say so next to the button and offer “Discard”, which brings the saved version back.
+
+### Leaving the page
+
+When people want to leave with changes that are not saved, ask with an Alert Dialog in the tone `warning`. Offer “Keep editing” and “Leave”. Without changes, never ask.
+
+Your router knows about the links in your app, but not about a closed tab. For that, use the question of the browser. Its words cannot be changed.
+
+```tsx title="use-unsaved-warning.ts"
+import { useEffect } from 'react';
+
+/** Asks before the tab is closed or loaded again, as long as something is not saved. */
+export function useUnsavedWarning(isChanged: boolean) {
+  useEffect(() => {
+    if (!isChanged) return;
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', ask);
+    return () => window.removeEventListener('beforeunload', ask);
+  }, [isChanged]);
+}
+```
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Something has changed | A line below the button says so, and “Discard” appears. |
+| Saving | The button shows it. People can already read on. |
+| Saved | A Toast confirms it, and the page stays where it is. |
+| It fails | A Toast with “Retry” stays, and the changes stay in the fields. |
+| Leaving with changes | A question comes first. After “Keep editing” everything is still in the fields. |
+| A switch that cannot be saved | It jumps back, and a Toast says why. |
+
+## Content
+
+| Text | Rule | Example |
+| --- | --- | --- |
+| Button | Say what is saved. | “Save changes” |
+| State | A whole sentence. | “You have changes that are not saved.” |
+| Question | Name what people are about to do. | “Leave without saving?” |
+| Answers | Two verbs that explain themselves. | “Leave” and “Keep editing”, never “Yes” and “No” |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>The line with the state has `role="status"`, so screen readers hear when something changes.</ListItem>
+  <ListItem>In the question, the focus starts on “Keep editing”. An Enter by accident loses nothing.</ListItem>
+  <ListItem>After saving, the focus stays on the button. People can go on from there.</ListItem>
+</List>
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Say when something is not saved yet.',
+      'Ask before changes get lost.',
+      'Keep switches and fields with a save button in separate groups.',
+    ],
+    dont: [
+      'Ask when nothing has changed. The question loses its meaning.',
+      'Move people to another page after saving. They may want to change more.',
+      'Save by itself without saying so. People look for the button.',
+    ],
+  }}
+/>

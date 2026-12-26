@@ -1,0 +1,60 @@
+---
+title: Settings
+excerpt: "One page for everything people can change about their account, in sections they can take in at a glance."
+type: screen
+area: patterns
+order: 10
+keywords: [account, profile, preferences, notifications]
+related: [/docs/patterns/save-changes, /docs/patterns/delete, /docs/patterns/form, /docs/components/switch, /docs/components/navigation]
+---
+
+## Try it
+
+Change the name and save it. Then look at the end of the page, where the account can be deleted.
+
+<ScreenExample name="settings" component="SettingsScreen" />
+
+## What it is made of
+
+The page stands in the frame of the app. Each section has a heading and one sentence that says what it is about.
+
+| Part | Built with | Rules in |
+| --- | --- | --- |
+| Frame | Side Navigation, App Header and Bottom Tab Bar | [Navigation](/docs/components/navigation) |
+| Profile | Form with “Save changes” | [Save changes](/docs/patterns/save-changes) |
+| Notifications | Switches that count at once | [Save changes](/docs/patterns/save-changes) |
+| Delete account | Danger Button and Alert Dialog | [Delete](/docs/patterns/delete) |
+
+The order goes from what people change often to what they do once. Whatever cannot be undone stands last.
+
+## On a phone
+
+The tab bar takes the place of the side navigation. The sections stay below each other, and the switches stand at the end of their line, in reach of the thumb.
+
+If there are more than about 5 sections, give each one a page of its own and start with a list of them.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| The profile changes | A line says that it is not saved, and “Discard” appears. |
+| A switch changes | It counts at once. No button and no message are needed. |
+| Deleting the account | A question says what is lost. The text above it says what has to stay. |
+| Going to another page | With changes that are not saved, a question comes first. |
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Say in one sentence what a section is for.',
+      'Give each form its own button, right below its fields.',
+      'Keep a short line length. A field over the whole width is hard to read.',
+    ],
+    dont: [
+      'Put one “Save” at the end of the whole page. Nobody knows what it saves.',
+      'Hide “Delete account”. People have a right to it.',
+      'Mix switches and fields in one section.',
+    ],
+  }}
+/>
