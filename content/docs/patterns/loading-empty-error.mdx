@@ -1,0 +1,90 @@
+---
+title: Loading, empty and error
+excerpt: "A list is more than its entries. Plan what people see while it loads, when it is empty and when it fails."
+type: task
+area: patterns
+order: 8
+keywords: [skeleton, spinner, empty state, no data, offline]
+related:
+  [/docs/components/empty-state, /docs/components/progress, /docs/components/list-view, /docs/components/table, /docs/patterns/filter-a-list, /docs/patterns/give-feedback]
+---
+
+## Try it
+
+Switch between the four states. In “Error”, press “Try again” to see how they follow each other.
+
+<Example>
+  <MemberList />
+</Example>
+
+## When to use
+
+Everything that comes from a server has these four states: a list, a table, a card, a whole page. If you plan only the full one, the other three happen by accident.
+
+| Situation | What to do |
+| --- | --- |
+| Content is on its way, and you know its shape | Show gray rows in that shape. |
+| One action is running, such as saving | Show it in the button that started it. |
+| It takes longer than 10 s, such as an upload | Show a Progress bar, and let people go on meanwhile. |
+| Nothing is there yet | Show an Empty State that explains what will be here, with the first step. |
+| A filter leaves nothing | Show an Empty State that leads back. |
+| It could not be loaded | Show an Empty State of the type `error` with “Try again”. |
+
+## Building it
+
+### Loading
+
+Wait about 300 ms before you show anything. Most answers are faster, and gray rows that only flash make a page feel slower. Load only the part that is missing: the heading, the filters and the menu stay.
+
+### Empty
+
+There are two kinds of empty. The first time, tell people what this place is for and give them the first step. When everything is done, say so and leave it at that.
+
+### Error
+
+Say what could not be loaded and that nothing is lost, if that is true. Offer “Try again” in the same place. If only one part of a page fails, show the error there and leave the rest alone.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Loading | The gray rows are as high as the real ones, so nothing jumps when they arrive. |
+| Loading again | The old entries stay until the new ones are here. |
+| Loading more at the end | Gray rows appear only there. |
+| Try again | The gray rows come back, then the list or the error. |
+| No connection | What is already on the screen stays readable. |
+
+## Content
+
+| Text | Rule | Example |
+| --- | --- | --- |
+| First time | What will be here, and the first step. | “Invite people to work on projects together.” |
+| All done | Say it in a few words. | “No open invoices” |
+| Error | What failed, in plain words. | “The members could not be loaded” |
+| Button | The step itself. | “Invite people”, “Try again” |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>`isLoading` sets `aria-busy` on the list, so screen readers know that something is coming.</ListItem>
+  <ListItem>Gray rows are hidden from screen readers. They hold no text.</ListItem>
+  <ListItem>The Empty State has real text and not only a picture.</ListItem>
+  <ListItem>With reduced motion, the gray rows do not move.</ListItem>
+</List>
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Plan all four states before you build the list.',
+      'Keep everything in place that is already there.',
+      'Give every empty or broken place one next step.',
+    ],
+    dont: [
+      'Cover the whole page with a spinner for one list.',
+      'Write “No data”. It says neither why nor what to do.',
+      'Show the code of an error. People cannot do anything with “500”.',
+    ],
+  }}
+/>

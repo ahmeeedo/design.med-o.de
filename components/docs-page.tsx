@@ -82,11 +82,11 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   const headings: string[] = [];
   const outline: { id: string; label: string }[] = [];
   const usedBlocks: string[] = [];
-  // The live examples stand on the Guidelines tab of a component; scripts/example-code.mjs has written their code.
-  const withExamples = doc.type === 'component' && doc.tab?.slug === 'guidelines';
+  // Live examples stand on the Guidelines tab of a component and on a pattern; scripts/example-code.mjs has written their code.
+  const examplePage = doc.type === 'component' && doc.tab?.slug === 'guidelines' ? doc.slug : doc.type === 'task' || doc.type === 'screen' ? `pattern-${doc.slug}` : undefined;
   const { default: Content } = await evaluate(doc.file, {
     ...runtime,
-    remarkPlugins: [remarkGfm, ...(withExamples ? [[remarkExampleCode, { page: doc.slug }] as [typeof remarkExampleCode, { page: string }]] : [])],
+    remarkPlugins: [remarkGfm, ...(examplePage ? [[remarkExampleCode, { page: examplePage }] as [typeof remarkExampleCode, { page: string }]] : [])],
     rehypePlugins: [rehypeCodeMeta, [rehypeSections, { headings, outline, blocks: Object.keys(DATA_BLOCKS), usedBlocks }]],
   });
   // A data block's sections follow the "##" sections; pages put their blocks after the text.

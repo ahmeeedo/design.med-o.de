@@ -1,5 +1,6 @@
 /**
- * Finds the live examples of a content file that get “Show code”: every <Example> and <Variant>, in document order.
+ * Finds the live examples of a content file that get “Show code”: every <Example>, <Variant> and
+ * <ScreenExample>, in document order.
  * The position in that list is the id of an example. scripts/example-code.mjs writes the code of each id before the
  * build, and the remark plugin here hands the id to the block (component-example.tsx, variants.tsx), so both count
  * the same way. `noCode` on a block leaves it out: a drawing whose code helps nobody. Do and don't pairs get none: they are about words, not about code. No React; the script loads this
@@ -21,7 +22,7 @@ export interface MdxElement {
   position?: { start: { offset?: number }; end: { offset?: number } };
 }
 
-const FRAMES = new Set(['Example', 'Variant']);
+const FRAMES = new Set(['Example', 'Variant', 'ScreenExample']);
 
 /** The example blocks of a tree, in document order. */
 export function exampleFrames(tree: MdxElement): MdxElement[] {
@@ -33,6 +34,9 @@ export function exampleFrames(tree: MdxElement): MdxElement[] {
   walk(tree);
   return found;
 }
+
+/** The component a <ScreenExample> names: it stands in a page of its own, so the block has no children. */
+export const screenOf = (frame: MdxElement) => (frame.name === 'ScreenExample' ? String(frame.attributes?.find((attribute) => attribute.name === 'component')?.value) : undefined);
 
 /** Whether a block says that its code helps nobody. */
 export const hasNoCode = (frame: MdxElement) => frame.attributes?.some((attribute) => attribute.name === 'noCode') ?? false;

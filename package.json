@@ -12,7 +12,7 @@
     "build": "next build && pagefind --site out --exclude-selectors \".medo-code-block\"",
     "lint": "eslint . --max-warnings 0 && next typegen && tsc --noEmit",
     "test:a11y": "playwright test a11y.spec hydration.spec",
-    "test:keyboard": "playwright test keyboard.spec reading.spec spec-images.spec",
+    "test:keyboard": "playwright test keyboard.spec reading.spec spec-images.spec patterns.spec",
     "test:screenshots": "playwright test screenshots.spec",
     "check:js-budget": "node scripts/js-budget.mjs",
     "check:links": "node scripts/check-links.mjs",

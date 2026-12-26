@@ -1,0 +1,58 @@
+---
+title: Sign in
+excerpt: "The way into an app: sign in, create an account and get a new password."
+type: screen
+area: patterns
+order: 9
+keywords: [login, log in, register, sign up, password, forgot password]
+related: [/docs/patterns/form, /docs/components/form, /docs/components/text-field, /docs/components/link]
+---
+
+## Try it
+
+Sign in with any address and a wrong password, then with `harbor-2026`. The links lead to a new account and to a new password.
+
+<ScreenExample name="sign-in" component="SignInScreen" />
+
+## What it is made of
+
+One column in the middle of the page, without a menu. People come here to do one thing, so nothing else asks for attention.
+
+| Part | Built with | Rules in |
+| --- | --- | --- |
+| Fields and button | Form, Text Field and Button | [Form](/docs/patterns/form) |
+| Password | Text Field with the button “Show password” in `trailing` | [Text Field](/docs/components/text-field) |
+| Wrong email or password | `FieldErrors` with a message for the whole form | [Form](/docs/patterns/form) |
+| Ways to the other two pages | Link | [Link](/docs/components/link) |
+
+Set `autoComplete` to `email` and `current-password`, and to `new-password` for a new account. Then the password manager fills in the fields and offers a strong password.
+
+## On a phone
+
+The column fills the width, and the button is as wide as the fields. Everything fits above the keyboard, because the logo is small and there is no picture.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Email or password is wrong | One message above the fields. It does not say which of the two, so strangers cannot find out who has an account. |
+| Going to another view | The address stays in the field, and the focus goes to the new heading. |
+| A new password is asked for | The answer is the same, whether the address has an account or not. |
+| Signed in | The page opens that people wanted to see in the first place. |
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Let people see their password.',
+      'Allow pasting into every field. Password managers need it.',
+      'Say how long a link works.',
+    ],
+    dont: [
+      'Ask for the password twice. “Show password” does the job.',
+      'Demand a capital letter, a number and a sign. A longer password is safer and easier to remember.',
+      'Delete the address after a mistake.',
+    ],
+  }}
+/>

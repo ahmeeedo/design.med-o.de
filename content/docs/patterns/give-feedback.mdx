@@ -1,0 +1,94 @@
+---
+title: Give feedback
+excerpt: "Answer every action in the right place: where people look, for as long as they need it."
+type: task
+area: patterns
+order: 7
+keywords: [notification, message, toast, alert, banner]
+related:
+  [/docs/components/toast, /docs/components/alert, /docs/components/alert-dialog, /docs/patterns/form, /docs/patterns/delete, /docs/patterns/loading-empty-error]
+---
+
+## Try it
+
+Each button lets something else happen. Watch where the answer appears and how long it stays.
+
+<Example>
+  <FeedbackPlaces />
+</Example>
+
+## When to use
+
+Start with what people can see anyway. If they check off a task and the check appears, that is the answer, and a message on top is only noise.
+
+| Situation | What to do |
+| --- | --- |
+| The result is visible, such as a switch that moves | Say nothing more. |
+| Something worked, and people cannot see it | Show a Toast. It leaves after 5 s. |
+| Something failed that people started | Show a Toast that stays, with “Retry”. |
+| One field is wrong | Show the message at the field. |
+| Something is true for the whole page, such as a trial that ends | Show an Alert at the top of the content. |
+| Something is about to be lost for good | Ask first in an Alert Dialog. |
+
+## Building it
+
+### One message, one place
+
+Choose one place per message. A Toast and an Alert that say the same make people read twice and trust neither.
+
+### How long it stays
+
+A message about something that worked may leave by itself. A message people have to act on stays until they do. Set `persistent` on such a Toast.
+
+### The next step
+
+Offer the one step that helps: “Undo” after deleting, “Retry” after a failure, “Choose a plan” when the trial ends. Two steps are already a choice, and a choice belongs into the page.
+
+### How loud
+
+Interrupt people only when they could lose something. A question stops everything they do, so it is the loudest answer you have.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| A Toast appears | The focus stays where it is, and nothing moves. |
+| The pointer or the focus is on the Toast | It waits. |
+| Several toasts | They stand above each other, the newest at the bottom. |
+| An Alert appears | It pushes the content down, so it covers nothing. |
+| People close an Alert | It stays away until the reason changes. |
+
+## Content
+
+| Text | Rule | Example |
+| --- | --- | --- |
+| Something worked | The object and the result, no exclamation mark. | “Name saved” |
+| Something failed | What failed, in the words of the task. | “The name was not saved” |
+| A reason | Only if it helps people. | “Check your connection.”, never “Error 503” |
+| A step | A verb. | “Retry”, “Undo” |
+
+## Accessibility
+
+<List type="check" size="md">
+  <ListItem>Toasts are announced without taking the focus. F6 leads to them.</ListItem>
+  <ListItem>`announce` on an Alert tells screen readers about it when it appears later.</ListItem>
+  <ListItem>An icon and words say what kind of message it is. The color only supports them.</ListItem>
+  <ListItem>Whatever a Toast offers is possible somewhere else too, because it leaves.</ListItem>
+</List>
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Answer where people are looking.',
+      'Keep a message as long as it needs an answer.',
+      'Say what people can do next.',
+    ],
+    dont: [
+      'Confirm what people already see.',
+      'Let an error leave by itself. Whoever looks away misses it.',
+      'Use a dialog for good news. It takes a press to get rid of it.',
+    ],
+  }}
+/>

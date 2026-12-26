@@ -23,9 +23,10 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  * the shell itself went down to 257, as the sheets of the bar load with the first press. 307 since the
  * design system brings the error texts of the fields in two languages (0.31). 304 since the search dialog is a module
  * of its own that the browser fetches in its idle time, and the logos are plain images (Table 302.3, the shell 254). 305 since a
- * press on a Button counts when an error moves it away (Table 304.1).
+ * press on a Button counts when an error moves it away (Table 304.1). 308 since every pattern has a working
+ * example and the screens are pages of their own: the more modules a site has, the more they share (Table 306.4).
  */
-const BUDGET_KB = 305;
+const BUDGET_KB = 308;
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {

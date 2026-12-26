@@ -1,0 +1,60 @@
+---
+title: Checkout
+excerpt: "From the cart to the confirmation in a few steps, with the price in sight all the time."
+type: screen
+area: patterns
+order: 12
+keywords: [cart, order, payment, shipping, e-commerce, shop]
+related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/card, /docs/components/divider]
+---
+
+## Try it
+
+Place the order. Choose “Express” on the way and watch the total.
+
+<ScreenExample name="checkout" component="CheckoutScreen" />
+
+## What it is made of
+
+The page has no menu. The steps stand on one side, what people buy on the other.
+
+| Part | Built with | Rules in |
+| --- | --- | --- |
+| Steps | Stepper and one Form per step | [Multi-step form](/docs/patterns/multi-step-form) |
+| Delivery and payment | Radio groups, because people compare the options | [Radio](/docs/components/radio) |
+| Your order | Card with the total below a Divider | [Card](/docs/components/card) |
+| Check your order | One Card per step with “Change” | [Multi-step form](/docs/patterns/multi-step-form) |
+| Confirmation | Success Alert with the number of the order | [Give feedback](/docs/patterns/give-feedback) |
+
+For cards, use the page or the fields of your payment provider. So the numbers never reach your server.
+
+## On a phone
+
+The order moves below the steps. The last button says the total, so people see it right before they press.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Another delivery is chosen | The total changes at once. |
+| Changing an answer at the end | Only that step opens, then the last one again. |
+| Placing the order | The button shows it, and a second press does nothing. |
+| It fails | Everything stays. A Toast says that nothing was charged, if that is true. |
+| It worked | The confirmation takes the place of the form, with the number and the day it arrives. |
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Show all costs from the first step on.',
+      'Let people order without an account.',
+      'Write the total on the last button.',
+    ],
+    dont: [
+      'Add a cost in the last step. Nothing makes people leave faster.',
+      'Ask for a phone number without saying why.',
+      'Show ads or a newsletter before the order is placed.',
+    ],
+  }}
+/>

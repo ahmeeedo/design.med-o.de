@@ -114,7 +114,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap |
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content |
-| Patterns | Account, Form, Multi-step form, Search, Delete |
+| Patterns | Tasks: Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error. Screens: Sign in, Settings, Orders, Checkout |
 | Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Icon Button, Link, Menu, Toggle Button) · Forms (Checkbox, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, Pagination, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Code block, Image & Media, List, List View, Table, Tag) |
 
 Foundations, Patterns and Components follow the Storybook order; a page added there is added here.
@@ -195,7 +195,8 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Page type | Sections, in order | Comes from data |
 |---|---|---|
 | Component | Four tabs, each ending with Feedback (GitHub issue). Guidelines: playground with controls · overview (what, when, when not, the variants at a glance) · layout (anatomy image, sizes and when to use them, alignment and spacing) · content (typography and wording, do and don't) · variants and states in detail · related · Styling, after Carbon's specifications: color (element, property, token) · typography (font size, weight, token) · structure (spacing image with redlines, element, property, px/rem, token) · sizes · Code: import, parts, usage (working examples), props per part, notes, and a card that opens the component in Storybook · Accessibility: built in · keyboard · for designers · for developers · test results (axe and each screen reader, "Report a result") with the screen reader steps | Status, last update, keyboard table, screen reader steps and results, Storybook link |
-| Pattern | Overview (when, when not, decision table) · Anatomy · Building it (one block per part) · Behavior (validation, loading, errors, empty, mobile, with timings) · Content · Accessibility · Rules (do and don't) · Related · References | Linked components and their status |
+| Task (a pattern for one task, such as Delete) | Try it (a working example with its code) · When to use · Building it · Behavior · Content · Accessibility · Do and don’t · Related | Example code, related pages |
+| Screen (a pattern for a whole page, such as Orders) | Try it (the running page in a frame, for a computer and a phone) · What it is made of (each part with the task that has its rules) · On a phone · Behavior · Do and don’t · Related | Example code, related pages |
 | Foundation | Four tabs after Carbon, each ending with Feedback. Overview: the model (for Colors: layers, layering model in Light and Dark, terms, interaction states, accessibility) · Guidelines: free sections for the combinations (for Colors: surfaces, text on backgrounds, brand surfaces), then Light and Dark, do and don't, related · Tokens: every group as a table (Light, Dark, token, Light → Dark, usage) · Code: CSS, Tailwind, JavaScript | All token values and contrast pairs |
 | Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
 | Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
@@ -273,7 +274,7 @@ Five phases, each closed by a gate you sign off; dates follow once the repo is s
 | 1 Templates | Header, search, theme, navigation; one page per type | Templates approved |
 | 2 Content | Foundations, guides, patterns; Stable and Beta components | All checks green |
 | 3 Launch | design.med-o.de live, Storybook moves, old links forward, screen reader run | Site live |
-| 4 Grow | New patterns (loading, empty, notifications), contributions | – |
+| 4 Grow | New patterns, contributions | – |
 
 Phase 1 builds one page per type (Button, Form, Colors, Styling) and the three site pages before any migration, so the templates are proven on real content first.
 

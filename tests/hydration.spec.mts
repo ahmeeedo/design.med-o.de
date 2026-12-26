@@ -37,7 +37,7 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
         // Hydrated: React adds its fiber key to hydrated elements. Then wait until nothing loads any more, so content
         // that hydrates later (Suspense) has run too.
         await page.waitForFunction(() => {
-          const header = document.querySelector('header');
+          const header = document.querySelector('header, main');
           return !!header && Object.keys(header).some((key) => key.startsWith('__reactFiber'));
         });
         await page.waitForLoadState('networkidle');
