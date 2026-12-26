@@ -5,6 +5,9 @@
  *
  * Authoring, for copying into new pattern pages:
  *
+ *   The live example at the top: <Example><DeleteFiles /></Example>, a component of components/patterns/<page>.tsx that
+ *   is listed in components/patterns/examples.tsx. “Show code” hands out its file.
+ *
  *   Related components: <RelatedComponent component="Text Field" title="Field" subtitle="…" /> inside
  *   <Grid minItemSize="var(--medo-size-width-lg)">. Status badge and link come from the manifest; a wrong name fails
  *   the build. A related page that is not a component stays a <Card title subtitle href density="compact" />.
@@ -24,13 +27,17 @@
  */
 import type { MDXComponents } from 'mdx/types';
 import { Link, List, ListItem, Stack } from '@med-o/ui';
+import { Example } from '../component-example';
 import { DoDont } from '../do-dont';
+import * as examples from '../patterns/examples';
 import { RelatedComponent } from '../related-component';
 import { contentComponents } from './content';
 import { Paragraph, SpecImage } from './spec-image';
 
 export const patternsComponents: MDXComponents = {
   ...contentComponents,
+  ...examples,
+  Example,
   p: Paragraph,
   img: SpecImage,
   List,

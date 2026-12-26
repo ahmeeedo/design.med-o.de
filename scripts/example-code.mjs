@@ -1,6 +1,6 @@
 /**
- * The code behind the live examples of the component pages, for “Show code”: public/example-code/<page>.json with
- * { id: { code, tokens } } per page. Runs before `dev` and `build`. The page loads its file on the first press, so the
+ * The code behind the live examples of the component and pattern pages, for “Show code”: public/example-code/<page>.json
+ * with { id: { code, tokens } } per page; a pattern's file is pattern-<page>.json, because some share a component's name. Runs before `dev` and `build`. The page loads its file on the first press, so the
  * code costs nothing until somebody asks for it.
  *
  * The code is taken from the files the page renders, so it cannot differ from what runs:
@@ -23,6 +23,8 @@ import { getComponents } from '../components/manifest.ts';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CONTENT = join(ROOT, 'content/docs/components');
 const ROUTES = join(ROOT, 'app/docs/components');
+const PATTERNS = join(ROOT, 'content/docs/patterns');
+const PATTERN_EXAMPLES = join(ROOT, 'components/patterns');
 const OUT = join(ROOT, 'public/example-code');
 /** Fits the code block of the content column without scrolling sideways. */
 const FORMAT = { parser: 'typescript', singleQuote: true, printWidth: 84 };
@@ -150,20 +152,22 @@ const tagsIn = (jsx) => {
   return [...tags].filter((tag) => /^[A-Z]/.test(tag));
 };
 
-/** The code of one example: `jsx` is what stands between the tags of its block. */
-function codeOf(page, jsx) {
-  const route = join(ROUTES, page, '[[...tab]]');
+/** The files of a component's route that can hold an example. */
+const routeFiles = (page) => ['examples.tsx', 'playground.tsx', 'page.tsx'].map((file) => join(ROUTES, page, '[[...tab]]', file));
+
+/** The code of one example: `jsx` is what stands between the tags of its block, `sources` the files that can declare it. */
+function codeOf(sources, jsx) {
   const bundle = { imports: new Map(), statements: new Map() };
   const own = [];
   for (const tag of tagsIn(jsx)) {
-    const path = ['examples.tsx', 'playground.tsx', 'page.tsx'].map((f) => join(route, f)).find((f) => existsSync(f) && readSource(f).declarations.has(tag));
+    const path = sources.find((f) => existsSync(f) && readSource(f).declarations.has(tag));
     if (path) {
       own.push(tag);
       collect(path, tag, bundle);
     } else if (LIBRARY.has(tag)) {
       bundle.imports.set(tag, { from: LIBRARY.get(tag), form: 'named', spec: tag });
     } else {
-      throw new Error(`<${tag}> is neither in the route's examples nor in the library`);
+      throw new Error(`<${tag}> is neither in the page's examples nor in the library`);
     }
   }
   // Helpers before what uses them: files as they were reached last to first, statements in the order of their file.
@@ -188,31 +192,40 @@ const problems = [];
 let total = 0;
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-// A component page is a folder; index.mdx is the overview of the area.
-for (const page of readdirSync(CONTENT, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
-  const path = join(CONTENT, page, 'guidelines.mdx');
+
+/** Writes the code of one content file's examples to <name>.json. */
+async function writePage(name, file, sources) {
   // The front matter goes, as in docs-content.ts; the positions count from the text that is parsed.
-  const text = readFileSync(path, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+  const text = readFileSync(join(ROOT, file), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
   const examples = {};
   for (const [index, frame] of exampleFrames(processor.parse(text)).entries()) {
     const children = frame.children ?? [];
     if (!children.length || hasNoCode(frame)) continue;
     const jsx = text.slice(children[0].position.start.offset, children.at(-1).position.end.offset).trim();
     try {
-      const code = (await prettier.format(codeOf(page, jsx), FORMAT)).trimEnd();
+      const code = (await prettier.format(codeOf(sources, jsx), FORMAT)).trimEnd();
       examples[index + 1] = { code, tokens: await highlight(code, 'tsx') };
       total += 1;
     } catch (error) {
-      problems.push(`content/docs/components/${page}/guidelines.mdx, example ${index + 1}: ${error.message}\n    ${jsx.slice(0, 120)}`);
+      problems.push(`${file}, example ${index + 1}: ${error.message}\n    ${jsx.slice(0, 120)}`);
     }
   }
-  writeFileSync(join(OUT, `${page}.json`), JSON.stringify(examples));
+  if (Object.keys(examples).length || !name.startsWith('pattern-')) writeFileSync(join(OUT, `${name}.json`), JSON.stringify(examples));
 }
+
+// A component page is a folder; index.mdx is the overview of the area.
+for (const { name } of readdirSync(CONTENT, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+  await writePage(name, `content/docs/components/${name}/guidelines.mdx`, routeFiles(name));
+}
+for (const name of readdirSync(PATTERNS).filter((file) => file !== 'index.mdx').map((file) => file.replace(/\.mdx$/, ''))) {
+  await writePage(`pattern-${name}`, `content/docs/patterns/${name}.mdx`, [join(PATTERN_EXAMPLES, `${name}.tsx`)]);
+}
+
 /* The stages of the Playgrounds that are compositions, as modules of their own, for scripts/overlay-pictures.mjs. */
 const stages = {};
 for (const page of readdirSync(ROUTES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
   const stage = /stage: (\w+)/.exec(readFileSync(join(ROUTES, page, '[[...tab]]/page.tsx'), 'utf8'))?.[1];
-  if (stage) stages[page] = { stage, code: codeOf(page, `<${stage} />`) };
+  if (stage) stages[page] = { stage, code: codeOf(routeFiles(page), `<${stage} />`) };
 }
 mkdirSync(join(ROOT, 'generated'), { recursive: true });
 writeFileSync(join(ROOT, 'generated/playground-stages.json'), JSON.stringify(stages));

@@ -7,7 +7,7 @@
  * No React and no imports: scripts/check-content.mjs loads this file directly in Node.
  */
 
-export type PageType = 'guide' | 'reference' | 'pattern' | 'foundation' | 'component' | 'overview';
+export type PageType = 'guide' | 'reference' | 'pattern' | 'task' | 'foundation' | 'component' | 'overview';
 
 /** Page types whose content is a folder with one MDX file per tab. The first tab is the page route itself. */
 export type TabbedType = 'component' | 'foundation';
@@ -66,6 +66,8 @@ export const CONTENT_SCHEMA: Readonly<Record<string, SectionRule>> = {
     'Related',
     'References',
   ),
+  // A pattern for one task (delete, filter, save): the working example first, then its rules. Replaces 'pattern' page by page.
+  task: sections('Try it', 'When to use', 'Building it', 'Behavior', 'Content', 'Accessibility', "Do and don’t"),
   'foundation/overview': free,
   // The combinations come first under their own headings (Surfaces, Text on backgrounds …), as in Figma 132:4909.
   'foundation/guidelines': sections('Light and Dark', "Do and don’t", 'Related'),

@@ -49,6 +49,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 |---|---|
 | Guide | Goal · Steps · Examples · Pitfalls · Related |
 | Pattern | Overview · Anatomy · Building it · Behavior · Content · Accessibility · Rules · Related · References |
+| Pattern for one task (`type: task`, replaces Pattern page by page) | Try it (a live example from `components/patterns/<page>.tsx`, with Show code) · When to use · Building it · Behavior · Content · Accessibility · Do and don’t · Related from the front matter |
 | Foundation | Overview: free, at least one · Guidelines: free sections, then Light and Dark · Do and don’t · Related · Tokens: from data · Code: CSS · Tailwind · JavaScript |
 | Component | Guidelines: Overview · Layout · Content · Variants and states · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: Built in · Keyboard · For designers · For developers · Test results · Test with a screen reader |
 | Overview | Free, at least one section |

@@ -61,6 +61,7 @@ const PageFrontMatter = z.discriminatedUnion('type', [
   z.strictObject({ ...common, type: z.literal('guide'), figma: z.url().optional() }),
   z.strictObject({ ...common, type: z.literal('reference'), figma: z.url().optional() }),
   z.strictObject({ ...common, type: z.literal('pattern'), figma: z.url().optional() }),
+  z.strictObject({ ...common, type: z.literal('task') }),
   z.strictObject({ ...common, type: z.literal('foundation'), figma: z.url() }),
   z.strictObject({
     ...common,
