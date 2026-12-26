@@ -7,28 +7,11 @@ excerpt: What the Dialog does for accessibility, the keys it uses and how it is 
 
 <A11yNotes />
 
-An Alert Dialog differs in four points:
-
-<List type="check" size="md">
-  <ListItem>Its role is `alertdialog`: screen readers read the title and the text when it opens.</ListItem>
-  <ListItem>Focus starts on Cancel, so an accidental Enter never deletes, and returns to the trigger.</ListItem>
-  <ListItem>A press on the scrim never closes it, and it has no close button.</ListItem>
-  <ListItem>The icon shows the tone and is hidden from screen readers. The title carries the meaning.</ListItem>
-</List>
-
 ## Keyboard
 
 <KeyboardTable />
 
 When the body scrolls, it takes the focus as well, so the arrow keys scroll it. While a blocking action runs, Esc does nothing.
-
-An Alert Dialog holds only its two buttons:
-
-| Key | Action |
-| --- | --- |
-| Tab / Shift + Tab | Moves between the buttons. The focus stays inside. |
-| Esc | Cancels. The action does not run. |
-| Enter / Space | Runs the focused button. |
 
 ## For designers
 
@@ -36,7 +19,6 @@ An Alert Dialog holds only its two buttons:
 - Put the field people fill in first at the top. The focus starts there.
 - Keep the close button when there is no main action. It is then the only visible way out.
 - Don’t rely on red alone. Title and button say what gets deleted.
-- Write the Cancel button of an Alert Dialog as the safe answer. The focus starts there, and Esc chooses it.
 
 ## For developers
 

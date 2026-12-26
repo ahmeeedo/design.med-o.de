@@ -1,4 +1,4 @@
-/* Site footer: one line, a hairline on top; the links sit at the end of the container. */
+/* Site footer: one line that wraps on a phone, a hairline on top. */
 .footer {
   padding-block: var(--medo-space-4);
   border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);

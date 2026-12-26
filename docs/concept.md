@@ -115,7 +115,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content |
 | Patterns | Account, Form, Multi-step form, Search, Delete |
-| Components | Layout (Container, Grid, Stack) · Actions (Button, Icon Button, Link, Menu, Toggle Button) · Forms (Checkbox, Combobox, Date & Time, Form, Listbox, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, Pagination, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Code block, Image & Media, List, List View, Table, Tag) |
+| Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Icon Button, Link, Menu, Toggle Button) · Forms (Checkbox, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, Pagination, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Code block, Image & Media, List, List View, Table, Tag) |
 
 Foundations, Patterns and Components follow the Storybook order; a page added there is added here.
 
@@ -145,7 +145,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
 | On this page | The page's sections, current one marked; a rail from 1440 px, a disclosure under the hero below | OnThisPage |
-| Footer | Name, version, license · Updates, GitHub, Storybook, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
+| Footer | Version, license · GitHub, Imprint, Privacy; docs pages end with previous and next | Link, Pagination-style pair |
 
 ### Header
 

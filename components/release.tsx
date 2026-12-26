@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Badge, Button, Highlight, type BadgeTone } from '@med-o/ui';
 import { ChevronDown } from 'lucide-react';
 import type { Category, PackageName, Version, VersionEntry } from './changelog';
+import { RichText } from './rich-text';
 import styles from './release.module.css';
 
 export const GROUPS: { category: Category; label: string; tone: BadgeTone }[] = [
@@ -25,8 +26,8 @@ const PACKAGE_ORDER: PackageName[] = ['@med-o/ui', '@med-o/design-tokens'];
 
 const DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
-/** A summary as the designs show it: plain text. Changesets mark code with backticks, the only inline Markdown used. */
-export const plainSummary = (summary: string) => summary.replace(/`([^`]*)`/g, '$1');
+/** A summary as plain text, for the search and its bold matches. Changesets mark code with backticks, the only inline Markdown used. */
+const plainSummary = (summary: string) => summary.replace(/`([^`]*)`/g, '$1');
 
 /** Changes shown per group before "Show all N changes", as in Figma (0.7.0). */
 export const RELEASE_PREVIEW = 3;
@@ -46,7 +47,7 @@ export interface ReleaseProps {
 export function Release({ version, id, headingLevel = 2, query, preview = RELEASE_PREVIEW }: ReleaseProps) {
   const [expanded, setExpanded] = useState(false);
   const Heading = `h${headingLevel}` as const;
-  const packages = PACKAGE_ORDER.filter((pkg) => version.entries.some((entry) => entry.package === pkg));
+  const packages = PACKAGE_ORDER.filter((pkg) => version.entries.some((entry) => entry.packages.includes(pkg)));
   const groups = GROUPS.map((group) => ({ ...group, entries: version.entries.filter((e) => e.category === group.category) })).filter(
     (group) => group.entries.length > 0,
   );
@@ -105,7 +106,7 @@ function Change({ entry, query, hidden }: { entry: VersionEntry; query?: string;
   return (
     <li className={styles.change} hidden={hidden}>
       <p className={`medo-text-body-md ${styles.summary}`}>
-        <Highlight text={plainSummary(entry.summary)} query={query} all as="span" className={styles.match} />
+        {query ? <Highlight text={plainSummary(entry.summary)} query={query} all as="span" className={styles.match} /> : <RichText text={entry.summary} />}
       </p>
       <span className={styles.meta}>
         {entry.breaking && (
@@ -113,7 +114,11 @@ function Change({ entry, query, hidden }: { entry: VersionEntry; query?: string;
             Breaking
           </Badge>
         )}
-        <Badge size="sm">{PACKAGE_LABEL[entry.package]}</Badge>
+        {entry.packages.map((pkg) => (
+          <Badge key={pkg} size="sm">
+            {PACKAGE_LABEL[pkg]}
+          </Badge>
+        ))}
       </span>
     </li>
   );

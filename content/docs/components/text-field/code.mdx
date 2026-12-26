@@ -82,29 +82,6 @@ export function Password() {
 }
 ```
 
-### A number
-
-`NumberField` formats the value in the language of the person and rounds it to the step.
-
-```tsx
-import { useState } from 'react';
-import { NumberField } from '@med-o/ui/number-field';
-
-export function Budget() {
-  const [budget, setBudget] = useState(1200);
-  return (
-    <NumberField
-      label="Budget"
-      minValue={0}
-      step={100}
-      formatOptions={{ style: 'currency', currency: 'EUR' }}
-      value={budget}
-      onChange={setBudget}
-    />
-  );
-}
-```
-
 ## Props
 
 <PropsTables />

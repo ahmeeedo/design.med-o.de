@@ -73,7 +73,7 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 - **Pages without a sidebar center their column** (`Container`), as before; only the Showcase highlights leave it: a full-width area whose start padding equals the left edge of the centered container (`showcase.module.css`, `.bleed`), so the row starts in line with the sections and `Carousel bleed` takes it to the right edge of the screen. A mouse drags the carousel row. The Light and Dark compare is a React Aria slider: the picture is its track and the handle on the divider its thumb, so the same handle works with the pointer, the keyboard and a screen reader – no second control below it. The reasons above it use `ListRowIcon size="lg" tone="brand"`.
 - **Home runs off the screen:** the example wall has three columns of at least 320 px that grow with the screen (`example-wall.module.css`), cut by the right and bottom edge of the viewport (no bottom padding on `<main>` there); the intro starts one `section` gap (96 px) from the edge of the screen and from the wall; the header keeps the page margin. E-Commerce and Lifestyle are fetched in the browser's idle time, so the first tab switch shows them at once.
 - **Backdrop:** Home lays `gradient/aurora` over the page (`home.module.css`), and the header is `translucent` on every page so the backdrop continues under it. No other page has a backdrop; a Foundations page for the gradient on the site would come with the token's docs.
-- **The footer is one line with the legal links** (`components/site-footer.tsx`); Updates, GitHub and Storybook are in the header. It renders after `<main>` through `PageMain`, so on docs pages it sits in the page column and the sidebar stays in place to the end (`app/docs/layout.tsx`).
+- **The footer is one line** (`components/site-footer.tsx`): the version and the license, then GitHub and the legal links. Updates and Storybook are in the header. It renders after `<main>` through `PageMain`, so on docs pages it sits in the page column and the sidebar stays in place to the end (`app/docs/layout.tsx`).
 - **The Carousel and the Avatar show pictures of our own** (`scripts/example-pictures.mjs`): nine covers of invented albums and a portrait, drawn from primitive color tokens before every build into `public/example-pictures/`.
 - **Lifestyle examples show real songs and albums** (`components/examples/home-lifestyle.tsx`): titles, artists and lengths as released. The covers are `public/examples/covers/<artist>-<album>.jpg`, 600 × 600 px JPEGs re-encoded at quality 80 (about 25 to 150 kB).
 
@@ -120,13 +120,13 @@ The site shell (React, Next, header, search, theme select) loads about 250 kB, a
 | Area | Done | Left |
 |---|---|---|
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing | – |
-| Components | All 41 Beta pages (Alert Dialog is a part of Dialog), Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
+| Components | All 44 Beta pages, Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content (one page each) | – |
 | Patterns | Account, Form, Multi-step form, Search, Delete | A live example block (Figma) |
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap | – |
 | Overviews | `/docs/components`, `/docs/foundations`, `/docs/guides`, `/docs/patterns` | – |
 
-`order` in the front matter follows the docs tree of the concept, groups in order and alphabetical inside a group: Container 1, Grid 2, Stack 3, Button 4, Icon Button 5, Link 6, Menu 7, Toggle Button 8, Checkbox 9, Combobox 10, Date & Time 11, Form 12, Listbox 13, Radio 14, Search 15, Select 16, Slider 17, Switch 18, Text Field 19, Upload 20, (Alert Dialog 21, a part of Dialog), Bottom Sheet 22, Dialog 23, Drawer 24, Popover 25, Tooltip 26, Alert 27, Badge 28, Empty State 29, Progress 30, Toast 31, Breadcrumbs 32, Navigation 33, On this page 34, Pagination 35, Stepper 36, Tabs 37, Accordion 38, Avatar 39, Bulk Action Bar 40, Card 41, Carousel 42, Code block 43, Image & Media 44, Inline code 45, List 46, List View 47, Table 48, Tag 49.
+`order` in the front matter follows the docs tree of the concept, groups in order and alphabetical inside a group: Container 1, Divider 2, Grid 3, Stack 4, Button 5, Icon Button 6, Link 7, Menu 8, Toggle Button 9, Checkbox 10, Combobox 11, Date & Time 12, Form 13, Listbox 14, Number Field 15, Radio 16, Search 17, Select 18, Slider 19, Switch 20, Text Field 21, Upload 22, Alert Dialog 23, Bottom Sheet 24, Dialog 25, Drawer 26, Popover 27, Tooltip 28, Alert 29, Badge 30, Empty State 31, Progress 32, Toast 33, Breadcrumbs 34, Navigation 35, On This Page 36, Pagination 37, Stepper 38, Tabs 39, Accordion 40, Avatar 41, Bulk Action Bar 42, Card 43, Carousel 44, Code Block 45, Image & Media 46, Inline Code 47, List 48, List View 49, Table 50, Tag 51.
 
 How the component pages are built, different from the plan below:
 
@@ -162,7 +162,7 @@ Open, found while writing the pages:
 
 Design system 0.26 is in, and the texts follow it: the sheet form of Dialog links its description, the upload percent follows the language ("67%"), English placeholders have no space before the ellipsis and German ones do, content tables stack below 640 px, List View, Slider, Upload and Accordion use the disabled colors instead of 50 % opacity, an image shows before hydration with a blurred preview behind it, and Carousel autoplay waits for Play under reduced motion. The a11y spec no longer needs the code block as its example for waiting on hydration.
 
-Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. `formatShortcut` and `errorMessage` are on the Code tabs of Tooltip and Dialog now.
+Not on the pages yet: `formatShortcut` from `@med-o/ui/tooltip`, Alert Dialog `errorMessage`, Combobox `aria-busy` while loading. `formatShortcut` and `errorMessage` are on the Code tabs of Tooltip and Alert Dialog now.
 
 ### Readability and content blocks
 
@@ -193,12 +193,13 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Tables from the packages:** Component status (`components/status-table.tsx`) and Migration (`components/migration-steps.tsx`) are generated from the manifest and the changelogs. A breaking change without an “Update:” sentence shows up on Migration at once.
 - **Redirects** are the `rewrite` lines in `nginx.conf`. `scripts/serve-out.mjs` reads them from there, so the tests follow the same rules. Links on the site go to the page itself, never to a redirect (`check:links`).
 - **Positioning:** one sentence everywhere, “An open-source design system for digital products: tokens, styles and React components.” It stands on Home, on the Introduction and in `components/site-metadata.ts`.
-- **Pictures of open overlays** (`scripts/overlay-pictures.mjs`, `components/component-picture.tsx`): the examples of Dialog, Drawer, Bottom Sheet, Menu, Popover, Toast and Tooltip are triggers, so before every build the script mounts each example in jsdom, presses its trigger and keeps the HTML of what opens. The example frame shows it above the live trigger. The Playground has a picture for every setting that changes the look (`public/playground-pictures/`, loaded with the first change). A new overlay page is one line in `PAGES`; an example that opens nothing fails the build.
+- **Pictures of open overlays** (`scripts/overlay-pictures.mjs`, `components/component-picture.tsx`): the examples of Alert Dialog, Dialog, Drawer, Bottom Sheet, Menu, Popover, Toast and Tooltip are triggers, so before every build the script mounts each example in jsdom, presses its trigger and keeps the HTML of what opens. The example frame shows it above the live trigger. The Playground has a picture for every setting that changes the look (`public/playground-pictures/`, loaded with the first change). A new overlay page is one line in `PAGES`; an example that opens nothing fails the build.
 - **Examples lead nowhere** (`components/example-sandbox.tsx`): a link in an example, or in what it opens, is cancelled.
 - **Headings are links** (`components/heading.tsx`, `components/heading-links.tsx`): every `##` and `###` has an id, and a click copies its address. A block that renders a heading uses `<Heading level id>`.
 - **Search** (`components/site-search.tsx`): results keep the order of Pagefind, one per page, with the area as a label. `keywords` in the front matter are the other names of a page (“dropdown” for Select). A result opens at the section that matches. The dialog loads in the browser's idle time, not with the page.
 - **Focus and position** (`components/route-focus.tsx`, `components/docs-nav.tsx`, `app/providers.tsx`): after a page change the focus goes to the title, after a tab change it stays on the tab and the page does not move. The sidebar keeps its place and brings a hidden current page into view.
 - **Print** (`app/print.css`): text and examples without the frame of the site, always in Light.
+- **Related pages** (`components/related-pages.tsx`): `related` in the front matter gives a page cards at its end. A page that says why something is related writes its own “## Related”; both at once stop the build.
 - **Principles** (`components/principles.tsx`): the first block of a foundation's Overview tab, `<Principles>` with `<Principle title>`.
 - **Generated files:** `npm run generate` writes everything in `generated/`, `public/example-code/` and `public/playground-pictures/`; it runs before `dev` and `build`.
 - **Breakpoints in em** (from design system 0.33): media queries are written in em (`40em` for 640 px), container queries in rem, in the library and in the CSS of this site. With a larger font in the browser the layout for smaller screens starts earlier. Check it with a default font size of 24 px at 1280, 900 and 390 px: nothing may scroll sideways.
@@ -223,7 +224,7 @@ Goal: every foundation, guide and pattern page and every Stable and Beta compone
 | Patterns | Account, Multi-step form, Search, Delete (Form exists) | `apps/storybook/src/patterns/*` |
 | Components | 41 Beta components (Button, the only Stable one, exists) | Stories and their `medo` parameters, through the manifest |
 
-The 41 Beta components by group: Layout 3 (Container, Grid, Stack) · Actions 4 (Icon Button, Link, Menu, Toggle Button) · Forms 11 (Checkbox, Combobox, Date & Time, Listbox, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays 5 (Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback 5 (Alert, Badge, Empty State, Progress, Toast) · Navigation 4 (Breadcrumbs, Navigation, Pagination, Tabs) · Data display 9 (Accordion, Avatar, Bulk Action Bar, Card, Image & Media, List, List View, Table, Tag).
+The 44 Beta components by group: Layout 4 (Container, Divider, Grid, Stack) · Actions 4 (Icon Button, Link, Menu, Toggle Button) · Forms 12 (Checkbox, Combobox, Date & Time, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays 6 (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback 5 (Alert, Badge, Empty State, Progress, Toast) · Navigation 4 (Breadcrumbs, Navigation, Pagination, Tabs) · Data display 9 (Accordion, Avatar, Bulk Action Bar, Card, Image & Media, List, List View, Table, Tag).
 
 Not in phase 2: the Experimental components – they got their pages in phase 3. The Experimental Quick search trigger is part of the Search page.
 
@@ -315,7 +316,7 @@ Open issues, filed in the design system repo, grouped by what they block:
 | Question | Proposal |
 |---|---|
 | Experimental components | Done in phase 3: each has its four tabs and an "Experimental" badge. |
-| Alert Dialog | One page with Dialog, as in Storybook; the docs tree lists Alert Dialog as a link to that section. |
+| Alert Dialog | A page of its own since design system 0.36, as in Storybook. |
 | Storybook MDX pages after the move | Stay until the launch; in phase 3 each one becomes a short page that links to the new one. |
 | Spec images | SVGs with token colors, inlined: `scripts/spec-svg.mjs` converts any export, the check keeps raw colors out. Diagrams of tokens are markup. |
 

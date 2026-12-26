@@ -19,7 +19,8 @@
  * default, in the order of the controls. It is written here, token by token, in the roles the library's highlighter
  * gives to JSX, so no highlighting code reaches the browser. A line below says that defaults are left out, because
  * otherwise a missing prop looks like a mistake (Tooltip: no `placement` for Top). A composition (a stage) shows the component with its
- * props and "…" for its content; the Code tab has the whole examples.
+ * props and "…" for its content, or without content when it takes none (`<NumberField />`); the Code tab has the whole
+ * examples. A function has no JSX, so its Playground shows no code (toast()).
  *
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
  * imports none and a page ships only its own component. The settings live in the query of the URL (`?variant=ghost`),
@@ -240,7 +241,7 @@ const LINE = 72;
  * The JSX for the current values, as text and as tokens in the roles the library's highlighter gives to JSX (tag
  * names constant, prop names function, "=" keyword, text values string, numbers and true/false constant).
  */
-function codeFor(tag: string, content: string, controls: PlaygroundControl[], values: Values): { code: string; tokens: CodeTokens } {
+function codeFor(tag: string, content: string | undefined, controls: PlaygroundControl[], values: Values): { code: string; tokens: CodeTokens } {
   const props: CodeToken[][] = [];
   for (const control of controls) {
     const value = values[control.name];
@@ -267,11 +268,15 @@ function codeFor(tag: string, content: string, controls: PlaygroundControl[], va
   const open: CodeToken[] = [{ content: '<' }, { content: tag, role: 'constant' }];
   const close: CodeToken[] = [{ content: '</' }, { content: tag, role: 'constant' }, { content: '>' }];
   const text = (line: CodeToken[]) => line.map((token) => token.content).join('');
-  const oneLine = [...open, ...props.flatMap((prop) => [{ content: ' ' }, ...prop]), { content: '>' }, { content: content }, ...close];
+  const end = content === undefined ? [{ content: ' />' }] : [{ content: '>' }, { content }, ...close];
+  const oneLine = [...open, ...props.flatMap((prop) => [{ content: ' ' }, ...prop]), ...end];
+  const lines = props.map((prop) => [{ content: '  ' }, ...prop]);
   const tokens =
     text(oneLine).length <= LINE
       ? [oneLine]
-      : [open, ...props.map((prop) => [{ content: '  ' }, ...prop]), [{ content: '>' }], [{ content: `  ${content}` }], close];
+      : content === undefined
+        ? [open, ...lines, [{ content: '/>' }]]
+        : [open, ...lines, [{ content: '>' }], [{ content: `  ${content}` }], close];
   return { code: tokens.map(text).join('\n'), tokens };
 }
 
@@ -280,6 +285,7 @@ export function Playground({
   stage: Stage,
   label,
   tag,
+  hasContent = true,
   controls,
   pictures,
 }: {
@@ -288,8 +294,10 @@ export function Playground({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each stage types the values it reads
   stage?: ComponentType<any>;
   label: string;
-  /** The component as the code names it ("IconButton"). */
-  tag: string;
+  /** The component as the code names it ("IconButton"); none for a function, which shows no code. */
+  tag?: string;
+  /** False for a component that takes no children, such as a field. */
+  hasContent?: boolean;
   controls: PlaygroundControl[];
   /** For a component that is a trigger: what it opens; see playground-picture.tsx. */
   pictures?: OverlayPictures;
@@ -331,7 +339,7 @@ export function Playground({
   const inSheet = phone ? shown : more;
   const changed = inSheet.filter((control) => values[control.name] !== control.default).length;
   const reset = () => writeValues(controls, Object.fromEntries(controls.map((c) => [c.name, c.default])));
-  const { code, tokens } = codeFor(tag, Stage ? '…' : label, shown, values);
+  const { code, tokens } = codeFor(tag ?? '', !hasContent ? undefined : Stage ? '…' : label, shown, values);
 
   /**
    * Opens the settings where the stage stays in view. From 640 px the Popover needs room below the bar; on a phone
@@ -392,10 +400,14 @@ export function Playground({
           </div>
         )}
       </div>
-      <div translate="no">
-        <CodeBlock code={code} tokens={tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
-      </div>
-      <p className={`medo-text-caption medo-text-secondary ${styles.hint}`}>A prop that keeps its default is left out of the code.</p>
+      {tag && (
+        <>
+          <div translate="no">
+            <CodeBlock code={code} tokens={tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
+          </div>
+          <p className={`medo-text-caption medo-text-secondary ${styles.hint}`}>A prop that keeps its default is left out of the code.</p>
+        </>
+      )}
     </div>
   );
 }

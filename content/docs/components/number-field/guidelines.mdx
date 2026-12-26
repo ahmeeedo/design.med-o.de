@@ -1,0 +1,138 @@
+---
+title: Number Field
+excerpt: Takes a number with a format, such as a price or a percentage, and keeps it between its limits.
+type: component
+component: Number Field
+status: beta
+storybookId: components-forms-number-field--docs
+area: components
+order: 15
+group: Forms
+keywords: [number input, amount, price, currency, percent, quantity, spinner]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Number Field takes an amount: a quantity, a price, a weight or a percentage. People type only the number. The field adds the currency or the unit and keeps the value between its limits.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A required number field for a budget with the value 2,400 euros and a description."
+  parts={[
+    { target: '.medo-field__label', name: 'Label', text: 'Names the amount.', at: 0.1 },
+    { target: '.medo-field__required', name: 'Required mark (optional)', text: 'An asterisk on a field people have to fill in.' },
+    { target: '.medo-input', name: 'Field', text: 'Holds the number with its currency or unit.', side: 'right' },
+    { target: '.medo-field__description', name: 'Description (optional)', text: 'Says the limits. An error message takes its place.', side: 'bottom', at: 0.2 },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <NumberField label="Budget" isRequired description="At least €100" defaultValue={2400} minValue={100} step={100} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} />
+  </div>
+</Anatomy>
+
+### Sizes
+
+`md` is the default. Use one size for all fields of a form.
+
+<Measure
+  label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-input--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-input--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-input--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <Stack gap="group" style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+    <NumberField size="sm" aria-label="Small example" defaultValue={12} />
+    <NumberField aria-label="Medium example" defaultValue={12} />
+    <NumberField size="lg" aria-label="Large example" defaultValue={12} />
+  </Stack>
+</Measure>
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Dense areas: filter bars, toolbars, table rows. |
+| `md` | 40 px | The default, for forms and dialogs. |
+| `lg` | 48 px | Screens made for touch. |
+
+### Alignment and spacing
+
+It looks like a [Text Field](/docs/components/text-field) and stands in the same column. Make it narrower when only a few digits fit in, so the width hints at the amount.
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Label, field and the text below | 4 px | `space-1` |
+| Field to the next field | 24 px, on a phone 16 px | `layout-gap-fields` |
+| Number to the edge of the field | 12 px, in `lg` 16 px | `space-3`, `space-4` |
+
+The number stands at the start, like the text in every other field. In a table of amounts the column is aligned at the end instead.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A noun, 1–3 words: “Monthly budget”. No unit when the field shows it. |
+| Number | `body-sm`, in `lg` `body-md` | In the format of the language: €2,400 or 2.400 €. |
+| Description | `body-sm` | The limits or the step: “1 to 99”. |
+| Error | `body-sm` | What is allowed: “Order at most 99.” |
+
+<DoDont>
+  <Do caption="The unit stands in the field, and the limits stand below it.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}>
+      <NumberField label="Parcel weight" description="Up to 31.5 kg" defaultValue={12.5} minValue={0} maxValue={31.5} step={0.5} formatOptions={{ style: 'unit', unit: 'kilogram' }} />
+    </div>
+  </Do>
+  <Dont caption="People have to guess the unit and the limit.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}>
+      <NumberField label="Weight" defaultValue={12.5} />
+    </div>
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Plain" body="For a quantity. Digits get a separator from a thousand on.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField label="Seats" defaultValue={1200} minValue={1} /></div>
+  </Variant>
+  <Variant title="Currency" body="The symbol and its place follow the language.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField label="Price" defaultValue={49.9} minValue={0} formatOptions={{ style: 'currency', currency: 'EUR' }} /></div>
+  </Variant>
+  <Variant title="Percent" body="People type 15, and the app gets 0.15.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField label="Discount" defaultValue={0.15} minValue={0} maxValue={1} step={0.05} formatOptions={{ style: 'percent' }} /></div>
+  </Variant>
+  <Variant title="Unit" body="For a weight, a length or a time.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField label="Distance" defaultValue={40} minValue={0} step={5} formatOptions={{ style: 'unit', unit: 'kilometer' }} /></div>
+  </Variant>
+</Variants>
+
+A value outside the limits jumps to the nearest one when people leave the field. When they should decide themselves, the field keeps the value and shows a message instead. Say the limits below the field in both cases.
+
+### States
+
+<States>
+  <State name="Default" text="Ready to type."><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={2} /></div></State>
+  <State name="Hover" text="The border gets darker. Touch has no hover." target=".medo-input"><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={2} /></div></State>
+  <State name="Focus" text="A blue border. The arrow keys change the value." target=".medo-input"><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={2} /></div></State>
+  <State name="Disabled" text="Can’t be used, and Tab skips it."><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={2} isDisabled /></div></State>
+  <State name="Read-only" text="Can be read and copied, but not changed."><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={2} isReadOnly /></div></State>
+  <State name="Invalid" text="A red border and a message that says what is allowed."><div style={{ inlineSize: 'var(--medo-size-width-md)' }}><NumberField label="Quantity" defaultValue={120} isInvalid errorMessage="Order at most 99." /></div></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Text Field" subtitle="Takes digits that are no amount, such as a postal code." />
+  <RelatedComponent component="Slider" subtitle="Finds a rough value by dragging." />
+  <RelatedComponent component="Form" subtitle="Checks the fields and shows their errors." />
+  <RelatedComponent component="Date & Time" subtitle="Takes dates and times." />
+</Grid>

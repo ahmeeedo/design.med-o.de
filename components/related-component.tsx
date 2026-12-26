@@ -37,7 +37,7 @@ export async function RelatedComponent({ component, title, subtitle }: RelatedCo
 }
 
 /** Names in the rules that are a part of a page with another title. */
-const PARTS: Record<string, string> = { 'Alert Dialog': 'dialog', 'Button Group': 'button', 'Toggle Button Group': 'toggle-button', Skeleton: 'progress', Spinner: 'progress', Image: 'image-and-media' };
+const PARTS: Record<string, string> = { 'Button Group': 'button', 'Toggle Button Group': 'toggle-button', Skeleton: 'progress', Spinner: 'progress', Image: 'image-and-media' };
 
 let names: Promise<Map<string, string>> | undefined;
 /** Every name a rule may use, with the page it leads to. */
@@ -49,7 +49,7 @@ const componentLinks = () =>
       if (!page) throw new Error(`related-component.tsx: no component page "${slug}"`);
       return page.pageHref;
     };
-    const own = { 'Alert Dialog': '#alert-dialog', 'Button Group': '#button-group' } as Record<string, string>;
+    const own = { 'Button Group': '#button-group' } as Record<string, string>;
     return new Map([...pages.map((doc): [string, string] => [doc.title, doc.pageHref]), ...Object.entries(PARTS).map(([name, slug]): [string, string] => [name, href(slug) + (own[name] ?? '')])]);
   }));
 

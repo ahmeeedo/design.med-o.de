@@ -47,7 +47,7 @@ import { Variant, Variants } from '../variants';
 import { Anatomy } from '../spec/anatomy';
 import { Measure } from '../spec/measure';
 import type { DocPage } from '../docs-content';
-import { getComponent, getComponents, shownWith, type ManifestComponent } from '../manifest';
+import { getComponent, type ManifestComponent } from '../manifest';
 import { playgroundPictures } from '../overlay-pictures';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { RelatedComponent } from '../related-component';
@@ -170,16 +170,16 @@ function PlaygroundBlock({ page, entry, components, options }: { page: string; e
   if (!entry.playground && !options.stage) return null;
   const controls = playgroundControls(entry, options.controls, options.when);
   const name = entry.import.name;
-  // The code names the component by its export; a page without one (a composition only) by its page name, as one word.
-  const tag = name ?? entry.name.replaceAll(' ', '');
-  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={tag} controls={controls} pictures={playgroundPictures(page)} />;
+  // The manifest leaves out the children that a Table takes from React Aria.
+  const hasContent = name === 'Table' || Boolean(entry.parts.find((part) => part.name === name)?.props.some((prop) => prop.name === 'children'));
+  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={name} hasContent={hasContent} controls={controls} pictures={playgroundPictures(page)} />;
   const component = name ? components[name] : undefined;
   if (!component) {
     throw new Error(
       `Playground for ${entry.name}: its route does not pass ${name ?? 'a component'} – import it from ${entry.import.path} in app/docs/components/<page>/[[...tab]]/page.tsx, or give the route a playground.stage.`,
     );
   }
-  return <Playground component={component} label={entry.name} tag={tag} controls={controls} />;
+  return <Playground component={component} label={entry.name} tag={name} hasContent={hasContent} controls={controls} />;
 }
 
 export const componentsComponents: MDXComponents = {
@@ -214,14 +214,12 @@ export async function componentsComponentsFor(doc: DocPage, components: RouteCom
   ].filter(Boolean);
   if (problems.length) throw new Error(`${doc.file.path}: front matter and manifest disagree – ${problems.join('; ')}`);
 
-  const entries = [entry, ...(await getComponents()).filter((component) => component.name !== entry.name && shownWith(component.name) === entry.name)];
-
   return {
     ...componentsComponents,
     ...components,
-    ImportCode: () => <ImportCode entries={entries} />,
-    PartsTable: () => <PartsTable entries={entries} />,
-    PropsTables: () => <PropsTables entries={entries} />,
+    ImportCode: () => <ImportCode entry={entry} />,
+    PartsTable: () => <PartsTable entry={entry} />,
+    PropsTables: () => <PropsTables entry={entry} />,
     Playground: () => <PlaygroundBlock page={doc.slug} entry={entry} components={components} options={playground} />,
     UsageWhen: () => <UsageWhen entry={entry} />,
     DoDont: ({ rules = entry.usage, children }: { rules?: DoDontRules; children?: ReactNode }) => <DoDont rules={rules} self={entry.name}>{children}</DoDont>,

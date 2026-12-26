@@ -1,0 +1,30 @@
+---
+tab: accessibility
+excerpt: What the Divider does for accessibility, why it takes no keys and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable focus={false} />
+
+## For designers
+
+- Give an area a heading when people need to find it. Screen readers list headings, but no lines.
+- Don’t let the line be the only sign that something changes. Its contrast is low on purpose.
+
+## For developers
+
+- Set `isDecorative` when the areas have headings or labels. Otherwise a screen reader says “separator” for something people already know.
+- Leave it out of a list. Between the items of a `ul` only `li` is allowed.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

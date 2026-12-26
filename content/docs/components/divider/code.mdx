@@ -1,0 +1,71 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Divider, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Between two areas. The gap of the Stack is the distance on both sides.
+
+```tsx
+import { Divider } from '@med-o/ui/divider';
+import { Stack } from '@med-o/ui/layout';
+
+export function Settings() {
+  return (
+    <Stack gap="group">
+      <section aria-labelledby="notifications">
+        <h2 id="notifications" className="medo-text-heading-md">
+          Notifications
+        </h2>
+      </section>
+      <Divider isDecorative />
+      <section aria-labelledby="delete">
+        <h2 id="delete" className="medo-text-heading-md">
+          Delete account
+        </h2>
+      </section>
+    </Stack>
+  );
+}
+```
+
+### In a row
+
+A vertical line is as high as the row.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Divider } from '@med-o/ui/divider';
+import { Stack } from '@med-o/ui/layout';
+
+export function Actions() {
+  return (
+    <Stack direction="horizontal" gap="content">
+      <Button variant="secondary">Export</Button>
+      <Divider orientation="vertical" />
+      <Button variant="ghost">Settings</Button>
+    </Stack>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- It renders on the server and needs no client component around it.
+- Don’t add a margin. Change the `gap` of the Stack instead.
+- In a Toolbar use `ToolbarSeparator`, which fits its height.
+
+<StorybookCard />

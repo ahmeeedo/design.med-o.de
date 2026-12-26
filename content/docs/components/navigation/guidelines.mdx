@@ -6,7 +6,7 @@ component: Navigation
 status: beta
 storybookId: components-navigation-navigation--docs
 area: components
-order: 33
+order: 35
 group: Navigation
 keywords: [header, navbar, app bar, sidebar, side navigation, tab bar, burger menu]
 ---
@@ -59,6 +59,34 @@ The links of an app:
   ]}
 >
   <NavigationListSpec />
+</Anatomy>
+
+The header of an app:
+
+<Anatomy
+  label="An app header with the page title Projects, a search button, a bell and the photo of the person who is signed in."
+  parts={[
+    { target: '.medo-app-header__title', name: 'Page title', text: 'The name of the page, the same as in the navigation.', side: 'left' },
+    { target: '.medo-app-header__actions .medo-button', name: 'Actions', text: 'For the whole app: search, news, the account.', side: 'bottom' },
+    { target: '.medo-app-header__actions .medo-avatar', name: 'Account', text: 'Always the last one.', side: 'right' },
+  ]}
+>
+  <NavigationAppHeaderSpec />
+</Anatomy>
+
+The tab bar of an app on a phone:
+
+<Anatomy
+  label="A bottom tab bar with Home, Projects, Tasks, Inbox and More. Home is the current page, and Inbox has a dot."
+  parts={[
+    { target: '.medo-tab-bar-item[aria-current]', name: 'Current page', text: 'Has a background behind its icon and a bold label.', side: 'left' },
+    { target: '.medo-tab-bar__entry:nth-child(2) .medo-tab-bar-item__icon', name: 'Icon', text: 'One per page.' },
+    { target: '.medo-tab-bar__entry:nth-child(3) .medo-tab-bar-item__label', name: 'Label', text: 'One word, always visible.', side: 'bottom' },
+    { target: '.medo-tab-bar-item__dot', name: 'Dot (optional)', text: 'Something is new.' },
+    { target: '.medo-tab-bar__entry:last-child .medo-tab-bar-item', name: 'More (optional)', text: 'Opens the other pages. A bar has 5 places.', side: 'right' },
+  ]}
+>
+  <NavigationTabBarSpec />
 </Anatomy>
 
 ### Sizes

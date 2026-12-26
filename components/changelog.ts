@@ -150,9 +150,10 @@ export function getReleases(): Promise<Release[]> {
   return cache;
 }
 
-/** An entry together with the package it belongs to. */
+/** An entry together with the packages it belongs to. */
 export interface VersionEntry extends ChangelogEntry {
-  package: PackageName;
+  /** One, or both when the same change is in both packages: the list then names it once. */
+  packages: PackageName[];
   /** Unique within the version, for React lists: one changeset commit can add several entries to a package. */
   key: string;
 }
@@ -184,9 +185,12 @@ export async function getVersions(): Promise<Version[]> {
       entries: [],
     };
     version.date ??= release.date;
-    version.entries.push(
-      ...release.entries.map((entry, index) => ({ ...entry, package: release.package, key: `${release.package}-${entry.commit}-${index}` })),
-    );
+    release.entries.forEach((entry, index) => {
+      // One changeset can name both packages; it then stands in both changelogs with the same words.
+      const same = version.entries.find((other) => other.commit === entry.commit && other.summary === entry.summary);
+      if (same) same.packages.push(release.package);
+      else version.entries.push({ ...entry, packages: [release.package], key: `${release.package}-${entry.commit}-${index}` });
+    });
     versions.set(release.version, version);
   }
   return [...versions.values()].filter((v) => v.entries.length > 0);

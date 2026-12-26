@@ -1,5 +1,5 @@
 /**
- * Copies the import of one part, in the Parts table of a Code tab: whoever needs only the Alert Dialog takes only that
+ * Copies the import of one part, in the Parts table of a Code tab: whoever needs only the Calendar takes only that
  * line. The block above the table has the imports that go together (components/api-blocks.tsx).
  */
 'use client';

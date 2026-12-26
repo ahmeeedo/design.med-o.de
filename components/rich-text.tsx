@@ -5,6 +5,9 @@
  */
 import { Code, Link } from '@med-o/ui';
 
+/** A sentence starts with a capital letter; the changesets continue after a colon in lowercase. Code stays as it is. */
+export const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export function RichText({ text }: { text: string }) {
   const parts = text.split(/(`[^`]+`|\[[^\]]+\]\(https:[^)]+\))/);
   return (

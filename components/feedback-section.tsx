@@ -16,7 +16,7 @@ export const FEEDBACK_ID = 'feedback';
 /** The box's texts when the page brings none. */
 const DEFAULT_TEXT = {
   title: 'Help us improve this page',
-  text: 'Something missing or wrong? Open an issue on GitHub or start a discussion.',
+  text: 'Something missing or wrong? Open an issue on GitHub.',
 };
 
 export function FeedbackSection({

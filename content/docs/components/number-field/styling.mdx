@@ -1,0 +1,74 @@
+---
+tab: styling
+excerpt: "The tokens behind the number field: it shares them with the Text Field, and adds figures of one width."
+---
+
+## Color
+
+The colors are those of the [Text Field](/docs/components/text-field/styling). The border carries the state.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Input | Background | `surface-default` |
+| Input | Border | `border-strong` |
+| Number | Text color | `text-primary` |
+| Placeholder | Text color | `text-secondary` |
+| Input: hover | Border | `border-strong-hover` |
+| Input: focus | Border, inner line | `focus-ring` |
+| Input: invalid | Border | `border-danger` |
+| Input: read-only | Background | `surface-subtle` |
+| Input: read-only | Border | `border-default` |
+| Input: disabled | Background | `action-disabled` |
+| Input: disabled | Border | `border-default` |
+| Number: disabled | Text color | `text-disabled` |
+| Label | Text color | `text-primary` |
+| Description | Text color | `text-secondary` |
+| Error text, error icon | Text color | `text-danger` |
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Number (`sm`, `md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Number (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Description, error text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+All digits have the same width (`font-variant-numeric: tabular-nums`), so the number does not shift while it changes.
+
+## Structure
+
+Size `md`. The width is the width of the container.
+
+<Measure
+  label="A number field in size md: 40 px high, 12 px padding at the start, and 4 px between the field and the label."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md' },
+    { kind: 'padding', target: '.medo-input', side: 'left', token: 'space-3', place: 'bottom' },
+    { kind: 'gap', from: '.medo-field__label', to: '.medo-input', axis: 'block', token: 'space-1', place: 'left' },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <NumberField label="Quantity" description="1 to 99" defaultValue={2} />
+  </div>
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Gap between label, input and text below | 4 / 0.25 | `space-1` |
+| Input | Height | 40 / 2.5 | `size-control-md` |
+| Input | Padding start, end | 12 / 0.75 | `space-3` |
+| Input | Border width | 1 / 0.0625 | `border-width-thin` |
+| Input | Border radius | 8 / 0.5 | `radius-md` |
+
+## Sizes
+
+| Size | Height | Padding | Text |
+| --- | --- | --- | --- |
+| `sm` | 32 px (`size-control-sm`) | 12 px (`space-3`) | `body-sm` |
+| `md` | 40 px (`size-control-md`) | 12 px (`space-3`) | `body-sm` |
+| `lg` | 48 px (`size-control-lg`) | 16 px (`space-4`) | `body-md` |
+
+## Classes and states
+
+<ClassesAndStates />

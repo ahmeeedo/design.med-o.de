@@ -43,7 +43,7 @@ const common = {
   area: z.enum(AREA_IDS),
   /** Position in the area's list in the sidebar, from 1; 0 is the overview of the area, index.mdx. */
   order: z.number().int().nonnegative(),
-  /** Hrefs of related pages. */
+  /** Hrefs of related pages, shown as cards at the end (related-pages.tsx). For a page without its own “## Related”. */
   related: z.array(z.string().min(1)).optional(),
   /** Other words people search for (“dropdown” for Select). The search finds the page by them; nobody sees them on it. */
   keywords: z.array(z.string().min(1)).optional(),

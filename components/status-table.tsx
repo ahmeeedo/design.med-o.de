@@ -6,7 +6,7 @@
 import { Badge, Link, StaticTable } from '@med-o/ui';
 import { getVersions } from './changelog';
 import { getDocs } from './docs-content';
-import { getComponents, shownWith, type ManifestComponent } from './manifest';
+import { getComponents, type ManifestComponent } from './manifest';
 import { STATUS } from './status';
 
 const READERS: Record<string, string> = { nvda: 'NVDA', voiceover: 'VoiceOver', talkback: 'TalkBack' };
@@ -19,7 +19,7 @@ function names(summary: string, parts: Set<string>) {
 
 export async function StatusTable() {
   const [components, versions, docs] = await Promise.all([getComponents(), getVersions(), getDocs()]);
-  const hrefOf = (component: ManifestComponent) => docs.find((doc) => doc.component === shownWith(component.name))?.pageHref;
+  const hrefOf = (component: ManifestComponent) => docs.find((doc) => doc.component === component.name)?.pageHref;
 
   return (
     <StaticTable variant="content" stack={false} aria-label="Status of every component">
