@@ -1,0 +1,119 @@
+---
+title: Divider
+excerpt: A thin line between two areas, for places where space alone is not enough.
+type: component
+component: Divider
+status: beta
+storybookId: components-layout-divider--docs
+area: components
+order: 2
+group: Layout
+keywords: [separator, line, rule, hr, border]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Divider is a thin line between two areas. Space comes first: a line helps only where people would otherwise read two things as one.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="Two short texts with a line between them."
+  parts={[{ target: '.medo-divider', name: 'Line', text: 'As long as the area it stands in.', side: 'right' }]}
+>
+  <Stack style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <p className="medo-text-body-md">Your plan renews on March 1.</p>
+    <Divider />
+    <p className="medo-text-body-md">You can cancel at any time.</p>
+  </Stack>
+</Anatomy>
+
+### Sizes
+
+The line is 1 px thin. Between areas it takes the full width, and in a row the full height.
+
+### Alignment and spacing
+
+A Divider has no space of its own. The gap of the [Stack](/docs/components/stack) around it sets the distance, so it is the same on both sides.
+
+<Measure
+  label="A line between two texts, 16 px away from each of them."
+  lines={[
+    { kind: 'gap', from: 'p', to: '.medo-divider', axis: 'block', token: 'layout-gap-content' },
+    { kind: 'gap', from: '.medo-divider', to: 'p:last-child', axis: 'block', token: 'layout-gap-content', place: 'left' },
+  ]}
+>
+  <Stack style={{ inlineSize: 'var(--medo-size-width-xl)' }}>
+    <p className="medo-text-body-md">Your plan renews on March 1.</p>
+    <Divider />
+    <p className="medo-text-body-md">You can cancel at any time.</p>
+  </Stack>
+</Measure>
+
+| Place | Distance | Token |
+| --- | --- | --- |
+| Inside a block | 16 px | `layout-gap-content` |
+| Between groups | 32, 40, 48 px | `layout-gap-group` |
+| Between items in a row | 16 px | `layout-gap-content` |
+
+## Content
+
+A Divider has no text. When an area needs a name, give it a heading. The line can then often go.
+
+<DoDont>
+  <Do caption="One line where the subject changes.">
+    <Stack style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+      <p className="medo-text-body-sm">2 projects, 14 files</p>
+      <p className="medo-text-body-sm">Edited today</p>
+      <Divider />
+      <p className="medo-text-body-sm">Shared with 6 people</p>
+    </Stack>
+  </Do>
+  <Dont caption="A line after every text. Nothing stands out any more.">
+    <Stack style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+      <p className="medo-text-body-sm">2 projects, 14 files</p>
+      <Divider />
+      <p className="medo-text-body-sm">Edited today</p>
+      <Divider />
+      <p className="medo-text-body-sm">Shared with 6 people</p>
+    </Stack>
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Horizontal" body="The default, between areas below each other.">
+    <Stack style={{ inlineSize: 'var(--medo-size-width-md)' }}>
+      <p className="medo-text-label-md-strong">Notifications</p>
+      <Divider />
+      <p className="medo-text-label-md-strong">Delete account</p>
+    </Stack>
+  </Variant>
+  <Variant title="Vertical" body="Between groups in one row. It is as high as the row.">
+    <Stack direction="horizontal" gap="content">
+      <Button variant="secondary">Export</Button>
+      <Divider orientation="vertical" />
+      <Button variant="ghost">Settings</Button>
+    </Stack>
+  </Variant>
+</Variants>
+
+A Divider has no states.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Stack" subtitle="Sets the space, which often makes the line unnecessary." />
+  <RelatedComponent component="Card" subtitle="Puts a frame around a block of its own." />
+  <RelatedComponent component="List" subtitle="Holds items that belong together." />
+  <RelatedComponent component="Accordion" subtitle="Brings its own lines between the sections." />
+</Grid>

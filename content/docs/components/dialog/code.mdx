@@ -61,32 +61,6 @@ export function InviteMember({
 }
 ```
 
-### Ask before something is lost
-
-An Alert Dialog for a decision with a consequence. The promise from `onAction` keeps it open until the work is done.
-
-```tsx
-import { AlertDialog } from '@med-o/ui/alert-dialog';
-import { Button } from '@med-o/ui/button';
-import { DialogTrigger } from '@med-o/ui/dialog';
-
-export function DeleteProject({ remove }: { remove: () => Promise<void> }) {
-  return (
-    <DialogTrigger>
-      <Button variant="danger">Delete project</Button>
-      <AlertDialog
-        tone="danger"
-        title="Delete this project?"
-        actionLabel="Delete project"
-        onAction={remove}
-      >
-        All files and tasks are deleted. You can’t undo this.
-      </AlertDialog>
-    </DialogTrigger>
-  );
-}
-```
-
 ### Open it from your code
 
 `isOpen` and `onOpenChange` replace the trigger, for example when a menu item opens the dialog.

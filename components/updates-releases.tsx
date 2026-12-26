@@ -12,7 +12,8 @@ import type { Key, Selection } from 'react-aria-components';
 import { Badge, List, ListItem, Stack, Tag, TagGroup } from '@med-o/ui';
 import { BeforeYouUpdate } from './before-you-update';
 import type { Version, VersionEntry } from './changelog';
-import { GROUPS, plainSummary } from './release';
+import { GROUPS } from './release';
+import { RichText } from './rich-text';
 import styles from './updates-releases.module.css';
 
 const TYPES = [
@@ -86,7 +87,9 @@ export function UpdatesReleases({ versions }: { versions: Version[] }) {
                   <Badge tone={group.tone}>{group.label}</Badge>
                   <List type="bullet" size="md" className={styles.list}>
                     {entries.map((entry) => (
-                      <ListItem key={entry.key}>{plainSummary(entry.summary)}</ListItem>
+                      <ListItem key={entry.key}>
+                        <RichText text={entry.summary} />
+                      </ListItem>
                     ))}
                   </List>
                 </Stack>

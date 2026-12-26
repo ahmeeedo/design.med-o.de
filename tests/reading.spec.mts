@@ -367,13 +367,13 @@ test('code tab: five sections, and a part leads to its props', async ({ page }) 
 test('code tab: every module has its own import block, and a part copies its own import', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
-  await page.goto('/docs/components/dialog/code');
+  await page.goto('/docs/components/date-and-time/code');
   const blocks = page.locator('section', { has: page.locator('#import') }).locator('figure');
-  await expect(blocks).toHaveCount(2);
+  await expect(blocks).toHaveCount(3);
   await blocks.nth(1).getByRole('button', { name: /Copy/ }).click();
-  expect((await clipboard()).trim()).toBe("import { AlertDialog } from '@med-o/ui/alert-dialog';");
-  await page.getByRole('button', { name: 'Copy import of DialogTrigger', exact: true }).click();
-  expect(await clipboard()).toBe("import { DialogTrigger } from '@med-o/ui/dialog';");
+  expect((await clipboard()).trim()).toBe("import { Calendar, RangeCalendar } from '@med-o/ui/calendar';");
+  await page.getByRole('button', { name: 'Copy import of DateField', exact: true }).click();
+  expect(await clipboard()).toBe("import { DateField } from '@med-o/ui/date-field';");
 });
 
 test('overlay pages show what opens: a picture above every live trigger, and one that follows the Playground', async ({ page }) => {
@@ -498,4 +498,39 @@ test('an iPhone keeps the size of code: the build keeps the property only Safari
   const css = (await Promise.all(files.map(async (file) => (await request.get(file)).text()))).join('');
   expect(css).toMatch(/html\{[^}]*-webkit-text-size-adjust:100%/);
   expect(css).toMatch(/\.medo-code-block\{[^}]*-webkit-text-size-adjust:100%/);
+});
+
+test('playground code: a component without content closes itself, and a function shows no code', async ({ page }) => {
+  const code = page.locator('section', { has: page.locator('#playground') }).locator('.medo-code-block code');
+  await page.goto('/docs/components/number-field?size=lg');
+  await expect(code).toHaveText('<NumberField size="lg" />');
+  await page.goto('/docs/components/table');
+  await expect(code).toHaveText('<Table>…</Table>');
+  await page.goto('/docs/components/toast');
+  await expect(code).toHaveCount(0);
+});
+
+test('updates: a breaking change names its component, and a change in both packages stands once', async ({ page }) => {
+  await page.goto('/updates');
+  const box = page.locator('.medo-alert', { hasText: 'Before you update' }).first();
+  await expect(box.locator('.medo-text-label-md-strong').first()).toHaveText(/^[A-Z][A-Za-z]+$/);
+  // Every sentence starts with a capital letter, also the one after “Update:”.
+  for (const text of await box.locator('p:not([translate])').allInnerTexts()) expect(text).not.toMatch(/\. [a-z]/);
+  const entries = await page.locator('section[aria-labelledby^="release-"]').first().getByRole('listitem').allInnerTexts();
+  expect(new Set(entries).size).toBe(entries.length);
+});
+
+test('related pages: cards at the end of a page that has no Related section of its own, and only on its first tab', async ({ page }) => {
+  await page.goto('/docs/foundations/tokens');
+  const related = page.locator('section', { has: page.locator('#related') });
+  await expect(related.getByRole('link', { name: 'Theming' })).toHaveAttribute('href', '/docs/guides/theming');
+  await page.goto('/docs/foundations/colors/tokens');
+  await expect(page.locator('#related')).toHaveCount(0);
+});
+
+test('the footer names the version and the license, and keeps the legal links', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText(/Version \d+\.\d+\.\d+, open source under the MIT License/);
+  for (const name of ['Imprint', 'Privacy', /GitHub/]) await expect(footer.getByRole('link', { name })).toBeVisible();
 });

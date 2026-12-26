@@ -3,10 +3,10 @@
  * component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
-import { NavigationAccount, NavigationApp, NavigationForm, NavigationHeaderSpec, NavigationHelpSite, NavigationLabels, NavigationListSpec, NavigationSite, NavigationSkipLink, NavigationState, NavigationTabBar, NavigationTree } from './examples';
+import { NavigationAccount, NavigationApp, NavigationAppHeaderSpec, NavigationForm, NavigationHeaderSpec, NavigationHelpSite, NavigationLabels, NavigationListSpec, NavigationSite, NavigationSkipLink, NavigationState, NavigationTabBar, NavigationTabBarSpec, NavigationTree } from './examples';
 import { NavigationPlayground } from './playground';
 
-const route = componentRoute('navigation', { NavigationAccount, NavigationApp, NavigationForm, NavigationHeaderSpec, NavigationHelpSite, NavigationLabels, NavigationListSpec, NavigationSite, NavigationSkipLink, NavigationState, NavigationTabBar, NavigationTree },
+const route = componentRoute('navigation', { NavigationAccount, NavigationApp, NavigationAppHeaderSpec, NavigationForm, NavigationHeaderSpec, NavigationHelpSite, NavigationLabels, NavigationListSpec, NavigationSite, NavigationSkipLink, NavigationState, NavigationTabBar, NavigationTabBarSpec, NavigationTree },
   { playground: { stage: NavigationPlayground } },
 );
 

@@ -60,7 +60,7 @@ const searchText = (entry: VersionEntry) =>
 function matches(entry: VersionEntry, filter: ChangelogFilter, term: string) {
   if (filter.type === 'breaking' ? !entry.breaking : filter.type !== 'all' && entry.category !== filter.type) return false;
   const pkg = PACKAGES.find((p) => p.id === filter.package);
-  if (pkg && 'name' in pkg && entry.package !== (pkg.name as PackageName)) return false;
+  if (pkg && 'name' in pkg && !entry.packages.includes(pkg.name as PackageName)) return false;
   return !term || searchText(entry).includes(term);
 }
 

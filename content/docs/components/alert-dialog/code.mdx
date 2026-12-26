@@ -1,0 +1,78 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Alert Dialog, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`DialogTrigger` comes from the Dialog and connects the button with the question. The promise from `onAction` keeps the window open until the work is done.
+
+```tsx
+import { AlertDialog } from '@med-o/ui/alert-dialog';
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+
+export function DeleteProject({ remove }: { remove: () => Promise<void> }) {
+  return (
+    <DialogTrigger>
+      <Button variant="danger">Delete project</Button>
+      <AlertDialog
+        tone="danger"
+        title="Delete this project?"
+        actionLabel="Delete project"
+        onAction={remove}
+      >
+        All files and tasks are deleted. You can’t undo this.
+      </AlertDialog>
+    </DialogTrigger>
+  );
+}
+```
+
+### Your own error text
+
+When the promise rejects, the window stays open and shows the message of the error. `errorMessage` replaces it.
+
+```tsx
+import { AlertDialog } from '@med-o/ui/alert-dialog';
+import { Button } from '@med-o/ui/button';
+import { DialogTrigger } from '@med-o/ui/dialog';
+
+export function CancelPlan({ cancel }: { cancel: () => Promise<void> }) {
+  return (
+    <DialogTrigger>
+      <Button variant="secondary">Cancel plan</Button>
+      <AlertDialog
+        tone="warning"
+        title="Cancel the Team plan?"
+        actionLabel="Cancel plan"
+        cancelLabel="Keep plan"
+        errorMessage="We couldn’t reach the server. Your plan is unchanged."
+        onAction={cancel}
+      >
+        You keep access until March 1.
+      </AlertDialog>
+    </DialogTrigger>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Return a promise from `onAction`. The button shows that it works, and a second press does nothing.
+- To open it from a menu item, use `isOpen` and `onOpenChange` instead of a `DialogTrigger`.
+- A Dialog and a Drawer with `isDirty` ask “Discard changes?” with this component. You don’t build that yourself.
+
+<StorybookCard />

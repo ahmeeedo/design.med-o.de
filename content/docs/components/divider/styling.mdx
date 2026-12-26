@@ -1,0 +1,45 @@
+---
+tab: styling
+excerpt: "The tokens behind the divider: the color and the width of the line."
+---
+
+## Color
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Line | Border | `border-default` |
+
+The line is a border, not a background. It stays visible in forced colors and in print.
+
+## Typography
+
+A Divider has no text.
+
+## Structure
+
+<Measure
+  label="A line between two buttons in a row, 16 px away from each of them."
+  lines={[{ kind: 'gap', from: '.medo-button', to: '.medo-divider', axis: 'inline', token: 'layout-gap-content' }]}
+>
+  <Stack direction="horizontal" gap="content">
+    <Button variant="secondary">Export</Button>
+    <Divider orientation="vertical" />
+    <Button variant="secondary">Settings</Button>
+  </Stack>
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Line | Border width | 1 / 0.0625 | `border-width-thin` |
+| Line | Margin | 0 | None |
+| Vertical line | Min height | 20 / 1.25 | `size-icon-md` |
+
+The distance on both sides is the gap of the Stack or Grid around it.
+
+## Sizes
+
+It has one width, `border-width-thin`. The length follows the area it stands in.
+
+## Classes and states
+
+<ClassesAndStates />

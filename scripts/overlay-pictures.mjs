@@ -18,6 +18,7 @@ const OUT = `${ROOT}generated/overlay-examples`;
  * its Playground that change how the overlay looks.
  */
 const PAGES = {
+  'alert-dialog': { component: 'Alert Dialog', part: '.medo-dialog', look: ['tone'] },
   'bottom-sheet': { component: 'Bottom Sheet', part: '.medo-sheet', look: [] },
   dialog: { component: 'Dialog', part: '.medo-dialog, .medo-sheet', look: ['size', 'overlay', 'primaryAction', 'showClose'] },
   drawer: { component: 'Drawer', part: '.medo-drawer', look: ['side', 'size', 'footer'] },

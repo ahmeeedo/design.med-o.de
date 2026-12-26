@@ -1,0 +1,33 @@
+---
+tab: accessibility
+excerpt: What the Alert Dialog does for accessibility, the keys it uses and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+The focus starts on Cancel and stays inside the window until people answer.
+
+## For designers
+
+- Write the Cancel button as the safe answer. The focus starts there, and Esc chooses it.
+- Name the object in the question. A screen reader says the question first, often without the page behind it.
+- Don’t rely on red alone. Question and button say what gets deleted.
+
+## For developers
+
+- Put the button and the Alert Dialog into a `DialogTrigger`. The focus then returns to the button by itself.
+- When the button is gone afterwards, such as in a deleted row, move the focus to the next row or to the heading of the list.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

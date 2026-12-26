@@ -517,6 +517,50 @@ export function NavigationListSpec() {
   );
 }
 
+/** The header of an app, as a picture. */
+export function NavigationAppHeaderSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-3xl)', isolation: 'isolate' }}>
+      <AppHeader
+        headingLevel={3}
+        title="Projects"
+        actions={
+          <>
+            <IconButton variant="ghost" icon={<Search />} aria-label="Search" />
+            <IconButton variant="ghost" icon={<Bell />} aria-label="News" />
+            <Avatar name="Alex Morgan" size="md" />
+          </>
+        }
+      />
+    </div>
+  );
+}
+
+/** The bottom tab bar, as a picture. Its place at the bottom of the screen stays inside the frame. */
+export function NavigationTabBarSpec() {
+  return (
+    <div style={{ inlineSize: 'var(--medo-size-width-xl)', blockSize: 'var(--medo-space-16)', contain: 'layout' }}>
+      <BottomTabBar aria-label="Phone example" display="always">
+        <TabBarItem href="#" icon={<House />} isCurrent>
+          Home
+        </TabBarItem>
+        <TabBarItem href="#" icon={<FolderClosed />}>
+          Projects
+        </TabBarItem>
+        <TabBarItem href="#" icon={<ListChecks />}>
+          Tasks
+        </TabBarItem>
+        <TabBarItem href="#" icon={<MessageSquare />} dot dotLabel="3 unread">
+          Inbox
+        </TabBarItem>
+        <TabBarMore>
+          <NavItem href="#">Settings</NavItem>
+        </TabBarMore>
+      </BottomTabBar>
+    </div>
+  );
+}
+
 /** One link of the side navigation, for the states. */
 export function NavigationState({ isCurrent }: { isCurrent?: boolean }) {
   return (

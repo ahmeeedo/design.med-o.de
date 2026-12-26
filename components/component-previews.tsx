@@ -9,9 +9,9 @@
  */
 import type { ReactNode } from 'react';
 import {
-  Accordion, AccordionItem, Alert, Avatar, Badge, BottomSheet, Breadcrumbs, BulkActionBar, Button, ButtonGroup, Card, Cell, Checkbox, CodeBlock, Code,
-  Column, Combobox, DatePicker, Dialog, DialogTrigger, Drawer, EmptyState, Form, IconButton, Link, List, ListBox, ListItem, ListRow, ListView, Menu,
-  MenuItem, MenuTrigger, NavItem, NavList, OnThisPage, Option, Pagination, Popover, PopoverTrigger, ProgressBar, Radio, RadioGroup, Row, SearchField,
+  Accordion, AccordionItem, Alert, AlertDialog, Avatar, Badge, BottomSheet, Breadcrumbs, BulkActionBar, Button, ButtonGroup, Card, Cell, Checkbox, CodeBlock, Code,
+  Column, Combobox, DatePicker, Dialog, DialogTrigger, Divider, Drawer, EmptyState, Form, IconButton, Link, List, ListBox, ListItem, ListRow, ListView, Menu,
+  MenuItem, MenuTrigger, NavItem, NavList, NumberField, OnThisPage, Option, Pagination, Popover, PopoverTrigger, ProgressBar, Radio, RadioGroup, Row, SearchField,
   Select, Slider, Stack, Step, Stepper, Switch, Tab, TabList, TabPanel, Table, TableBody, TableHeader, Tabs, Tag, TagGroup, TextField, ToastRegion,
   ToggleButton, ToggleButtonGroup, Tooltip, TooltipTrigger, UploadField, toast,
 } from '@med-o/ui';
@@ -49,6 +49,16 @@ export const PREVIEWS: Record<string, Preview> = {
     wide: true,
     render: () => (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--medo-space-3)' }}>{[1, 2, 3, 4, 5, 6].map(box)}</div>
+    ),
+  },
+  divider: {
+    wide: true,
+    render: () => (
+      <Stack gap="content">
+        {box(1)}
+        <Divider />
+        {box(2)}
+      </Stack>
     ),
   },
   stack: { wide: true, render: () => <Stack gap="content">{[1, 2, 3].map(box)}</Stack> },
@@ -123,6 +133,7 @@ export const PREVIEWS: Record<string, Preview> = {
       </ListBox>
     ),
   },
+  'number-field': { wide: true, render: () => <NumberField label="Budget" defaultValue={2400} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} /> },
   radio: {
     render: () => (
       <RadioGroup label="Delivery" defaultValue="standard">
@@ -164,6 +175,18 @@ export const PREVIEWS: Record<string, Preview> = {
             <Option id="name">Name</Option>
           </ListBox>
         </BottomSheet>
+      </DialogTrigger>
+    ),
+  },
+  'alert-dialog': {
+    wide: true,
+    part: '.medo-dialog',
+    render: () => (
+      <DialogTrigger defaultOpen>
+        <Button>Delete</Button>
+        <AlertDialog title="Delete file?" actionLabel="Delete">
+          This cannot be undone.
+        </AlertDialog>
       </DialogTrigger>
     ),
   },

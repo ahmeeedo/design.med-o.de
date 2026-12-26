@@ -6,10 +6,7 @@
 import { Link, StaticTable } from '@med-o/ui';
 import { getVersions, isBreaking } from './changelog';
 import { Heading } from './heading';
-import { RichText } from './rich-text';
-
-/** A sentence starts with a capital letter; the changesets continue after a colon in lowercase. Code stays as it is. */
-const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+import { RichText, sentence } from './rich-text';
 
 const DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 

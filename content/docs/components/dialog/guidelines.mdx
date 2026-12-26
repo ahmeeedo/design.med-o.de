@@ -6,9 +6,9 @@ component: Dialog
 status: beta
 storybookId: components-overlays-dialog--docs
 area: components
-order: 23
+order: 25
 group: Overlays
-keywords: [modal, popup, pop-up, overlay, lightbox, alert dialog, confirmation]
+keywords: [modal, popup, pop-up, overlay, lightbox]
 ---
 
 ## Playground
@@ -18,8 +18,6 @@ keywords: [modal, popup, pop-up, overlay, lightbox, alert dialog, confirmation]
 ## Overview
 
 A Dialog is a window above the page for one short task, such as a small form. The page behind it is blocked until the window closes.
-
-The [Alert Dialog](#alert-dialog) is a fixed form of it. It asks one question before something serious happens.
 
 <UsageWhen />
 
@@ -112,45 +110,11 @@ The window stands in the middle of the screen, with at least 32 px around it. Wh
 
 A Dialog has no states of its own.
 
-## Alert Dialog
-
-An Alert Dialog asks a question and says what the answer costs. People can’t go on without an answer, so it has no close button, and a press on the scrim does nothing.
-
-<Anatomy
-  label="An alert dialog with a red icon, the question Delete Q3-Report.pdf, a text and the buttons Cancel and Delete."
-  parts={[
-    { target: '.medo-alert-dialog__icon', name: 'Icon', text: 'Shows how serious it is.', side: 'left' },
-    { target: '.medo-alert-dialog__title', name: 'Question', text: 'Names the object.', at: 0.3 },
-    { target: '.medo-alert-dialog__description', name: 'Consequence', text: 'What people lose.', side: 'right' },
-    { target: '.medo-button', name: 'Cancel', text: 'The safe answer. The focus starts here.', side: 'bottom' },
-    { target: '.medo-button:last-child', name: 'Action', text: 'The verb of the question.', side: 'bottom' },
-  ]}
->
-  <AlertDialogAnatomy />
-</Anatomy>
-
-| Element | Text style | Rule |
-| --- | --- | --- |
-| Question | `heading-sm` | Names the object: “Delete Q3-Report.pdf?” |
-| Consequence | `body-sm` | One or two sentences: “This cannot be undone.” |
-| Action | `label-md` | The verb of the question: “Delete”. |
-| Cancel | `label-md` | “Cancel”, or what stays as it is: “Keep editing”. |
-
-- Use it before something that can’t be undone, or when typed text gets lost.
-- Don’t use it for everyday actions. People stop reading it.
-- When an action can be undone, do it and offer Undo in a Toast.
-
-<Variants>
-  <Variant title="Danger" body="For deleting. The action is red."><AlertDialogExample tone="danger" /></Variant>
-  <Variant title="Warning" body="For a loss, such as of typed text. A Dialog with typed text opens this one by itself."><AlertDialogExample tone="warning" /></Variant>
-  <Variant title="Info" body="For an answer that is needed now, without a loss."><AlertDialogExample tone="info" /></Variant>
-</Variants>
-
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Alert Dialog" subtitle="Asks one question before something serious happens." />
   <RelatedComponent component="Drawer" subtitle="Slides in from the side, for longer content." />
   <RelatedComponent component="Popover" subtitle="Shows a few controls, and the page stays usable." />
   <RelatedComponent component="Bottom Sheet" subtitle="Holds a short task on a phone." />
-  <RelatedComponent component="Toast" subtitle="Says what happened without stopping people." />
 </Grid>

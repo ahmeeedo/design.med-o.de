@@ -31,6 +31,7 @@ import { getUpdated } from './page-dates';
 import { PageNav } from './page-nav';
 import { rehypeCodeMeta } from './rehype-code-meta';
 import { rehypeSections } from './rehype-sections';
+import { RELATED_ID, RelatedPages } from './related-pages';
 import { NPM_URL, REPO_URL, storybookDocsUrl } from './site-data';
 import { pageMetadata } from './site-metadata';
 
@@ -96,7 +97,11 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   }
   checkSections(doc.file.path, doc.type, doc.tab?.slug, headings);
 
-  const sections = [...outline, { id: FEEDBACK_ID, label: 'Give feedback' }];
+  // Related pages from the front matter, on the page itself and not on each of its tabs.
+  const related = doc.href === doc.pageHref ? doc.related : [];
+  if (related.length > 0 && headings.includes('Related')) throw new Error(`${doc.file.path}: “Related” stands in the front matter and in the text, keep one`);
+
+  const sections = [...outline, ...(related.length > 0 ? [{ id: RELATED_ID, label: 'Related' }] : []), { id: FEEDBACK_ID, label: 'Give feedback' }];
   const onThisPage = sections.length >= MIN_SECTIONS;
   const hero = (
     <DocsHero
@@ -131,6 +136,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
               </div>
             )}
             <Content components={components} />
+            {related.length > 0 && <RelatedPages hrefs={related} from={doc.file.path} />}
             <FeedbackSection title={docTitle(doc)} route={doc.href} text={doc.feedback} />
             <PageNav doc={doc} />
           </Stack>

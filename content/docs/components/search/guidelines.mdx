@@ -1,12 +1,12 @@
 ---
 title: Search
-excerpt: A field for a search term, with an icon and a button that clears it.
+excerpt: "Everything people need to find something: a field, the results, and Quick search for the whole app."
 type: component
 component: Search
 status: beta
 storybookId: components-forms-search--docs
 area: components
-order: 15
+order: 17
 group: Forms
 keywords: [search bar, search field, quick search, command palette]
 ---
@@ -17,15 +17,19 @@ keywords: [search bar, search field, quick search, command palette]
 
 ## Overview
 
-A Search field takes the term people look for. Enter starts the search, and Esc or the × empties the field.
+Search has three parts. Most pages need only the first one:
 
-This page is about the field. The component also has a result for one hit and Quick search, the dialog behind ⌘ K or Ctrl K.
+- **Search field:** takes the term. Enter starts the search, and Esc or the × empties the field.
+- **Search result:** shows one hit on a page of results.
+- **Quick search:** finds pages, files and people from anywhere in an app. ⌘ K or Ctrl K opens it.
 
 <UsageWhen />
 
 ## Layout
 
 ### Anatomy
+
+The search field:
 
 <Anatomy
   label="A search field for customers with a magnifying glass, the term Miller, a button to clear it and a description."
@@ -42,9 +46,42 @@ This page is about the field. The component also has a result for one hit and Qu
   </div>
 </Anatomy>
 
+One result:
+
+<Anatomy
+  label="A search result with a file icon, the path Files, Finance, the title Invoice-2041.pdf, a text with the word invoice in bold, the type PDF and the date."
+  parts={[
+    { target: '.medo-search-result__leading', name: 'Picture', text: 'An icon for the type, a photo of a person or a preview.', side: 'left' },
+    { target: '.medo-search-result__path', name: 'Path (optional)', text: 'Where the hit is.', at: 0.2 },
+    { target: '.medo-search-result__title', name: 'Title', text: 'The link. A press anywhere on the result opens it.', side: 'right' },
+    { target: '.medo-search-result__snippet', name: 'Text (optional)', text: 'The words around the match, two lines at most. The match is bold.', side: 'right' },
+    { target: '.medo-search-result__meta', name: 'Type and details (optional)', text: 'What it is, and when it was changed.', side: 'bottom', at: 0.2 },
+  ]}
+>
+  <div style={{ inlineSize: 'var(--medo-size-width-3xl)' }}>
+    <SearchHit kind="document" />
+  </div>
+</Anatomy>
+
+Quick search, open:
+
+<Anatomy
+  label="An open quick search with the term in, two pages and one person below it, and the keys at the bottom."
+  parts={[
+    { target: '.medo-quick-search__bar', name: 'Field', text: 'The focus stays here while the arrow keys move through the hits.', side: 'left' },
+    { target: '.medo-listbox__header', name: 'Group', text: 'Hits of one type, 5 at most.', side: 'right' },
+    { target: '.medo-option[data-focused]', name: 'Marked hit', text: 'Enter opens it.', side: 'right' },
+    { target: '.medo-quick-search__footer', name: 'Keys and all results', text: 'What the keys do, and the way to the page of results.', side: 'left' },
+  ]}
+>
+  <QuickSearchSpecimen />
+</Anatomy>
+
+The button that opens it looks like a field and shows the shortcut. On a phone it is an Icon Button. The search in the header of this site is a Quick search.
+
 ### Sizes
 
-`md` is the default. Buttons and other fields of the same size have the same height, so they line up in one row.
+`md` is the default of the field. Buttons and other fields of the same size have the same height, so they line up in one row.
 
 <Measure
   label="The three sizes below each other: sm is 32 px high, md 40 px and lg 48 px."
@@ -91,6 +128,8 @@ The field fills its container. Give it room for a typical term: about 240 px in 
 
 - In a toolbar the search comes first, then the filters.
 - On a phone the field takes the full width, in `lg`.
+- Results stand below each other in one column, with a line between them.
+- Quick search opens near the top, so the list can grow without the field moving. On a phone it fills the screen.
 
 ## Content
 
@@ -100,6 +139,8 @@ The field fills its container. Give it room for a typical term: about 240 px in 
 | Placeholder | `body-sm`, in `lg` `body-md` | What people can type: “Number or customer”. |
 | Term | The same | Stays in the field after the search. |
 | Description | `body-sm` | One sentence, when it is not clear what the search covers. |
+| Title of a result | `label-lg`, large `heading-sm` | The name of the page, the file or the person. |
+| Text of a result | `body-sm` | The sentence with the match, not the start of the page. |
 | Name of the clear button | Not visible | “Clear search” is built in. With several searches on a page it names the field: “Clear invoice search”. |
 
 <DoDont>
@@ -114,6 +155,12 @@ The field fills its container. Give it room for a typical term: about 240 px in 
   <Variant title="Without a label" body="Only in a toolbar or a header, where the place says what is searched. The placeholder repeats it."><SearchExample aria-label="Search orders" placeholder="Search orders" /></Variant>
   <Variant title="With description" body="When people can’t guess what the search covers."><SearchExample label="Search reports" description="Searches titles and the text inside PDFs." /></Variant>
   <Variant title="Filter" body="A funnel instead of the magnifying glass. The list on the page gets shorter while people type, and no results page opens."><SearchExample filter aria-label="Filter projects" placeholder="Filter projects" /></Variant>
+  <Variant title="Open Quick search" body="A button that looks like a field. Press it, or use the shortcut it shows."><QuickSearchExample /></Variant>
+</Variants>
+
+<Variants layout="full">
+  <Variant title="Results" body="Pages, files and people in one list. The type tells them apart."><SearchHits /></Variant>
+  <Variant title="Results, large" body="For websites: a bigger title and more room, without lines."><SearchHits variant="aesthetic" /></Variant>
 </Variants>
 
 ### States
@@ -125,12 +172,6 @@ The field fills its container. Give it room for a typical term: about 240 px in 
   <State name="Disabled" text="Can’t be used, and Tab skips it. A description says why."><SearchExample aria-label="Search invoices" defaultValue="Miller" isDisabled /></State>
   <State name="Empty" text="The placeholder shows, and there is nothing to clear."><SearchExample aria-label="Search invoices" placeholder="Number or customer" /></State>
 </States>
-
-### Quick search
-
-Quick search finds pages, files and people from anywhere in an app. ⌘ K or Ctrl K opens it as a dialog with a large Search field. The arrow keys move through the hits, and Enter opens one.
-
-Its trigger looks like a Search field and shows the shortcut. On a phone it is an Icon Button. The search in the header of this site is a Quick search.
 
 ## Related
 

@@ -1,0 +1,71 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Number Field, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`formatOptions` takes the options of `Intl.NumberFormat`. The value is always a plain number.
+
+```tsx
+import { useState } from 'react';
+import { NumberField } from '@med-o/ui/number-field';
+
+export function Budget() {
+  const [budget, setBudget] = useState(1200);
+  return (
+    <NumberField
+      label="Budget"
+      minValue={0}
+      step={100}
+      formatOptions={{ style: 'currency', currency: 'EUR' }}
+      value={budget}
+      onChange={setBudget}
+    />
+  );
+}
+```
+
+### With a message at the limit
+
+By default the field changes a value outside the limits to the nearest one. With `commitBehavior="validate"` it keeps the value and says what is allowed.
+
+```tsx
+import { NumberField } from '@med-o/ui/number-field';
+
+export function Transfer() {
+  return (
+    <NumberField
+      label="Amount"
+      name="amount"
+      description="€1 to €500 a day"
+      minValue={1}
+      maxValue={500}
+      commitBehavior="validate"
+      formatOptions={{ style: 'currency', currency: 'EUR' }}
+      isRequired
+    />
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- `onChange` runs when people leave the field or use the arrow keys, not with every digit.
+- An empty field has the value `NaN`. Check it with `Number.isNaN`.
+- A percentage is a fraction: 15% is `0.15`. Set `step` as a fraction too.
+- In a Form the field sends the plain number, without currency or unit.
+
+<StorybookCard />

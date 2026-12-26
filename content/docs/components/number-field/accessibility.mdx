@@ -1,0 +1,33 @@
+---
+tab: accessibility
+excerpt: What the Number Field does for accessibility, the keys it uses and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+Typing works as in any other field. The arrow keys are a shortcut for small changes.
+
+## For designers
+
+- Say the limits in the description. A value that changes by itself surprises people who can’t see the field well.
+- Keep the label visible. The number alone does not say what it counts.
+- Use `lg` on screens made for touch.
+
+## For developers
+
+- Set `commitBehavior="validate"` when a changed number would be a problem, such as an amount of money. The field then keeps what people typed and shows a message.
+- Give a field without a `label` an `aria-label`, and only where the context names it, such as in a table row.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

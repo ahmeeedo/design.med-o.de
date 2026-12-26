@@ -3,15 +3,13 @@
  * that opens one; nothing opens on page load. The main action is an object with a handler, forms submit through it,
  * and the unsaved-changes example keeps state, so the compositions live here on the client. All examples belong to
  * one workspace with projects, members and files. Every trigger has its own label, because a name is unique on the
- * page. Forms keep the default shape below 640 px, fullscreen; short content sets `mobile="sheet"`. The Alert Dialog
- * comes from the same module and is shown here as a variant.
+ * page. Forms keep the default shape below 640 px, fullscreen; short content sets `mobile="sheet"`.
  */
 'use client';
 
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
-import { CircleAlert, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button, ButtonGroup } from '@med-o/ui/button';
-import { AlertDialog, type AlertDialogTone } from '@med-o/ui/alert-dialog';
 import { Dialog, DialogTrigger } from '@med-o/ui/dialog';
 import { IconButton } from '@med-o/ui/icon-button';
 import { DescriptionItem, DescriptionList, List, ListItem } from '@med-o/ui/list';
@@ -231,51 +229,6 @@ export function DialogSheet() {
   );
 }
 
-interface Decision {
-  trigger: string;
-  title: string;
-  text: string;
-  action: string;
-  cancel?: string;
-}
-
-/** One decision per tone, with the texts the wording rules ask for. */
-const DECISIONS: Record<AlertDialogTone, Decision> = {
-  danger: {
-    trigger: 'Delete file',
-    title: 'Delete Q3-Report.pdf?',
-    text: 'The file will be deleted for everyone in this workspace. This cannot be undone.',
-    action: 'Delete',
-  },
-  warning: {
-    trigger: 'Leave form',
-    title: 'Discard changes?',
-    text: 'Your changes to “Invite member” will be lost.',
-    action: 'Discard',
-    cancel: 'Keep editing',
-  },
-  info: {
-    trigger: 'Show session timeout',
-    title: 'Stay signed in?',
-    text: 'You will be signed out in 2 minutes because you have been inactive.',
-    action: 'Stay signed in',
-    cancel: 'Sign out',
-  },
-};
-
-/** An Alert Dialog in one tone: a question, the consequence, Cancel and the action. */
-export function AlertDialogExample({ tone }: { tone: AlertDialogTone }) {
-  const decision = DECISIONS[tone];
-  return (
-    <DialogTrigger>
-      <Button variant="secondary">{decision.trigger}</Button>
-      <AlertDialog tone={tone} title={decision.title} actionLabel={decision.action} cancelLabel={decision.cancel}>
-        {decision.text}
-      </AlertDialog>
-    </DialogTrigger>
-  );
-}
-
 /** A window as it looks when it is open, without its trigger and its scrim: the component's HTML with live buttons. */
 export function DialogSpecimen({ title, action, children }: { title: string; action: string; children?: ReactNode }) {
   return (
@@ -308,30 +261,5 @@ export function DialogAnatomy() {
     <DialogSpecimen title="Invite member" action="Send invite">
       <TextField label="Email" defaultValue="anna@example.com" />
     </DialogSpecimen>
-  );
-}
-
-/** An open Alert Dialog as a picture. */
-export function AlertDialogAnatomy() {
-  return (
-    <div style={{ inlineSize: 'var(--medo-size-width-2xl)', maxInlineSize: '100%' }} inert>
-      <div className="medo-dialog medo-alert-dialog medo-alert-dialog--danger">
-        <div className="medo-dialog__dialog">
-          <div className="medo-alert-dialog__content">
-            <span className="medo-alert-dialog__icon">
-              <CircleAlert />
-            </span>
-            <div className="medo-alert-dialog__text">
-              <p className="medo-alert-dialog__title">Delete Q3-Report.pdf?</p>
-              <div className="medo-alert-dialog__description">The file will be deleted for everyone. This cannot be undone.</div>
-            </div>
-          </div>
-          <ButtonGroup>
-            <Button variant="secondary">Cancel</Button>
-            <Button variant="danger">Delete</Button>
-          </ButtonGroup>
-        </div>
-      </div>
-    </div>
   );
 }

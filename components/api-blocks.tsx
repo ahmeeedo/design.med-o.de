@@ -6,8 +6,7 @@
  *   <ImportCode />   one block per path, with everything the page describes from it.
  *   <PartsTable />   each part in one sentence; the name leads to its props, a button copies its import.
  *   <PropsTables />  one table per part, required props marked, then the object types the props name.
- *
- * `entries` is the page's component, and what has no page of its own (Alert Dialog on the Dialog page).
+
  */
 import { Fragment } from 'react';
 import { Badge, Code, CodeBlock, Link, StaticTable } from '@med-o/ui';
@@ -17,11 +16,6 @@ import { CopyImport } from './copy-import';
 import { Heading } from './heading';
 import { TableColumns } from './mdx/content';
 import { RichText } from './rich-text';
-
-type Entries = ManifestComponent[];
-
-/** Every part once: Option belongs to Select and to its own list. */
-const partsOf = (entries: Entries) => [...new Map(entries.flatMap((entry) => entry.parts).map((part) => [part.name, part])).values()];
 
 /** "MenuItem" → "props-menu-item", the anchor of its table. */
 const anchor = (name: string) => `props-${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`;
@@ -39,7 +33,7 @@ function importCode(path: string, parts: ManifestPart[]) {
   return line.length <= LINE ? line : `import {\n${names.map((name) => `  ${name},\n`).join('')}} from '${path}';`;
 }
 
-/** "@med-o/ui/alert-dialog" → "Alert Dialog", the title of its block. */
+/** "@med-o/ui/date-field" → "Date Field", the title of its block. */
 const titleOf = (path: string) =>
   path
     .split('/')
@@ -48,8 +42,8 @@ const titleOf = (path: string) =>
     .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
 
 /** One block per path: what stands in it is used together, and each one is copied on its own. */
-export async function ImportCode({ entries }: { entries: Entries }) {
-  const paths = [...Map.groupBy(partsOf(entries), (part) => part.import)];
+export async function ImportCode({ entry }: { entry: ManifestComponent }) {
+  const paths = [...Map.groupBy(entry.parts, (part) => part.import)];
   return (
     <>
       <div className="medo-stack medo-gap-content" translate="no">
@@ -77,7 +71,7 @@ export async function ImportCode({ entries }: { entries: Entries }) {
   );
 }
 
-export function PartsTable({ entries }: { entries: Entries }) {
+export function PartsTable({ entry }: { entry: ManifestComponent }) {
   return (
     <StaticTable variant="content" caption="Parts" captionHidden stack>
       <TableColumns headers={['Part', 'What it is', 'Import']} />
@@ -89,7 +83,7 @@ export function PartsTable({ entries }: { entries: Entries }) {
         </tr>
       </thead>
       <tbody>
-        {partsOf(entries).map((part) => (
+        {entry.parts.map((part) => (
           <tr key={part.name}>
             <td className="medo-table__cell--code" translate="no">
               {part.props.length > 0 ? <Link href={`#${anchor(part.name)}`}>{label(part)}</Link> : label(part)}
@@ -154,8 +148,8 @@ function Rows({ name, first, rows }: { name: string; first: string; rows: Manife
 /** An object of texts (`UploadTexts`) needs no table: the names say it, and every text is optional where it is passed. */
 const isTexts = (type: { name: string }) => /Texts?$/.test(type.name);
 
-export function PropsTables({ entries }: { entries: Entries }) {
-  const parts = partsOf(entries).filter((part) => part.props.length > 0);
+export function PropsTables({ entry }: { entry: ManifestComponent }) {
+  const parts = entry.parts.filter((part) => part.props.length > 0);
   const types = [...new Map(parts.flatMap((part) => part.types ?? []).map((type) => [type.name, type])).values()];
   return (
     <div className="medo-prose">

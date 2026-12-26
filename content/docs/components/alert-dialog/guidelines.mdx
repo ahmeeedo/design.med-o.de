@@ -1,0 +1,103 @@
+---
+title: Alert Dialog
+excerpt: Asks one question before something serious happens, and waits for the answer.
+type: component
+component: Alert Dialog
+status: beta
+storybookId: components-overlays-alert-dialog--docs
+area: components
+order: 23
+group: Overlays
+keywords: [confirm, confirmation, delete, destructive, modal, warning]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+An Alert Dialog asks a question and says what the answer costs. People can’t go on without an answer, so it has no close button, and a press on the scrim does nothing.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="An alert dialog with a red icon, the question Delete Q3-Report.pdf, a text and the buttons Cancel and Delete."
+  parts={[
+    { target: '.medo-alert-dialog__icon', name: 'Icon', text: 'Shows how serious it is.', side: 'left' },
+    { target: '.medo-alert-dialog__title', name: 'Question', text: 'Names the object.', at: 0.3 },
+    { target: '.medo-alert-dialog__description', name: 'Consequence', text: 'What people lose.', side: 'right' },
+    { target: '.medo-button', name: 'Cancel', text: 'The safe answer. The focus starts here.', side: 'bottom' },
+    { target: '.medo-button:last-child', name: 'Action', text: 'The verb of the question.', side: 'bottom' },
+  ]}
+>
+  <AlertDialogAnatomy />
+</Anatomy>
+
+### Sizes
+
+It has one width, 400 px. The text sets the height. On a phone it is as wide as the screen allows, with the icon on top and the buttons below each other.
+
+### Alignment and spacing
+
+The window stands in the middle of the screen, above a scrim that dims the page.
+
+<Measure
+  label="An alert dialog: 24 px around its content, and 24 px between text and buttons."
+  lines={[
+    { kind: 'padding', target: '.medo-dialog__dialog', side: 'left', token: 'space-6', place: 'bottom' },
+    { kind: 'gap', from: '.medo-alert-dialog__content', to: '.medo-button-group', axis: 'block', token: 'space-6' },
+  ]}
+>
+  <AlertDialogAnatomy />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Content to the edge | 24 px | `space-6` |
+| Icon and text | 16 px | `space-4` |
+| Question and consequence | 8 px | `space-2` |
+| Text and buttons | 24 px | `space-6` |
+| Buttons | 8 px | `layout-gap-inline` |
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Question | `heading-sm` | Names the object: “Delete Q3-Report.pdf?” |
+| Consequence | `body-sm` | One or two sentences: “This cannot be undone.” |
+| Action | `label-md` | The verb of the question: “Delete”. Never “OK” or “Yes”. |
+| Cancel | `label-md` | “Cancel”, or what stays as it is: “Keep editing”. |
+
+<DoDont>
+  <Do caption="The question names the file, and the button says what happens.">
+    <AlertDialogSpecimen title="Delete Offer-2041.pdf?" text="The file will be deleted for everyone. This cannot be undone." action="Delete" />
+  </Do>
+  <Dont caption="Nobody knows what gets lost, or what “Yes” does.">
+    <AlertDialogSpecimen title="Are you sure?" text="Please confirm this action." action="Yes" />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Danger" body="For something that can’t be undone, such as deleting. The action is red."><AlertDialogExample tone="danger" /></Variant>
+  <Variant title="Warning" body="For a loss, such as of typed text. A Dialog with typed text opens this one by itself."><AlertDialogExample tone="warning" /></Variant>
+  <Variant title="Info" body="For an answer that is needed now, without a loss."><AlertDialogExample tone="info" /></Variant>
+  <Variant title="When it fails" body="The window stays open and says what went wrong. The same button tries again."><AlertDialogFailed /></Variant>
+</Variants>
+
+It has no states of its own. While the action runs, its button says so.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Dialog" subtitle="Holds a short task, such as a small form." />
+  <RelatedComponent component="Alert" subtitle="Stands in the page and asks nothing." />
+  <RelatedComponent component="Toast" subtitle="Offers Undo for what can be undone." />
+  <RelatedComponent component="Bulk Action Bar" subtitle="Starts an action for several selected items." />
+</Grid>

@@ -15,9 +15,30 @@ Every token is a CSS variable: `--medo-color-` plus the token name. It switches 
 }
 ```
 
+A state such as hover is a token of its own. Write it for the state, not as a lighter or darker shade.
+
+```css title="styles/row.css" lineNumbers
+.row:hover {
+  background: var(--medo-color-state-hover);
+}
+
+.row:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring);
+}
+```
+
+To keep one area dark on a light page, set the theme on it. Every token inside follows.
+
+```html title="index.html" lineNumbers
+<footer data-theme="dark" class="medo-text-body-sm">
+  <p class="medo-text-secondary">© 2026 Harbor</p>
+</footer>
+```
+
 ## Tailwind
 
-The theme maps the semantic tokens to classes. There are no palette classes.
+The theme maps the semantic tokens to classes. There are no palette classes, so `bg-slate-100` creates no CSS.
 
 | Tokens | Classes |
 | --- | --- |
@@ -27,6 +48,17 @@ The theme maps the semantic tokens to classes. There are no palette classes.
 | Actions | `bg-action-*` |
 | Feedback | `bg-feedback-*`, `text-feedback-*` |
 | States | `bg-state-hover`, `bg-state-pressed` |
+
+The word `text` stands twice for text colors: once for the property, once for the role.
+
+```html title="index.html" lineNumbers
+<div class="border border-border-brand bg-surface-brand-subtle p-4">
+  <p class="text-label-md text-text-primary">Your trial ends on Friday.</p>
+  <p class="text-body-sm text-text-secondary">Choose a plan to keep your projects.</p>
+</div>
+```
+
+You need no `dark:` variants. The class stays, and the token changes with the theme.
 
 ## JavaScript
 

@@ -1,6 +1,6 @@
 ---
 tab: styling
-excerpt: "The tokens behind every part of the search field: color, type, structure and sizes."
+excerpt: "The tokens behind the search field, a result and Quick search: color, type, structure and sizes."
 ---
 
 ## Color
@@ -27,6 +27,24 @@ The Search field uses the colors of every med.o input: the default surface with 
 | Term, icon: disabled | Color | `text-disabled` |
 | Label: disabled | Text color | `text-disabled` |
 
+A result and Quick search:
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Result | Border bottom | `border-default` |
+| Result: hover | Background | `state-hover` |
+| Result: pressed | Background | `state-pressed` |
+| Result: focus | Box shadow (inset) | `shadow-focus-ring-inset` |
+| Title | Text color | `text-brand` |
+| Title, large | Text color | `text-primary` |
+| Path, text, details | Text color | `text-secondary` |
+| Match in the text | Text color | `text-primary` |
+| Quick search: line below the field | Border bottom | `border-default` |
+| Quick search: footer | Background | `surface-subtle` |
+| Quick search: footer | Text color | `text-secondary` |
+
+The window of Quick search is the one of the [Dialog](/docs/components/dialog/styling), and its hits are the options of a [Listbox](/docs/components/listbox/styling).
+
 The field has no pressed color. Border and ring change over 100 ms (`motion-duration-fast`). The description keeps its color when the field is disabled, because it often says why.
 
 ## Typography
@@ -39,6 +57,18 @@ The term and the placeholder are body text, the label has the label style. `lg` 
 | Term, placeholder (`sm`, `md`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
 | Term, placeholder (`lg`) | 16 px / 1 rem | Regular (400) | `typography-body-md` |
 | Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+A result and Quick search:
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Title, large | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Text | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Path, details | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Match in the title | As the title | Bold (700) | `font-weight-bold` |
+| Match in the text | As the text | Semibold (600) | `font-weight-semibold` |
+| Footer of Quick search | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
 
 ## Structure
 
@@ -74,6 +104,29 @@ Size `md`. Height, padding and gaps are fixed; the field is as wide as its conta
 | Label, description | Padding start | 2 / 0.125 | `space-0-5` |
 
 On focus the border takes the focus color and a ring of 1 px appears inside it, so the focused edge is 2 px and the field does not grow. The clear button sits 8 px from the end edge of the field: 12 px padding minus the 4 px it is pulled in.
+
+A result. The large one has more room and no line.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Result | Padding, gap | 16 / 1 | `space-4` |
+| Result, large | Padding, gap | 20 / 1.25 | `space-5` |
+| Result | Border radius | 4 / 0.25 | `radius-sm` |
+| Result, large | Border radius | 12 / 0.75 | `radius-lg` |
+| Results, large | Gap | 8 / 0.5 | `space-2` |
+| Path, title, text, details | Gap | 4 / 0.25 | `space-1` |
+
+Quick search. It is 640 px wide and at most 560 px high.
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Window | Width | 640 / 40 | `size-width-5xl` |
+| Window | Max height | 560 / 35 | `size-width-4xl` |
+| Field | Padding | 12 / 0.75 | `space-3` |
+| List | Padding | 8 / 0.5 | `space-2` |
+| Footer | Padding top, bottom | 8 / 0.5 | `space-2` |
+| Footer | Padding start, end | 16 / 1 | `space-4` |
+| Footer | Gap | 16 / 1 | `space-4` |
 
 ## Sizes
 
