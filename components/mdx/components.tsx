@@ -50,6 +50,8 @@ import type { DocPage } from '../docs-content';
 import { getComponent, type ManifestComponent } from '../manifest';
 import { playgroundPictures } from '../overlay-pictures';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
+import { needsSelect } from '../playground-choice';
+import type { ChoiceSelectProps } from '../playground-select';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
 import { ClassesAndStates } from '../styling-blocks';
@@ -69,6 +71,11 @@ export interface PlaygroundOptions {
   /** A client component that renders the composition from the control values (components/playground.tsx). */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each stage types the values it reads
   stage?: ComponentType<any>;
+  /**
+   * ChoiceSelect of components/playground-select.tsx, only on a page whose main choice has too many options for a row of
+   * segments. The build says when it is missing and when it is not needed, so no page carries the Select for nothing.
+   */
+  select?: ComponentType<ChoiceSelectProps>;
   /** The manifest controls to show, by name, in this order. Default: every choice and on/off control. */
   controls?: readonly string[];
   /**
@@ -169,17 +176,26 @@ export type RouteComponents = Record<string, ComponentType<any>>;
 function PlaygroundBlock({ page, entry, components, options }: { page: string; entry: ManifestComponent; components: RouteComponents; options: PlaygroundOptions }) {
   if (!entry.playground && !options.stage) return null;
   const controls = playgroundControls(entry, options.controls, options.when);
+  // The main choice stands in the bar: the variant, or else the first choice that applies (components/playground.tsx).
+  const choices = controls.filter((control) => control.kind === 'choice');
+  const variant = choices.find((control) => control.name === 'variant');
+  const main = variant ? [variant] : choices.slice(0, choices.findIndex((control) => !control.when) + 1 || choices.length);
+  const needs = main.some((control) => needsSelect(control.optionLabels));
+  if (needs !== Boolean(options.select)) {
+    throw new Error(`Playground for ${entry.name}: ${needs ? 'its main choice needs a Select, so the route has to pass `select: ChoiceSelect`' : 'its main choice needs no Select, so the route must not pass `select`'} (components/playground-select.tsx).`);
+  }
+  const select = options.select;
   const name = entry.import.name;
   // The manifest leaves out the children that a Table takes from React Aria.
   const hasContent = name === 'Table' || Boolean(entry.parts.find((part) => part.name === name)?.props.some((prop) => prop.name === 'children'));
-  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={name} hasContent={hasContent} controls={controls} pictures={playgroundPictures(page)} />;
+  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={name} hasContent={hasContent} controls={controls} pictures={playgroundPictures(page)} select={select} />;
   const component = name ? components[name] : undefined;
   if (!component) {
     throw new Error(
       `Playground for ${entry.name}: its route does not pass ${name ?? 'a component'} – import it from ${entry.import.path} in app/docs/components/<page>/[[...tab]]/page.tsx, or give the route a playground.stage.`,
     );
   }
-  return <Playground component={component} label={entry.name} tag={name} hasContent={hasContent} controls={controls} />;
+  return <Playground component={component} label={entry.name} tag={name} hasContent={hasContent} controls={controls} select={select} />;
 }
 
 export const componentsComponents: MDXComponents = {

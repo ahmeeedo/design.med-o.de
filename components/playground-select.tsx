@@ -1,6 +1,7 @@
 /**
  * A choice of the Playground as a Select. In a file of its own, because the Select weighs 20 kB: only a page whose main
- * choice has five or more options loads it, and every other page with the settings (components/playground.tsx).
+ * choice needs one has it from the start (`playground.select` of its route), every other page loads it with the
+ * settings (components/playground-settings.tsx).
  */
 'use client';
 

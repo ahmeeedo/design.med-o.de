@@ -5,11 +5,12 @@
  */
 import { Avatar } from '@med-o/ui/avatar';
 import { componentRoute } from '../../../../../components/component-route';
+import { ChoiceSelect } from '../../../../../components/playground-select';
 import { AvatarAnatomy, AvatarAssignees, AvatarPerson, AvatarRow, AvatarSizes } from './examples';
 import { AvatarPlayground } from './playground';
 
 const route = componentRoute('avatar', { Avatar, AvatarAnatomy, AvatarAssignees, AvatarPerson, AvatarRow, AvatarSizes },
-  { playground: { stage: AvatarPlayground, controls: ['size', 'shape', 'status', 'src'] } },
+  { playground: { select: ChoiceSelect, stage: AvatarPlayground, controls: ['size', 'shape', 'status', 'src'] } },
 );
 
 export const dynamicParams = false;

@@ -64,13 +64,12 @@ import {
 } from '@med-o/ui';
 import { ExampleSandbox } from './example-sandbox';
 import { PlaygroundPicture, type OverlayPictures } from './playground-picture';
+import { needsSelect } from './playground-choice';
 import type { ChoiceSelectProps } from './playground-select';
 import styles from './playground.module.css';
 
 /** Loaded with the first press: the Popover, the Bottom Sheet and the Switch are not on the page before. */
 const PlaygroundSettings = dynamic(() => import('./playground-settings').then((module) => module.PlaygroundSettings), { ssr: false });
-/** Only on the pages whose main choice needs a Select, from the start there. */
-const BarSelect = dynamic(() => import('./playground-select').then((module) => module.ChoiceSelect));
 
 /**
  * When a control applies, in the form of Storybook's argTypes `if`, so a route copies it from the story: the value of
@@ -162,11 +161,6 @@ function applies(control: PlaygroundControl, values: Values) {
   return value !== condition.neq;
 }
 
-/** About 8 px a letter and 24 px of padding per segment: how wide a segmented group gets. */
-const segmentsWidth = (labels: string[]) => labels.reduce((width, label) => width + label.length * 8 + 24, 0);
-/** What fits beside the label in the bar and inside the Popover (size lg, 400 wide, with its padding). */
-const SEGMENTS_FIT = 340;
-
 export function ChoiceField({
   control,
   value,
@@ -180,13 +174,13 @@ export function ChoiceField({
   onChange: (value: string) => void;
   /** select: always a Select (the sheet on a phone). auto: by the number and width of the options. */
   as: 'auto' | 'select';
-  /** The Select to use (components/playground-select.tsx): the bar loads it only when it needs one. */
-  select: ComponentType<ChoiceSelectProps>;
+  /** The Select to use (components/playground-select.tsx). In the bar it is there only on a page that needs one. */
+  select?: ComponentType<ChoiceSelectProps>;
   /** In the bar: the label stands before the field, not above it. */
   inline?: boolean;
 }) {
   const labelId = useId();
-  if (as === 'select' || control.options.length >= 5 || segmentsWidth(control.optionLabels) > SEGMENTS_FIT) {
+  if (ChoiceSelect && (as === 'select' || needsSelect(control.optionLabels))) {
     return (
       <div className={inline ? styles.select : undefined}>
         <ChoiceSelect control={control} value={value} onChange={onChange} size={as === 'select' ? 'lg' : 'md'} inline={inline} />
@@ -281,6 +275,7 @@ export function Playground({
   hasContent = true,
   controls,
   pictures,
+  select,
 }: {
   component?: ComponentType<Record<string, unknown>>;
   /** Renders the composition from the control values; see the header. */
@@ -294,6 +289,8 @@ export function Playground({
   controls: PlaygroundControl[];
   /** For a component that is a trigger: what it opens; see playground-picture.tsx. */
   pictures?: OverlayPictures;
+  /** The Select for the main choice, when that has too many options for a row of segments. */
+  select?: ComponentType<ChoiceSelectProps>;
 }) {
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => '');
   const values = valuesOf(controls, search);
@@ -368,7 +365,7 @@ export function Playground({
           <div ref={barRef} className={styles.bar} data-block="playground-controls">
             {main && (
               <div className={styles.main}>
-                <ChoiceField control={main} value={String(values[main.name])} onChange={(v) => set(main.name, v)} as="auto" select={BarSelect} inline />
+                <ChoiceField control={main} value={String(values[main.name])} onChange={(v) => set(main.name, v)} as="auto" select={select} inline />
               </div>
             )}
             {/* Below 640 px the main choice is in the sheet too, so the button is there even when it is the only setting. */}
