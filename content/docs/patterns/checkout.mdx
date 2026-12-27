@@ -5,12 +5,12 @@ type: screen
 area: patterns
 order: 12
 keywords: [cart, order, payment, shipping, e-commerce, shop]
-related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/accordion, /docs/components/divider]
+related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/number-field, /docs/components/accordion, /docs/components/divider]
 ---
 
 ## Try it
 
-Place the order. Choose “Express” on the way and watch the total.
+Place the order. Buy a second lamp or choose “Express” on the way, and watch the total.
 
 <ScreenExample name="checkout" component="CheckoutScreen" />
 
@@ -22,7 +22,8 @@ The page has no menu. The steps stand on one side, what people buy on the other,
 | --- | --- | --- |
 | Steps | Stepper and one Form per step | [Multi-step form](/docs/patterns/multi-step-form) |
 | Delivery and payment | A Radio group with one row per option: name, day or condition, price | [Radio](/docs/components/radio) |
-| Your order | Image, name and price per product, the total below a Divider | [Divider](/docs/components/divider) |
+| Your order | Image, name, quantity and price per product, the total below a Divider | [Divider](/docs/components/divider) |
+| Quantity | Number Field with minus and plus in the size `sm` | [Number Field](/docs/components/number-field) |
 | Review | All answers in one list, each with “Change” | [Multi-step form](/docs/patterns/multi-step-form) |
 | Main button | Button in the size `lg`, as wide as the fields, named after the next step | [Button](/docs/components/button) |
 
@@ -38,7 +39,7 @@ The order becomes one line at the top with the total, an Accordion that opens. T
 
 | Moment | What happens |
 | --- | --- |
-| Another delivery is chosen | The total changes at once. |
+| Another quantity or delivery | The total changes at once, also on the last button. |
 | Changing an answer at the end | Only that step opens, then the last one again. |
 | Placing the order | The button shows it, and a second press does nothing. |
 | It fails | Everything stays. A Toast says that nothing was charged, if that is true. |
@@ -50,6 +51,7 @@ The order becomes one line at the top with the total, an Accordion that opens. T
   rules={{
     do: [
       'Show all costs from the first step on.',
+      'Let people change the quantity right here, without the way back to the cart.',
       'Let people order without an account.',
       'Write the total on the last button.',
       'Let a press anywhere on a row choose the option.',

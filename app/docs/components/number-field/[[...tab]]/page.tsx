@@ -10,7 +10,7 @@ import { NumberFieldPlayground } from './playground';
 const route = componentRoute(
   'number-field',
   { NumberField, TextField },
-  { playground: { stage: NumberFieldPlayground, controls: ['size', 'isRequired', 'isInvalid', 'isReadOnly', 'isDisabled'] } },
+  { playground: { stage: NumberFieldPlayground, controls: ['size', 'showButtons', 'isRequired', 'isInvalid', 'isReadOnly', 'isDisabled'] } },
 );
 
 export const dynamicParams = false;
