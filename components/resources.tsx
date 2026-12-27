@@ -1,22 +1,20 @@
 /**
  * The external resources (Storybook, Figma library, GitHub, npm) in their two forms: the header popover behind the
  * 9-dot button (Figma 11:1443) and a section of the mobile menu (Figma 79:4133). Every link opens a new tab; the
- * popover shows the external icon after the label, the sheet before it, as the designs do.
+ * popover shows the external icon after the label, the sheet before it, as the designs do. The header loads this file
+ * with the first press on its button (components/resources-menu.tsx).
  */
 'use client';
 
-import { IconButton, NavItem, NavList, NavSection, Popover, PopoverTrigger, type NavVariant } from '@med-o/ui';
-import { ExternalLink, Grip } from 'lucide-react';
+import { NavItem, NavList, NavSection, Popover, type NavVariant } from '@med-o/ui';
+import { ExternalLink } from 'lucide-react';
 import { RESOURCES } from './site-data';
 
-export function ResourcesMenu({ className }: { className?: string }) {
+export function ResourcesPopover() {
   return (
-    <PopoverTrigger>
-      <IconButton variant="ghost" size="md" icon={<Grip />} aria-label="Resources" className={className} />
-      <Popover aria-label="Resources" size="fit" placement="bottom end">
-        <ResourcesNav variant="sidebar" />
-      </Popover>
-    </PopoverTrigger>
+    <Popover aria-label="Resources" size="fit" placement="bottom end">
+      <ResourcesNav variant="sidebar" />
+    </Popover>
   );
 }
 

@@ -60,6 +60,7 @@ const FeedbackText = z.strictObject({ title: z.string().min(1), text: z.string()
 
 // One strict object per type: a field that another type owns, such as `status` on a guide, is an unrecognized key.
 const PageFrontMatter = z.discriminatedUnion('type', [
+  z.strictObject({ ...common, type: z.literal('rules') }),
   z.strictObject({ ...common, type: z.literal('overview'), link: HeroLink.optional(), feedback: FeedbackText.optional() }),
   z.strictObject({ ...common, type: z.literal('guide'), figma: z.url().optional() }),
   z.strictObject({ ...common, type: z.literal('reference'), figma: z.url().optional() }),

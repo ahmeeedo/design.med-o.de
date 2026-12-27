@@ -510,20 +510,18 @@ test('playground code: a component without content closes itself, and a function
   await expect(code).toHaveCount(0);
 });
 
-test('updates: a breaking change names its component, and a change in both packages stands once', async ({ page }) => {
+test('updates: three releases in one sentence each, with the way to every change; a change in both packages stands once', async ({ page }) => {
   await page.goto('/updates');
-  const entries = await page.locator('section[aria-labelledby^="release-"]').first().getByRole('listitem').allInnerTexts();
+  const releases = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: /^\d+\.\d+\.\d+$/ }) });
+  await expect(releases).toHaveCount(3);
+  for (const text of await releases.locator('.medo-text-body-lg').allInnerTexts()) expect(text).toMatch(/^[A-Z].*\.$/);
+  const link = releases.first().getByRole('link', { name: /changes? in/ });
+  const target = await link.getAttribute('href');
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${target}$`));
+  const entries = await page.locator('section', { has: page.locator(`[id="${target!.split('#')[1]}"]`) }).last().getByRole('listitem').allInnerTexts();
+  expect(entries.length).toBeGreaterThan(0);
   expect(new Set(entries).size).toBe(entries.length);
-  // The latest versions may have no breaking change, the filter always finds some.
-  const box = page.locator('.medo-alert', { hasText: 'Before you update' }).first();
-  const filter = page.getByRole('row', { name: 'Breaking' });
-  await expect(async () => {
-    if ((await filter.getAttribute('aria-selected')) !== 'true') await filter.click();
-    await expect(box).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await expect(box.locator('.medo-text-label-md-strong').first()).toHaveText(/^[A-Z][A-Za-z]+$/);
-  // Every sentence starts with a capital letter, also the one after “Update:”.
-  for (const text of await box.locator('p:not([translate])').allInnerTexts()) expect(text).not.toMatch(/\. [a-z]/);
 });
 
 test('related pages: cards at the end of a page that has no Related section of its own, and only on its first tab', async ({ page }) => {

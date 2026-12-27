@@ -1,19 +1,16 @@
 /**
- * Updates (Figma 69:1061, mobile 79:2856): the latest releases of both packages with "Before you update" first, then
- * Support, Browsers and Help and resources. The releases come from the installed changelogs (getVersions), so the
- * page follows each update of the packages. Browser versions follow the design system's documented support (package
- * README and the Storybook guide "Versioning & support"). Brand logos come from the brands' own kits; see
- * public/brands/README.md. Sections are one `group` gap apart with a line between them.
+ * Updates: the last three releases of both packages in one sentence each, then support and browsers. The full list is
+ * the Changelog, and what to change before an update is on the Migration page. The releases come from the installed
+ * changelogs (getVersions), so the page follows each update of the packages. Browser versions follow the design
+ * system's documented support (package README and the guide "Versioning & support"). Sections are one `group` gap apart with a line between them.
  */
 import type { Metadata } from 'next';
 import { Card, Container, Grid, Link, Stack } from '@med-o/ui';
-import { BrandLogo } from '../../components/brand-logo';
-import { getVersions } from '../../components/changelog';
+import { getVersions, isBreaking, type Version } from '../../components/changelog';
 import { PageMain } from '../../components/page-main';
 import { PageTitle } from '../../components/page-title';
-import { RESOURCES, STORYBOOK_URL } from '../../components/site-data';
+import { RichText } from '../../components/rich-text';
 import { pageMetadata } from '../../components/site-metadata';
-import { UpdatesReleases } from '../../components/updates-releases';
 import styles from './updates.module.css';
 
 export const metadata: Metadata = pageMetadata({ title: 'Updates', path: '/updates' });
@@ -32,35 +29,23 @@ const SUPPORT = [
 
 /** Minimum versions, as documented in the design system (README, guide "Versioning & support"). */
 const BROWSERS = [
-  { name: 'Chrome', logo: 'chrome', versions: '117+' },
-  { name: 'Edge', logo: 'edge', versions: '117+' },
-  { name: 'Safari', logo: 'safari', versions: '17.5+, macOS and iOS' },
-  { name: 'Firefox', logo: 'firefox', versions: '129+' },
-  { name: 'Samsung Internet', logo: 'samsung-internet', versions: '24+' },
+  { name: 'Chrome', versions: '117+' },
+  { name: 'Edge', versions: '117+' },
+  { name: 'Safari', versions: '17.5+, macOS and iOS' },
+  { name: 'Firefox', versions: '129+' },
+  { name: 'Samsung Internet', versions: '24+' },
 ];
 
-const href = (label: string) => RESOURCES.find((resource) => resource.label === label)!.href;
-const REPO = href('GitHub');
+/** Releases shown here. Every other one is on the Changelog. */
+const LATEST = 3;
 
-const HELP = [
-  {
-    name: 'GitHub',
-    logo: 'github',
-    text: 'Issues, releases and the source code.',
-    links: [
-      { label: 'Report a bug', href: `${REPO}/issues/new` },
-      { label: 'Releases', href: `${REPO}/releases` },
-    ],
-  },
-  { name: 'Storybook', logo: 'storybook', text: 'Every component live, with all props.', links: [{ label: 'Open Storybook', href: STORYBOOK_URL }] },
-  {
-    name: 'Figma',
-    logo: 'figma',
-    text: 'The design library with tokens and components.',
-    links: [{ label: 'Open the Figma library', href: href('Figma library') }],
-  },
-  { name: 'npm', logo: 'npm', text: '@med-o/ui and @med-o/design-tokens.', links: [{ label: '@med-o/ui on npm', href: href('npm') }] },
-];
+const DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+
+/** What a release is about, in one sentence: its first new thing, else what it improved, else what it fixed. */
+function headline({ entries }: Version) {
+  const entry = (['new', 'improved', 'fixed'] as const).map((category) => entries.find((e) => e.category === category)).find(Boolean)!;
+  return /^.*?[.](?= [A-Z`]|$)/.exec(entry.summary)?.[0] ?? entry.summary;
+}
 
 function Section({ id, title, text, children }: { id: string; title: string; text: string; children: React.ReactNode }) {
   return (
@@ -77,24 +62,51 @@ function Section({ id, title, text, children }: { id: string; title: string; tex
 }
 
 export default async function Updates() {
-  // Only what the list shows: the details of an entry stay out of the page's data.
-  const versions = (await getVersions()).map((version) => ({
-    ...version,
-    entries: version.entries.map((entry) => ({ ...entry, body: [] })),
-  }));
+  const versions = (await getVersions()).slice(0, LATEST);
 
   return (
     <PageMain>
       <Container className={styles.page}>
         <Stack gap="group" data-pagefind-body data-pagefind-meta="area:Pages">
-          <Stack gap="content">
+          <Stack gap="content" align="start">
             <PageTitle>Updates</PageTitle>
             <p className="medo-text-body-lg medo-text-secondary">
-              Every release of <span translate="no">@med-o/design-tokens</span> and <span translate="no">@med-o/ui</span>.
-              Breaking changes come first, with how to update.
+              The latest releases of <span translate="no">@med-o/ui</span> and <span translate="no">@med-o/design-tokens</span> in one sentence each.
             </p>
+            <Link href="/docs/overview/changelog" variant="standalone" arrow>
+              All changes in the Changelog
+            </Link>
           </Stack>
-          <UpdatesReleases versions={versions} />
+          <ul className={styles.releases}>
+            {versions.map((version) => (
+              <li key={version.version} className={styles.release}>
+                <Stack gap="inline">
+                  <h2 className="medo-text-heading-md">{version.version}</h2>
+                  {version.date && (
+                    <p className="medo-text-caption medo-text-secondary">
+                      <time dateTime={version.date}>{DATE.format(new Date(`${version.date}T00:00:00Z`))}</time>
+                    </p>
+                  )}
+                </Stack>
+                <Stack gap="content" align="start">
+                  <p className="medo-text-body-lg">
+                    <RichText text={headline(version)} />
+                  </p>
+                  <Stack direction="horizontal" gap="content" align="center" wrap>
+                    <Link href={`/docs/overview/changelog#${version.id}`} variant="standalone" size="sm">
+                      {version.entries.length === 1 ? 'See the change' : `All ${version.entries.length} changes`}
+                      <span className="medo-visually-hidden"> in {version.version}</span>
+                    </Link>
+                    {isBreaking(version) && (
+                      <Link href={`/docs/overview/migration#${version.id}`} variant="standalone" size="sm">
+                        Before you update<span className="medo-visually-hidden"> to {version.version}</span>
+                      </Link>
+                    )}
+                  </Stack>
+                </Stack>
+              </li>
+            ))}
+          </ul>
           <Section id="support" title="Support" text="What gets fixed, and for how long.">
             <Grid as="ul" minItemSize="var(--medo-size-width-xl)" className={styles.grid}>
               {SUPPORT.map((item) => (
@@ -114,36 +126,17 @@ export default async function Updates() {
             title="Browsers"
             text="Every component works from these versions on. The last two versions of each are supported."
           >
-            <Grid as="ul" minItemSize="var(--medo-size-width-sm)" className={styles.grid}>
+            <ul className={styles.browsers}>
               {BROWSERS.map((browser) => (
-                <Stack as="li" key={browser.name} gap="content" className={styles.tile}>
-                  <BrandLogo logo={browser.logo} />
+                <Stack as="li" key={browser.name} gap="inline" className={styles.tile}>
                   <h3 className="medo-text-heading-sm">{browser.name}</h3>
                   <p className="medo-text-body-sm medo-text-secondary">{browser.versions}</p>
                 </Stack>
               ))}
-            </Grid>
+            </ul>
             <p className="medo-text-body-sm medo-text-secondary">
               Tested in every pull request: Chromium in Light and Dark, Firefox and WebKit in Light.
             </p>
-          </Section>
-          <Section id="help" title="Help and resources" text="Report a problem, read the source, open the design files.">
-            <Grid as="ul" minItemSize="var(--medo-size-width-lg)" className={styles.grid}>
-              {HELP.map((item) => (
-                <Stack as="li" key={item.name} gap="content" className={styles.tile}>
-                  <BrandLogo logo={item.logo} />
-                  <h3 className="medo-text-heading-sm">{item.name}</h3>
-                  <p className="medo-text-body-sm medo-text-secondary">{item.text}</p>
-                  <Stack gap="inline" align="start">
-                    {item.links.map((link) => (
-                      <Link key={link.href} href={link.href} variant="standalone" external target="_blank">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </Stack>
-                </Stack>
-              ))}
-            </Grid>
           </Section>
         </Stack>
       </Container>

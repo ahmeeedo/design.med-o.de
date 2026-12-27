@@ -56,8 +56,6 @@ import {
   CodeBlock,
   FieldLabel,
   MOBILE_QUERY,
-  Option,
-  Select,
   ToggleButton,
   ToggleButtonGroup,
   useMediaQuery,
@@ -66,10 +64,13 @@ import {
 } from '@med-o/ui';
 import { ExampleSandbox } from './example-sandbox';
 import { PlaygroundPicture, type OverlayPictures } from './playground-picture';
+import type { ChoiceSelectProps } from './playground-select';
 import styles from './playground.module.css';
 
 /** Loaded with the first press: the Popover, the Bottom Sheet and the Switch are not on the page before. */
 const PlaygroundSettings = dynamic(() => import('./playground-settings').then((module) => module.PlaygroundSettings), { ssr: false });
+/** Only on the pages whose main choice needs a Select, from the start there. */
+const BarSelect = dynamic(() => import('./playground-select').then((module) => module.ChoiceSelect));
 
 /**
  * When a control applies, in the form of Storybook's argTypes `if`, so a route copies it from the story: the value of
@@ -103,6 +104,7 @@ export type PlaygroundControl = (
       handler?: string;
     }
 ) & { when?: PlaygroundCondition };
+export type ChoiceControl = Extract<PlaygroundControl, { kind: 'choice' }>;
 
 /** What a mapped option passes to the prop it maps to (icon: start → startIcon), and how the code names it. */
 const MAPPED: Record<string, ReactNode> = {
@@ -170,13 +172,16 @@ export function ChoiceField({
   value,
   onChange,
   as,
+  select: ChoiceSelect,
   inline,
 }: {
-  control: Extract<PlaygroundControl, { kind: 'choice' }>;
+  control: ChoiceControl;
   value: string;
   onChange: (value: string) => void;
   /** select: always a Select (the sheet on a phone). auto: by the number and width of the options. */
   as: 'auto' | 'select';
+  /** The Select to use (components/playground-select.tsx): the bar loads it only when it needs one. */
+  select: ComponentType<ChoiceSelectProps>;
   /** In the bar: the label stands before the field, not above it. */
   inline?: boolean;
 }) {
@@ -184,19 +189,7 @@ export function ChoiceField({
   if (as === 'select' || control.options.length >= 5 || segmentsWidth(control.optionLabels) > SEGMENTS_FIT) {
     return (
       <div className={inline ? styles.select : undefined}>
-        <Select
-          label={control.label}
-          labelPosition={inline ? 'start' : 'top'}
-          size={as === 'select' ? 'lg' : 'md'}
-          selectedKey={value}
-          onSelectionChange={(key) => key !== null && onChange(String(key))}
-        >
-          {control.options.map((option, index) => (
-            <Option key={option} id={option}>
-              {control.optionLabels[index]}
-            </Option>
-          ))}
-        </Select>
+        <ChoiceSelect control={control} value={value} onChange={onChange} size={as === 'select' ? 'lg' : 'md'} inline={inline} />
       </div>
     );
   }
@@ -375,7 +368,7 @@ export function Playground({
           <div ref={barRef} className={styles.bar} data-block="playground-controls">
             {main && (
               <div className={styles.main}>
-                <ChoiceField control={main} value={String(values[main.name])} onChange={(v) => set(main.name, v)} as="auto" inline />
+                <ChoiceField control={main} value={String(values[main.name])} onChange={(v) => set(main.name, v)} as="auto" select={BarSelect} inline />
               </div>
             )}
             {/* Below 640 px the main choice is in the sheet too, so the button is there even when it is the only setting. */}

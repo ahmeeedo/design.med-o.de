@@ -8,6 +8,9 @@ import { THEME_KEY } from './theme-script';
 
 export type Theme = 'system' | 'light' | 'dark';
 
+/** The choices in their order, with their names. */
+export const THEMES: Record<Theme, string> = { system: 'System', light: 'Light', dark: 'Dark' };
+
 const listeners = new Set<() => void>();
 
 function read(): Theme {
