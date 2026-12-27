@@ -13,6 +13,7 @@ import { Divider } from '@med-o/ui/divider';
 import { Form } from '@med-o/ui/form';
 import { Image } from '@med-o/ui/image';
 import { Stack } from '@med-o/ui/layout';
+import { NumberField } from '@med-o/ui/number-field';
 import { Radio, RadioGroup } from '@med-o/ui/radio';
 import { Step, Stepper } from '@med-o/ui/stepper';
 import { TextField } from '@med-o/ui/text-field';
@@ -27,7 +28,7 @@ const STEPS = [
 const REVIEW = STEPS.length - 1;
 const ITEMS = [
   { name: 'Desk lamp', text: 'Black', count: 1, price: 59, picture: '/example-pictures/desk-lamp.svg' },
-  { name: 'Notebook', text: 'Lined, A5', count: 2, price: 17, picture: '/example-pictures/notebook.svg' },
+  { name: 'Notebook', text: 'Lined, A5', count: 2, price: 8.5, picture: '/example-pictures/notebook.svg' },
 ];
 const DELIVERIES = [
   { id: 'standard', name: 'Standard', text: 'Arrives Thu, Dec 3', price: 0 },
@@ -88,7 +89,18 @@ function Options({
   );
 }
 
-function Summary({ delivery, total }: { delivery: number; total: number }) {
+/** What people buy. The quantities can change until the order is placed: then `onCount` is gone, and they are text. */
+function Summary({
+  counts,
+  onCount,
+  delivery,
+  total,
+}: {
+  counts: number[];
+  onCount?: (index: number, count: number) => void;
+  delivery: number;
+  total: number;
+}) {
   const row = (name: string, value: string) => (
     <Stack direction="horizontal" justify="between" className="medo-text-body-sm">
       <span className="medo-text-secondary">{name}</span>
@@ -97,39 +109,30 @@ function Summary({ delivery, total }: { delivery: number; total: number }) {
   );
   return (
     <Stack gap="content">
-      {ITEMS.map((item) => (
-        <Stack key={item.name} direction="horizontal" align="center" gap="content">
-          <span style={{ position: 'relative', flex: 'none' }}>
-            <Image src={item.picture} alt="" ratio="1:1" style={{ inlineSize: 'var(--medo-space-16)' }} />
-            <span
-              aria-hidden="true"
-              className="medo-text-label-sm"
-              style={{
-                position: 'absolute',
-                insetBlockStart: 'calc(var(--medo-space-2) * -1)',
-                insetInlineEnd: 'calc(var(--medo-space-2) * -1)',
-                display: 'grid',
-                placeItems: 'center',
-                inlineSize: 'var(--medo-space-6)',
-                blockSize: 'var(--medo-space-6)',
-                borderRadius: 'var(--medo-radius-full)',
-                background: 'var(--medo-color-surface-inverse)',
-                color: 'var(--medo-color-text-inverse)',
-              }}
-            >
-              {item.count}
+      {ITEMS.map((item, index) => (
+        <Stack key={item.name} direction="horizontal" gap="content">
+          <Image src={item.picture} alt="" ratio="1:1" style={{ inlineSize: 'var(--medo-size-width-3xs)', flex: 'none' }} />
+          <Stack gap="inline" style={{ flex: 1, minInlineSize: 0 }}>
+            <span>
+              <span className="medo-text-label-md" style={{ display: 'block' }}>
+                {item.name}
+              </span>
+              <span className="medo-text-body-sm medo-text-secondary">{onCount ? item.text : `${item.text}, quantity ${counts[index]}`}</span>
             </span>
-          </span>
-          <span style={{ flex: 1 }}>
-            <span className="medo-text-label-md" style={{ display: 'block' }}>
-              {item.name}
-            </span>
-            <span className="medo-text-body-sm medo-text-secondary">
-              {item.text}
-              <span className="medo-visually-hidden">{`, quantity ${item.count}`}</span>
-            </span>
-          </span>
-          <span className="medo-text-label-md">{price(item.price)}</span>
+            {onCount && (
+              <NumberField
+                showButtons
+                size="sm"
+                aria-label={`Quantity of ${item.name}`}
+                minValue={1}
+                maxValue={10}
+                value={counts[index]}
+                // An empty field is NaN. The last quantity stays then.
+                onChange={(count) => onCount(index, count || counts[index])}
+              />
+            )}
+          </Stack>
+          <span className="medo-text-label-md">{price(item.price * counts[index])}</span>
         </Stack>
       ))}
       <Divider isDecorative />
@@ -154,6 +157,7 @@ export function CheckoutScreen() {
   const [isChanging, setIsChanging] = useState(false);
   const [isDone, setIsDone] = useState(false);
   const [values, setValues] = useState({ email: '', name: '', street: '', postcode: '', city: '' });
+  const [counts, setCounts] = useState(ITEMS.map((item) => item.count));
   const [deliveryId, setDeliveryId] = useState('standard');
   const [paymentId, setPaymentId] = useState('card');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -161,7 +165,7 @@ export function CheckoutScreen() {
 
   const delivery = DELIVERIES.find((option) => option.id === deliveryId)!;
   const payment = PAYMENTS.find((option) => option.id === paymentId)!;
-  const total = ITEMS.reduce((sum, item) => sum + item.price, delivery.price);
+  const total = ITEMS.reduce((sum, item, index) => sum + item.price * counts[index], delivery.price);
 
   // After a step the focus goes to its heading.
   useEffect(() => {
@@ -299,6 +303,15 @@ export function CheckoutScreen() {
     </>
   );
 
+  const summary = (
+    <Summary
+      counts={counts}
+      onCount={isDone ? undefined : (index, count) => setCounts((all) => all.map((old, at) => (at === index ? count : old)))}
+      delivery={delivery.price}
+      total={total}
+    />
+  );
+
   const confirmation = (
     <Stack gap="fields">
       <CircleCheck aria-hidden="true" size={48} color="var(--medo-color-feedback-success-text)" />
@@ -324,7 +337,7 @@ export function CheckoutScreen() {
           {isPhone && (
             <Accordion expandAll={false} headingLevel={2}>
               <AccordionItem id="order" title="Your order" badge={price(total)}>
-                <Summary delivery={delivery.price} total={total} />
+                {summary}
               </AccordionItem>
             </Accordion>
           )}
@@ -340,7 +353,7 @@ export function CheckoutScreen() {
             <h2 className="medo-text-heading-sm" style={{ marginBlockEnd: 'var(--medo-space-6)' }}>
               Your order
             </h2>
-            <Summary delivery={delivery.price} total={total} />
+            {summary}
           </div>
         </aside>
       )}

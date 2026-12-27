@@ -250,6 +250,10 @@ test('Checkout: the total follows the delivery, and the order ends with its numb
   }
   await page.getByRole('button', { name: 'Continue to delivery' }).click();
   await expect(page.getByRole('heading', { name: 'How should it arrive?' })).toBeFocused();
+  // The total follows the quantity.
+  await page.getByRole('button', { name: /Increase\s+Quantity of Desk lamp/ }).click();
+  await expect(page.getByRole('complementary', { name: 'Your order' }).getByText('€135.00').last()).toBeVisible();
+  await page.getByRole('button', { name: /Decrease\s+Quantity of Desk lamp/ }).click();
   // The whole row chooses the option, also its price.
   await page.getByRole('radiogroup', { name: 'Delivery' }).getByText('€9.90').click();
   await expect(page.getByRole('radio', { name: 'Express' })).toBeChecked();
@@ -261,6 +265,8 @@ test('Checkout: the total follows the delivery, and the order ends with its numb
   await expect(page.getByRole('heading', { name: 'Is everything right?' })).toBeFocused();
   await page.getByRole('button', { name: 'Order now for €85.90' }).click();
   await expect(page.getByRole('heading', { name: 'Thank you, Anna' })).toBeFocused();
+  // What is ordered can no longer change.
+  await expect(page.getByText('Black, quantity 1')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole('button', { name: /Your order/ })).toBeVisible();
 });

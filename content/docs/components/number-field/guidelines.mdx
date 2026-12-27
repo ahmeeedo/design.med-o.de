@@ -8,7 +8,7 @@ storybookId: components-forms-number-field--docs
 area: components
 order: 15
 group: Forms
-keywords: [number input, amount, price, currency, percent, quantity, spinner]
+keywords: [number input, amount, price, currency, percent, quantity, spinner, stepper, plus, minus]
 ---
 
 ## Playground
@@ -74,7 +74,9 @@ It looks like a [Text Field](/docs/components/text-field) and stands in the same
 | Field to the next field | 24 px, on a phone 16 px | `layout-gap-fields` |
 | Number to the edge of the field | 12 px, in `lg` 16 px | `space-3`, `space-4` |
 
-The number stands at the start, like the text in every other field. In a table of amounts the column is aligned at the end instead.
+Minus and plus stand 8 px (`space-2`) beside the field. The field between them is at most 80 px wide (`size-width-3xs`), so both buttons are close to each other in a wide form too.
+
+The number stands at the start, like the text in every other field. Between minus and plus it is centered. In a table of amounts the column is aligned at the end instead.
 
 ## Content
 
@@ -113,9 +115,18 @@ The number stands at the start, like the text in every other field. In a table o
   <Variant title="Unit" body="For a weight, a length or a time.">
     <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField label="Distance" defaultValue={40} minValue={0} step={5} formatOptions={{ style: 'unit', unit: 'kilometer' }} /></div>
   </Variant>
+  <Variant title="With minus and plus" body="For small amounts people change by one or two.">
+    <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}><NumberField showButtons label="Guests" description="1 to 8" defaultValue={2} minValue={1} maxValue={8} /></div>
+  </Variant>
 </Variants>
 
 A value outside the limits jumps to the nearest one when people leave the field. When they should decide themselves, the field keeps the value and shows a message instead. Say the limits below the field in both cases.
+
+### Minus and plus
+
+Show them with `showButtons` when people change the number by one or two: guests, rooms, items in a cart. One press is faster than typing there, above all on a phone. At the lowest and the highest value the button is disabled.
+
+Leave them out for a price, a year or any other number that is far from the first value. From 1990 to 2026 it takes 36 presses, and people type a year faster.
 
 ### States
 

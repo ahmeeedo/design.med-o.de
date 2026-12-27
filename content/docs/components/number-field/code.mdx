@@ -34,6 +34,18 @@ export function Budget() {
 }
 ```
 
+### With minus and plus
+
+`showButtons` puts the buttons beside the field. Set both limits, so the buttons know where to stop.
+
+```tsx
+import { NumberField } from '@med-o/ui/number-field';
+
+export function Guests() {
+  return <NumberField showButtons label="Guests" defaultValue={2} minValue={1} maxValue={8} />;
+}
+```
+
 ### With a message at the limit
 
 By default the field changes a value outside the limits to the nearest one. With `commitBehavior="validate"` it keeps the value and says what is allowed.
@@ -63,7 +75,8 @@ export function Transfer() {
 
 ## Notes
 
-- `onChange` runs when people leave the field or use the arrow keys, not with every digit.
+- `onChange` runs when people leave the field, use the arrow keys or press minus or plus, not with every digit.
+- Holding minus or plus repeats the step.
 - An empty field has the value `NaN`. Check it with `Number.isNaN`.
 - A percentage is a fraction: 15% is `0.15`. Set `step` as a fraction too.
 - In a Form the field sends the plain number, without currency or unit.
