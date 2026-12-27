@@ -1,37 +1,123 @@
 /*
- * The frame of a whole screen. The stage is the muted surface around a phone; on a desktop the screen fills it.
+ * A whole screen in the window of a browser, or on a phone in the middle of a stage. One device with both sets of bars:
+ * the chosen width shows the ones that belong to it. Below 640 px it is the phone.
  */
-.stage {
+.stage[data-width='phone'] {
+  padding-block: var(--medo-space-8);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-brand-subtle);
+}
+
+.device {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   overflow: hidden;
+  block-size: calc(var(--medo-size-width-6xl) + var(--medo-space-10));
+  margin-inline: auto;
   border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
   border-radius: var(--medo-radius-lg);
-  background: var(--medo-color-surface-subtle);
+  background: var(--medo-color-surface-default);
+  box-shadow: var(--medo-shadow-elevation-2);
 }
 
 .frame {
-  flex: none;
+  flex: 1;
   inline-size: 100%;
-  block-size: var(--medo-size-width-6xl);
   border: 0;
+}
+
+/* ---------- The bar of a browser ---------- */
+
+.browser {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--medo-size-width-xl)) 1fr;
+  align-items: center;
+  gap: var(--medo-space-4);
+  padding: var(--medo-space-2) var(--medo-space-4);
+  border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  background: var(--medo-color-surface-subtle);
+}
+
+.dots {
+  display: flex;
+  gap: var(--medo-space-2);
+}
+
+.dots > i {
+  inline-size: var(--medo-space-3);
+  block-size: var(--medo-space-3);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-action-secondary-pressed);
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--medo-space-2);
+  padding: var(--medo-space-1) var(--medo-space-3);
+  border-radius: var(--medo-radius-full);
   background: var(--medo-color-surface-default);
+  font: var(--medo-typography-body-sm);
+  color: var(--medo-color-text-secondary);
 }
 
-.stage[data-width='phone'] {
-  padding-block: var(--medo-space-6);
+.address > svg {
+  inline-size: var(--medo-space-3);
+  block-size: var(--medo-space-3);
 }
 
-.stage[data-width='phone'] .frame {
+/* ---------- The bars of a phone ---------- */
+
+.status,
+.home {
+  display: none;
+}
+
+.stage[data-width='phone'] .browser {
+  display: none;
+}
+
+.stage[data-width='phone'] .device {
   inline-size: var(--medo-size-width-2xl);
   max-inline-size: 100%;
-  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
-  border-radius: var(--medo-radius-xl);
+  border: var(--medo-space-2) solid var(--medo-color-surface-inverse);
+  border-radius: var(--medo-space-12);
 }
 
-/* On a phone the frame is a phone already. */
+.stage[data-width='phone'] .status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--medo-space-3) var(--medo-space-8) var(--medo-space-1);
+  font: var(--medo-typography-label-md);
+  color: var(--medo-color-text-primary);
+}
+
+.signs {
+  display: flex;
+  gap: var(--medo-space-1);
+}
+
+.signs > svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+}
+
+.stage[data-width='phone'] .home {
+  display: block;
+  flex: none;
+  inline-size: var(--medo-space-24);
+  block-size: var(--medo-space-1);
+  margin: var(--medo-space-2) auto;
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-text-primary);
+}
+
+/* On a phone there is one width, and the drawing of a phone around it would only take room. */
 @media (max-width: 39.99875em) {
-  .widths {
+  .widths,
+  .browser {
     display: none;
   }
 }

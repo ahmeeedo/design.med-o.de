@@ -4,6 +4,7 @@
  */
 'use client';
 
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { useTheme } from '../theme';
 
@@ -17,6 +18,10 @@ const SCREENS = {
 export function Screen({ name }: { name: string }) {
   // Follows the theme select of the page around the frame: both share the stored choice.
   useTheme();
+  // Tells the page around the frame which screen it shows now; a link of a screen leads to another one.
+  useEffect(() => {
+    window.frameElement?.dispatchEvent(new CustomEvent('screen', { detail: name }));
+  }, [name]);
   const Content = SCREENS[name as keyof typeof SCREENS];
   return <Content />;
 }

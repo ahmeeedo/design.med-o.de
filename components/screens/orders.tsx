@@ -131,7 +131,14 @@ export function OrdersScreen() {
     />
   );
   const pages = orders.length > PAGE_SIZE && (
-    <Pagination aria-label="Pages of orders" variant={isPhone ? 'compact' : 'auto'} page={page} onChange={setPage} totalItems={orders.length} pageSize={PAGE_SIZE} />
+    <Pagination
+      aria-label="Pages of orders"
+      variant={isPhone ? 'compact' : 'auto'}
+      page={page}
+      onChange={setPage}
+      totalItems={orders.length}
+      pageSize={PAGE_SIZE}
+    />
   );
 
   return (

@@ -1,6 +1,6 @@
 /**
- * The live example of the pattern Search: a search page of a help center. Enter runs the search, the heading says how
- * much was found, every match is bold, and an empty result offers a way on.
+ * The live example of the pattern Search: a search page of a help center. The results follow every letter, the heading
+ * says how much was found, every match is bold, and an empty result offers a way on.
  */
 'use client';
 
@@ -21,18 +21,13 @@ const find = (term: string) => PAGES.filter((page) => `${page.title} ${page.text
 
 export function HelpSearch() {
   const [text, setText] = useState('invoice');
-  const [term, setTerm] = useState('invoice');
+  const term = text.trim();
   const hits = find(term);
-
-  const search = (value: string) => {
-    setText(value);
-    setTerm(value.trim());
-  };
 
   return (
     <Stack gap="group" style={{ inlineSize: '100%', maxInlineSize: 'var(--medo-size-width-5xl)' }}>
       <search>
-        <SearchField label="Search the help center" size="lg" value={text} onChange={setText} onSubmit={search} onClear={() => search('')} />
+        <SearchField label="Search the help center" size="lg" value={text} onChange={setText} />
       </search>
       <Stack gap="content">
         {/* Around the heading, not on it: as a status it would be no heading any more. */}
@@ -54,7 +49,7 @@ export function HelpSearch() {
             headingLevel={4}
             title={`Nothing found for “${term}”`}
             description="Check the spelling, or try a more general word such as “invoice”."
-            action={{ label: 'Show all pages', onPress: () => search('') }}
+            action={{ label: 'Show all pages', onPress: () => setText('') }}
           />
         )}
       </Stack>

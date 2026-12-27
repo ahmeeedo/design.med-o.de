@@ -5,7 +5,7 @@ type: screen
 area: patterns
 order: 12
 keywords: [cart, order, payment, shipping, e-commerce, shop]
-related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/card, /docs/components/divider]
+related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/accordion, /docs/components/divider]
 ---
 
 ## Try it
@@ -16,21 +16,23 @@ Place the order. Choose “Express” on the way and watch the total.
 
 ## What it is made of
 
-The page has no menu. The steps stand on one side, what people buy on the other.
+The page has no menu. The steps stand on one side, what people buy on the other, on a surface of its own. So the total is in sight in every step.
 
 | Part | Built with | Rules in |
 | --- | --- | --- |
 | Steps | Stepper and one Form per step | [Multi-step form](/docs/patterns/multi-step-form) |
-| Delivery and payment | Radio groups, because people compare the options | [Radio](/docs/components/radio) |
-| Your order | Card with the total below a Divider | [Card](/docs/components/card) |
-| Check your order | One Card per step with “Change” | [Multi-step form](/docs/patterns/multi-step-form) |
-| Confirmation | Success Alert with the number of the order | [Give feedback](/docs/patterns/give-feedback) |
+| Delivery and payment | A Radio group with one row per option: name, day or condition, price | [Radio](/docs/components/radio) |
+| Your order | Image, name and price per product, the total below a Divider | [Divider](/docs/components/divider) |
+| Review | All answers in one list, each with “Change” | [Multi-step form](/docs/patterns/multi-step-form) |
+| Main button | Button in the size `lg`, as wide as the fields, named after the next step | [Button](/docs/components/button) |
+
+Name the day a delivery arrives, not only the number of days. “Thu, Dec 3” needs no calculation.
 
 For cards, use the page or the fields of your payment provider. So the numbers never reach your server.
 
 ## On a phone
 
-The order moves below the steps. The last button says the total, so people see it right before they press.
+The order becomes one line at the top with the total, an Accordion that opens. The steps follow right below it. The last button says the total once more, so people see it right before they press.
 
 ## Behavior
 
@@ -50,6 +52,7 @@ The order moves below the steps. The last button says the total, so people see i
       'Show all costs from the first step on.',
       'Let people order without an account.',
       'Write the total on the last button.',
+      'Let a press anywhere on a row choose the option.',
     ],
     dont: [
       'Add a cost in the last step. Nothing makes people leave faster.',

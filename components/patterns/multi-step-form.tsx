@@ -138,13 +138,7 @@ export function SignUpSteps() {
 
       {step === 1 && (
         <Form key="address" className="medo-stack medo-gap-fields" onSave={next}>
-          <TextField
-            label="Street and number"
-            isRequired
-            autoComplete="street-address"
-            errorMessage="Enter the street and the number."
-            {...field('street')}
-          />
+          <TextField label="Street and number" isRequired autoComplete="street-address" errorMessage="Enter the street and the number." {...field('street')} />
           <TextField
             label="Postcode"
             isRequired

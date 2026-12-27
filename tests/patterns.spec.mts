@@ -40,28 +40,20 @@ test('Delete: the example deletes with Undo, asks for a shared file and hands ou
   await expect(page.locator('.medo-code-block', { hasText: 'export function DeleteFiles()' })).toBeVisible();
 });
 
-test('Form: errors at the fields, a refused address, a failed send and the confirmation', async ({ page }) => {
+test('Form: errors at the fields, the consent, and the confirmation', async ({ page }) => {
   await page.goto('/docs/patterns/form');
-  await pressUntil(button(page, 'Send message'), example(page).getByText('Enter your name.'));
-  await expect(example(page).getByRole('textbox', { name: 'Name' })).toBeFocused();
-  await example(page).getByRole('textbox', { name: 'Name' }).fill('Anna Berger');
-  await example(page).getByRole('textbox', { name: 'Email' }).fill('anna@example.con');
-  await page.getByRole('button', { name: /Topic/ }).click();
-  await page.getByRole('option', { name: 'An invoice' }).click();
-  await example(page).getByRole('textbox', { name: 'Message' }).fill('Where is it?');
+  await pressUntil(button(page, 'Send message'), page.getByText('Enter your first name.'));
+  await expect(example(page).getByRole('textbox', { name: 'First name' })).toBeFocused();
+  for (const [label, value] of [['First name', 'Anna'], ['Last name', 'Berger'], ['Email', 'anna@example.com'], ['Subject', 'My order'], ['Message', 'Where is it?']]) {
+    await example(page).getByRole('textbox', { name: label }).fill(value);
+  }
   await button(page, 'Send message').click();
-  await expect(example(page).getByText('Did you mean anna@example.com?')).toBeVisible();
-  await expect(example(page).getByRole('textbox', { name: 'Email' })).toBeFocused();
-  await example(page).getByRole('textbox', { name: 'Email' }).fill('anna@example.com');
-  // Offline: the message stays with Retry, and so does the text.
-  const offline = page.getByRole('switch', { name: 'Pretend to be offline' });
-  await example(page).getByText('Pretend to be offline').click();
-  await expect(offline).toBeChecked();
-  await button(page, 'Send message').click();
-  await expect(toastWith(page, 'Your message was not sent.')).toBeVisible();
+  // Without the consent nothing is sent, and what people typed stays.
+  await expect(example(page).getByText('Agree to both, so we may answer you.')).toBeVisible();
   await expect(example(page).getByRole('textbox', { name: 'Message' })).toHaveValue('Where is it?');
-  await example(page).getByText('Pretend to be offline').click();
-  await page.getByRole('button', { name: 'Retry' }).click();
+  await example(page).getByText('I have read the').click({ position: { x: 5, y: 10 } });
+  await expect(example(page).getByRole('checkbox')).toBeChecked();
+  await button(page, 'Send message').click();
   await expect(example(page).getByText('Message sent')).toBeVisible();
 });
 
@@ -94,7 +86,7 @@ test('Save changes: says what is not saved, asks before leaving, and only then',
     await name.fill('Anna B.');
     await expect(button(page, 'Discard')).toBeVisible({ timeout: 1000 });
   }).toPass();
-  await expect(example(page).getByText('You have changes that are not saved.')).toBeVisible();
+  await expect(example(page).getByText('Not saved')).toBeVisible();
   await button(page, 'All settings').click();
   const question = page.getByRole('alertdialog', { name: 'Leave without saving?' });
   await expect(question.getByRole('button', { name: 'Keep editing' })).toBeFocused();
@@ -102,19 +94,21 @@ test('Save changes: says what is not saved, asks before leaving, and only then',
   await expect(name).toHaveValue('Anna B.');
   await button(page, 'Save changes').click();
   await expect(toastWith(page, 'Profile saved')).toBeVisible();
-  await expect(example(page).getByText('Everything is saved.')).toBeVisible();
+  await expect(example(page).getByText('Not saved')).toHaveCount(0);
+  // A switch is saved at once, and a Toast says so.
+  await example(page).getByText('Weekly summary', { exact: true }).click();
+  await expect(toastWith(page, 'Weekly summary turned off')).toBeVisible();
   await button(page, 'All settings').click();
   await expect(question).toHaveCount(0);
-  await expect(button(page, 'Open profile')).toBeVisible();
+  await expect(example(page).getByRole('grid', { name: 'Settings' }).getByText('Anna B., Product designer')).toBeVisible();
 });
 
-test('Search: Enter searches, the heading counts, and nothing found leads on', async ({ page }) => {
+test('Search: the results follow the typing, the heading counts, and nothing found leads on', async ({ page }) => {
   await page.goto('/docs/patterns/search');
   const field = example(page).getByRole('searchbox', { name: 'Search the help center' });
   await expect(page.getByRole('heading', { name: '3 results for “invoice”' })).toBeVisible();
   await expect(async () => {
     await field.fill('banana');
-    await field.press('Enter');
     await expect(example(page).getByText('Nothing found for “banana”')).toBeVisible({ timeout: 1000 });
   }).toPass();
   await expect(field).toHaveValue('banana');
@@ -143,11 +137,9 @@ test('Give feedback: every answer in its own place', async ({ page }) => {
   await pressUntil(button(page, 'Save a name'), toastWith(page, 'Name saved'));
   await button(page, 'Save while offline').click();
   await expect(toastWith(page, 'The name was not saved')).toBeVisible();
-  await button(page, 'Send a wrong address').click();
-  await expect(example(page).getByText('The end is missing, such as .com.')).toBeVisible();
-  await button(page, 'Let the trial run out').click();
+  await button(page, 'Let the trial end').click();
   await expect(example(page).getByText('Your trial ends in 3 days')).toBeVisible();
-  await button(page, 'Delete the project').click();
+  await button(page, 'Delete a project').click();
   await expect(page.getByRole('alertdialog', { name: 'Delete Website relaunch?' })).toBeVisible();
 });
 
@@ -216,12 +208,15 @@ test('Sign in: a wrong password names no field, the right one signs in, the addr
   await page.locator('input[name="password"]').fill('wrong');
   await signIn.click();
   await expect(page.getByText('The email or the password is not right.')).toBeVisible();
+  // The way out stands right at the field.
+  const [field, link] = await Promise.all([page.locator('.medo-input:has(input[name="password"])').boundingBox(), page.getByRole('link', { name: 'Forgot your password?' }).boundingBox()]);
+  expect(link!.y - (field!.y + field!.height)).toBeLessThan(12);
   await page.getByRole('link', { name: 'Forgot your password?' }).click();
   await expect(page.getByRole('heading', { name: 'Get a new password' })).toBeFocused();
   await expect(email).toHaveValue('anna@example.com');
   await page.getByRole('button', { name: 'Send the link' }).click();
-  await expect(page.getByText('We sent a link to anna@example.com.')).toBeVisible();
-  await page.getByRole('link', { name: 'Sign in' }).click();
+  await expect(page.getByText('We wrote to anna@example.com.')).toBeVisible();
+  await page.getByRole('button', { name: 'Back to sign in' }).click();
   await page.locator('input[name="password"]').fill('harbor-2026');
   await signIn.click();
   await expect(page.getByText('You are signed in')).toBeVisible();
@@ -236,6 +231,9 @@ test('Settings: saves the profile, and the links of the frame lead to the other 
   }).toPass();
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(toastWith(page, 'Profile saved')).toBeVisible();
+  // A switch is saved at once.
+  await page.getByText('Product news', { exact: true }).click();
+  await expect(toastWith(page, 'Product news turned on')).toBeVisible();
   await page.getByRole('link', { name: 'Orders' }).click();
   await expect(page).toHaveURL(/\/screens\/orders$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Orders' })).toBeVisible();
@@ -244,18 +242,27 @@ test('Settings: saves the profile, and the links of the frame lead to the other 
 test('Checkout: the total follows the delivery, and the order ends with its number', async ({ page }) => {
   await page.goto('/screens/checkout');
   await expect(async () => {
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue to delivery' }).click();
     await expect(page.getByText('Enter your name.')).toBeVisible({ timeout: 1000 });
   }).toPass();
-  for (const [label, value] of [['Name', 'Anna Berger'], ['Street and number', 'Hafenstr. 4'], ['Postcode', '20457'], ['City', 'Hamburg']]) {
+  for (const [label, value] of [['Email', 'anna@example.com'], ['Name', 'Anna Berger'], ['Street and number', 'Hafenstr. 4'], ['Postcode', '20457'], ['City', 'Hamburg']]) {
     await page.getByRole('textbox', { name: label }).fill(value);
   }
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByText('Express', { exact: true }).click();
-  await expect(page.getByText('€85.90')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('button', { name: 'Order for €85.90' }).click();
-  await expect(page.getByText('Order 1043 is placed')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue to delivery' }).click();
+  await expect(page.getByRole('heading', { name: 'How should it arrive?' })).toBeFocused();
+  // The whole row chooses the option, also its price.
+  await page.getByRole('radiogroup', { name: 'Delivery' }).getByText('€9.90').click();
+  await expect(page.getByRole('radio', { name: 'Express' })).toBeChecked();
+  await expect(page.getByRole('complementary', { name: 'Your order' }).getByText('€85.90')).toBeVisible();
+  await page.getByRole('button', { name: 'Check the order' }).click();
+  // A change leads straight back to the review.
+  await page.getByRole('button', { name: 'Change contact' }).click();
+  await page.getByRole('button', { name: 'Save the change' }).click();
+  await expect(page.getByRole('heading', { name: 'Is everything right?' })).toBeFocused();
+  await page.getByRole('button', { name: 'Order now for €85.90' }).click();
+  await expect(page.getByRole('heading', { name: 'Thank you, Anna' })).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('button', { name: /Your order/ })).toBeVisible();
 });
 
 test('on a phone a toast stands above the bar', async ({ page }) => {

@@ -1,38 +1,24 @@
-/**
- * The live example of the pattern Form: a contact form with a check at every field, a message of the server at its
- * field and a failed send. The switch above it is not part of the form: it lets people see what happens offline.
- */
+/** The live example of the pattern Form: a contact form that checks its fields, sends once and says what happens next. */
 'use client';
 
 import { useState } from 'react';
 import { Alert } from '@med-o/ui/alert';
 import { Button, ButtonGroup } from '@med-o/ui/button';
-import { FieldErrors, Form } from '@med-o/ui/form';
-import { Stack } from '@med-o/ui/layout';
-import { Option } from '@med-o/ui/list-box';
-import { Select } from '@med-o/ui/select';
-import { Switch } from '@med-o/ui/switch';
+import { Checkbox } from '@med-o/ui/checkbox';
+import { Form } from '@med-o/ui/form';
+import { Grid } from '@med-o/ui/layout';
+import { Link } from '@med-o/ui/link';
 import { TextField } from '@med-o/ui/text-field';
 import { ToastRegion } from '@med-o/ui/toast';
 
-/** Stands for your server. It knows one address it does not accept, and it can be out of reach. */
-async function sendMessage(data: FormData, isOffline: boolean) {
-  await new Promise((resolve) => setTimeout(resolve, 800));
-  if (isOffline) throw new Error('No connection');
-  if (data.get('email') === 'anna@example.con') {
-    throw new FieldErrors({ email: 'We cannot reach this address. Did you mean anna@example.com?' });
-  }
-}
+/** Stands for the request to your server. */
+const sendMessage = () => new Promise<void>((resolve) => setTimeout(resolve, 800));
 
 export function ContactForm() {
-  const [isOffline, setIsOffline] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
   return (
-    <Stack gap="group" style={{ inlineSize: '100%', maxInlineSize: 'var(--medo-size-width-2xl)' }}>
-      <Switch isSelected={isOffline} onChange={setIsOffline}>
-        Pretend to be offline
-      </Switch>
+    <div style={{ inlineSize: '100%', maxInlineSize: 'var(--medo-size-width-3xl)' }}>
       {isSent ? (
         <Alert
           tone="success"
@@ -49,30 +35,38 @@ export function ContactForm() {
       ) : (
         <Form
           className="medo-stack medo-gap-fields"
-          onSave={async (data) => {
-            await sendMessage(data, isOffline);
+          onSave={async () => {
+            await sendMessage();
             setIsSent(true);
           }}
-          saveErrorMessage="Your message was not sent. Check your connection."
         >
           {({ isPending }) => (
             <>
-              <TextField label="Name" name="name" isRequired autoComplete="name" errorMessage="Enter your name." />
+              <Grid minItemSize="var(--medo-size-width-xs)" gap="fields">
+                <TextField label="First name" name="first-name" isRequired autoComplete="given-name" errorMessage="Enter your first name." />
+                <TextField label="Last name" name="last-name" isRequired autoComplete="family-name" errorMessage="Enter your last name." />
+              </Grid>
               <TextField
                 label="Email"
                 name="email"
                 type="email"
                 isRequired
                 autoComplete="email"
-                description="We only use it to answer you."
                 errorMessage="Enter an email address such as name@example.com."
               />
-              <Select label="Topic" name="topic" isRequired placeholder="Choose a topic" errorMessage="Choose a topic.">
-                <Option id="order">An order</Option>
-                <Option id="invoice">An invoice</Option>
-                <Option id="other">Something else</Option>
-              </Select>
+              <TextField label="Subject" name="subject" isRequired errorMessage="Say in a few words what it is about." />
               <TextField label="Message" name="message" multiline isRequired errorMessage="Write a message." />
+              <Checkbox name="consent" value="yes" isRequired errorMessage="Agree to both, so we may answer you.">
+                I have read the{' '}
+                <Link href="#privacy" target="_blank">
+                  privacy policy
+                </Link>{' '}
+                and agree to the{' '}
+                <Link href="#terms" target="_blank">
+                  terms of use
+                </Link>
+                .
+              </Checkbox>
               <ButtonGroup context="content">
                 <Button type="submit">{isPending ? 'Sending…' : 'Send message'}</Button>
               </ButtonGroup>
@@ -81,6 +75,6 @@ export function ContactForm() {
         </Form>
       )}
       <ToastRegion />
-    </Stack>
+    </div>
   );
 }

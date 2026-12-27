@@ -10,26 +10,26 @@ related: [/docs/patterns/save-changes, /docs/patterns/delete, /docs/patterns/for
 
 ## Try it
 
-Change the name and save it. Then look at the end of the page, where the account can be deleted.
+Change the name and save it. Then press a switch: it needs no button, and a Toast confirms it.
 
 <ScreenExample name="settings" component="SettingsScreen" />
 
 ## What it is made of
 
-The page stands in the frame of the app. Each section has a heading and one sentence that says what it is about.
+The page stands in the frame of the app. Each section is a Card with a title and one sentence that says what it is about. So everybody sees what the button in it saves.
 
 | Part | Built with | Rules in |
 | --- | --- | --- |
 | Frame | Side Navigation, App Header and Bottom Tab Bar | [Navigation](/docs/components/navigation) |
 | Profile | Form with “Save changes” | [Save changes](/docs/patterns/save-changes) |
-| Notifications | Switches that count at once | [Save changes](/docs/patterns/save-changes) |
+| Notifications | Switches that are saved at once, with a Toast | [Save changes](/docs/patterns/save-changes) |
 | Delete account | Danger Button and Alert Dialog | [Delete](/docs/patterns/delete) |
 
 The order goes from what people change often to what they do once. Whatever cannot be undone stands last.
 
 ## On a phone
 
-The tab bar takes the place of the side navigation. The sections stay below each other, and the switches stand at the end of their line, in reach of the thumb.
+The tab bar takes the place of the side navigation. The cards stay below each other, and the switches stand at the end of their line, in reach of the thumb.
 
 If there are more than about 5 sections, give each one a page of its own and start with a list of them.
 
@@ -37,8 +37,9 @@ If there are more than about 5 sections, give each one a page of its own and sta
 
 | Moment | What happens |
 | --- | --- |
-| The profile changes | A line says that it is not saved, and “Discard” appears. |
-| A switch changes | It counts at once. No button and no message are needed. |
+| The profile changes | The Badge “Not saved” and “Discard” appear. |
+| A switch changes | It is saved at once, and a Toast says so: “Product news turned on”. |
+| A switch cannot be saved | It goes back, and the Toast offers “Retry”. |
 | Deleting the account | A question says what is lost. The text above it says what has to stay. |
 | Going to another page | With changes that are not saved, a question comes first. |
 
@@ -48,7 +49,7 @@ If there are more than about 5 sections, give each one a page of its own and sta
   rules={{
     do: [
       'Say in one sentence what a section is for.',
-      'Give each form its own button, right below its fields.',
+      'Give each form its own button, in the same card as its fields.',
       'Keep a short line length. A field over the whole width is hard to read.',
     ],
     dont: [

@@ -11,7 +11,7 @@ related:
 
 ## Try it
 
-Search for “invoice”, then for a word that is not there, such as “banana”.
+Type a word, such as “bank”, and the results follow every letter. Then try one that is not there, such as “banana”.
 
 <Example>
   <HelpSearch />
@@ -30,7 +30,9 @@ Search for “invoice”, then for a word that is not there, such as “banana�
 
 ### The field
 
-Put a large Search Field above the results, inside a `<search>` element. Run the search when people press Enter, and keep their words in the field, so they see what the results belong to.
+Put a large Search Field above the results, inside a `<search>` element. Show the results while people type, so nobody has to look for the key or the button that starts the search. Wait about 300 ms after the last letter before you ask the server.
+
+If a search takes longer than a second, start it with a button “Search” next to the field instead. Results that lag behind the typing confuse more than they help.
 
 Write the words, the filters and the page number into the address, such as `?q=invoice&page=2`. Then people can share the link, and the back button leads to the same results.
 
@@ -54,8 +56,8 @@ Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K by i
 
 | Moment | What happens |
 | --- | --- |
-| Typing on the search page | Nothing yet. Enter starts the search. |
-| Typing in Quick search | The hits follow. Wait 300 ms after the last key before you ask the server. |
+| Typing | The results follow, and so does the number in the heading. |
+| The field is empty | All pages stand there, or what people opened last. |
 | Searching takes a while | Gray rows in the shape of the results take their place. |
 | Results | The heading names the number and the words. |
 | Next page | The list starts at its top, and the focus goes to the heading. |
@@ -84,7 +86,7 @@ Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K by i
 <DoDont
   rules={{
     do: [
-      'Keep the words in the field after the search.',
+      'Show the results while people type.',
       'Say how much was found.',
       'Keep the search in the address of the page.',
     ],

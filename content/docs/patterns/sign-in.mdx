@@ -16,26 +16,30 @@ Sign in with any address and a wrong password, then with `harbor-2026`. The link
 
 ## What it is made of
 
-One column in the middle of the page, without a menu. People come here to do one thing, so nothing else asks for attention.
+The form stands on one side, a picture of the brand on the other. There is no menu: people come here to do one thing, so nothing else asks for attention.
 
 | Part | Built with | Rules in |
 | --- | --- | --- |
-| Fields and button | Form, Text Field and Button | [Form](/docs/patterns/form) |
+| Passkey | Secondary Button, before the password | [Button](/docs/components/button) |
+| Fields and button | Form, Text Field and Button in the size `lg` | [Form](/docs/patterns/form) |
 | Password | Text Field with the button “Show password” in `trailing` | [Text Field](/docs/components/text-field) |
+| Forgotten password | Link right below the field, 4 px away | [Link](/docs/components/link) |
 | Wrong email or password | `FieldErrors` with a message for the whole form | [Form](/docs/patterns/form) |
-| Ways to the other two pages | Link | [Link](/docs/components/link) |
+
+Put the passkey first. It is the fastest way and the safest one, because nobody can steal or guess it. Whoever has none finds the password right below.
 
 Set `autoComplete` to `email` and `current-password`, and to `new-password` for a new account. Then the password manager fills in the fields and offers a strong password.
 
 ## On a phone
 
-The column fills the width, and the button is as wide as the fields. Everything fits above the keyboard, because the logo is small and there is no picture.
+The picture goes, and the form fills the width. The logo stays small, so the fields are in view when the keyboard opens.
 
 ## Behavior
 
 | Moment | What happens |
 | --- | --- |
 | Email or password is wrong | One message above the fields. It does not say which of the two, so strangers cannot find out who has an account. |
+| Something is wrong with the password | “Forgot your password?” stays at the field, also below an error. |
 | Going to another view | The address stays in the field, and the focus goes to the new heading. |
 | A new password is asked for | The answer is the same, whether the address has an account or not. |
 | Signed in | The page opens that people wanted to see in the first place. |
@@ -46,6 +50,7 @@ The column fills the width, and the button is as wide as the fields. Everything 
   rules={{
     do: [
       'Let people see their password.',
+      'Put “Forgot your password?” right at the field it is about.',
       'Allow pasting into every field. Password managers need it.',
       'Say how long a link works.',
     ],

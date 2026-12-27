@@ -6,12 +6,12 @@ area: patterns
 order: 1
 keywords: [validation, sign-up, contact form]
 related:
-  [/docs/patterns/multi-step-form, /docs/patterns/save-changes, /docs/components/form, /docs/components/text-field, /docs/components/select, /docs/components/button]
+  [/docs/patterns/multi-step-form, /docs/patterns/save-changes, /docs/components/form, /docs/components/text-field, /docs/components/checkbox, /docs/components/button]
 ---
 
 ## Try it
 
-Press “Send message” while the form is empty, and the errors appear at the fields. Then use the address `anna@example.con`, which only the server refuses. Turn on the switch to see what happens without a connection.
+Press “Send message” while the form is empty, and the errors appear at the fields. Then fill it in and send it.
 
 <Example>
   <ContactForm />
@@ -31,7 +31,7 @@ Press “Send message” while the form is empty, and the errors appear at the f
 
 ### The fields
 
-Put the fields in one column, in the order people think about the matter: who they are first, then what they want. Give every field a label that stays visible. Put what people need to know below the field, because a placeholder is gone with the first letter.
+Put the fields in one column, in the order people think about the matter: who they are first, then what they want. Only what belongs together may share a line, such as the first and the last name. Give every field a label that stays visible. Put what people need to know below the field, because a placeholder is gone with the first letter.
 
 Set `type` and `autoComplete`, such as `email`. Then the phone shows the right keyboard, and the browser fills in what it knows.
 
@@ -43,6 +43,10 @@ Ask only for what you need today. Mark the few optional fields or all required o
 
 Show 2 to 4 options as a Radio group, so people see all of them. From 5 options on, use a Select.
 
+### Consent
+
+When people have to agree to something, ask with a Checkbox as the last field. It starts empty, because consent is something people give. Open the texts in a new tab, so nothing they typed is lost.
+
 ### The submit button
 
 Put it below the last field, at the start of the line, and name it with the result: “Send message”. It is never disabled. A gray button does not say what is missing, but the errors do.
@@ -50,6 +54,19 @@ Put it below the last field, at the start of the line, and name it with the resu
 ### Errors from the server
 
 Return a promise from `onSave`. Reject it with `FieldErrors` when the server refuses a field, and the message stands where the check of the browser would put it. For every other failure, the Form shows a Toast with “Retry”.
+
+```tsx title="save-contact.ts"
+import { FieldErrors } from '@med-o/ui/form';
+
+/** Hand it to the Form: <Form onSave={saveContact}> */
+export async function saveContact(data: FormData) {
+  const response = await fetch('/api/contact', { method: 'POST', body: data });
+  if (response.status === 422) {
+    throw new FieldErrors({ email: 'We cannot reach this address. Check the part after the @.' });
+  }
+  if (!response.ok) throw new Error('Not saved');
+}
+```
 
 ## Behavior
 
@@ -68,6 +85,7 @@ Return a promise from `onSave`. Reject it with `FieldErrors` when the server ref
 | --- | --- | --- |
 | Label | One or two words, no question. | “Email” |
 | Description | Why you ask, or what it should look like. | “We only use it to answer you.” |
+| Consent | Name each text and link it. | “I have read the privacy policy.” |
 | Error | Say how to fix it. | “Enter a postcode with 5 digits, such as 12345.” |
 | Submit button | A verb and the result. | “Send message”, never “Submit” |
 | Success | What happens next, and when. | “We answer within two working days.” |
@@ -86,7 +104,7 @@ Return a promise from `onSave`. Reject it with `FieldErrors` when the server ref
 <DoDont
   rules={{
     do: [
-      'Use one column.',
+      'Use one column, and one line for what belongs together.',
       'Show every error at its field.',
       'Keep what people typed, whatever goes wrong.',
     ],
@@ -94,6 +112,7 @@ Return a promise from `onSave`. Reject it with `FieldErrors` when the server ref
       'Disable the submit button until everything is right. It does not say what is missing.',
       'Check while people are still typing. Nobody has finished an address after two letters.',
       'Collect the errors in a list above the form. People then have to look for each field.',
+      'Check a consent in advance. It is no consent then.',
     ],
   }}
 />
