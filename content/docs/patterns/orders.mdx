@@ -1,0 +1,63 @@
+---
+title: Orders
+excerpt: "A list of records to search, filter, sort and open: a table on a computer, cards on a phone."
+type: screen
+area: patterns
+order: 11
+keywords: [table, records, data grid, master detail, invoices, admin]
+related: [/docs/patterns/filter-a-list, /docs/patterns/loading-empty-error, /docs/components/table, /docs/components/drawer, /docs/components/bulk-action-bar, /docs/components/pagination]
+---
+
+## Try it
+
+Choose a status, open an order and select a few rows. Then switch to “Phone” and look at the same list there.
+
+<ScreenExample name="orders" component="OrdersScreen" />
+
+## What it is made of
+
+The same screen works for invoices, customers or members. Only the columns change.
+
+| Part | Built with | Rules in |
+| --- | --- | --- |
+| Search and filters | Search Field and Select in the `toolbar` of the Table | [Filter a list](/docs/patterns/filter-a-list) |
+| Number and active filters | A status line and a Tag Group | [Filter a list](/docs/patterns/filter-a-list) |
+| Records | Table, with a Badge for the status | [Table](/docs/components/table) |
+| One record | Drawer with a Description List | [Drawer](/docs/components/drawer) |
+| Several records | Bulk Action Bar | [Bulk Action Bar](/docs/components/bulk-action-bar) |
+| Nothing found | Empty State in place of the rows | [Loading, empty and error](/docs/patterns/loading-empty-error) |
+
+Put the column people search by first, and amounts at the end, so their digits stand below each other. 5 to 6 columns are enough. The rest belongs into the Drawer.
+
+## On a phone
+
+A table with 5 columns does not fit on a phone. Below 640 px, each record is a List Card with the same facts, and the filters move into a Bottom Sheet.
+
+Both layouts use the same state. When people turn their phone, the search, the filters and the page stay.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Searching or filtering | The number and the list follow at once, back on the first page. |
+| Sorting | A press on the head of a column sorts by it, a second one turns the order around. |
+| Opening a record | It opens beside the list. Closing it leads back to the same row. |
+| Selecting | The bar at the bottom shows the number and what can be done. |
+| Nothing found | The search and the filters stay, and one button shows all orders again. |
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Show the newest record first.',
+      'Write the status as a word in a Badge.',
+      'Open a record beside the list, so people keep their place.',
+    ],
+    dont: [
+      'Let a table scroll sideways on a phone. Show cards.',
+      'Put three buttons into every row. Use the Drawer or a menu.',
+      'Delete the selection when people go to the next page.',
+    ],
+  }}
+/>

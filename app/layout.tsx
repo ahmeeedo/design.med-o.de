@@ -15,6 +15,7 @@ import '@med-o/design-tokens/css/base.css';
 import '@med-o/ui/styles.css';
 import { SkipLink } from '@med-o/ui';
 import { getDocsTree } from '../components/docs-content';
+import { SiteChrome } from '../components/site-chrome';
 import { SiteHeader } from '../components/site-header';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, shareMetadata } from '../components/site-metadata';
 import { ThemeScript } from '../components/theme-script';
@@ -39,11 +40,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <ThemeScript />
       </head>
-      <body>
+      <body className={styles.body}>
         <Providers>
           <div className={styles.page}>
-            <SkipLink href="#main" />
-            <SiteHeader docsTree={docsTree} />
+            <SiteChrome>
+              <SkipLink href="#main" />
+              <SiteHeader docsTree={docsTree} />
+            </SiteChrome>
             <div className={styles.content}>{children}</div>
           </div>
         </Providers>

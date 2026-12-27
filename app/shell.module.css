@@ -24,5 +24,19 @@
   .page {
     padding-block-end: calc(var(--medo-size-control-lg) + var(--medo-space-12) + env(safe-area-inset-bottom));
   }
+
+  /* A toast stands above the bar, not on it. */
+  .body {
+    --medo-toast-offset: calc(var(--medo-size-control-lg) + var(--medo-space-8));
+  }
+
+  /* A screen of the patterns has no bar of the site; some have one of their own. */
+  .page:has([data-screen]) {
+    padding-block-end: 0;
+  }
+
+  .body:has([data-screen]):not(:has(nav[class*='tab-bar'])) {
+    --medo-toast-offset: 0%;
+  }
 }
 

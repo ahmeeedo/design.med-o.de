@@ -89,6 +89,16 @@ The tab bar of an app on a phone:
   <NavigationTabBarSpec />
 </Anatomy>
 
+### The frame of an app
+
+Build the frame once and show every page inside it. Then the navigation keeps its place when the page changes. The screens [Settings](/docs/patterns/settings) and [Orders](/docs/patterns/orders) stand in such a frame, and their code contains it.
+
+1. Skip Link: the first link of the page. It jumps over the navigation to the content.
+2. Side Navigation: from 640 px, with one link per page.
+3. App Header: the title of the page, in the same words as its link.
+4. Content: a Container with an `id` for the Skip Link and `tabIndex={-1}`, so it can take the focus.
+5. Bottom Tab Bar: below 640 px, with 4 links at most and “More” for the rest.
+
 ### Sizes
 
 The place sets the size. You don’t choose it.

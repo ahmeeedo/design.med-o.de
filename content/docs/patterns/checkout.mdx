@@ -1,0 +1,63 @@
+---
+title: Checkout
+excerpt: "From the cart to the confirmation in a few steps, with the price in sight all the time."
+type: screen
+area: patterns
+order: 12
+keywords: [cart, order, payment, shipping, e-commerce, shop]
+related: [/docs/patterns/multi-step-form, /docs/patterns/form, /docs/components/stepper, /docs/components/radio, /docs/components/accordion, /docs/components/divider]
+---
+
+## Try it
+
+Place the order. Choose “Express” on the way and watch the total.
+
+<ScreenExample name="checkout" component="CheckoutScreen" />
+
+## What it is made of
+
+The page has no menu. The steps stand on one side, what people buy on the other, on a surface of its own. So the total is in sight in every step.
+
+| Part | Built with | Rules in |
+| --- | --- | --- |
+| Steps | Stepper and one Form per step | [Multi-step form](/docs/patterns/multi-step-form) |
+| Delivery and payment | A Radio group with one row per option: name, day or condition, price | [Radio](/docs/components/radio) |
+| Your order | Image, name and price per product, the total below a Divider | [Divider](/docs/components/divider) |
+| Review | All answers in one list, each with “Change” | [Multi-step form](/docs/patterns/multi-step-form) |
+| Main button | Button in the size `lg`, as wide as the fields, named after the next step | [Button](/docs/components/button) |
+
+Name the day a delivery arrives, not only the number of days. “Thu, Dec 3” needs no calculation.
+
+For cards, use the page or the fields of your payment provider. So the numbers never reach your server.
+
+## On a phone
+
+The order becomes one line at the top with the total, an Accordion that opens. The steps follow right below it. The last button says the total once more, so people see it right before they press.
+
+## Behavior
+
+| Moment | What happens |
+| --- | --- |
+| Another delivery is chosen | The total changes at once. |
+| Changing an answer at the end | Only that step opens, then the last one again. |
+| Placing the order | The button shows it, and a second press does nothing. |
+| It fails | Everything stays. A Toast says that nothing was charged, if that is true. |
+| It worked | The confirmation takes the place of the form, with the number and the day it arrives. |
+
+## Do and don’t
+
+<DoDont
+  rules={{
+    do: [
+      'Show all costs from the first step on.',
+      'Let people order without an account.',
+      'Write the total on the last button.',
+      'Let a press anywhere on a row choose the option.',
+    ],
+    dont: [
+      'Add a cost in the last step. Nothing makes people leave faster.',
+      'Ask for a phone number without saying why.',
+      'Show ads or a newsletter before the order is placed.',
+    ],
+  }}
+/>

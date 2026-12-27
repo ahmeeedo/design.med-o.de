@@ -48,7 +48,8 @@ State on 2026-11-15. The concept (`docs/concept.md`) says what the site is and w
 | Type | Required sections |
 |---|---|
 | Guide | Goal · Steps · Examples · Pitfalls · Related |
-| Pattern | Overview · Anatomy · Building it · Behavior · Content · Accessibility · Rules · Related · References |
+| Pattern for one task (`type: task`) | Try it (a live example from `components/patterns/<page>.tsx`, with Show code) · When to use · Building it · Behavior · Content · Accessibility · Do and don’t · Related from the front matter |
+| Pattern for a whole screen (`type: screen`) | Try it (`<ScreenExample>`: the page `/screens/<name>` from `components/screens/<name>.tsx` in a frame, desktop or phone, with Show code) · What it is made of · On a phone · Behavior · Do and don’t · Related from the front matter |
 | Foundation | Overview: free, at least one · Guidelines: free sections, then Light and Dark · Do and don’t · Related · Tokens: from data · Code: CSS · Tailwind · JavaScript |
 | Component | Guidelines: Overview · Layout · Content · Variants and states · Related (Playground from data) · Styling: Color · Typography · Structure · Sizes · Code: from data · Accessibility: Built in · Keyboard · For designers · For developers · Test results · Test with a screen reader |
 | Overview | Free, at least one section |
@@ -89,7 +90,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 | `spelling` | `npm run check:spelling` | US English with `cspell-words.txt` |
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
-| `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) and the spec images (`tests/spec-images.spec.mts`) |
+| `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) the spec images (`tests/spec-images.spec.mts`) and the examples of the patterns (`tests/patterns.spec.mts`) |
 | `budget` | `npm run check:js-budget` | JavaScript per page, at most 307 kB gzip |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
@@ -122,7 +123,7 @@ The site shell (React, Next, header, search, theme select) loads about 250 kB, a
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing | – |
 | Components | All 44 Beta pages, Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content (one page each) | – |
-| Patterns | Account, Form, Multi-step form, Search, Delete | A live example block (Figma) |
+| Patterns | Eight tasks (Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error) and four screens (Sign in, Settings, Orders, Checkout) | – |
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap | – |
 | Overviews | `/docs/components`, `/docs/foundations`, `/docs/guides`, `/docs/patterns` | – |
 
@@ -269,7 +270,6 @@ Per page, before it counts as done:
 - **The budget was close to its limit.** The largest pages were at 266 to 269 kB of 270; it is 300 now, with one route per component page (see "JavaScript budget"). A page that needs more waits for a fix first, or the budget is raised on purpose, never by accident.
 - **Design steps that wait for Figma:**
   - a designed Open Graph image;
-  - an Example block for patterns (live example with Show code);
   - mobile frames for guides, patterns and foundations;
   - "Before you update" and a version range filter on the Changelog;
   - text-only logo slots on Updates;

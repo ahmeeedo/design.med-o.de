@@ -211,7 +211,7 @@ test('playground on a phone: one Settings button, every setting in a sheet, choi
 
 test('a spec image keeps a readable size on a phone and scrolls', async ({ page }) => {
   await page.setViewportSize(PHONE);
-  await page.goto('/docs/patterns/form');
+  await page.goto('/docs/foundations/colors');
   const image = page.getByRole('img').filter({ has: page.locator('svg') }).first();
   await expect(image).toBeVisible();
   expect(await image.locator('svg').evaluate((svg) => svg.getBoundingClientRect().width)).toBeGreaterThanOrEqual(600);
@@ -300,7 +300,7 @@ test('migration: every breaking change says what to do, one section per version'
 });
 
 test('when to use has checks, when not to use has crosses, each list named by its heading', async ({ page }) => {
-  for (const url of ['/docs/components/accordion', '/docs/patterns/form']) {
+  for (const url of ['/docs/components/accordion', '/docs/components/button']) {
     await page.goto(url);
     const not = page.getByRole('list', { name: 'When not to use' });
     await expect(not, url).toHaveClass(/medo-list--cross/);
