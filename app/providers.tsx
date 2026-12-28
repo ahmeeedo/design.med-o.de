@@ -6,14 +6,17 @@
  */
 'use client';
 
+import { useLayoutEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { I18nProvider, RouterProvider } from 'react-aria-components';
 import { HeadingLinks } from '../components/heading-links';
 import { RouteFocus } from '../components/route-focus';
 import { isTabChange } from '../components/site-data';
+import { restoreTheme } from '../components/theme';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  useLayoutEffect(restoreTheme, []);
 
   return (
     <I18nProvider locale="en-US">

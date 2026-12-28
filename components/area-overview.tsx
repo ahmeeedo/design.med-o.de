@@ -30,7 +30,7 @@ const groupId = (group: string) => `${group.toLowerCase().replaceAll(' ', '-')}-
 export const componentGroups = async () => COMPONENT_GROUPS.map((group) => ({ id: groupId(group), label: group }));
 
 /** The pages of an area, each once, without its overview. */
-const pagesOf = async (area: DocPage['area']) => (await getDocs()).filter((doc) => doc.area === area && doc.href === doc.pageHref && doc.slug !== INDEX);
+const pagesOf = async (area: DocPage['area']) => (await getDocs()).filter((doc) => doc.area === area && doc.href === doc.pageHref && doc.slug !== INDEX && !doc.unlisted);
 
 let previews: Record<string, { html: string; wide: boolean }> | undefined;
 

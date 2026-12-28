@@ -18,7 +18,7 @@ import remarkGfm from 'remark-gfm';
 import { Stack } from '@med-o/ui';
 import styles from '../app/docs/docs.module.css';
 import { componentGroups } from './area-overview';
-import { getVersions, isBreaking } from './changelog';
+import { RECENT, getVersions, isBreaking } from './changelog';
 import { checkSections } from './content-schema';
 import type { DocPage } from './docs-content';
 import { remarkExampleCode } from './example-frames';
@@ -69,7 +69,8 @@ async function heroLinks(doc: DocPage): Promise<DocsHeroProps['links']> {
 
 /** MDX components that render sections from data, with the outline of those sections. */
 const DATA_BLOCKS: Record<string, () => Promise<{ id: string; label: string }[]>> = {
-  ReleaseList: async () => (await getVersions()).map((v) => ({ id: v.id, label: v.version })),
+  ReleaseList: async () => (await getVersions()).slice(0, RECENT).map((v) => ({ id: v.id, label: v.version })),
+  OlderReleases: async () => (await getVersions()).slice(RECENT).map((v) => ({ id: v.id, label: v.version })),
   MigrationSteps: async () => (await getVersions()).filter(isBreaking).map((v) => ({ id: v.id, label: v.version })),
   ComponentOverview: componentGroups,
 };

@@ -171,6 +171,13 @@ export interface Version {
   entries: VersionEntry[];
 }
 
+/** Versions on the Changelog itself. The rest stands on the page “Older releases”. */
+export const RECENT = 5;
+
+/** The page and anchor of a version: the Changelog for the newest ones, “Older releases” for the rest. */
+export const releaseHref = (versions: Version[], version: Version) =>
+  `/docs/overview/${versions.findIndex((v) => v.id === version.id) < RECENT ? 'changelog' : 'older-releases'}#${version.id}`;
+
 /** True when a version holds a breaking change. */
 export const isBreaking = (version: Version) => version.entries.some((entry) => entry.breaking);
 

@@ -1,6 +1,6 @@
 /**
  * Site header (Figma Site/Header 10:2250): logo, the page links Showcase, Docs and Updates in the middle, and the
- * actions search, Give feedback, the theme select, GitHub and resources. The theme select lives here, so every page has it,
+ * actions search, Give feedback, the theme select and resources (GitHub is one of them, and it stands in the footer). The theme select lives here, so every page has it,
  * not only the docs pages with a sidebar.
  *
  * Below 768 px the header keeps the logo and the theme select, and a bar floats at the bottom, in thumb reach: Menu,
@@ -20,12 +20,11 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { BottomTabBar, IconButton, NavItem, QuickSearchTrigger, SiteHeader as MedoSiteHeader, TabBarButton } from '@med-o/ui';
 import { List, Menu, Search } from 'lucide-react';
-import { GitHubLogo } from './brand-logo';
 import { FeedbackLink } from './feedback-link';
 import { useOutline } from './outline-store';
 import { ResourcesMenu } from './resources-menu';
 import { OPEN_SEARCH } from './search-opener';
-import { PAGES, REPO_URL, isWithin, type DocsArea } from './site-data';
+import { PAGES, isWithin, type DocsArea } from './site-data';
 import { SiteLogo } from './site-logo';
 import { ThemeSelect } from './theme-select';
 import styles from './site-header.module.css';
@@ -107,15 +106,6 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
             <FeedbackLink className={styles.wide} />
             <FeedbackLink compact className={styles.narrow} />
             <ThemeSelect className={styles.theme} />
-            <IconButton
-              variant="ghost"
-              size="md"
-              icon={<GitHubLogo />}
-              aria-label="GitHub"
-              href={REPO_URL}
-              target="_blank"
-              className={styles.github}
-            />
             <ResourcesMenu className={styles.resources} />
           </>
         }

@@ -6,18 +6,8 @@ logo; use the kit's own variant for Dark.
 
 Checked on November 15, 2026. Check again before you add a logo or change how one is used.
 
-## Logos in use
-
-### GitHub
-
-- Files: `github.svg` and `github-white.svg` (Dark), from `GitHub Logos/SVG/GitHub_Invertocat_Black.svg` and
-  `GitHub_Invertocat_White.svg` in https://brand.github.com/GitHub_Logos.zip.
-- Terms: https://brand.github.com/foundations/logo
-  - "Use a permitted GitHub logo to link to GitHub."
-  - "Use the Invertocat logo as a social button to link to your GitHub profile or project."
-  - "Do not modify the permitted GitHub logos, including changing the color, dimensions, or combining with other words
-    or design elements."
-- Conditions: black or white only, never recolored. Less prominent than the med.o brand. Next to a link to GitHub.
+No logo is in use at the moment. GitHub's own kit would allow its logo next to a link to GitHub
+(https://brand.github.com/foundations/logo); the menu and the footer name it as text.
 
 ## Names as text
 

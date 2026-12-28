@@ -77,7 +77,6 @@ test.describe('desktop', () => {
       searchTrigger(page, 'desktop'),
       inHeader(page, 'link', 'Give feedback (opens in a new tab)'),
       themeSelect(page),
-      inHeader(page, 'link', 'GitHub (opens in a new tab)'),
       inHeader(page, 'button', 'Resources'),
     ]);
   });
@@ -240,6 +239,25 @@ test.describe('changelog', () => {
     await expect(search).toHaveValue('dialog');
     await expect(type.getByRole('row', { name: 'Fixed' })).toHaveAttribute('aria-selected', 'true');
     await expect(count).toHaveText(filtered ?? '');
+  });
+
+  // The page holds the newest releases only: a search reaches the older ones, and an old address goes on to their page.
+  test('the search finds older releases, and their old address leads to them', async ({ page }) => {
+    await open(page, '/docs/overview/changelog?q=carousel');
+    await expect(page.getByRole('main').getByRole('status').filter({ hasText: /change/ })).toHaveText(/\d+ changes in \d+ releases/);
+    await expect.poll(() => page.locator('main section > div > h2').count()).toBeGreaterThan(5);
+    await page.goto('/docs/overview/changelog#v0-12-0');
+    await expect(page).toHaveURL(/older-releases#v0-12-0$/);
+  });
+});
+
+test.describe('theme', () => {
+  test('an unknown docs address keeps the chosen theme', async ({ page }) => {
+    await open(page, '/');
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.goto('/docs/does-not-exist');
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 });
 

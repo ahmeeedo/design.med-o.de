@@ -9,6 +9,8 @@
   box-sizing: border-box;
   inline-size: 100%;
   overflow: hidden;
+  /* A drawn popover or toast has the layer of a real one: it stays below the header, the search and the sheets. */
+  isolation: isolate;
   user-select: none;
 }
 
