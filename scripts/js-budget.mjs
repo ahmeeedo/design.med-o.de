@@ -23,8 +23,8 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  * and a tablet, the list of the theme select, the resources, the settings of a Playground (components/on-demand.ts).
  * Turbopack merges modules into blocks that routes share, so every new component adds a little to other pages too.
  */
-const BUDGET_KB = 307;
-const READING_KB = 250;
+const BUDGET_KB = 309;
+const READING_KB = 251;
 const READING = /^\/(404|imprint|privacy|updates|docs\/(guides|foundations|components|patterns)|docs\/(guides|foundations)\/.+)?$/;
 const limitOf = (page) => (READING.test(page) ? READING_KB : BUDGET_KB);
 

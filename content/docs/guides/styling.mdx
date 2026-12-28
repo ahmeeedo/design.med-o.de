@@ -43,7 +43,7 @@ Every token is a CSS variable, and every text style is a class such as `medo-tex
 
 ### Use the tokens with Tailwind
 
-The theme needs Tailwind CSS v4, because it uses `@theme`. It replaces Tailwind’s defaults with the tokens.
+The theme needs Tailwind CSS v4, because it uses `@theme`. Version 3 does not work: it processes `@layer` itself, and the styles of the components go missing. It replaces Tailwind’s defaults with the tokens.
 
 ```css title="globals.css" lineNumbers
 @import "tailwindcss";

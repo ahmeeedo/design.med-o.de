@@ -2,7 +2,8 @@
  * The docs tree (Figma Site/Sidebar 123:4710): a filter field above one NavGroup per docs area, the current page
  * marked, a status badge on pages that are Experimental or Deprecated. Pages that name a group (the components) stand in a group of
  * their own on the second level, so a long area shows its groups first: the one with the current page is open, the
- * others open on a click. The filter opens the groups with a match and hides the rest. Used in the docs sidebar, its
+ * others open on a click. The filter opens the groups with a match and hides the rest; it knows the
+ * other names of a page too (`keywords` in the front matter). Used in the docs sidebar, its
  * tablet drawer and the mobile menu. The tree comes from the content files (getDocsTree); `onNavigate` lets an
  * overlay close when a page is chosen. A tab page (/docs/components/button/styling) marks its page item, so the
  * match is "at or below" the href; the overview of an area is current on its own URL only.
@@ -59,6 +60,7 @@ export function DocsNav({ areas, onNavigate }: { areas: DocsArea[]; onNavigate?:
         isCurrent={page.exact ? pathname === page.href : isWithin(pathname, page.href)}
         badge={badge && <Badge tone={badge.tone} size="sm">{badge.label}</Badge>}
         onPress={onNavigate}
+        keywords={page.keywords}
       >
         {page.label}
       </NavItem>

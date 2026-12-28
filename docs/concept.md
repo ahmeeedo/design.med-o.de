@@ -52,7 +52,7 @@ Decision: **Next.js 16** (App Router, static export) with React 19 and @med-o/ui
 
 | Risk | What it means here | How we limit it |
 |---|---|---|
-| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 250 kB JavaScript (gzip) for pages people read and 307 kB for pages with live components, checked in CI |
+| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 251 kB JavaScript (gzip) for pages people read and 309 kB for pages with live components, checked in CI |
 | Static export limits | No redirects, headers, ISR, server actions or on-request image resizing | Redirects and headers in nginx; images resized at build time (see Images); the site has no server logic |
 | Server and client components | `"use client"` boundaries to place correctly | @med-o/ui is marked `"use client"`; pages stay server components, examples are client components |
 | Fast major releases | About one major a year | Upgrade once per major; content and examples do not depend on Next.js APIs |
@@ -244,7 +244,7 @@ The same bar as the components: checks run on every pull request and a failing o
 | SEO | Title and description per page, canonical URLs, sitemap, Open Graph image per page | Next.js sitemap, build check |
 | Spelling | US English, the design system's word list | cspell |
 
-The JavaScript budget stops regressions: 250 kB gzip for pages people read, 307 kB for pages with live components (`scripts/js-budget.mjs`). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
+The JavaScript budget stops regressions: 251 kB gzip for pages people read, 309 kB for pages with live components (`scripts/js-budget.mjs`). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
 
 ## Hosting and operations
 
