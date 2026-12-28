@@ -15,7 +15,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Badge, Card, Code, Grid } from '@med-o/ui';
-import { Accessibility, Bell, Heart, Search, Settings, Star } from 'lucide-react';
+import { Accessibility, Bell, Heart, Search, Settings, Smartphone, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentPicture } from './component-picture';
 import { COMPONENT_GROUPS, INDEX, getDocs, type DocPage } from './docs-content';
@@ -57,7 +57,15 @@ const FOUNDATION_PREVIEWS: Record<string, ReactNode> = {
   accessibility: <span className={styles.focus}><Accessibility /></span>,
   content: <span className={`${styles.bubble} medo-text-body-md`}>Your changes are saved.</span>,
   'long-content': <span className={`${styles.clamp} medo-text-body-md`}>Alexandra Konstantinopoulou-Schwarzenberger</span>,
+  mobile: <Smartphone className={styles.phone} />,
 };
+
+/** A foundation without a picture would show an empty box, so the build stops. */
+function foundationPreview(page: DocPage) {
+  const preview = FOUNDATION_PREVIEWS[page.slug];
+  if (!preview) throw new Error(`components/area-overview.tsx has no picture for "${page.slug}"`);
+  return preview;
+}
 
 export async function ComponentOverview() {
   const pages = await pagesOf('components');
@@ -119,7 +127,7 @@ export async function AreaPages({ area, type, first }: AreaPagesProps) {
             media={
               area === 'foundations' ? (
                 <div className={styles.sample} aria-hidden="true">
-                  {FOUNDATION_PREVIEWS[page.slug]}
+                  {foundationPreview(page)}
                 </div>
               ) : undefined
             }

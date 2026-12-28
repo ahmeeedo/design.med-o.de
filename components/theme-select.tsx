@@ -24,9 +24,9 @@ export function ThemeSelect({ className }: { className?: string }) {
   const id = useId();
   const { part: List, prepare, load } = useOnDemand(loadList);
 
-  if (List) return <List className={className} />;
+  if (List) return <List className={`medo-keep-size ${className ?? ''}`} />;
   return (
-    <div className={`medo-field medo-select ${className ?? ''}`}>
+    <div className={`medo-field medo-select medo-keep-size ${className ?? ''}`}>
       <div className="medo-input medo-input--md medo-select__field">
         <Button
           id={id}

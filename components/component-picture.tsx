@@ -9,7 +9,8 @@ import styles from './component-picture.module.css';
 export function ComponentPicture({ html, wide = false, size, className }: { html: string; wide?: boolean; size: 'sm' | 'md'; className?: string }) {
   return (
     <div
-      className={[styles.picture, styles[size], wide && styles.wide, className].filter(Boolean).join(' ')}
+      // The small pictures of the overview show the sizes of the desktop on a phone too, or they would not fit.
+      className={[styles.picture, styles[size], size === 'sm' && 'medo-keep-size', wide && styles.wide, className].filter(Boolean).join(' ')}
       aria-hidden="true"
       inert
       data-pagefind-ignore="all"

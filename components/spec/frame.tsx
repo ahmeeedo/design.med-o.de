@@ -6,7 +6,7 @@
  * the brand, and a part that no longer exists is reported instead of drawn in the wrong place.
  * The specimen is inert: it is a picture here, not a control, and the label of the frame says what it shows. The
  * drawing is hidden from screen readers; the text below the frame carries the same content.
- * The specimen keeps its width. In a narrower column the frame scrolls sideways and then takes the keyboard focus,
+ * The specimen keeps its width, and on a phone the sizes of the desktop (medo-keep-size): it shows them. In a narrower column the frame scrolls sideways and then takes the keyboard focus,
  * as a scrolling table does. The drawing appears after the first measurement, inside room the frame already has, so
  * nothing moves.
  */
@@ -72,7 +72,7 @@ export function SpecFrame({ label, kind, selectors, tokens, draw, children }: Sp
   return (
     <div ref={frame} className={styles.frame} role="group" aria-label={label} tabIndex={scrolls ? 0 : undefined} data-spec={kind} data-spec-problem={report || undefined}>
       <div ref={canvas} className={`${styles.canvas} ${styles[kind]}`}>
-        <div className={styles.specimen} data-spec-specimen inert>
+        <div className={`${styles.specimen} medo-keep-size`} data-spec-specimen inert>
           {children}
         </div>
         {drawing && (

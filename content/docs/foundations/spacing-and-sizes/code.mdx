@@ -77,12 +77,12 @@ tablet.addEventListener('change', () => console.log(tablet.matches, gutter));
 
 In React, `useMediaQuery` with `MOBILE_QUERY` is true below 640 px: the query the library components use for their mobile form.
 
-```tsx title="filters.tsx" lineNumbers
+```tsx title="contact.tsx" lineNumbers
 'use client';
 import { Button, MOBILE_QUERY, useMediaQuery } from '@med-o/ui';
 
-export function FilterButton() {
+export function ContactButton() {
   const mobile = useMediaQuery(MOBILE_QUERY);
-  return <Button size={mobile ? 'lg' : 'md'}>Filters</Button>;
+  return mobile ? <Button href="tel:+4962112345">Call us</Button> : <Button href="/contact">Write to us</Button>;
 }
 ```

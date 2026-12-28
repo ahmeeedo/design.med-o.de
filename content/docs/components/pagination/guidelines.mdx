@@ -47,7 +47,7 @@ Three dots stand for the pages in between. On a phone only “Page 5 of 19” be
 | Size | Page | Use for |
 | --- | --- | --- |
 | `md` | 40 px | The default, below tables and lists. |
-| `lg` | 48 px | Screens made for touch. On a phone it is always this size. |
+| `lg` | 48 px | Tablets and other screens made for touch. On a phone every size is this one. |
 
 ### Alignment and spacing
 
@@ -95,7 +95,7 @@ Pagination stands right below its list and is as wide as it. The range is at the
 <Variants layout="full">
   <Variant title="Full" body="Below every table with more than one page."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
   <Variant title="With rows per page" body="For tables where people compare many rows."><PaginationRows label="Payment pages" /></Variant>
-  <Variant title="Large" body="For screens made for touch, such as a tablet at a counter."><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
+  <Variant title="Large" body="For a tablet, such as one at a counter."><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
   <Variant title="Short" body="On a phone by itself, and in narrow panels."><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
   <Variant title="As links" body="For websites. Every page has its own address, and the back button works."><PaginationLinks label="Search result pages" /></Variant>
   <Variant title="Few pages" body="Up to 7 pages all show. With one page nothing shows."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>

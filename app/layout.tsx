@@ -3,7 +3,7 @@
  * site frame (skip link, header; the footer follows <main> on every page, see PageMain). DM Mono is only used for code, and the code text styles use the regular
  * weight, so it loads in 400 only.
  */
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   ...shareMetadata(SITE_NAME, SITE_DESCRIPTION),
 };
+
+// Without cover, the safe areas of a phone are 0 and the bar at the bottom lies on the home bar.
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const docsTree = await getDocsTree();

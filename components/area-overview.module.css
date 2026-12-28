@@ -48,6 +48,12 @@
   box-shadow: var(--medo-shadow-focus-ring);
 }
 
+/* Larger than the icons of the other pictures, so it reads as a device. */
+.phone {
+  inline-size: var(--medo-size-control-lg);
+  block-size: var(--medo-size-control-lg);
+}
+
 .bubble {
   padding: var(--medo-space-2) var(--medo-space-4);
   border-radius: var(--medo-radius-lg);

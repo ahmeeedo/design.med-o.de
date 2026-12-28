@@ -20,6 +20,21 @@
   cursor: pointer;
 }
 
+/* Touch: 44 px to press, as every small part of the library (Foundations, Mobile). */
+@media (pointer: coarse), (max-width: 39.99875em) {
+  .token {
+    position: relative;
+  }
+
+  .token::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    block-size: calc(var(--medo-size-control-lg) - var(--medo-space-1));
+    translate: 0 -50%;
+  }
+}
+
 .token[data-hovered] {
   background: var(--medo-color-state-hover);
 }
