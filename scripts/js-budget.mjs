@@ -1,8 +1,8 @@
 /**
  * JavaScript budget: for every page in out/, the gzip size of the scripts it loads when it opens.
- * The check fails when a page loads more than BUDGET_KB. The limit is the measured maximum plus a small margin, so a
+ * The check fails when a page loads more than its limit. The limit is the measured maximum plus a small margin, so a
  * page that grows needs a decision: shrink it or raise the limit on purpose. The concept's target of 100 kB is out of
- * reach with this stack (React and Next.js alone load about 140 kB); null reports only.
+ * reach with this stack (React and Next.js alone load about 140 kB).
  *
  * Counted: <script src>, <link rel="modulepreload"> and <link rel="preload" as="script">, each file once per page.
  * Not counted: <script nomodule> (legacy polyfills, modern browsers skip them), inline scripts (Next's page data,
@@ -15,18 +15,18 @@ import { gzipSync } from 'node:zlib';
 import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.mjs';
 
 /**
- * Maximum gzip kB of JavaScript per page, or null to report only. 300 since phase 2: the site shell loads about 250,
- * a docs page about 270, and with every component on the site (each on its own route) a component page measured
- * 290 plus its own component. Turbopack merges modules into blocks all routes share, so each component on the site
- * adds a little to every page; 300 left room for that, nothing more. 306 since the Playground shows its code and
- * opens its settings in a Popover, and phones have the bar at the bottom: the heaviest page (Table) measures 305.6,
- * the shell itself went down to 257, as the sheets of the bar load with the first press. 307 since the
- * design system brings the error texts of the fields in two languages (0.31). 304 since the search dialog is a module
- * of its own that the browser fetches in its idle time, and the logos are plain images (Table 302.3, the shell 254). 305 since a
- * press on a Button counts when an error moves it away (Table 304.1). 308 since every pattern has a working
- * example and the screens are pages of their own: the more modules a site has, the more they share (Table 306.4).
+ * Maximum gzip kB of JavaScript per page. Two limits, because two kinds of pages differ by what they are for:
+ * READING_KB for pages people read (home, guides, foundations, legal pages): React, Next.js and the frame of the site
+ * with its header and sidebar, nothing else. The heaviest measures 249.
+ * BUDGET_KB for pages with live components and for the screens of the patterns: the heaviest is Orders with 306.
+ * What only some people open loads with the press or in idle time, not with the page: the search, the menus of a phone
+ * and a tablet, the list of the theme select, the resources, the settings of a Playground (components/on-demand.ts).
+ * Turbopack merges modules into blocks that routes share, so every new component adds a little to other pages too.
  */
-const BUDGET_KB = 308;
+const BUDGET_KB = 307;
+const READING_KB = 250;
+const READING = /^\/(404|imprint|privacy|updates|docs\/(guides|foundations|components|patterns)|docs\/(guides|foundations)\/.+)?$/;
+const limitOf = (page) => (READING.test(page) ? READING_KB : BUDGET_KB);
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {
@@ -48,8 +48,8 @@ for (const file of listPages()) {
   rows.push({ page: pageUrl(file), scripts: urls.length, kb: bytes / 1000 });
 }
 
-const over = BUDGET_KB === null ? [] : rows.filter((r) => r.kb > BUDGET_KB);
-const limit = BUDGET_KB === null ? 'no limit set (report only)' : `limit ${BUDGET_KB} kB`;
+const over = rows.filter((r) => r.kb > limitOf(r.page));
+const limit = `limit ${READING_KB} kB for pages to read, ${BUDGET_KB} kB with live components`;
 const table = [
   `| Page | Scripts | gzip kB |`,
   `| --- | ---: | ---: |`,
@@ -66,6 +66,6 @@ if (missing.length) {
   process.exit(1);
 }
 if (over.length) {
-  console.error(`Over the budget of ${BUDGET_KB} kB: ${over.map((r) => `${r.page} (${r.kb.toFixed(1)} kB)`).join(', ')}`);
+  console.error(`Over the budget: ${over.map((r) => `${r.page} (${r.kb.toFixed(1)} of ${limitOf(r.page)} kB)`).join(', ')}`);
   process.exit(1);
 }

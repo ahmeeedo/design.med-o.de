@@ -91,7 +91,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
 | `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) the spec images (`tests/spec-images.spec.mts`) and the examples of the patterns (`tests/patterns.spec.mts`) |
-| `budget` | `npm run check:js-budget` | JavaScript per page, at most 307 kB gzip |
+| `budget` | `npm run check:js-budget` | JavaScript per page (gzip): at most 250 kB for pages people read, 307 kB for pages with live components |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
 | `screenshots` | `npm run test:screenshots` | Every template page against its reference in `tests/screenshots/` |
@@ -104,7 +104,9 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 
 ### JavaScript budget
 
-The limit is 300 kB gzip per page (`scripts/js-budget.mjs`), raised from 270 for phase 2 on purpose. Measured before phase 2:
+There are two limits (`scripts/js-budget.mjs`): 250 kB gzip for pages people read, 307 kB for pages with live components and the screens of the patterns. React and Next.js are about 140 kB of it. What only some people open loads with the press or in idle time (`components/on-demand.ts`): the search, the menus of a phone and a tablet, the list of the theme select, the resources, the settings of a Playground and its Select. The last four took 20 to 30 kB from every page (Imprint 255 to 234, Button 290 to 257).
+
+Why every component page has a route of its own, measured before phase 2:
 
 | Setup | Button page | Imprint |
 |---|---|---|
@@ -178,7 +180,7 @@ State on 2026-12-20. The pages read in one way and repeat their parts in one for
 - **Tables** (`components/table-kind.ts`): a table whose header row is a known kind (Element · Text style · Rule; Size · … · Use for; Element · Property · Token; Element · Distance · Token; Key · Action) has fixed column widths, the same on every page. Inline code in a table cell shows in code type without the chip (design system 0.28), so every token name in a table looks alike.
 - **Motion of elements** (design system 0.30): only the element itself moves, never the content. On the site the one own piece is the marker of the page tabs (`components/docs-tabs.tsx`): every tab is a route and the tab list is built anew, so the list notes where its marker was and the next one starts there and slides to its place with the library's spring.
 - **Phone: the bar at the bottom** (`components/site-header.tsx`, `components/site-sheets.tsx`, `components/outline-store.ts`): below 768 px the header keeps the logo and the theme select (`compactMenu={false}`), and the library's floating Bottom tab bar holds Menu, Search and, on docs pages, On this page. It leaves while the page scrolls down. Menu opens a sheet with what the mobile menu held (page links, Contents | Resources, Give feedback); On this page opens the sections that the page's outline publishes, and is disabled on a page without sections. The sheets load with the first press. The disclosure under the hero shows from 768 to 1279 px only.
-- **Playground** (`components/playground.tsx`): the bar shows the main choice (the `variant`, or else the first choice) and "More settings", which opens the other controls in a Popover below the bar; without room below, the Playground first moves to the top of the window. Below 640 px there is one button "Settings" and the Popover is a Bottom Sheet with every choice as a Select. The code for the current values follows as a CodeBlock of its own; its tokens are written by hand in the highlighter's roles. The JavaScript budget rose to 306 kB then and to 307 kB with the field error texts of 0.31 (`scripts/js-budget.mjs`).
+- **Playground** (`components/playground.tsx`): the bar shows the main choice (the `variant`, or else the first choice) and "More settings", which opens the other controls in a Popover below the bar; without room below, the Playground first moves to the top of the window. Below 640 px there is one button "Settings" and the Popover is a Bottom Sheet with every choice as a Select. The code for the current values follows as a CodeBlock of its own; its tokens are written by hand in the highlighter's roles.
 - **Playground settings and URL:** labels and option names come from the manifest. The settings that differ from the default are in the query (`?size=lg&isPending=true`), so a link opens the same state; Reset clears all of them. The Popover with the settings is a file of its own (`components/playground-settings.tsx`) and loads with the first press.
 - **Code tab** (`components/api-blocks.tsx`, design system 0.32): `<ImportCode />`, `<PartsTable />` and `<PropsTables />` render the manifest's `parts`, which the package reads from its types. Usage and Notes are written per page in `code.mdx`: the smallest working example first, then the typical cases. Notes hold what a developer needs beyond accessibility; “Development recommendations” on the Accessibility tab keeps the accessibility points only.
 - **Show code** (`scripts/example-code.mjs`, `components/example-frames.ts`, `components/show-code.tsx`): every `<Example>` and `<Variant>` of a Guidelines tab has a button that opens its code. The script collects the code before each build from the MDX and the route's files, with the imports, constants and helpers it uses, and writes `public/example-code/<page>.json` (not in git). The page loads the file with the first press. `noCode` on a block leaves the button out, for a drawing such as the page models of Container.
@@ -272,7 +274,6 @@ Per page, before it counts as done:
   - a designed Open Graph image;
   - mobile frames for guides, patterns and foundations;
   - "Before you update" and a version range filter on the Changelog;
-  - text-only logo slots on Updates;
   - an npm trademark notice.
 
 ### Checks to add in phase 2

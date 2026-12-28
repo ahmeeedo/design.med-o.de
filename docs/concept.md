@@ -52,7 +52,7 @@ Decision: **Next.js 16** (App Router, static export) with React 19 and @med-o/ui
 
 | Risk | What it means here | How we limit it |
 |---|---|---|
-| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 300 kB JavaScript (gzip) per page checked in CI |
+| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 250 kB JavaScript (gzip) for pages people read and 307 kB for pages with live components, checked in CI |
 | Static export limits | No redirects, headers, ISR, server actions or on-request image resizing | Redirects and headers in nginx; images resized at build time (see Images); the site has no server logic |
 | Server and client components | `"use client"` boundaries to place correctly | @med-o/ui is marked `"use client"`; pages stay server components, examples are client components |
 | Fast major releases | About one major a year | Upgrade once per major; content and examples do not depend on Next.js APIs |
@@ -105,7 +105,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 |---|---|---|---|
 | Home | `/` | Hero only, one screen high: headline, install command (Code block with tabs), Get started and Browse components, live examples in three sets (App, E-Commerce, Lifestyle) | Everyone, first visit |
 | Showcase | `/showcase` | Highlights carousel of real interfaces (each card names the components it uses) · Why med.o (6 reasons) · Light and Dark comparison with a handle | Decision makers, designers |
-| Updates | `/updates` | The latest releases, newest first, filter by Breaking, New, Improved, Fixed; breaking changes first as "Before you update"; a link to the full Changelog · Support · Browsers (with brand logos) · Help and resources (GitHub, Storybook, Figma, npm) | Everyone |
+| Updates | `/updates` | The last three releases in one sentence each, with the way to all their changes and to what an update needs; a link to the full Changelog · Support · Browsers | Everyone |
 
 ### Docs tree (with sidebar)
 
@@ -177,7 +177,7 @@ One sheet with the page links on top. On docs pages it adds a toggle Contents | 
 - [ ] SideNav: a filter field above the tree
 - [ ] "On this page" as a component (rail and disclosure), today only in Storybook's DocBlocks
 
-Already added to the design system while designing: Code block (Figma and `@med-o/ui`, with the code-* tokens and `@med-o/ui/highlight`), Card "Show body", a Carousel whose viewport grows with its cards, the Tag label in every variant, and the icons skip-back, skip-forward, package, shopping-bag and music. Brand logos on Updates come from the brands' press kits and live in the docs repo.
+Already added to the design system while designing: Code block (Figma and `@med-o/ui`, with the code-* tokens and `@med-o/ui/highlight`), Card "Show body", a Carousel whose viewport grows with its cards, the Tag label in every variant, and the icons skip-back, skip-forward, package, shopping-bag and music. The GitHub logo in the header comes from its press kit and lives in the docs repo.
 
 Docs-only components (docs Figma file, not in the library): Site/Page header, Site/Feedback, Site/Card link, Spec/Marker and Spec/Redline, plus code samples for the guides; Site/Sidebar has one variant per docs area. Every one has a Desktop and a Mobile layout where it differs. Still missing in the library: a header cell and a code cell for _Table cell – docs tables use plain auto layout until then.
 
@@ -198,6 +198,7 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Task (a pattern for one task, such as Delete) | Try it (a working example with its code) · When to use · Building it · Behavior · Content · Accessibility · Do and don’t · Related | Example code, related pages |
 | Screen (a pattern for a whole page, such as Orders) | Try it (the running page in a frame, for a computer and a phone) · What it is made of (each part with the task that has its rules) · On a phone · Behavior · Do and don’t · Related | Example code, related pages |
 | Foundation | Four tabs after Carbon, each ending with Feedback. Overview: the model (for Colors: layers, layering model in Light and Dark, terms, interaction states, accessibility) · Guidelines: free sections for the combinations (for Colors: surfaces, text on backgrounds, brand surfaces), then Light and Dark, do and don't, related · Tokens: every group as a table (Light, Dark, token, Light → Dark, usage) · Code: CSS, Tailwind, JavaScript | All token values and contrast pairs |
+| Rules (a foundation without tokens: Accessibility, Content, Long content) | One page: Principles · the rules under the names of their topics · Testing · Related | Related pages, the numbers of the installed version |
 | Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
 | Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
 
@@ -237,13 +238,13 @@ The same bar as the components: checks run on every pull request and a failing o
 |---|---|---|
 | Accessibility | WCAG 2.2 AA, axe on every page in Light and Dark; keyboard path through header, search and one example per page | Playwright + axe |
 | Screen reader | Manual run of the site's own flows (search, navigation, theme switch) before launch, like a component | NVDA, VoiceOver, TalkBack |
-| Performance | Lighthouse on mobile, one page per template: accessibility, best practices and SEO score 100 (blocking); performance 95+ and LCP under 2.5 s warn until the library `Image` shows images before hydration; no page over 300 kB of JavaScript (gzip) | Lighthouse CI, budget script |
+| Performance | Lighthouse on mobile, one page per template: accessibility, best practices and SEO score 100 (blocking); performance 95+ and LCP under 2.5 s warn until the library `Image` shows images before hydration; no page over its JavaScript budget | Lighthouse CI, budget script |
 | Content | Required sections present; front matter valid; no broken internal links; code samples type-check | Content schema, link checker, `tsc` |
 | Visual | Screenshots of each template page: Light and Dark at 1440 px, Light at 390 px | Playwright |
 | SEO | Title and description per page, canonical URLs, sitemap, Open Graph image per page | Next.js sitemap, build check |
 | Spelling | US English, the design system's word list | cspell |
 
-The JavaScript budget is 300 kB gzip per page and stops regressions; it was 270 until phase 2 put every component on the site, each component page on its own route (the measurements are in docs/handoff.md). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
+The JavaScript budget stops regressions: 250 kB gzip for pages people read, 307 kB for pages with live components (`scripts/js-budget.mjs`). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
 
 ## Hosting and operations
 

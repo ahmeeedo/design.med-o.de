@@ -99,7 +99,7 @@ _Released 2026-11-08_
   Update: use `size="md"`. The field looks the same as before.
 ```
 
-Each package ships its changelog as `CHANGELOG.md`. The Updates page shows the breaking changes of the latest releases first, under “Before you update”.
+Each package ships its changelog as `CHANGELOG.md`. The page [Migration](/docs/overview/migration) lists every breaking change with what to do.
 
 ### Deprecated parts
 
@@ -122,7 +122,7 @@ A component moves from Experimental to Beta when its API has settled and every a
 
 ### What Stable requires
 
-A component is Stable when every row holds. The last row is the one a Beta component still misses.
+A component is Stable when every row holds. For a Beta component mostly the last two are open, because they need time and people. [Component status](/docs/overview/component-status) shows both for each component.
 
 | Area | A Stable component |
 | --- | --- |
@@ -131,6 +131,7 @@ A component is Stable when every row holds. The last row is the one a Beta compo
 | Tests | Passes axe in Light and Dark, has an interaction test for every interactive behavior in Chromium, WebKit and Firefox, and has screenshot references in Light and Dark. |
 | Content | Has its built-in texts in English and German, and works at 320 px and with long content. |
 | Docs | Documents usage, examples, accessibility and styling, and describes every prop. |
+| API | Had no breaking change in the last two minor releases. |
 | Screen readers | Is tested by hand with NVDA on Windows, VoiceOver on iPhone and TalkBack on Android, with the result on its page. |
 
 ### Check the status with a script

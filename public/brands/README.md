@@ -1,8 +1,8 @@
 # Brand logos
 
-The Updates page shows a brand's logo only when the brand's own kit allows this use: a logo next to a link to the
-brand's product or content. Every other brand shows its name as text. Each file comes unchanged from the official kit,
-except where a note below says otherwise. Never recolor a logo; use the kit's own variant for Dark.
+This site shows a brand's logo only when the brand's own kit allows this use: a logo that links to the brand's product
+or content. Every other brand shows its name as text. Each file comes unchanged from the official kit. Never recolor a
+logo; use the kit's own variant for Dark.
 
 Checked on November 15, 2026. Check again before you add a logo or change how one is used.
 
@@ -18,25 +18,6 @@ Checked on November 15, 2026. Check again before you add a logo or change how on
   - "Do not modify the permitted GitHub logos, including changing the color, dimensions, or combining with other words
     or design elements."
 - Conditions: black or white only, never recolored. Less prominent than the med.o brand. Next to a link to GitHub.
-
-### Storybook
-
-- File: `storybook.svg`, from https://github.com/storybookjs/brand (`icon/icon-storybook-default.svg`).
-- Terms: the repository README says "Feel free to use and customize these assets for your articles, talks, addons,
-  websites, and anything else you can think of."
-- License: MIT License, Copyright (c) 2017 Storybooks. Full text:
-  https://github.com/storybookjs/brand/blob/main/LICENSE
-
-### Figma
-
-- File: `figma.svg`, from `Figma Brand Assets/Figma Icon (Full-color)/Figma Icon (Full-color).svg` in the "Download
-  our logos" ZIP on https://www.figma.com/using-the-figma-brand/.
-- Change: the canvas is cropped to the mark (`viewBox="312 340 400 600"` instead of `0 0 1024 1280`). The paths and
-  colors are unchanged.
-- Terms: https://www.figma.com/using-the-figma-brand/
-  - "You can use the word "Figma" and our logos to link to Figma pages and content."
-  - "Your own marks and branding should be larger and more prominent than the Figma marks."
-- Conditions: no change to the mark. Next to a link to Figma content. No implied affiliation or endorsement.
 
 ## Names as text
 

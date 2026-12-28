@@ -3,6 +3,7 @@
  * route per component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
+import { ChoiceSelect } from '../../../../../components/playground-select';
 import { EmbedExample, FigureExample, ImageExample, MediaAnatomy, VideoThumbnail } from './examples';
 import { ImagePlayground } from './playground';
 
@@ -11,6 +12,7 @@ const route = componentRoute(
   { ImageExample, MediaAnatomy, VideoThumbnail, FigureExample, EmbedExample },
   {
     playground: {
+      select: ChoiceSelect,
       stage: ImagePlayground,
       controls: ['ratio', 'fit', 'radius', 'overlay', 'badge', 'play'],
     },

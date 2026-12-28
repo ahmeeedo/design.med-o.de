@@ -100,13 +100,11 @@ interface AreaPagesProps {
   type?: DocPage['type'];
   /** The slug of a page that stands first, whatever its type. */
   first?: string;
-  /** The slug of a page that stands elsewhere. */
-  without?: string;
 }
 
-export async function AreaPages({ area, type, first, without }: AreaPagesProps) {
+export async function AreaPages({ area, type, first }: AreaPagesProps) {
   const all = await pagesOf(area);
-  const pages = [...all.filter((page) => page.slug === first), ...all.filter((page) => (!type || page.type === type) && page.slug !== first && page.slug !== without)];
+  const pages = [...all.filter((page) => page.slug === first), ...all.filter((page) => (!type || page.type === type) && page.slug !== first)];
   if (!pages.length) throw new Error(`<AreaPages area="${area}"> lists no page`);
   return (
     <div data-pagefind-ignore="all">

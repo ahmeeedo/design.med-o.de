@@ -24,7 +24,7 @@ const fails = (type, tab, headings, ...expected) =>
 for (const [type, tabs] of Object.entries(TABS)) {
   for (const tab of tabs) assert.ok(CONTENT_SCHEMA[`${type}/${tab.slug}`], `schema for ${type}/${tab.slug}`);
 }
-for (const type of ['guide', 'reference', 'task', 'screen', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
+for (const type of ['guide', 'reference', 'task', 'screen', 'rules', 'overview']) assert.ok(CONTENT_SCHEMA[type], `schema for ${type}`);
 
 // Complete, with an extra section between required ones.
 passes('component', 'styling', ['Color', 'Typography', 'Structure', 'Sizes', 'Classes and states']);
@@ -44,6 +44,8 @@ passes('component', 'styling', [' Color ', 'Typography', 'Structure', 'Sizes', '
 // Free pages need one section; the token tables need none in MDX.
 passes('overview', undefined, ['Who it is for']);
 fails('overview', undefined, [], 'at least one');
+passes('rules', undefined, ['Principles', 'Messages', 'Testing']);
+fails('rules', undefined, ['Messages', 'Testing'], 'missing section "Principles"');
 passes('foundation', 'overview', ['Layers']);
 passes('component', 'code', ['Import', 'Parts', 'Usage', 'Props', 'Notes']);
 fails('component', 'code', ['Import', 'Usage', 'Props', 'Notes'], 'missing section "Parts"');
