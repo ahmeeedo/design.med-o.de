@@ -1,5 +1,5 @@
 /*
- * States (components/states.tsx): three frames in a row, two below 640 px, each with its name and a sentence below.
+ * States (components/states.tsx): three frames in a row, two below 640 px and one on the smallest phones, each with its name and a sentence below.
  * The frame is the one of the live examples (component-example.module.css) with less room at the sides. Tokens only.
  */
 .states {
@@ -23,6 +23,7 @@
 
 @media (max-width: 39.99875em) {
   .states {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* One on the smallest phones: a field with a date does not fit into half of 320 px. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--medo-size-width-xs)), 1fr));
   }
 }

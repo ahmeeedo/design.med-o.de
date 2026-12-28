@@ -35,7 +35,7 @@ export function SignInExample() {
       <TextField label="Email" type="email" placeholder="name@example.com" />
       <TextField label="Password" type="password" defaultValue="correct horse" />
       <Button className={styles.full}>Sign in</Button>
-      <Link href="#" variant="inline">
+      <Link href="#" variant="standalone">
         Forgot password?
       </Link>
     </Stack>

@@ -124,7 +124,7 @@ The site shell (React, Next, header, search, theme select) loads about 251 kB, a
 |---|---|---|
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing | – |
 | Components | All 44 Beta pages, Button and the 6 Experimental components (Carousel, Code block, Form, Inline code, On this page, Stepper) | – |
-| Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content (one page each) | – |
+| Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons (four tabs each); Accessibility, Content, Long content, Mobile (one page each) | – |
 | Patterns | Eight tasks (Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error) and four screens (Sign in, Settings, Orders, Checkout) | – |
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap | – |
 | Overviews | `/docs/components`, `/docs/foundations`, `/docs/guides`, `/docs/patterns` | – |

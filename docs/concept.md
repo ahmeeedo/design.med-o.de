@@ -113,7 +113,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 |---|---|
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap |
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
-| Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content |
+| Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content, Mobile |
 | Patterns | Tasks: Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error. Screens: Sign in, Settings, Orders, Checkout |
 | Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Icon Button, Link, Menu, Toggle Button) · Forms (Checkbox, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, Pagination, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Code block, Image & Media, List, List View, Table, Tag) |
 

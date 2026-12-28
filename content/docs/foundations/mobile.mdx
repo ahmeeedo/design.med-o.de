@@ -1,0 +1,243 @@
+---
+title: Mobile
+excerpt: "The rules for phones: readable text, large touch areas, the right keyboard and layouts for one hand."
+type: rules
+area: foundations
+order: 10
+related:
+  - /docs/foundations/accessibility
+  - /docs/foundations/spacing-and-sizes
+  - /docs/patterns/form
+  - /docs/components/navigation
+  - /docs/components/bottom-sheet
+keywords: [phone, smartphone, touch, responsive, iOS, iPhone, Android, zoom, viewport, safe area, tap]
+---
+
+Many people only ever see a product on their phone, so it has to work there as well as on a desktop. These rules hold for every website, app and online shop built with med.o. A phone means a window below 640 px here. A tablet gets the desktop layout with the larger touch areas.
+
+## Principles
+
+When a case is not on this page, these five decide.
+
+| Principle | Why |
+| --- | --- |
+| Everything works on a phone | Nobody should need a desktop to finish. A feature may look different on a phone, but it is never missing. |
+| One size of control | Fingers need the large size. What matters most shows in the variant of a button, not in its size. |
+| Nothing moves by surprise | The page does not zoom, jump or slide sideways while people read, type or press. |
+| The next step is in reach | Most people hold the phone in one hand, and the thumb reaches the lower half. |
+| Little typing | Typing on glass is slow. Every field that fills itself in saves time and errors. |
+
+## What the components do
+
+You get these without any code.
+
+- **Size:** every button, field, Checkbox, Radio and Switch has the large size on a phone, whatever `size` you set. Buttons and fields are 48 px high with 16 px text.
+- **Touch areas:** smaller parts react on 44 px on every touch screen, such as the x of a Tag or a standalone Link. They look the same.
+- **Zoom:** the text in fields never gets smaller than 16 px, because the iPhone zooms into smaller fields.
+- **Overlays:** Menu, Popover, Combobox and the date pickers open as a [Bottom Sheet](/docs/components/bottom-sheet). A Select with one choice opens the picker of the phone.
+- **On-screen keyboard:** Dialog, Drawer and Bottom Sheet stay above it.
+- **Navigation:** the header shows a menu button, and `BottomTabBar` stays clear of the home bar.
+
+Not everything grows. What people only read keeps its size, and what often stands side by side gets a larger touch area instead.
+
+| Element | Looks | Reacts on |
+| --- | --- | --- |
+| Button, field, Select | 48 px high | 48 px |
+| Checkbox, Radio, Switch | The large variant, 20 to 24 px | 44 px |
+| Tag as a filter | 32 px high | 44 px |
+| The x in a Tag, the clear button of a field, a standalone Link | As on a desktop | 44 px |
+| Badge | 20 or 24 px high | Nothing, it only shows a status |
+
+One control may stay small, such as a select in a header of 56 px. Put the class `medo-keep-size` on it. Its touch area still grows.
+
+## Page setup
+
+One line in the head of the page turns the phone layout on. Without `viewport-fit=cover`, the components can’t see the home bar and the rounded corners.
+
+<CodeTabs label="Viewport">
+
+```tsx title="Next.js"
+import type { Viewport } from 'next';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+```
+
+```html title="HTML"
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+</CodeTabs>
+
+- Never lock the zoom with `maximum-scale` or `user-scalable=no`. People who see less need it (WCAG 1.4.4).
+- Add `env(safe-area-inset-bottom)` to the padding of your own bars at the bottom, and the left and right values to content that touches the edge in landscape.
+- Use `100svh` for a first screen that has to fit, and `100dvh` for an app that fills the window. With `100vh` the bar of the browser covers the end.
+- Set the language of the page in `lang`, so the keyboard and the voice output match.
+
+## Text
+
+People read a phone on the move and in sunlight. Text that is only just readable at a desk is too small there.
+
+| Text | Size |
+| --- | --- |
+| Reading text, text in fields and buttons | 16 px, `body-md` and `label-lg` |
+| Labels, descriptions and table text | 14 px, `body-sm` and `label-md` |
+| Short facts, such as a date or a status | 12 px, `caption` and `label-sm`. Nothing is smaller. |
+
+- Set text in rem or with the text styles, so it follows the text size people choose. At 200% everything is still there and can be used.
+- Keep a text contrast of 4.5 : 1. Gray on gray disappears in the sun.
+- Keep headings to two lines. The styles shrink large headings on a phone by themselves.
+- Never put important text into a picture. It shrinks with the picture.
+- Wrap long names instead of cutting them. The rules are in [Long content](/docs/foundations/long-content).
+
+## Layout
+
+- Build one column that works at 320 px, the smallest phone. Add columns where there is room.
+- Never let the page scroll sideways (WCAG 1.4.10). Only a Carousel, a wide table or code scrolls in its own frame.
+- Keep a margin of 16 px (`layout-margin`) at both sides. `Container` does it.
+- Put the main thing first: the title, the price, the next step. Side notes come after it or behind a press.
+- Keep fixed bars small. The header and a bar at the bottom together take less than a quarter of the screen in landscape too.
+- Let people turn the phone. Never lock the page to portrait (WCAG 1.3.4).
+- Ask for the room, not for the device: `Grid` and container queries also fit a folded phone and half a screen.
+
+## Touch
+
+- Give everything people press at least 44 × 44 px, and 8 px of room to the next target.
+- Don’t hide anything behind hover. A phone has none, so show it or open it with a press. Put your own hover styles into `@media (hover: hover)`.
+- Give every gesture a visible second way: a menu for a swipe, buttons for a drag and for a zoom with two fingers (WCAG 2.5.1 and 2.5.7).
+- Keep your own swipes away from the left and right edge. There the phone goes back.
+- Answer each press at once: a pressed state, then a spinner when it takes longer.
+- Act when the finger is lifted, not when it lands. People slide away to cancel. The components do this.
+- Keep an action that can’t be undone away from the one people use all the time.
+- Offer a button for everything people can do by shaking or tilting the phone (WCAG 2.5.4).
+
+## Forms
+
+The keyboard covers half of the screen. A good form needs it as little as possible and always brings up the right one.
+
+| Field | Keyboard | Fills itself in |
+| --- | --- | --- |
+| Name | Text | `autoComplete="name"` |
+| Email | `type="email"` | `autoComplete="email"` |
+| Phone number | `type="tel"` | `autoComplete="tel"` |
+| Postcode with digits only | `inputMode="numeric"` | `autoComplete="postal-code"` |
+| Amount or quantity | `NumberField` | None |
+| Code from a text message | `inputMode="numeric"` | `autoComplete="one-time-code"` |
+| Password | `type="password"` | `autoComplete="current-password"` or `"new-password"` |
+| Card number | `inputMode="numeric"` | `autoComplete="cc-number"` |
+
+```tsx title="sign-in-code.tsx"
+import { TextField } from '@med-o/ui';
+
+export function CodeField() {
+  return <TextField label="Code from the text message" name="code" inputMode="numeric" autoComplete="one-time-code" isRequired />;
+}
+```
+
+- Put labels above the fields, one field per line. Only short pairs share a line, such as postcode and city.
+- Ask only for what you need now, and never twice.
+- Offer choices instead of typing where there are a few: Radio, Select, Switch, minus and plus.
+- Turn off autocorrect and capital letters for sign-in names and codes with `autoCorrect="off"` and `autoCapitalize="none"`.
+- Allow pasting everywhere, above all for passwords and codes.
+- Use one field for a code, not one box per digit. Paste and autofill then work.
+- Don’t focus a field when the page opens. The keyboard would cover what people came to see.
+- Show an error at its field, and move the focus there after Send.
+
+## Navigation
+
+- Give an app with 3 to 5 main areas a `BottomTabBar`. The thumb reaches it, and people see where they are.
+- Use the menu of the [Site Header](/docs/components/navigation) for a website, with search next to it when the site is large.
+- Make the back button of the phone work: every page, step and filter has an address of its own.
+- Bring people back to the same place in a list after they looked at a record.
+- Put the main action at the end of the page or into a bar at the bottom, over the full width.
+- Keep one bar at the bottom at a time. While people choose rows, the Bulk Action Bar takes the place of the tab bar.
+
+## Overlays
+
+- Use a Bottom Sheet for a choice or a short task. Give a long form a page of its own.
+- Always show a button that closes it. A swipe is only a shortcut.
+- Never open a sheet from a sheet. Change the content and show a way back.
+- Keep a Toast short, with one action at most. It stands above the tab bar.
+- Never cover the page right after it opens, for example with a newsletter or a hint about your app.
+- Keep a cookie notice small enough to read the page behind it.
+
+## Lists and tables
+
+- Turn a table with more than three columns into cards: one card per record, the most important value at the top. The [Orders](/docs/patterns/orders) screen shows it.
+- Let a table scroll in its own frame when people have to compare columns, and keep its first column in sight.
+- Make the whole row the target, not only its title.
+- Move filters into a Bottom Sheet, and show on the button how many are active.
+- Simplify charts: fewer labels, values on press, and the numbers as text below.
+
+## Pictures and video
+
+- Give every picture its ratio, so the page does not jump when it loads. `Image` does it with `ratio`.
+- Send a picture in the size of the screen with `srcSet` and `sizes`, as WebP or AVIF.
+- Load pictures further down only when people get there.
+- Check the crop on a phone: a wide picture often needs a second, taller version.
+- Start a video only on a press and without sound, play it in the page, and give it captions.
+
+## Speed
+
+Phones are slower than your desktop, and the network drops in trains and basements.
+
+- Show the first content within 2.5 seconds on a middle-class phone, and answer a press within 200 ms.
+- Show a Skeleton of the same size while content loads, and keep what is already there.
+- Load only what the first screen needs: few scripts, two fonts at most.
+- Say when there is no connection, keep what people typed, and offer Retry.
+- Don’t send the same thing twice when people press again. `Button` with `isPending` prevents it.
+
+## Interruptions
+
+A call comes in, the train arrives, people switch to another app to copy a number.
+
+- Keep everything people typed when they turn the phone, change the app or go back.
+- Save long tasks as a draft, and say so.
+- Avoid time limits. When a session ends, let people sign in and go on at the same place.
+- Let people check a code or a number in another app and come back without losing the step.
+
+## Functions of the phone
+
+A phone can do more than a desktop. Use it where it saves a step.
+
+- Link phone numbers with `tel:`, emails with `mailto:` and addresses with a map.
+- Let people take a photo in an Upload. The picker of the phone offers the camera.
+- Offer sign-in with a passkey, so nobody types a password.
+- Offer the share menu of the phone instead of a row of logos.
+- Ask for location, camera or notifications only when people start something that needs it, and say why. Everything else still works after a no.
+- Follow the settings of the phone: Light or Dark, text size and less motion. The components do this.
+
+## Websites, apps and shops
+
+Every rule above holds for all three. These come on top.
+
+| Product | What matters most on a phone |
+| --- | --- |
+| Website | The first screen says what this is and what to do next. Phone number, opening hours and address take one press. |
+| App | A tab bar for the main areas, the state of every action, and drafts. The most frequent task takes the fewest presses. |
+| Online shop | Search and filters in reach, large pictures, price and delivery next to the buy button. Checkout without an account, the total always in sight, and payment with Apple Pay or Google Pay. |
+
+The screens [Sign in](/docs/patterns/sign-in), [Settings](/docs/patterns/settings), [Orders](/docs/patterns/orders) and [Checkout](/docs/patterns/checkout) show these rules at work.
+
+## Testing
+
+A narrow window on a desktop finds layout problems. Zoom, the keyboard and the home bar only show on a real phone, so test on one iPhone and one Android phone before every launch.
+
+| Check | How |
+| --- | --- |
+| Width | Open every page at 320 px and 390 px. Nothing scrolls sideways. |
+| Zoom | Press into every kind of field on an iPhone. The page stays as it is. |
+| Keyboard | Fill in each form. The right keyboard opens, and the field and the button stay in reach. |
+| Autofill | Fill in name, address and a code from a text message without typing. |
+| One hand | Finish the main task with the thumb only. |
+| Large text | Set the text size of the phone to the largest step. Nothing is cut or covered. |
+| Landscape | Turn the phone in the middle of a form. The text stays, and the bars leave room. |
+| Poor network | Set the network to slow 3G, then turn it off during a save. |
+| Screen reader | Do the main task with VoiceOver or TalkBack. The steps are in [Screen reader testing](/docs/guides/screen-reader-testing). |
+
+The design system checks its part on every pull request: the size of every control, the text in fields, the touch areas and the page width at 320 and 390 px. This site runs the same checks on its own pages. Neither runs on a real phone.
+
+The sizes come from [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), which asks for 24 px and recommends 44, from [Apple](https://developer.apple.com/design/human-interface-guidelines/buttons) with 44 and from [Android](https://support.google.com/accessibility/android/answer/7101858) with 48.

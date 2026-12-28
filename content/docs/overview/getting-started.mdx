@@ -123,12 +123,13 @@ createRoot(document.getElementById('root')!).render(
 In Next.js, the layout then wraps every page with the providers. In Vite there is no layout: skip this file.
 
 ```tsx title="app/layout.tsx" lineNumbers nocheck
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Providers } from './providers';
 import './globals.css';
 
 export const metadata: Metadata = { title: 'My app' };
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -143,6 +144,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 - The providers file starts with `'use client'`, because React context needs a client component.
 - `RouterProvider` lets links and menus of `@med-o/ui` navigate with the Next.js router instead of loading the whole page. In Vite, add it with the `navigate` function of your router once you have one.
+- `viewportFit: 'cover'` lets the components leave room for the home bar of a phone. In Vite, add `viewport-fit=cover` to the viewport line in `index.html`. All rules for phones are under [Mobile](/docs/foundations/mobile).
 - Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it. In Vite it stands in `index.html`.
 
 `@med-o/ui` ships its built-in texts in English and German. [Languages](/docs/guides/languages) shows how to switch to German, add another language or replace a single text.

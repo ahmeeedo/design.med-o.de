@@ -9,6 +9,11 @@
   background: var(--medo-color-surface-default);
 }
 
+/* A phone in landscape: the page starts beside the camera, not under it (viewport-fit=cover in layout.tsx). */
+.body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
 .content {
   display: flex;
   flex: 1;
