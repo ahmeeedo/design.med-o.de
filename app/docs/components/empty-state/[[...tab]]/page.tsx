@@ -3,12 +3,14 @@
  * component page, so a page ships only its own components: components/component-route.tsx.
  */
 import { componentRoute } from '../../../../../components/component-route';
+import { ChoiceSelect } from '../../../../../components/playground-select';
 import { EmptyStateAnatomy, EmptyStateExample, EmptyStateInCard, EmptyStateInTable, EmptyStateSize } from './examples';
 import { EmptyStatePlayground } from './playground';
 
 const route = componentRoute('empty-state', { EmptyStateAnatomy, EmptyStateExample, EmptyStateInCard, EmptyStateInTable, EmptyStateSize },
   {
     playground: {
+      select: ChoiceSelect,
       stage: EmptyStatePlayground,
       controls: ['type', 'size', 'icon', 'illustration'],
     },

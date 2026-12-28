@@ -6,6 +6,7 @@
 
 import { Button, Popover, Switch } from '@med-o/ui';
 import { ChoiceField, type PlaygroundControl } from './playground';
+import { ChoiceSelect } from './playground-select';
 import styles from './playground.module.css';
 
 export function PlaygroundSettings({
@@ -29,7 +30,7 @@ export function PlaygroundSettings({
         {controls
           .filter((control) => control.kind === 'choice')
           .map((control) => (
-            <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(value) => onChange(control.name, value)} as={isPhone ? 'select' : 'auto'} />
+            <ChoiceField key={control.name} control={control} value={String(values[control.name])} onChange={(value) => onChange(control.name, value)} as={isPhone ? 'select' : 'auto'} select={ChoiceSelect} />
           ))}
         {controls
           .filter((control) => control.kind === 'boolean')

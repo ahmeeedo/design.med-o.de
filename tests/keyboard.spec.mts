@@ -127,6 +127,38 @@ test.describe('desktop', () => {
     await expect(button).toBeFocused();
   });
 
+  test('the theme select opens with the arrow keys, looks the same afterwards and keeps the focus', async ({ page }) => {
+    await open(page, '/');
+    const header = page.getByRole('banner');
+    const field = header.locator('.medo-select').filter({ visible: true });
+    const trigger = field.getByRole('button', { name: 'Theme' });
+    const look = () =>
+      field.evaluate((element) =>
+        [element, ...element.querySelectorAll('.medo-input, .medo-select__trigger, .medo-select__trigger > span, svg')].map((part) => {
+          const { x, y, width, height } = part.getBoundingClientRect();
+          const { color, backgroundColor, borderColor, font } = getComputedStyle(part);
+          return { x, y, width, height, color, backgroundColor, borderColor, font };
+        }),
+      );
+    const closed = await look();
+    // The closed field is only a stand-in until the first press (components/theme-select.tsx).
+    await trigger.focus();
+    await page.keyboard.press('ArrowDown');
+    const list = page.getByRole('listbox');
+    await expect(list.getByRole('option', { name: 'System' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(list).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await list.getByRole('option', { name: 'System' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    await page.mouse.move(0, 0);
+    await trigger.blur();
+    await expect.poll(look).toEqual(closed);
+  });
+
   // QuickSearch listens for both, so either modifier opens the search on every platform.
   for (const shortcut of ['Control+K', 'Meta+K']) {
     test(`${shortcut} opens the search and Esc returns focus`, async ({ page }) => {
@@ -226,6 +258,8 @@ test.describe('phone', () => {
     // On a phone the theme select is the system's own picker.
     const theme = page.getByRole('banner').getByRole('combobox', { name: 'Theme' });
     await expectTabOrder(page, [skipLink(page), inHeader(page, 'link', 'med.o Design System home'), theme, inBar(page, 'Menu'), inBar(page, 'Search')]);
+    await theme.selectOption('Dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     // Outside the docs there are no sections to open, so the bar has two entries; the header has no menu button.
     await expect(bar(page).getByRole('button')).toHaveCount(2);
     await expect(inHeader(page, 'button', 'Menu')).toHaveCount(0);

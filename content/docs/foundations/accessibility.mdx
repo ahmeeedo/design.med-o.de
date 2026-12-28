@@ -1,13 +1,26 @@
 ---
 title: Accessibility
 excerpt: What the components do for WCAG 2.2 AA, how it is checked, and what stays your job.
-type: overview
+type: rules
 area: foundations
 order: 7
+related: [/docs/guides/screen-reader-testing, /docs/foundations/colors, /docs/foundations/content, /docs/components/button]
 keywords: [a11y, WCAG, screen reader, contrast, keyboard]
 ---
 
 med.o targets WCAG 2.2 AA in Light and Dark, and the components carry most of the work for you. Behavior, keyboard and screen reader support come from React Aria Components, and every story is checked automatically. The page structure, the texts and the focus after a change stay your job, because only your app knows them.
+
+## Principles
+
+These five hold on every screen, whatever it shows. The two sections after them say who takes care of what.
+
+| Principle | Why |
+| --- | --- |
+| Everything works with the keyboard | Some people never use a mouse, and a screen reader is moved by keys. |
+| The focus is always in sight and never lost | It is the pointer of everyone who uses the keyboard. |
+| Color never stands alone | Many people can’t tell red from green. An icon or a word says the same. |
+| Every control has a name | A screen reader says the name. Without one it says only “button”. |
+| Text can grow | People who enlarge the text to 200% still see and reach everything. |
 
 ## What the components provide
 
@@ -68,7 +81,7 @@ The tokens and components follow these settings of the system and the browser wi
 | `forced-colors` | The high contrast mode of the system: focus, selection and borders use system colors. |
 | Text size | Sizes are in rem, so text and controls grow with the text size set in the browser. |
 
-## How it is tested
+## Testing
 
 Automatic checks run on every pull request and every push to main, and the release starts only when all of them pass.
 
@@ -83,7 +96,7 @@ Automatic checks run on every pull request and every push to main, and the relea
 
 How to run a screen reader test and report the result is in [Screen reader testing](/docs/guides/screen-reader-testing). Which components have passed is their status, explained in [Versioning & support](/docs/guides/versioning-and-support).
 
-## Known limits
+### Known limits
 
 Automatic checks find only part of all accessibility problems, so a passing check is not a promise.
 
@@ -92,13 +105,3 @@ Automatic checks find only part of all accessibility problems, so a passing chec
 - A component becomes Stable only after the manual screen reader test. In version {facts.version} that is {facts.stable} of {facts.components}: {facts.stableNames}.
 
 Found a problem? Report it as an issue in the design system repository on GitHub. It is treated as a bug.
-
-## Related
-
-<Grid minItemSize="var(--medo-size-width-lg)">
-  <Card title="Screen reader testing" subtitle="Test a component by ear and report the result." href="/docs/guides/screen-reader-testing" density="compact" />
-  <Card title="Colors" subtitle="The checked text pairs and the focus ring." href="/docs/foundations/colors" density="compact" />
-  <Card title="Content" subtitle="Labels, messages and link texts." href="/docs/foundations/content" density="compact" />
-  <Card title="Elevation & motion" subtitle="Durations and what reduced motion changes." href="/docs/foundations/elevation-and-motion" density="compact" />
-  <Card title="Button" subtitle="A component with all three screen reader results." href="/docs/components/button/accessibility" density="compact" />
-</Grid>

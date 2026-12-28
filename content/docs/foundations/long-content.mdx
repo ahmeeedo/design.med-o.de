@@ -1,7 +1,7 @@
 ---
 title: Long content
 excerpt: "Real names are long, German words are longer: the layout makes room, and nothing people need is cut."
-type: overview
+type: rules
 area: foundations
 order: 9
 related:
@@ -64,7 +64,7 @@ Components break a word that is wider than its place (a German compound, an emai
 ```
 
 ```tsx title="React"
-export const title = <h2>{'Versicherten­nummer'}</h2>;
+export const title = <h2>{'Versicherten\u00ADnummer'}</h2>;
 ```
 
 </CodeTabs>

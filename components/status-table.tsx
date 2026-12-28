@@ -1,6 +1,6 @@
 /**
- * Every component of the installed package with its status, the screen readers a person has tested it with, and the
- * newest changelog version that names one of its parts, for the Component status page. A component that has no page of
+ * Every component of the installed package with its status, the screen readers a person has tested it with, the newest
+ * version with a breaking change to it, and the newest changelog version that names one of its parts, for the Component status page. A component that has no page of
  * its own links to the page that shows it. Server component.
  */
 import { Badge, Link, StaticTable } from '@med-o/ui';
@@ -10,7 +10,7 @@ import { getComponents, type ManifestComponent } from './manifest';
 import { STATUS } from './status';
 
 const READERS: Record<string, string> = { nvda: 'NVDA', voiceover: 'VoiceOver', talkback: 'TalkBack' };
-const HEADERS = ['Component', 'Status', 'Screen readers', 'Latest entry'];
+const HEADERS = ['Component', 'Status', 'Screen readers', 'Last breaking change', 'Latest entry'];
 
 /** True when the summary of a change names a part of the component in backticks: `Button`, `<Dialog>`, `toast()`. */
 function names(summary: string, parts: Set<string>) {
@@ -36,6 +36,7 @@ export async function StatusTable() {
         {components.map((component) => {
           const parts = new Set(component.parts.map((part) => part.name));
           const latest = versions.find((version) => version.entries.some((entry) => names(entry.summary, parts)));
+          const breaking = versions.find((version) => version.entries.some((entry) => entry.breaking && names(entry.summary, parts)));
           const tested = (component.a11y.screenReader?.tested ?? []).filter((test) => test.result === 'passed');
           const href = hrefOf(component);
           return (
@@ -47,6 +48,7 @@ export async function StatusTable() {
                 </Badge>
               </td>
               <td>{tested.length ? tested.map((test) => READERS[test.reader] ?? test.reader).join(', ') : 'Not yet'}</td>
+              <td>{breaking ? <Link href={`/docs/overview/migration#${breaking.id}`}>{breaking.version}</Link> : 'None'}</td>
               <td>{latest ? <Link href={`/docs/overview/changelog#${latest.id}`}>{latest.version}</Link> : 'None yet'}</td>
             </tr>
           );

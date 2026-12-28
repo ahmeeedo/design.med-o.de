@@ -20,10 +20,10 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { BottomTabBar, IconButton, NavItem, QuickSearchTrigger, SiteHeader as MedoSiteHeader, TabBarButton } from '@med-o/ui';
 import { List, Menu, Search } from 'lucide-react';
-import { BrandLogo } from './brand-logo';
+import { GitHubLogo } from './brand-logo';
 import { FeedbackLink } from './feedback-link';
 import { useOutline } from './outline-store';
-import { ResourcesMenu } from './resources';
+import { ResourcesMenu } from './resources-menu';
 import { OPEN_SEARCH } from './search-opener';
 import { PAGES, REPO_URL, isWithin, type DocsArea } from './site-data';
 import { SiteLogo } from './site-logo';
@@ -110,7 +110,7 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
             <IconButton
               variant="ghost"
               size="md"
-              icon={<BrandLogo logo="github" size="icon" />}
+              icon={<GitHubLogo />}
               aria-label="GitHub"
               href={REPO_URL}
               target="_blank"

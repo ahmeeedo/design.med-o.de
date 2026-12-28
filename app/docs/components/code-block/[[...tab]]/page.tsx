@@ -11,6 +11,7 @@ import type { CSSProperties } from 'react';
 import { CodeBlock, CodeBlockTabs, type CodeBlockProps } from '@med-o/ui/code-block';
 import { highlight } from '@med-o/ui/highlight';
 import { componentRoute } from '../../../../../components/component-route';
+import { ChoiceSelect } from '../../../../../components/playground-select';
 import { CodeBlockPlayground, CodeBlockSamples, type CodeSample, type SampleLanguage } from './playground';
 
 type Language = Parameters<typeof highlight>[1];
@@ -185,7 +186,7 @@ const route = componentRoute(
     CodeBlockComplete,
     CodeBlockFragment,
   },
-  { playground: { stage: CodeBlockPlayground } },
+  { playground: { select: ChoiceSelect, stage: CodeBlockPlayground } },
 );
 
 export const dynamicParams = false;

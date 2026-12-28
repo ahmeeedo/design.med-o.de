@@ -147,11 +147,14 @@ test('Loading, empty and error: all four states, and Try again leads to the list
   await page.goto('/docs/patterns/loading-empty-error');
   const state = (name: string) => page.getByRole('radio', { name, exact: true });
   await pressUntil(state('Empty'), example(page).getByText('You are the first one here'));
-  await state('Loading').click();
-  await expect(page.getByRole('list', { name: 'Members' })).toHaveAttribute('aria-busy', 'true');
-  await state('Error').click();
-  await button(page, 'Try again').click();
-  await expect(page.getByRole('list', { name: 'Members' })).toHaveAttribute('aria-busy', 'true');
+  // Loading ends by itself, so a slow machine can miss it: then the step repeats.
+  const loading = page.locator('[aria-busy="true"]').and(page.getByRole('list', { name: 'Members' }));
+  await pressUntil(state('Loading'), loading);
+  await expect(async () => {
+    await state('Error').click();
+    await button(page, 'Try again').click();
+    await expect(loading).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await expect(page.getByRole('grid', { name: 'Members' }).getByRole('row')).toHaveCount(3);
 });
 

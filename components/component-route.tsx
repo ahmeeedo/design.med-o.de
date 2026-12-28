@@ -31,6 +31,9 @@
  *
  *   { playground: { stage: BadgePlayground, when: { icon: { arg: 'dot', truthy: false } } } }
  *
+ * `playground.select` is the Select of the Playground (components/playground-select.tsx), only on a page whose main choice
+ * has too many options for a row of segments; the build says when it is missing or not needed.
+ *
  * The Playground fails the build when the route passes neither the manifest's export nor a stage; MDX fails on a
  * component it does not know. scripts/check-component-routes.mjs fails when a content folder has no route or a route no content.
  */
