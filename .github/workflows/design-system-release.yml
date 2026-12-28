@@ -37,7 +37,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20 # the wait for npm takes up to ten minutes
     steps:
       # Payload and input are untrusted text: they reach the shell only through env and are validated here first.
       - name: Read the versions
@@ -103,7 +103,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # npm saves ^<version>, the range style of package.json; package-lock.json pins the exact version.
-          npm install --no-audit --no-fund "@med-o/ui@$UI" "@med-o/design-tokens@$TOKENS"
+          # The release event arrives seconds after the publish, and npm lists a new version only a few minutes later:
+          # try again every 30 seconds for up to ten minutes. --prefer-online skips the cached version list.
+          attempt=1
+          until npm install --no-audit --no-fund --prefer-online "@med-o/ui@$UI" "@med-o/design-tokens@$TOKENS"; do
+            if [ "$attempt" -ge 20 ]; then
+              echo "::error title=Not on npm::@med-o/ui $UI or @med-o/design-tokens $TOKENS could not be installed after $attempt attempts."
+              exit 1
+            fi
+            echo "Attempt $attempt failed, next one in 30 seconds."
+            attempt=$((attempt + 1))
+            sleep 30
+          done
 
           branch="deps/med-o-$UI"
           git config user.name "github-actions[bot]"
