@@ -89,6 +89,7 @@ export function Attachments() {
 - Update `loaded` from the progress events. Without it the bar only shows that something happens.
 - Pass `typesLabel` together with `acceptedFileTypes`. The hint and the messages use it.
 - Set `canRetry: false` on a file the server rejected.
+- Check type, size and number again on your server. The check in the browser helps people, it does not protect you.
 - `isRequired` checks nothing. Check on submit and pass the result as `errorMessage`.
 
 <StorybookCard />

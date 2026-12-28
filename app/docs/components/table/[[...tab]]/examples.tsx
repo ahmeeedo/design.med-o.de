@@ -249,7 +249,7 @@ export function TableAnatomy() {
 /** Skeleton rows in the shape of the data. Each cell has a text value, and the table is marked as busy. */
 export function TableLoading() {
   return (
-    <Table aria-label="Invoices from October, loading" aria-busy="true">
+    <Table aria-label="Invoices from October, loading" isLoading>
       <TableHeader>
         <Column isRowHeader>Invoice</Column>
         <Column>Customer</Column>

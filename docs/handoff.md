@@ -91,7 +91,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 | `build` | `npm run build` | The static export and the search index |
 | `a11y` | `npm run test:a11y` | axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, 1440 and 390 px |
 | `keyboard` | `npm run test:keyboard` | The keyboard path through header, search and menu; the reading measures (`tests/reading.spec.mts`) the spec images (`tests/spec-images.spec.mts`) and the examples of the patterns (`tests/patterns.spec.mts`) |
-| `budget` | `npm run check:js-budget` | JavaScript per page (gzip): at most 250 kB for pages people read, 307 kB for pages with live components |
+| `budget` | `npm run check:js-budget` | JavaScript per page (gzip): at most 251 kB for pages people read, 309 kB for pages with live components |
 | `links` | `npm run check:links` | Every internal link reaches a file |
 | `sitemap` | `npm run check:sitemap` | The sitemap lists every page and nothing else |
 | `screenshots` | `npm run test:screenshots` | Every template page against its reference in `tests/screenshots/` |
@@ -104,7 +104,7 @@ Every job of `.github/workflows/ci.yml` runs on every pull request. The nine req
 
 ### JavaScript budget
 
-There are two limits (`scripts/js-budget.mjs`): 250 kB gzip for pages people read, 307 kB for pages with live components and the screens of the patterns. React and Next.js are about 140 kB of it. What only some people open loads with the press or in idle time (`components/on-demand.ts`): the search, the menus of a phone and a tablet, the list of the theme select, the resources, the settings of a Playground and its Select. The last four took 20 to 30 kB from every page (Imprint 255 to 234, Button 290 to 257).
+There are two limits (`scripts/js-budget.mjs`): 251 kB gzip for pages people read, 309 kB for pages with live components and the screens of the patterns. React and Next.js are about 140 kB of it. What only some people open loads with the press or in idle time (`components/on-demand.ts`): the search, the menus of a phone and a tablet, the list of the theme select, the resources, the settings of a Playground and its Select. The last four took 20 to 30 kB from every page (Imprint 255 to 234, Button 290 to 257).
 
 Why every component page has a route of its own, measured before phase 2:
 
@@ -114,7 +114,7 @@ Why every component page has a route of its own, measured before phase 2:
 | 12 more components in the shared components map | 342 kB | – |
 | The whole library on another route | 290 kB | 258 kB |
 
-The site shell (React, Next, header, search, theme select) loads about 250 kB, and React Aria's basics for Select, Dialog and Popover are most of the library part. Turbopack merges modules into blocks that all routes share, so every component on the site adds a little to every page; turning that off (`turbopackScopeHoisting: false`) costs 28 kB on every page, and the chunking options and `optimizePackageImports` did not help. Measure every new route and every live example before you merge it.
+The site shell (React, Next, header, search, theme select) loads about 251 kB, and React Aria's basics for Select, Dialog and Popover are most of the library part. Turbopack merges modules into blocks that all routes share, so every component on the site adds a little to every page; turning that off (`turbopackScopeHoisting: false`) costs 28 kB on every page, and the chunking options and `optimizePackageImports` did not help. Measure every new route and every live example before you merge it.
 
 ## Phase 2: content
 

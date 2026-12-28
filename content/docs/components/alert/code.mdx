@@ -83,6 +83,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
 
 ## Notes
 
+- Set `announce` on an Alert that appears after an action. It then moves in, and screen readers read it.
 - The Alert does not hide itself. Take it off the page in `onDismiss`.
 - Pass text as `title`. Paragraphs and lists belong into the description.
 - Pass actions as `<Button variant="text" size="sm">`.

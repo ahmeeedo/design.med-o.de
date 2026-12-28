@@ -41,12 +41,12 @@ The [Multi-step form](/docs/patterns/multi-step-form) shows how it works togethe
 
 ### Sizes
 
-A Stepper has one size and two forms. It changes by itself on a phone.
+A Stepper has one size and two forms. The room it has decides, not the screen: in a narrow column it changes on a desktop too.
 
 | Form | What people see | Use for |
 | --- | --- | --- |
-| `horizontal` | All steps | From 640 px. |
-| `compact` | “Step 2 of 4”, the name and a bar | Phones and narrow panels. |
+| `horizontal` | All steps | From 512 px of room, with up to three steps from 384 px. |
+| `compact` | “Step 2 of 4”, the name and a bar | Less room, such as a phone or a narrow panel. |
 
 ### Alignment and spacing
 
@@ -103,7 +103,7 @@ A Stepper stands above the heading of the current step and fills the width of th
 | To come | A gray number | Nothing yet. |
 
 - A step that people can leave out says “Optional” in its description.
-- An error shows at its field. “Next” does not lead on until it is fixed, so no step needs a red marker.
+- An error shows at its field. “Continue” does not lead on until it is fixed, so no step needs a red marker.
 
 ## Related
 
