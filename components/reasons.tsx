@@ -10,7 +10,7 @@ const REASONS = [
   {
     icon: <Eye />,
     title: 'Accessible by default',
-    text: 'WCAG 2.2 AA in Light and Dark. Keyboard, focus and screen reader behavior come from React Aria.',
+    text: 'Built for WCAG 2.2 AA in Light and Dark. Keyboard, focus and screen reader behavior come from React Aria.',
   },
   {
     icon: <ListChecks />,
@@ -29,8 +29,8 @@ const REASONS = [
   },
   {
     icon: <LayoutGrid />,
-    title: 'Any framework',
-    text: 'Tokens and CSS work everywhere. React components on top, a Tailwind v4 theme included.',
+    title: 'React first',
+    text: 'Components for React 19 and a theme for Tailwind CSS v4. The tokens and styles work in any other stack too.',
   },
   {
     icon: <Globe />,

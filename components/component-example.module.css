@@ -13,6 +13,11 @@
   background: var(--medo-color-surface-default);
 }
 
+/* An example with a width of its own gives way on a small phone. */
+.frame > * {
+  min-inline-size: 0;
+}
+
 .subtle {
   background: var(--medo-color-surface-subtle);
 }

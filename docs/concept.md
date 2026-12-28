@@ -140,7 +140,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Region | Content | Component |
 |---|---|---|
 | Skip link | "Skip to content", first focusable element | SkipLink |
-| Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · theme · GitHub · resources menu | SiteHeader, QuickSearch trigger |
+| Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
@@ -152,7 +152,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 - **Links:** Showcase, Docs, Updates, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
 - **Search:** a field-like trigger "Search … ⌘K" from 1280 px, an icon button below; both open QuickSearch.
 - **Give feedback:** secondary button with the external icon, opens a GitHub issue.
-- **GitHub:** the logo from GitHub's kit as an icon button, never recolored (`components/brand-logo.tsx`).
+- **GitHub:** one of the resources in the header menu, and a link in the footer.
 - **Resources menu:** 9-dot icon button with a popover: Storybook, Figma library, GitHub, npm.
 - **Theme and language:** Selects at the bottom of the docs sidebar and in the mobile menu (System, Light, Dark · English, German).
 - **Height and behavior:** sticky, one line, a bottom border; no hide on scroll, so search stays one step away.
@@ -161,7 +161,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 | Width | Header | Sidebar | On this page |
 |---|---|---|---|
-| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, GitHub, resources menu | Fixed left column, scrolls on its own; always at the left edge of the window | Right rail from 1440 px, sticky |
+| ≥ 1280 px | Logo, 3 page links, search field, Give feedback (icon below 1536 px), theme, resources menu | Fixed left column, scrolls on its own; always at the left edge of the window | Right rail from 1440 px, sticky |
 | 1024–1279 px | Same, search and Give feedback as icons | Fixed left column | Disclosure "On this page" under the page title |
 | 768–1023 px | Logo, 3 page links, search icon, theme, resources menu | Hidden; "Menu" button above the title opens it in a Drawer | Disclosure under the title |
 | < 768 px | Logo, search icon, menu button | Part of the fullscreen menu | Disclosure under the title |

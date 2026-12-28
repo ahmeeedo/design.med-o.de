@@ -4,7 +4,7 @@
  * its own links to the page that shows it. Server component.
  */
 import { Badge, Link, StaticTable } from '@med-o/ui';
-import { getVersions } from './changelog';
+import { getVersions, releaseHref } from './changelog';
 import { getDocs } from './docs-content';
 import { getComponents, type ManifestComponent } from './manifest';
 import { STATUS } from './status';
@@ -49,7 +49,7 @@ export async function StatusTable() {
               </td>
               <td>{tested.length ? tested.map((test) => READERS[test.reader] ?? test.reader).join(', ') : 'Not yet'}</td>
               <td>{breaking ? <Link href={`/docs/overview/migration#${breaking.id}`}>{breaking.version}</Link> : 'None'}</td>
-              <td>{latest ? <Link href={`/docs/overview/changelog#${latest.id}`}>{latest.version}</Link> : 'None yet'}</td>
+              <td>{latest ? <Link href={releaseHref(versions, latest)}>{latest.version}</Link> : 'None yet'}</td>
             </tr>
           );
         })}

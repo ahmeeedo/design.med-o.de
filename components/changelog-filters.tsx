@@ -3,16 +3,18 @@
  * breaking notes – component, prop and token names included –, the package, and the type (All, Breaking, New,
  * Improved, Fixed). The state lives in the URL (?q=dialog&package=ui&type=fixed), so a filtered view can be shared
  * and survives a reload; it is written with router.replace and no scroll.
- * The static HTML lists every version (ChangelogView without a URL, the Suspense fallback of release-list.tsx), so
- * the page reads without JavaScript; ChangelogFromUrl takes over in the browser. A filter shows every matching change
+ * Without a filter the page shows the newest versions and leads to the older ones. A filter looks through every version:
+ * the older ones come as /changelog.json with the first filter. The static HTML lists the newest versions
+ * (ChangelogView without a URL, the Suspense fallback of release-list.tsx), so the page reads without JavaScript;
+ * ChangelogFromUrl takes over in the browser. An address of an older version (#v0-12-0) goes on to its page. A filter shows every matching change
  * of a version; without one, long versions fold after 3 changes per group. The count is a polite status message.
  */
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Key, Selection } from 'react-aria-components';
-import { Button, EmptyState, Option, SearchField, Select, Stack, Tag, TagGroup } from '@med-o/ui';
+import { Button, EmptyState, Link, Option, SearchField, Select, Stack, Tag, TagGroup } from '@med-o/ui';
 import type { PackageName, Version, VersionEntry } from './changelog';
 import { Release } from './release';
 import styles from './changelog-filters.module.css';
@@ -85,7 +87,7 @@ function toQuery(filter: ChangelogFilter) {
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 /** The filters bound to the URL: the version that runs in the browser. */
-export function ChangelogFromUrl({ versions }: { versions: Version[] }) {
+export function ChangelogFromUrl({ recent, older }: { recent: Version[]; older: string[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -93,22 +95,59 @@ export function ChangelogFromUrl({ versions }: { versions: Version[] }) {
   // The search keeps its own state while typing; the URL follows each change.
   const [q, setQ] = useState(fromUrl.q);
   const filter = { ...fromUrl, q };
+  const active = isActive(filter);
+
+  // All versions, from the first filter on. A failed download is tried again with the next change of the filter.
+  const [all, setAll] = useState<Version[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const key = toQuery(filter);
+  useEffect(() => {
+    if (!active || all) return;
+    let current = true;
+    fetch('/changelog.json')
+      .then((response) => (response.ok ? (response.json() as Promise<Version[]>) : Promise.reject(new Error(String(response.status)))))
+      .then((versions) => current && setAll(versions))
+      .catch(() => current && setFailed(true));
+    return () => {
+      current = false;
+    };
+  }, [active, all, key]);
+
+  // Links from before the older versions had a page of their own.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (older.includes(id)) router.replace(`/docs/overview/older-releases#${id}`);
+  }, [older, router]);
 
   const change = (next: ChangelogFilter) => {
     setQ(next.q);
     router.replace(`${pathname}${toQuery(next)}`, { scroll: false });
   };
 
-  return <ChangelogView versions={versions} filter={filter} onChange={change} />;
+  return (
+    <ChangelogView
+      versions={active ? (all ?? recent) : recent}
+      older={older.length}
+      state={!active || all ? 'ready' : failed ? 'failed' : 'loading'}
+      filter={filter}
+      onChange={change}
+    />
+  );
 }
 
-/** Search, filters, the count and the matching versions. Without `onChange` it shows every version (static HTML). */
+/** Search, filters, the count and the matching versions. Without `onChange` it is the static HTML. */
 export function ChangelogView({
   versions,
+  older = 0,
+  state = 'ready',
   filter = NONE,
   onChange = () => {},
 }: {
   versions: Version[];
+  /** How many versions stand on the page “Older releases”. */
+  older?: number;
+  /** A filter needs the older versions too: on their way, or not reachable. */
+  state?: 'ready' | 'loading' | 'failed';
   filter?: ChangelogFilter;
   onChange?: (filter: ChangelogFilter) => void;
 }) {
@@ -118,7 +157,16 @@ export function ChangelogView({
     .map((version) => ({ ...version, entries: version.entries.filter((entry) => matches(entry, filter, term)) }))
     .filter((version) => version.entries.length > 0);
   const changes = shown.reduce((sum, version) => sum + version.entries.length, 0);
-  const count = changes === 0 ? 'No changes' : `${plural(changes, 'change', 'changes')} in ${plural(shown.length, 'release', 'releases')}`;
+  const count =
+    state === 'loading'
+      ? 'Searching all releases…'
+      : state === 'failed'
+        ? `${plural(changes, 'change', 'changes')} in the latest releases. The older ones did not load.`
+        : !active
+          ? `The latest ${plural(shown.length, 'release', 'releases')}`
+          : changes === 0
+            ? 'No changes'
+            : `${plural(changes, 'change', 'changes')} in ${plural(shown.length, 'release', 'releases')}`;
   const set = (patch: Partial<ChangelogFilter>) => onChange({ ...filter, ...patch });
 
   return (
@@ -174,7 +222,7 @@ export function ChangelogView({
           </Stack>
         </Stack>
       </Stack>
-      {shown.length > 0 ? (
+      {shown.length > 0 || state === 'loading' ? (
         <Stack gap="items">
           {shown.map((version) => (
             <Release
@@ -185,6 +233,13 @@ export function ChangelogView({
               preview={active ? false : undefined}
             />
           ))}
+          {!active && older > 0 && (
+            <p>
+              <Link href="/docs/overview/older-releases" variant="standalone" arrow>
+                {plural(older, 'older release', 'older releases')}
+              </Link>
+            </p>
+          )}
         </Stack>
       ) : (
         <div className={styles.empty}>

@@ -8,7 +8,9 @@
  * the front matter). A page is one result, however many of its tabs match: the best tab stands for it, and a query
  * that names the page leads to its start. Otherwise the result opens at the section that matches best, and names it.
  * The engine also returns pages that match only the first letters of a word; those are no results here.
- * `next dev` has no index: the dialog says so and keeps the suggestions. Suggestions and results use different id
+ * The names of the pages and their other names come from the menu tree, so they are found without the index too: when it
+ * did not load (the next search tries again), in `next dev`, and with one or two wrong letters.
+ * Suggestions and results use different id
  * prefixes: React Aria keeps an item's id for its lifetime.
  */
 'use client';
@@ -124,6 +126,35 @@ function rankOf(query: string, { title }: Hit) {
   return name.startsWith(term) ? 1 : 2;
 }
 
+/** How many letters differ (inserted, left out or swapped for another), counted up to `max`. */
+function distance(a: string, b: string, max: number) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** The pages whose name, or another name of theirs, matches the query. `typos`: with one wrong letter, or two in a long word. */
+function pagesNamed(query: string, docsTree: DocsArea[], typos: boolean): Hit[] {
+  const words = wordsOf(query);
+  const fits = (word: string, part: string) => {
+    const max = word.length < 4 ? 0 : word.length < 8 ? 1 : 2;
+    return typos ? distance(word, part, max) <= max : part.startsWith(word);
+  };
+  return docsTree.flatMap((area) =>
+    area.pages
+      .filter((page) => {
+        const parts = wordsOf(`${page.label} ${page.keywords ?? ''}`);
+        return words.length > 0 && words.every((word) => parts.some((part) => fits(word, part)));
+      })
+      .map((page) => ({ page: page.href, href: page.href, title: page.label, excerpt: '', area: area.label })),
+  );
+}
+
 /** Option ids: the href behind a prefix, so a page is one item in the suggestions and another in the results. */
 const toKey = (prefix: 'page' | 'result', href: string) => `${prefix}:${href}`;
 const fromKey = (key: Key) => String(key).replace(/^(page|result):/, '');
@@ -157,6 +188,8 @@ export function SiteSearch({
           return api;
         })
         .catch(() => {
+          // The next search tries again.
+          pagefind.current = null;
           setStatus('unavailable');
           return null;
         });
@@ -186,8 +219,15 @@ export function SiteSearch({
       return;
     }
     setPending(true);
+    const named = pagesNamed(term, docsTree, false);
+    const similar = () => pagesNamed(term, docsTree, true);
+    const show = (found: Hit[]) => setHits(found.toSorted((a, b) => rankOf(term, a) - rankOf(term, b)).slice(0, MAX_RESULTS));
     const api = await load();
-    if (!api) return setPending(false);
+    if (latest.current !== term) return;
+    if (!api) {
+      show(named.length > 0 ? named : similar());
+      return setPending(false);
+    }
     const search = await api.debouncedSearch(term, {}, 300);
     // null: a newer keystroke replaced this search.
     if (!search || latest.current !== term) return;
@@ -198,13 +238,19 @@ export function SiteSearch({
       const hit = toHit(term, result);
       if (hit && !pages.has(hit.page)) pages.set(hit.page, hit);
     }
-    setHits([...pages.values()].toSorted((a, b) => rankOf(term, a) - rankOf(term, b)).slice(0, MAX_RESULTS));
+    // A page with this name belongs in the list, also when the engine has better matches in the texts of others.
+    for (const hit of named) if (!pages.has(hit.page)) pages.set(hit.page, hit);
+    show(pages.size > 0 ? [...pages.values()] : similar());
     setPending(false);
   };
 
   const term = query.trim();
   const noResults = (value: string) =>
-    status === 'unavailable' ? 'Search works in the built site. Run npm run build and open the exported site.' : `No results for “${value}”`;
+    status !== 'unavailable'
+      ? `No results for “${value}”`
+      : process.env.NODE_ENV === 'development'
+        ? 'Only page names here. Run npm run build and open the exported site to search the texts.'
+        : 'The search did not load, so only page names are found. Type again to retry.';
 
   return (
     <QuickSearch
@@ -225,7 +271,7 @@ export function SiteSearch({
               key={toKey('result', hit.href)}
               id={toKey('result', hit.href)}
               textValue={hit.title}
-              description={hit.section ? `${hit.section}: ${hit.excerpt}` : hit.excerpt}
+              description={(hit.section ? `${hit.section}: ${hit.excerpt}` : hit.excerpt) || undefined}
             >
               <span className={styles.title}>
                 {/* One element for the title: the row would push its marked parts away from each other. */}

@@ -8,7 +8,8 @@ import { getDocs, type DocPage } from './docs-content';
 import styles from './page-nav.module.css';
 
 export async function PageNav({ doc }: { doc: DocPage }) {
-  const pages = (await getDocs()).filter((page) => page.href === page.pageHref);
+  const pages = (await getDocs()).filter((page) => page.href === page.pageHref && !page.unlisted);
+  if (doc.unlisted) return null;
   const index = pages.findIndex((page) => page.href === doc.pageHref);
   const previous = pages[index - 1];
   const next = pages[index + 1];

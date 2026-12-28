@@ -52,6 +52,12 @@ export function setTheme(theme: Theme) {
   listeners.forEach((listener) => listener());
 }
 
+/**
+ * Sets the stored choice again. React renders <html> anew when the server HTML does not fit the address, as on the 404
+ * page of an unknown docs path, and the attribute ThemeScript had set is gone then.
+ */
+export const restoreTheme = () => apply(read());
+
 /** The stored choice. The static build always renders "system"; the browser value follows after hydration. */
 export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, read, () => 'system');

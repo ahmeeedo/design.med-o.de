@@ -50,6 +50,8 @@ const common = {
   related: z.array(z.string().min(1)).optional(),
   /** Other words people search for (“dropdown” for Select). The search finds the page by them; nobody sees them on it. */
   keywords: z.array(z.string().min(1)).optional(),
+  /** Reached from another page only: not in the menu, on the overview of the area or behind Previous and Next. */
+  unlisted: z.boolean().optional(),
 };
 
 /** The hero's external link on an overview page, e.g. "Releases on GitHub" on the Changelog. */
@@ -99,6 +101,7 @@ export interface DocPage {
   order: number;
   related: string[];
   keywords: string[];
+  unlisted: boolean;
   status?: Status;
   /** Component pages: the sidebar group. */
   group?: (typeof COMPONENT_GROUPS)[number];
@@ -159,6 +162,7 @@ const entry = (
   summary: data.excerpt,
   related: data.related ?? [],
   keywords: data.keywords ?? [],
+  unlisted: data.unlisted ?? false,
   areaLabel: AREAS.find((a) => a.id === data.area)!.label,
   ...rest,
 });
@@ -289,12 +293,12 @@ export async function getDocsTree(): Promise<DocsArea[]> {
   return AREAS.map((area) => ({
     label: area.label,
     pages: pages
-      .filter((p) => p.area === area.id && p.href === p.pageHref)
+      .filter((p) => p.area === area.id && p.href === p.pageHref && !p.unlisted)
       .map((p) =>
         // The overview stands first and is current on its own URL only, not on the pages below it.
         p.slug === INDEX
           ? { label: `All ${area.label.toLowerCase()}`, href: p.href, exact: true }
-          : { label: p.title, href: p.href, status: p.status, group: p.group ?? PATTERN_GROUPS[p.type] },
+          : { label: p.title, href: p.href, status: p.status, group: p.group ?? PATTERN_GROUPS[p.type], keywords: p.keywords.join(' ') || undefined },
       ),
   })).filter((area) => area.pages.length > 0);
 }

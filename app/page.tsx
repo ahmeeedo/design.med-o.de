@@ -30,8 +30,8 @@ export default function Home() {
           </Link>
           <h1 className={`medo-text-display-xl ${styles.title}`} data-pagefind-meta="title:Home">Build accessible products faster.</h1>
           <p className="medo-text-body-lg medo-text-secondary">
-            An open-source design system for digital products: tokens, styles and React components. WCAG 2.2 AA, Light
-            and Dark, ready for your brand.
+            An open-source design system for digital products: tokens, styles and React components. Built for WCAG
+            2.2 AA, in Light and Dark, ready for your brand.
           </p>
           <Install packages="@med-o/ui @med-o/design-tokens" />
           <div className={styles.actions} data-pagefind-ignore="all">

@@ -16,9 +16,9 @@ export interface DocsArea {
   /**
    * Pages with their status when the front matter sets one; the sidebar shows a badge for pages that are not stable.
    * Component pages name their group; the sidebar shows the pages of a group under its title. `exact` marks the
-   * overview of the area: it is the current page only on its own URL.
+   * overview of the area: it is the current page only on its own URL. `keywords`: other names of the page, for the search.
    */
-  pages: (SiteLink & { status?: Status; group?: string; exact?: boolean })[];
+  pages: (SiteLink & { status?: Status; group?: string; exact?: boolean; keywords?: string })[];
 }
 
 /** Page links in the header and the mobile menu. Home has none: the logo leads there. */

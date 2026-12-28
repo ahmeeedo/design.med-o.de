@@ -4,14 +4,15 @@
  * heading, so “On this page” and links reach it. Server component.
  */
 import { Link, StaticTable } from '@med-o/ui';
-import { getVersions, isBreaking } from './changelog';
+import { getVersions, isBreaking, releaseHref } from './changelog';
 import { Heading } from './heading';
 import { RichText, sentence } from './rich-text';
 
 const DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export async function MigrationSteps() {
-  const versions = (await getVersions()).filter(isBreaking);
+  const all = await getVersions();
+  const versions = all.filter(isBreaking);
   return versions.map((version) => (
     <section key={version.version} className="medo-prose" aria-labelledby={version.id}>
       <Heading level={2} id={version.id}>
@@ -20,7 +21,7 @@ export async function MigrationSteps() {
       {version.date && (
         <p>
           Released on <time dateTime={version.date}>{DATE.format(new Date(`${version.date}T00:00:00Z`))}</time>.{' '}
-          <Link href={`/docs/overview/changelog#${version.id}`}>
+          <Link href={releaseHref(all, version)}>
             All changes<span className="medo-visually-hidden"> in {version.version}</span>
           </Link>
         </p>

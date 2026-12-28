@@ -2,10 +2,10 @@
  * The actions of the header (Figma 10:2250). The links stand in the middle, so the actions have half of what is left
  * beside them, and nothing but the search field may give way: a control never gets smaller than its size. What is
  * shown follows from that:
- *   from 1536 px  the search field, Give feedback with its text, theme, GitHub, resources.
+ *   from 1536 px  the search field, Give feedback with its text, theme, resources.
  *   from 1280 px  the same with Give feedback as an icon.
  *   from 1024 px  the search as an icon as well.
- *   from 768 px   search, theme and resources. GitHub is one of the resources, and every docs page ends with feedback.
+ *   from 768 px   search, theme and resources. Every docs page ends with feedback.
  * The library switches to the compact header at 768 px itself. The theme select hugs its value (a Select fills its
  * row by default).
  */
@@ -17,7 +17,6 @@
 .icon,
 .narrow,
 .wide,
-.github,
 .resources,
 .theme {
   flex: none;
@@ -52,8 +51,7 @@
 }
 
 @media (max-width: 63.99875em) {
-  .narrow,
-  .github {
+  .narrow {
     display: none;
   }
 }
