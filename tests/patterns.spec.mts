@@ -274,6 +274,25 @@ test('Checkout: the total follows the delivery, and the order ends with its numb
   await expect(page.getByRole('button', { name: /Your order/ })).toBeVisible();
 });
 
+test('on a phone the quantity in the order stays readable', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/screens/checkout');
+    const quantity = page.getByRole('textbox', { name: 'Quantity of Desk lamp' });
+    await expect(async () => {
+      await page.getByRole('button', { name: /Your order/ }).click();
+      await expect(quantity).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await quantity.fill('10');
+    await quantity.press('Tab');
+    await expect(quantity).toHaveValue('10');
+    const [room, text] = await quantity.evaluate((field) => [field.clientWidth, field.scrollWidth]);
+    expect(room, `room for the number at ${width} px`).toBeGreaterThanOrEqual(28);
+    expect(text, `number cut off at ${width} px`).toBeLessThanOrEqual(room);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `page scrolls sideways at ${width} px`).toBe(width);
+  }
+});
+
 test('on a phone a toast stands above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/docs/patterns/give-feedback');

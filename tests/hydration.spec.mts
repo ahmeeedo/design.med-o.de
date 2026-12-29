@@ -18,7 +18,7 @@ const VIEWPORTS = {
 /** React's hydration errors: the minified codes of production builds and the readable texts of development builds. */
 const HYDRATION_ERROR = /Minified React error #(418|423|425)\b|Hydration failed|did not match|hydration mismatch/i;
 
-/** What breaks a rule for phones: sideways scrolling, a field the iPhone zooms into, and targets too small for a finger. */
+/** What breaks a rule for phones: sideways scrolling, a field the iPhone zooms into, a cut number, and small targets. */
 const phoneProblems = (page: Page) =>
   page.evaluate(() => {
     const problems: string[] = [];
@@ -30,6 +30,10 @@ const phoneProblems = (page: Page) =>
 
     for (const field of document.querySelectorAll('input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden]), textarea, select')) {
       if (seen(field) && parseFloat(getComputedStyle(field).fontSize) < 16) problems.push(`${name(field)} has text below 16 px`);
+    }
+    // The number between minus and plus has no room to scroll: all of it shows.
+    for (const field of document.querySelectorAll('.medo-number-field__row input')) {
+      if (seen(field) && (field.clientWidth < 28 || field.scrollWidth > field.clientWidth)) problems.push('the number between minus and plus is cut off');
     }
 
     // The touch area can be larger than what shows: the components draw it with a pseudo-element. Links in a sentence are

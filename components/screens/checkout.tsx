@@ -113,12 +113,16 @@ function Summary({
         <Stack key={item.name} direction="horizontal" gap="content">
           <Image src={item.picture} alt="" ratio="1:1" style={{ inlineSize: 'var(--medo-size-width-3xs)', flex: 'none' }} />
           <Stack gap="inline" style={{ flex: 1, minInlineSize: 0 }}>
-            <span>
-              <span className="medo-text-label-md" style={{ display: 'block' }}>
-                {item.name}
+            {/* The price stands beside the name only, so the quantity has the whole width on a phone. */}
+            <Stack direction="horizontal" gap="content" justify="between">
+              <span>
+                <span className="medo-text-label-md" style={{ display: 'block' }}>
+                  {item.name}
+                </span>
+                <span className="medo-text-body-sm medo-text-secondary">{onCount ? item.text : `${item.text}, quantity ${counts[index]}`}</span>
               </span>
-              <span className="medo-text-body-sm medo-text-secondary">{onCount ? item.text : `${item.text}, quantity ${counts[index]}`}</span>
-            </span>
+              <span className="medo-text-label-md">{price(item.price * counts[index])}</span>
+            </Stack>
             {onCount && (
               <NumberField
                 showButtons
@@ -132,7 +136,6 @@ function Summary({
               />
             )}
           </Stack>
-          <span className="medo-text-label-md">{price(item.price * counts[index])}</span>
         </Stack>
       ))}
       <Divider isDecorative />

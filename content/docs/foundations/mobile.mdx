@@ -99,8 +99,9 @@ People read a phone on the move and in sunlight. Text that is only just readable
 - Never let the page scroll sideways (WCAG 1.4.10). Only a Carousel, a wide table or code scrolls in its own frame.
 - Keep a margin of 16 px (`layout-margin`) at both sides. `Container` does it.
 - Put the main thing first: the title, the price, the next step. Side notes come after it or behind a press.
-- Keep fixed bars small. The header and a bar at the bottom together take less than a quarter of the screen in landscape too.
+- Keep fixed bars small. In landscape a phone is only about 350 px high, so let the bar at the bottom leave while people scroll down (`hideOnScroll`).
 - Let people turn the phone. Never lock the page to portrait (WCAG 1.3.4).
+- Test the menu in landscape. A turned phone is up to 960 px wide, so a rule for wide screens can take the menu away.
 - Ask for the room, not for the device: `Grid` and container queries also fit a folded phone and half a screen.
 
 ## Touch
@@ -234,7 +235,7 @@ A narrow window on a desktop finds layout problems. Zoom, the keyboard and the h
 | Autofill | Fill in name, address and a code from a text message without typing. |
 | One hand | Finish the main task with the thumb only. |
 | Large text | Set the text size of the phone to the largest step. Nothing is cut or covered. |
-| Landscape | Turn the phone in the middle of a form. The text stays, and the bars leave room. |
+| Landscape | Turn the phone in the middle of a form. The text stays, the bars leave room, and the menu is still there. |
 | Poor network | Set the network to slow 3G, then turn it off during a save. |
 | Screen reader | Do the main task with VoiceOver or TalkBack. The steps are in [Screen reader testing](/docs/guides/screen-reader-testing). |
 
