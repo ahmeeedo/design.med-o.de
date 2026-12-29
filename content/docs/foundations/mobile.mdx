@@ -10,7 +10,7 @@ related:
   - /docs/patterns/form
   - /docs/components/navigation
   - /docs/components/bottom-sheet
-keywords: [phone, smartphone, touch, responsive, iOS, iPhone, Android, zoom, viewport, safe area, tap]
+keywords: [phone, smartphone, touch, responsive, iOS, iPhone, Android, zoom, viewport, safe area, tap, orientation, portrait, landscape, rotate, mobile first, PWA]
 ---
 
 Many people only ever see a product on their phone, so it has to work there as well as on a desktop. These rules hold for every website, app and online shop built with med.o. A phone means a window below 640 px here. A tablet gets the desktop layout with the larger touch areas.
@@ -99,10 +99,66 @@ People read a phone on the move and in sunlight. Text that is only just readable
 - Never let the page scroll sideways (WCAG 1.4.10). Only a Carousel, a wide table or code scrolls in its own frame.
 - Keep a margin of 16 px (`layout-margin`) at both sides. `Container` does it.
 - Put the main thing first: the title, the price, the next step. Side notes come after it or behind a press.
-- Keep fixed bars small. In landscape a phone is only about 350 px high, so let the bar at the bottom leave while people scroll down (`hideOnScroll`).
-- Let people turn the phone. Never lock the page to portrait (WCAG 1.3.4).
-- Test the menu in landscape. A turned phone is up to 960 px wide, so a rule for wide screens can take the menu away.
+- Keep fixed bars small, and let the bar at the bottom leave while people scroll down (`hideOnScroll`).
+- Decide on the orientation first. A product for the phone is portrait only, a website for every device turns with it. The rules are in [Orientation](#orientation).
 - Ask for the room, not for the device: `Grid` and container queries also fit a folded phone and half a screen.
+
+## Orientation
+
+An app, web app, website or shop that is made for the phone first has one orientation: portrait. The screen does not turn with the phone. People hold it in one hand, every screen is designed once, and nothing jumps when they lie down.
+
+How far the lock goes depends on where the product runs. No website can lock an iPhone, so the layout takes over there.
+
+| Where it runs | What to do |
+| --- | --- |
+| App from a store | Allow only portrait for phones in the Xcode and Android project. It never turns. |
+| Web app on the home screen, Android | Set `orientation` to `portrait` in the web app manifest. It never turns. |
+| Web app on the home screen, iPhone | The iPhone ignores the manifest here. Keep the portrait layout in the middle. |
+| In the browser | No page can stop the turn. Keep the portrait layout in the middle. |
+
+<CodeTabs label="Portrait only">
+
+```tsx title="Next.js"
+import type { MetadataRoute } from 'next';
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: 'Harbor',
+    start_url: '/',
+    display: 'standalone',
+    orientation: 'portrait',
+  };
+}
+```
+
+```json title="manifest.webmanifest"
+{
+  "name": "Harbor",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait"
+}
+```
+
+```css title="app.css"
+/* A turned phone: touch, and low. The app stays a column in the middle. */
+@media (pointer: coarse) and (max-height: 32em) {
+  .app {
+    max-inline-size: var(--medo-size-width-3xl);
+    margin-inline: auto;
+  }
+}
+```
+
+</CodeTabs>
+
+- Design no second layout for landscape. On a turned phone the app stays a column of 480 px (`size-width-3xl`) in the middle, as in app.css above.
+- Never cover the page with “Please turn your phone”. People can’t do anything there, and it fails WCAG 1.3.4 as well.
+- Let a video or a picture in full screen turn. There the wide side helps.
+- Leave tablets free. People use them in both directions, often with a keyboard.
+- Let a website for phone and desktop turn, as this one does. Test its menu in landscape: a turned phone is up to 960 px wide, so a rule for wide screens can take the menu away.
+
+The lock has a price. WCAG 1.3.4 (level AA) asks for both orientations, because some people have their phone fixed to a wheelchair or a bed. Portrait only is a choice of med.o for products made for the phone. Where a law or a contract asks for WCAG AA, as for many shops in the EU, leave the lock out. The layout in the middle then does the job alone.
 
 ## Touch
 
@@ -235,7 +291,7 @@ A narrow window on a desktop finds layout problems. Zoom, the keyboard and the h
 | Autofill | Fill in name, address and a code from a text message without typing. |
 | One hand | Finish the main task with the thumb only. |
 | Large text | Set the text size of the phone to the largest step. Nothing is cut or covered. |
-| Landscape | Turn the phone in the middle of a form. The text stays, the bars leave room, and the menu is still there. |
+| Orientation | Turn the phone in the middle of a form. A locked app stays as it is. Everywhere else the text stays, the bars leave room, and the menu is still there. |
 | Poor network | Set the network to slow 3G, then turn it off during a save. |
 | Screen reader | Do the main task with VoiceOver or TalkBack. The steps are in [Screen reader testing](/docs/guides/screen-reader-testing). |
 
