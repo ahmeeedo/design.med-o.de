@@ -65,3 +65,14 @@
     display: none;
   }
 }
+
+/* A phone in landscape is wider than 768 px, but still a phone: the bar stays, and the header leaves the search to it. */
+@media (min-width: 48em) and (max-width: 63.99875em) and (max-height: 31.99875em) and (pointer: coarse) {
+  .bar {
+    display: block;
+  }
+
+  .icon {
+    display: none;
+  }
+}

@@ -92,8 +92,11 @@
   }
 }
 
-/* Below 768 px the tree and the sections of the page open from the bar at the bottom (components/site-header.tsx). */
-@media (max-width: 47.99875em) {
+/*
+ * Below 768 px and on a phone in landscape the tree and the sections of the page open from the bar at the bottom
+ * (components/site-header.tsx).
+ */
+@media (max-width: 47.99875em), (max-width: 63.99875em) and (max-height: 31.99875em) and (pointer: coarse) {
   .drawer,
   .disclosure {
     display: none;

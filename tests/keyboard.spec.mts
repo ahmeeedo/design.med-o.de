@@ -9,6 +9,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
+/** An iPhone in landscape: with viewport-fit=cover the page is as wide as the whole screen. */
+const PHONE_LANDSCAPE = { width: 852, height: 350 };
 const LAPTOP = { width: 1024, height: 768 };
 const TABLET = { width: 768, height: 1024 };
 const DOCS_PAGE = '/docs/overview/introduction';
@@ -387,6 +389,36 @@ test.describe('tablet', () => {
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
     await expect(button).toBeFocused();
+  });
+});
+
+test.describe('phone in landscape', () => {
+  // isMobile makes the pointer coarse, which tells the phone from a low window on a desktop.
+  test.use({ viewport: PHONE_LANDSCAPE, isMobile: true, hasTouch: true });
+
+  test('the bar stays, leaves while the page scrolls down and returns when it scrolls up', async ({ page }) => {
+    await open(page, DOCS_PAGE);
+    await expect(bar(page)).toBeInViewport();
+    // The bar has the menu, the search and the sections, so nothing on the page repeats them.
+    await expect(inHeader(page, 'button', 'Search')).toBeHidden();
+    await expect(page.getByRole('main').getByRole('button', { name: /^(Menu|On this page)$/ })).toHaveCount(0);
+    await expect(async () => {
+      await page.mouse.wheel(0, 300);
+      await expect(bar(page)).toHaveAttribute('data-hidden', '', { timeout: 500 });
+    }).toPass();
+    await expect(bar(page)).not.toBeInViewport();
+    await page.mouse.wheel(0, -100);
+    await expect(bar(page)).not.toHaveAttribute('data-hidden', '');
+    await expect(bar(page)).toBeInViewport();
+    await inBar(page, 'Menu').click();
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
+  });
+
+  test('fields have text of 16 px, so the iPhone does not zoom', async ({ page }) => {
+    await open(page, '/docs/components/text-field');
+    const sizes = await page.getByRole('main').locator('.medo-input input, textarea').evaluateAll((fields) => fields.map((field) => parseFloat(getComputedStyle(field).fontSize)));
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
   });
 });
 
