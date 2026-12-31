@@ -1,0 +1,39 @@
+---
+tab: accessibility
+excerpt: What the Stat and its parts do for accessibility, their keys and how they are tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+A Stat, a Meter, a Category Bar and a Sparkline take no focus.
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to a row of a Bar List that is a link, and to each block of a Tracker. |
+| Enter | Follows the link of a row. |
+
+## For designers
+
+- Give the number a label and a comparison. A number alone says little, to everyone.
+- Do not let green and red be the only sign of good and bad. The arrow and the sign of the change say the same.
+- Say the state of today in words beside a Tracker, such as a Badge with “Operational”.
+- Keep a Sparkline as a picture beside a number that says the same. People who cannot see it miss nothing.
+
+## For developers
+
+- Pass numbers as numbers. They are then formatted and read in the language of the page.
+- Give a Meter a `label` or an `aria-label`, and a Category Bar and a Tracker an `aria-label` that says what they show.
+- Give a Sparkline an `aria-label` only when no number beside it says the same.
+- Give every block of a Tracker its `status` in words. The color is never the only sign.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

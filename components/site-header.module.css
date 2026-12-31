@@ -6,8 +6,7 @@
  *   from 1280 px  the same with Give feedback as an icon.
  *   from 1024 px  the search as an icon as well.
  *   from 768 px   search, theme and resources. Every docs page ends with feedback.
- * The library switches to the compact header at 768 px itself. The theme select hugs its value (a Select fills its
- * row by default).
+ * The library switches to the compact header at 768 px itself.
  */
 .field {
   flex: 0 1 var(--medo-size-width-lg);
@@ -20,10 +19,6 @@
 .resources,
 .theme {
   flex: none;
-}
-
-.theme {
-  inline-size: max-content;
 }
 
 @media (max-width: 79.99875em) {

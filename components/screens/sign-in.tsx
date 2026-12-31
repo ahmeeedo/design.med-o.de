@@ -5,7 +5,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Eye, EyeOff, KeyRound, MailCheck } from 'lucide-react';
+import { ArrowLeft, KeyRound, MailCheck } from 'lucide-react';
 import { MOBILE_QUERY, useMediaQuery } from '@med-o/ui';
 import { Button } from '@med-o/ui/button';
 import { Divider } from '@med-o/ui/divider';
@@ -13,7 +13,7 @@ import { FieldErrors, Form } from '@med-o/ui/form';
 import { Image } from '@med-o/ui/image';
 import { Stack } from '@med-o/ui/layout';
 import { Link } from '@med-o/ui/link';
-import { InputAction, TextField } from '@med-o/ui/text-field';
+import { TextField } from '@med-o/ui/text-field';
 import { ToastRegion } from '@med-o/ui/toast';
 import { Logo } from './logo';
 
@@ -36,26 +36,19 @@ async function signIn(password: string) {
   if (password !== 'harbor-2026') throw new FieldErrors({}, 'The email or the password is not right.');
 }
 
+/** The password. A Text Field of this type brings the button that shows it and says when Caps Lock is on. */
 function PasswordField({ isNew }: { isNew: boolean }) {
-  const [isVisible, setIsVisible] = useState(false);
   return (
     <TextField
       label="Password"
       name="password"
       size="lg"
-      type={isVisible ? 'text' : 'password'}
+      type="password"
       isRequired
       minLength={isNew ? 10 : undefined}
       autoComplete={isNew ? 'new-password' : 'current-password'}
       description={isNew ? 'At least 10 characters. A short sentence works well.' : undefined}
       errorMessage={isNew ? 'Use at least 10 characters.' : 'Enter your password.'}
-      trailing={
-        <InputAction
-          aria-label={isVisible ? 'Hide password' : 'Show password'}
-          icon={isVisible ? <EyeOff /> : <Eye />}
-          onPress={() => setIsVisible(!isVisible)}
-        />
-      }
     />
   );
 }

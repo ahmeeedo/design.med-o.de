@@ -1,0 +1,33 @@
+---
+tab: accessibility
+excerpt: What the Choice Card does for accessibility, its keys in both groups and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## For designers
+
+- Give the group a label that says what is chosen: “Delivery”, “Plan”.
+- Show the control unless the cards cannot be taken for links. Without it, the label has to say that people choose, and whether one or several.
+- Keep the description to what helps to choose. Screen readers read all of it after the title.
+- Choose the option most people need in advance, when one must be chosen.
+
+## For developers
+
+- Use a Radio Group for one of several and a Checkbox Group for several. Do not build the choice with cards that are buttons.
+- Pass the price as `trailing`, so it is read with the card it belongs to.
+- Show a missing choice with `isInvalid` and `errorMessage` on the group.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

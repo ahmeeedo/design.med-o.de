@@ -1,7 +1,7 @@
 /**
  * Docs menu for tablets (768–1023 px, Figma 11:1916): a "Menu" button above the page opens the docs tree in a Drawer
  * from the left without a visible header, so the filter starts at the top. Esc, the scrim and a swipe close it, focus
- * returns to the button, and choosing a page closes it. The Drawer loads with the first press. The theme select is in
+ * returns to the button, and choosing a page closes it. The Drawer loads with the first press. The theme switch is in
  * the header.
  */
 'use client';

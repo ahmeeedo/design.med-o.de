@@ -1,0 +1,104 @@
+---
+title: Note
+excerpt: Sets a fact, a tip or a warning apart from the running text of a page.
+type: component
+component: Note
+status: beta
+storybookId: components-data-display-note--docs
+area: components
+order: 58
+group: Data display
+keywords: [callout, admonition, hint, tip, warning, caution, info box]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Note sets a few sentences apart from the text around them: a fact worth knowing, a better way, something that can go wrong.
+
+It belongs to the content. It is always there, nobody can close it, and it has no buttons.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A note of the kind tip: a green line at the start, a light bulb, the title Tip and one sentence."
+  parts={[
+    { target: '.medo-note', name: 'Surface', text: 'A quiet surface with a line at the start, in the color of the kind.', side: 'left' },
+    { target: '.medo-note__icon', name: 'Icon', text: 'Shows the kind, in the same color as the line.' },
+    { target: '.medo-note__title', name: 'Title', text: 'The kind in one word, or a title of your own.' },
+    { target: '.medo-note__text', name: 'Text', text: 'A few sentences. A link, code and a short list are fine.', side: 'bottom' },
+  ]}
+>
+  <Note kind="tip">Export the table as CSV to open it in a spreadsheet.</Note>
+</Anatomy>
+
+### Sizes
+
+A Note has one size. It is as wide as the text column it stands in.
+
+### Alignment and spacing
+
+<Measure
+  label="16 px from the edge to the content and 12 px between the icon and the text."
+  lines={[
+    { kind: 'padding', target: '.medo-note', side: 'top', token: 'space-4', place: 'right' },
+    { kind: 'gap', from: '.medo-note__icon', to: '.medo-note__content', axis: 'inline', token: 'space-3' },
+  ]}
+>
+  <Note kind="tip">Export the table as CSV to open it in a spreadsheet.</Note>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Content to the edge | 16 px | `space-4` |
+| Icon and text | 12 px | `space-3` |
+| Title and text | 4 px | `space-1` |
+| Paragraphs and lists inside | 8 px | `space-2` |
+
+- Put a Note where the reader needs it: before the step it warns about, not at the end of the page.
+- The icon stays at the first line when the text wraps.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Title | `label-md-strong` | The kind in one word. A title of your own names the moment: “Before you update”. |
+| Text | `body-md` | One to three sentences. A link, inline code and a short list are fine. |
+
+<DoDont>
+  <Do caption="Say what to do and why.">
+    <Note kind="warning" title="Before you update">Export your data first. The update changes the format of the files.</Note>
+  </Do>
+  <Dont caption="A note without a point is noise. Write it into the text or leave it out.">
+    <Note>Please read this section with care.</Note>
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants layout="full">
+  <Variant title="Note" body="A fact worth knowing. The default."><Note>Dates follow the language of the page. A German page shows 31.12.2026.</Note></Variant>
+  <Variant title="Tip" body="A better way to do something."><Note kind="tip">Export the table as CSV to open it in a spreadsheet.</Note></Variant>
+  <Variant title="Warning" body="Something that can go wrong."><Note kind="warning">A link in an invitation works for seven days.</Note></Variant>
+  <Variant title="Caution" body="A step that cannot be undone."><Note kind="caution">Deleting a workspace removes its files for every member.</Note></Variant>
+  <Variant title="A title of your own" body="Names the moment. Screen readers hear the kind before it."><Note kind="warning" title="Before you update">Export your data first. The update changes the format of the files.</Note></Variant>
+  <Variant title="Without a title" body="For a short remark. The icon stays, and screen readers still hear the kind."><Note kind="tip" hideTitle>You can change this later in the settings.</Note></Variant>
+  <Variant title="With a list" body="The text holds what text holds: links, code and a short list."><NoteWithList /></Variant>
+</Variants>
+
+A Note has no states. Nobody can press it, and it never comes or goes.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Alert" subtitle="Says something about the state of the app, with actions." />
+  <RelatedComponent component="Toast" subtitle="Answers an action for a moment." />
+  <RelatedComponent component="Inline Code" subtitle="Sets a name from code apart inside a sentence." />
+</Grid>

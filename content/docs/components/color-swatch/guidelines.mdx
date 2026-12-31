@@ -1,0 +1,136 @@
+---
+title: Color Swatch
+excerpt: Shows one color, alone or with its name and value, and lets people choose one of a few.
+type: component
+component: Color Swatch
+status: beta
+storybookId: components-data-display-color-swatch--docs
+area: components
+order: 52
+group: Data display
+keywords: [color, sample, palette, legend, color picker, swatches, hex, token, copy color]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Color Swatch shows one color: the color of a label, a series in a legend, a step of a palette, the value of a token.
+
+Alone it is a small picture with a name for screen readers. With a name and a value the texts stand beside it, or below it in a palette. It can copy its value with a press. A Color Swatch Picker lets people choose one of a few given colors.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A color swatch: a square in the brand color, the name Brand and the value #005F54 beside it."
+  parts={[
+    { target: '.medo-color-swatch__sample', name: 'Sample', text: 'The color, with an edge that shows on every surface.', side: 'left' },
+    { target: '.medo-color-swatch__label', name: 'Name (optional)', text: 'What people call the color: “Brand”.' },
+    { target: '.medo-color-swatch__value', name: 'Value (optional)', text: 'The color as text, for the people who work with it.', side: 'bottom' },
+  ]}
+>
+  <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. The smallest size shows a color beside its name and is never pressed on its own.
+
+<Measure
+  label="The four sizes below each other: 16, 24, 32 and 40 px."
+  lines={[
+    { kind: 'size', target: '.medo-color-swatch--xs .medo-color-swatch__sample', axis: 'block', token: 'size-icon-sm' },
+    { kind: 'size', target: '.medo-color-swatch--sm .medo-color-swatch__sample', axis: 'block', token: 'size-icon-lg' },
+    { kind: 'size', target: '.medo-color-swatch--md .medo-color-swatch__sample', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-color-swatch--lg .medo-color-swatch__sample', axis: 'block', token: 'size-control-md' },
+  ]}
+>
+  <SwatchSizes />
+</Measure>
+
+| Size | Sample | Use for |
+| --- | --- | --- |
+| `xs` | 16 px | Beside a name: in a Select, a menu, a legend. For display only. |
+| `sm` | 24 px | A dense list or a table of tokens. A picker in little room. |
+| `md` | 32 px | The default, alone and in a picker. |
+| `lg` | 40 px | A picker with few colors. Every picker on a phone. |
+
+### Alignment and spacing
+
+<Measure
+  label="8 px between the sample and its texts."
+  lines={[
+    { kind: 'gap', from: '.medo-color-swatch__sample', to: '.medo-color-swatch__text', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Sample and texts | 8 px | `space-2` |
+| Name and value | 8 px, stacked 4 px | `space-2`, `space-1` |
+| Colors of a picker | 8 px | `space-2` |
+
+- A swatch stands in the line of its text, in the middle of its height.
+- The steps of one color family stand as stacked samples in a Grid. With less room the row breaks into several.
+- A token is shown as a pair, one sample in Light and one in Dark.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Name | `label-md`, stacked `label-md-strong` | A name people know: “Brand”, “Warning”. For a step, its number. |
+| Value | `code-sm` | The color as people use it: a hex value or the name of a token. |
+| Name for screen readers | Not visible | Built from the color (“dark cyan”), or the one you give. A token needs one. |
+| Label of a picker | `label-md` | What the color is for: “Label color”. |
+
+<DoDont>
+  <Do caption="Name the color beside the sample.">
+    <ColorSwatch color="var(--medo-color-feedback-warning-solid)" size="xs" label="Due soon" />
+  </Do>
+  <Dont caption="A color alone says nothing to people who cannot tell it apart.">
+    <ColorSwatch color="var(--medo-color-feedback-warning-solid)" size="xs" colorName="Orange" />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Sample" body="The color alone. Screen readers hear its name."><ColorSwatch color="var(--medo-color-action-primary)" colorName="Brand" /></Variant>
+  <Variant title="With a name and a value" body="In a line of text, a table or a legend."><ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" /></Variant>
+  <Variant title="Circle" body="For a legend, or where squares would read as controls."><ColorSwatch color="var(--medo-color-data-2)" shape="circle" size="xs" label="Online orders" /></Variant>
+  <Variant title="No color and transparency" body="No color is a slash. A color that lets the ground through lies on a checkered ground."><SwatchSpecial /></Variant>
+  <Variant title="Copies its value" body="A press copies the value. The pointer or the focus shows a copy icon, and a check confirms."><ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" allowsCopying /></Variant>
+  <Variant title="A token in Light and Dark" body="Two samples side by side, each in its theme."><SwatchPair /></Variant>
+  <Variant title="Picker" body="One of a few given colors. A ring and a check mark the chosen one."><SwatchPicker /></Variant>
+</Variants>
+
+<Variants layout="full">
+  <Variant title="A row of steps" body="The steps of one color family as stacked samples in a Grid."><SwatchSteps /></Variant>
+</Variants>
+
+### States
+
+A swatch that only shows a color has no states. These are the states of a swatch that copies.
+
+<States>
+  <State name="Default" text="Looks like a swatch that only shows."><ColorSwatch color="var(--medo-color-action-primary)" colorName="Brand" allowsCopying /></State>
+  <State name="Hover" text="A copy icon shows on the sample. Touch has no hover." target=".medo-color-swatch"><ColorSwatch color="var(--medo-color-action-primary)" colorName="Brand" allowsCopying /></State>
+  <State name="Focus" text="A ring shows where the keyboard is, and the copy icon shows too." target=".medo-color-swatch"><ColorSwatch color="var(--medo-color-action-primary)" colorName="Brand" allowsCopying /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Color Field" subtitle="Lets people enter any color." />
+  <RelatedComponent component="Copy Button" subtitle="Copies a value that is no color." />
+  <RelatedComponent component="Badge" subtitle="Says a state in words, with a color." />
+  <RelatedComponent component="Statistics" subtitle="Uses the colors of the data series." />
+</Grid>

@@ -1,0 +1,37 @@
+---
+tab: accessibility
+excerpt: What the Person does for accessibility, its keys as a link and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+A Person takes the focus only as a link.
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the person, when it is a link. |
+| Enter | Follows the link. |
+
+## For designers
+
+- Show the name. The picture alone tells nobody who it is.
+- Use the status only when people act on it, such as in a chat. A dot that never changes is noise.
+- Keep the second line short. It is cut off before the name is.
+
+## For developers
+
+- Pass the full name as `name`. Screen readers read it, and the initials come from it.
+- Set `href` on the Person instead of wrapping it in a link, so it gets one focus ring and the right area on a touch screen.
+- Give your own words for a status with `statusLabels` when “online” is not what your app calls it.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

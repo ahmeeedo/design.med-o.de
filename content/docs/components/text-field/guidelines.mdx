@@ -6,7 +6,7 @@ component: Text Field
 status: beta
 storybookId: components-forms-text-field--docs
 area: components
-order: 21
+order: 26
 group: Forms
 keywords: [input, textarea, text area, text box, password]
 ---
@@ -101,7 +101,7 @@ A field fills its container. Give the column a width that fits the text people t
 | Placeholder | The same | An example, never an instruction: “+49 151 23456789”. |
 | Description | `body-sm` | One sentence: what to enter, or what it is used for. |
 | Error | `body-sm` | What is wrong and how to fix it: “Enter a postal code with 5 digits.” |
-| Name of an action | Not visible | A verb and its object: “Show password”. |
+| Name of an action | Not visible | A verb and its object: “Copy the address”. |
 
 <DoDont>
   <Do caption="Write the format in the description. It stays while the person types.">
@@ -131,8 +131,11 @@ A field fills its container. Give the column a width that fits the text people t
   <Variant title="With icon" body="Hints at the kind of text. It never replaces the label.">
     <FieldWidth><IconTextField icon="link" type="url" label="Website" placeholder="https://example.com" /></FieldWidth>
   </Variant>
-  <Variant title="With action" body="A small button at the end does something with the text, such as showing a password.">
-    <FieldWidth><PasswordField label="New password" description="At least 12 characters." /></FieldWidth>
+  <Variant title="Password" body="Brings a button that shows the password, and says when Caps Lock is on.">
+    <FieldWidth><TextField label="New password" type="password" autoComplete="new-password" description="At least 12 characters." /></FieldWidth>
+  </Variant>
+  <Variant title="With action" body="A small button at the end does something with the text, such as emptying the field.">
+    <FieldWidth><ClearableField label="Search term" /></FieldWidth>
   </Variant>
   <Variant title="With counter" body="Shows the length and the limit. People can type past it, and the counter then says how much is too much.">
     <FieldWidth><TextField label="Invoice title" defaultValue="Consulting, October 2026" characterLimit={60} /></FieldWidth>

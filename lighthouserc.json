@@ -12,8 +12,7 @@
         "http://127.0.0.1:4173/docs/components/button",
         "http://127.0.0.1:4173/docs/overview/changelog",
         "http://127.0.0.1:4173/",
-        "http://127.0.0.1:4173/showcase",
-        "http://127.0.0.1:4173/updates"
+        "http://127.0.0.1:4173/create"
       ],
       "numberOfRuns": 3
     },

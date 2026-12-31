@@ -15,18 +15,28 @@ import { gzipSync } from 'node:zlib';
 import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.mjs';
 
 /**
- * Maximum gzip kB of JavaScript per page. Two limits, because two kinds of pages differ by what they are for:
+ * Maximum gzip kB of JavaScript per page. Three limits, because three kinds of pages differ by what they are for:
  * READING_KB for pages people read (home, guides, foundations, legal pages): React, Next.js and the frame of the site
- * with its header and sidebar, nothing else. The heaviest measures 249.
- * BUDGET_KB for pages with live components and for the screens of the patterns: the heaviest is Orders with 306.
+ * with its header and sidebar, nothing else. The heaviest are the foundations with a token table, 279.8.
+ * BUDGET_KB for pages with live components and for the screens of the patterns: the heaviest is List View with 317.9.
+ * PREVIEW_KB for the patterns in the preview of Create, which measure 360.2: every card of that page is a live
+ * example, it is the whole content, and the page loads only inside Create, whose own scripts the browser then has.
+ * Loading the cards after the page, as Home does, would count less here and load the same bytes with a blink.
+ * The site uses the parts of the library where it has one, also where a part of its own would be lighter: the Theme
+ * Switch in the header brings Menu, Select and Toggle Button to every page (about 23 kB of the scripts a page starts
+ * with), the Color Swatch before a color token the reading of colors (about 6 kB on pages with a token table). The
+ * performance score of Lighthouse did not change with them beyond what differs from run to run.
  * What only some people open loads with the press or in idle time, not with the page: the search, the menus of a phone
- * and a tablet, the list of the theme select, the resources, the settings of a Playground (components/on-demand.ts).
+ * and a tablet, the resources, the settings of a Playground (components/on-demand.ts).
  * Turbopack merges modules into blocks that routes share, so every new component adds a little to other pages too.
+ * The site runs in English only: next.config.ts leaves out the other languages of React Aria and of the library.
  */
-const BUDGET_KB = 309;
-const READING_KB = 251;
-const READING = /^\/(404|imprint|privacy|updates|docs\/(guides|foundations|components|patterns)|docs\/(guides|foundations)\/.+)?$/;
-const limitOf = (page) => (READING.test(page) ? READING_KB : BUDGET_KB);
+const BUDGET_KB = 321;
+const READING_KB = 283;
+const PREVIEW_KB = 363;
+const PREVIEW = '/create/preview';
+const READING = /^\/(404|imprint|privacy|docs\/(guides|foundations|components|patterns)|docs\/(guides|foundations)\/.+)?$/;
+const limitOf = (page) => (page === PREVIEW ? PREVIEW_KB : READING.test(page) ? READING_KB : BUDGET_KB);
 
 const scriptsOf = (tags) =>
   tags.flatMap(({ name, attributes: a }) => {
@@ -49,7 +59,7 @@ for (const file of listPages()) {
 }
 
 const over = rows.filter((r) => r.kb > limitOf(r.page));
-const limit = `limit ${READING_KB} kB for pages to read, ${BUDGET_KB} kB with live components`;
+const limit = `limit ${READING_KB} kB for pages to read, ${BUDGET_KB} kB with live components, ${PREVIEW_KB} kB for the preview of Create`;
 const table = [
   `| Page | Scripts | gzip kB |`,
   `| --- | ---: | ---: |`,

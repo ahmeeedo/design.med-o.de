@@ -1,0 +1,63 @@
+---
+tab: styling
+excerpt: "The tokens behind the site footer: color, type, structure and the three sizes."
+---
+
+## Color
+
+The footer has the color of the page and a line on top, so its text keeps the contrast of the page.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Footer | Line on top | `border-default` |
+| Last line of a medium or large footer | Line on top | `border-default` |
+| Name of a group | Text color | `text-primary` |
+| Sentence, copyright | Text color | `text-secondary` |
+| Links | Text color | As a standalone Link |
+| Group on a phone | Line below | `border-default` |
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Name of a group | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Link | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Sentence, copyright | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Legal link | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+<Measure
+  label="The last line: 16 px above and below."
+  lines={[
+    { kind: 'padding', target: '.medo-site-footer__last', side: 'top', token: 'space-4', place: 'right' },
+  ]}
+>
+  <FooterSmall />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Footer | Line on top | 1 / 0.0625 | `border-width-thin` |
+| Footer | Padding start, end | The margin of the page | `layout-margin` |
+| Last line | Padding top, bottom | 16 / 1 | `space-4` |
+| Large: brand and groups | Padding top, bottom | 48 / 3 | `space-12` |
+| Large: brand | Width | 280 / 17.5 | `size-width-lg` |
+| Large: group, group | Gap | 64 / 4 | `space-16` |
+| Medium: logo and links | Padding top, bottom | 32 / 2 | `space-8` |
+| Group: name, links | Gap | 12 / 0.75 | `space-3` |
+| Group: link, link | Gap | 8 / 0.5 | `space-2` |
+
+## Sizes
+
+| Size | Class | Set by |
+| --- | --- | --- |
+| One line | `medo-site-footer--sm` | Neither a logo, nor links, nor groups. |
+| Medium | `medo-site-footer--md` | A logo or `links`. |
+| Large | `medo-site-footer--lg` | `FooterGroup`s as children. |
+
+Below 640 px everything stands in one column. A group is then a row of 48 px that opens its links, and each link is a row of 48 px.
+
+## Classes and states
+
+<ClassesAndStates />

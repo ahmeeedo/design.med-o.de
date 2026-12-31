@@ -1,5 +1,5 @@
 /*
- * Printed pages: the text and the examples, without what only works on a screen. Always Light (theme-script.tsx).
+ * Printed pages: the text and the examples, without what only works on a screen. Always Light (components/print-in-light.tsx).
  * Global, because it hides parts of the library and of the site alike.
  */
 @media print {

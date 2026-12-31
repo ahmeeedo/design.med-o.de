@@ -14,11 +14,13 @@ import '@med-o/design-tokens/css/typography.css';
 import '@med-o/design-tokens/css/base.css';
 import '@med-o/ui/styles.css';
 import { SkipLink } from '@med-o/ui';
+import { ThemeScript } from '@med-o/ui/theme-script';
 import { getDocsTree } from '../components/docs-content';
 import { SiteChrome } from '../components/site-chrome';
 import { SiteHeader } from '../components/site-header';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, shareMetadata } from '../components/site-metadata';
-import { ThemeScript } from '../components/theme-script';
+import { PrintInLight } from '../components/print-in-light';
+import { THEME_KEY } from '../components/theme';
 import { Providers } from './providers';
 import './print.css';
 import styles from './shell.module.css';
@@ -41,7 +43,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // The theme script may set data-theme before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
-        <ThemeScript />
+        <ThemeScript storageKey={THEME_KEY} />
+        <PrintInLight />
       </head>
       <body className={styles.body}>
         <Providers>

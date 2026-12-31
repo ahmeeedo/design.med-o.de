@@ -6,7 +6,8 @@
 
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import { useTheme } from '../theme';
+import { useTheme } from '@med-o/ui/theme';
+import { THEME_KEY } from '../theme';
 
 const SCREENS = {
   checkout: dynamic(() => import('./checkout').then((m) => m.CheckoutScreen)),
@@ -16,8 +17,8 @@ const SCREENS = {
 };
 
 export function Screen({ name }: { name: string }) {
-  // Follows the theme select of the page around the frame: both share the stored choice.
-  useTheme();
+  // Follows the theme switch of the page around the frame: both share the kept choice.
+  useTheme(THEME_KEY);
   // Tells the page around the frame which screen it shows now; a link of a screen leads to another one.
   useEffect(() => {
     window.frameElement?.dispatchEvent(new CustomEvent('screen', { detail: name }));

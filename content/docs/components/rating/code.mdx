@@ -1,0 +1,78 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Rating and Rating Field, for the people who build with them."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`value` is a number from 0 to 5. The stars show it to the nearest half.
+
+```tsx
+import { Rating } from '@med-o/ui/rating';
+
+export function ProductRating({ average, count }: { average: number; count: number }) {
+  return (
+    <Rating value={average} showValue>
+      {count} ratings
+    </Rating>
+  );
+}
+```
+
+### In a tight place
+
+`isCompact` shows one star and the number.
+
+```tsx
+import { Rating } from '@med-o/ui/rating';
+
+export function RowRating({ average }: { average: number }) {
+  return <Rating value={average} size="sm" isCompact showValue />;
+}
+```
+
+### Asking for a rating
+
+A `RatingField` keeps its own value, or takes `value` and `onChange`. In a form it sends the number of stars under its `name`.
+
+```tsx
+import { useState } from 'react';
+import { Button } from '@med-o/ui/button';
+import { Form } from '@med-o/ui/form';
+import { RatingField } from '@med-o/ui/rating';
+
+export function VisitFeedback({ onSend }: { onSend: (stars: number) => void }) {
+  const [stars, setStars] = useState(0);
+  return (
+    <Form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend(stars);
+      }}
+    >
+      <RatingField label="How was your visit?" description="1 star is poor, 5 stars are excellent." value={stars} onChange={setStars} isRequired />
+      <Button type="submit">Send feedback</Button>
+    </Form>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- A value between two halves is rounded to the nearer one: 4.3 shows four and a half stars, 4.2 four.
+- 0 means that nothing is chosen yet. A choice of a Rating Field cannot be taken back to 0 by people.
+- The built-in name follows the language of the app: “4.5 of 5 stars”.
+
+<StorybookCard />

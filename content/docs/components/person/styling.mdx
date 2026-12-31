@@ -1,0 +1,61 @@
+---
+tab: styling
+excerpt: "The tokens behind a person: color, type, structure and the three sizes."
+---
+
+## Color
+
+The picture is an Avatar and brings its own colors: see the Styling tab of the Avatar.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Name | Text color | `text-primary` |
+| Second line | Text color | `text-secondary` |
+| Link: focus | Ring | `shadow-focus-ring` |
+
+A Person that is a link keeps its colors under the pointer. The name gets a line below it instead.
+
+## Typography
+
+Name and second line stay in one line each and end in three dots when the room is too small.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Name (`sm`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Name (`md`) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Name (`lg`) | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Second line (`md`) | 12 px / 0.75 rem | Regular (400) | `typography-caption` |
+| Second line (`lg`) | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `md`. The width follows the text and ends at the width of the place.
+
+<Measure
+  label="A person in size md: a picture of 32 px, 12 px to the text."
+  lines={[
+    { kind: 'size', target: '.medo-avatar', axis: 'block', token: 'space-8', place: 'left' },
+    { kind: 'gap', from: '.medo-avatar', to: '.medo-person__text', axis: 'inline', token: 'space-3' },
+  ]}
+>
+  <Person name="Lea Meyer" description="Product designer" />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Picture | Size | 32 / 2 | `space-8` |
+| Picture, text | Gap | 12 / 0.75 | `space-3` |
+| Link | Border radius | 4 / 0.25 | `radius-sm` |
+| Link: hover | Underline offset | 2 / 0.125 | `space-0-5` |
+
+## Sizes
+
+| Size | Picture | Gap | Name | Second line |
+| --- | --- | --- | --- | --- |
+| `sm` | 24 px (`space-6`) | 8 px (`space-2`) | `label-md` | None |
+| `md` | 32 px (`space-8`) | 12 px (`space-3`) | `label-md-strong` | `caption` |
+| `lg` | 40 px (`space-10`) | 12 px (`space-3`) | `label-lg-strong` | `body-sm` |
+
+## Classes and states
+
+<ClassesAndStates />

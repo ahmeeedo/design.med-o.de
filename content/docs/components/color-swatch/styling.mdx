@@ -1,0 +1,77 @@
+---
+tab: styling
+excerpt: "The tokens behind the color swatch and its picker: the edge, type, structure and sizes."
+---
+
+## Color
+
+The sample shows the color it is given. Everything around it comes from tokens.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Sample | Edge | `border-swatch` |
+| Sample: no color | Edge and slash | `border-strong` |
+| Sample: transparency | Checkered ground | `border-default` on `surface-default` |
+| Name | Text color | `text-primary` |
+| Value | Text color | `text-secondary` |
+| Copy icon on a dark color | Color | `text-on-dark` |
+| Copy icon on a light color | Color | `text-on-light` |
+| Copy icon after the texts | Color | `text-secondary` |
+| Swatch that copies: focus | Ring | `focus-ring` |
+
+The edge has a contrast of at least 3 : 1 to every content surface, also around white in Light and around black in Dark. The copy icon is white or black, whichever reads better on the color.
+
+In the high contrast mode of the operating system the sample keeps its color: it is the content.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Name | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Name, stacked | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Value | 12 px / 0.75 rem | Regular (400) | `typography-code-sm` |
+
+A long name or value breaks, so a swatch never gets wider than its place.
+
+## Structure
+
+Size `md`.
+
+<Measure
+  label="A swatch in size md: a sample of 32 px, 8 px to the texts."
+  lines={[
+    { kind: 'size', target: '.medo-color-swatch__sample', axis: 'block', token: 'size-control-sm', place: 'left' },
+    { kind: 'gap', from: '.medo-color-swatch__sample', to: '.medo-color-swatch__text', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Sample | Size | 32 / 2 | `size-control-sm` |
+| Sample | Edge width | 1 / 0.0625 | `border-width-thin` |
+| Sample | Border radius | 8 / 0.5 | `radius-md` |
+| Sample, circle | Border radius | Full | `radius-full` |
+| Sample, stacked | Height | 64 / 4 | `space-16` |
+| Sample, texts | Gap | 8 / 0.5 | `space-2` |
+| Name, value | Gap | 8 / 0.5 | `space-2` |
+| Checkered ground | Size of a square | 8 / 0.5 | `space-2` |
+| Copy icon | Size | 16 / 1 | `size-icon-sm` |
+
+The copy icon fades in `motion-duration-fast`.
+
+## Sizes
+
+| Size | Sample | Border radius |
+| --- | --- | --- |
+| `xs` | 16 px (`size-icon-sm`) | 4 px (`radius-sm`) |
+| `sm` | 24 px (`size-icon-lg`) | 4 px (`radius-sm`) |
+| `md` | 32 px (`size-control-sm`) | 8 px (`radius-md`) |
+| `lg` | 40 px (`size-control-md`) | 8 px (`radius-md`) |
+
+A picker has the sizes `sm`, `md` and `lg`. On a phone its colors are always 40 px. On a touch screen a swatch that copies has an area of 44 px.
+
+## Classes and states
+
+<ClassesAndStates />

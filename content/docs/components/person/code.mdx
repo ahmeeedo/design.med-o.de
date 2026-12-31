@@ -1,0 +1,87 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Person, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`name` is all a Person needs. The initials and their color come from it.
+
+```tsx
+import { Person } from '@med-o/ui/person';
+
+export function Author() {
+  return <Person name="Lea Meyer" description="Product designer" />;
+}
+```
+
+### In a table
+
+Use the small size in a row. `colorKey` keeps the color of the initials when a name changes.
+
+```tsx
+import { Person } from '@med-o/ui/person';
+import { StaticTable } from '@med-o/ui/static-table';
+
+const ORDERS = [
+  { id: '4821', customer: { id: 'u-17', name: 'Lea Meyer' }, total: '€59.00' },
+  { id: '4822', customer: { id: 'u-23', name: 'Sam Klein' }, total: '€17.00' },
+];
+
+export function Orders() {
+  return (
+    <StaticTable caption="Orders">
+      <thead>
+        <tr>
+          <th scope="col">Order</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ORDERS.map((order) => (
+          <tr key={order.id}>
+            <td>{order.id}</td>
+            <td>
+              <Person name={order.customer.name} colorKey={order.customer.id} size="sm" />
+            </td>
+            <td>{order.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </StaticTable>
+  );
+}
+```
+
+### A link to a profile
+
+With `href` the whole person is one link.
+
+```tsx
+import { Person } from '@med-o/ui/person';
+
+export function Assignee({ id, name, email }: { id: string; name: string; email: string }) {
+  return <Person name={name} description={email} href={`/people/${id}`} />;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- A Person is an inline element. In a narrow place it shrinks and cuts its text off; give it a `max-inline-size` when it should end earlier.
+- A photo that fails to load falls back to the initials.
+- `shape="square"` is for an organization, a team or a workspace.
+
+<StorybookCard />

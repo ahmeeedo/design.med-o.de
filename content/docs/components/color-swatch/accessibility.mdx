@@ -1,0 +1,39 @@
+---
+tab: accessibility
+excerpt: What Color Swatch and its picker do for accessibility, their keys and how they are tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+A swatch that only shows a color takes no focus.
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to a swatch that copies. Moves into a picker, to the chosen color. |
+| Enter / Space | Copies the value. In a picker: chooses the color. |
+| Arrow keys | In a picker: move from color to color. |
+
+## For designers
+
+- Never let a color be the only sign. Put its name beside it, or say the same in the text.
+- Give the colors of a picker names people can tell apart: “Green”, “Blue”, not two kinds of “Teal”.
+- Offer few colors in a picker, and make them differ clearly. Eight are easier to choose from than twenty.
+- Use the smallest size only beside a name.
+
+## For developers
+
+- Give a token its name with `colorName` or `label`. A name cannot be made from a variable.
+- Give a picker a `label`, or an `aria-label` when its group has a heading already.
+- Do not use a swatch as the only way to say a state. A Badge says it in words.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

@@ -1,0 +1,117 @@
+---
+title: Key
+excerpt: Names a key of the keyboard, alone or as a shortcut of several keys.
+type: component
+component: Key
+status: beta
+storybookId: components-data-display-key--docs
+area: components
+order: 55
+group: Data display
+keywords: [kbd, keyboard, shortcut, hotkey, keys, command]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Key names one key of the keyboard: Esc, Enter, an arrow. A Shortcut shows several keys in a row.
+
+Keys that are held together stand side by side. Keys that are pressed one after the other have the word “then” between them.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A shortcut of two keys that are pressed one after the other: G, the word then, D."
+  parts={[
+    { target: '.medo-shortcut', name: 'Shortcut', text: 'The keys in the order they are pressed.', side: 'left' },
+    { target: '.medo-key', name: 'Key', text: 'What is printed on the key: its name or its symbol.' },
+    { target: '.medo-shortcut__then', name: 'Then', text: 'Stands between keys that are pressed one after the other.', side: 'bottom' },
+  ]}
+>
+  <Shortcut keys={['G', 'D']} />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. Use `sm` in tight places: a tooltip, a table, a small button.
+
+<Measure
+  label="The two sizes side by side: sm is 20 px high and md 24 px."
+  lines={[
+    { kind: 'size', target: '.medo-key--sm', axis: 'block', token: 'size-icon-md', place: 'left' },
+    { kind: 'size', target: '.medo-key:not(.medo-key--sm)', axis: 'block', token: 'size-icon-lg' },
+  ]}
+>
+  <KeySizes />
+</Measure>
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 20 px | A tooltip, a table, small text. |
+| `md` | 24 px | The default, in running text and in a list of shortcuts. |
+
+### Alignment and spacing
+
+<Measure
+  label="4 px between the keys of a shortcut."
+  lines={[
+    { kind: 'gap', from: '.medo-key:first-child', to: '.medo-key:last-child', axis: 'inline', token: 'space-1' },
+  ]}
+>
+  <Shortcut keys="Mod+K" />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Keys of a shortcut | 4 px | `space-1` |
+| Label to the edge of a key | 6 px, in `sm` 4 px | `space-1-5`, `space-1` |
+
+- In running text a key stands in the line, in the middle of its height.
+- In a list the shortcut stands at the end of its row, so all shortcuts line up.
+- A key is at least as wide as it is high. A single letter sits in a square.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Key | `label-md-strong`, in `sm` `label-sm-strong` | What is printed on the key: “Esc”, “Enter”, “K”. Letters are capitals. |
+| Key, plain | `label-md`, in `sm` `label-sm` | The same, in a menu where every row has one. |
+| Then | `label-sm` | Built in, in the language of the app. |
+
+<DoDont>
+  <Do caption="Keys that are held together stand side by side, without a sign between them.">
+    <Shortcut keys="Mod+Shift+P" />
+  </Do>
+  <Dont caption="A plus sign reads like one more key.">
+    <KeyWithPlus />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="One key" body="In a sentence that says what the key does."><KeyInText /></Variant>
+  <Variant title="Shortcut" body="Several keys held together. “Mod” is the Command key on Apple devices and Ctrl everywhere else."><Shortcut keys="Mod+K" /></Variant>
+  <Variant title="Sequence" body="Keys that are pressed one after the other."><Shortcut keys={['G', 'D']} /></Variant>
+  <Variant title="Symbols" body="Arrow keys are symbols everywhere. Screen readers hear the name of each key."><KeyArrows /></Variant>
+  <Variant title="Plain" body="The text alone, for a menu or a list where every row has a key."><Shortcut keys="Mod+S" variant="plain" /></Variant>
+  <Variant title="Inverse" body="On a surface that is dark in both themes, such as a tooltip."><KeyInverse /></Variant>
+  <Variant title="A list of shortcuts" body="As in a help dialog: what happens at the start of the row, the keys at its end."><KeyList /></Variant>
+</Variants>
+
+A Key has no states. It names a key and cannot be pressed.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Tooltip" subtitle="Shows the shortcut of a control after its name." />
+  <RelatedComponent component="Menu" subtitle="Shows a shortcut at the end of an item." />
+  <RelatedComponent component="Inline Code" subtitle="For a command to type, not a key to press." />
+</Grid>

@@ -1,0 +1,102 @@
+---
+title: Theme Switch
+excerpt: Lets people choose between the theme of their device, Light and Dark.
+type: component
+component: Theme Switch
+status: beta
+storybookId: components-actions-theme-switch--docs
+area: components
+order: 10
+group: Actions
+keywords: [dark mode, light mode, appearance, color scheme, theme toggle, system theme]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Theme Switch lets people choose how the product looks: like their device, Light or Dark. It sets the theme on the page, keeps the choice in the browser and follows a choice made in another tab.
+
+It comes in three looks, all built from parts that exist: a group of three, a button with a menu, and a select. The examples on this page keep their choice to themselves, so this site stays as it is.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A theme switch as a group of three with icons and words: System, Light and Dark. Light is chosen."
+  parts={[
+    { target: '.medo-theme-switch', name: 'Group', text: 'A Toggle Button Group with one choice. It is named “Appearance”.', side: 'left' },
+    { target: '.medo-toggle:first-child', name: 'System', text: 'Follows the device. The choice of a new visitor.' },
+    { target: '.medo-toggle[data-selected]', name: 'Chosen item', text: 'Light or Dark, whatever the device says.', side: 'bottom' },
+  ]}
+>
+  <ThemeSwitchDemo content="both" start="light" />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. On a phone every look is 48 px high.
+
+<Measure
+  label="The two sizes below each other: 40 and 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-toggle-group--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-toggle-group--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <ThemeSwitchSizes />
+</Measure>
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `md` | 40 px | The default: a header, a footer, a form of settings. |
+| `lg` | 48 px | Beside large controls. Every size on a phone. |
+
+### Alignment and spacing
+
+- In a header the switch stands with the other actions, at the end.
+- In a footer it stands at the end of the line with the legal links.
+- In a form of settings it is a select with a visible label, as wide as the other fields.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Name | Not visible, or the label of the select | “Appearance”, everywhere. Built in, in the language of the app. |
+| Items | `label-md` | “System”, “Light”, “Dark”. Built in. |
+| Tooltip of an icon | `label-sm` | The word of the item. |
+
+<DoDont>
+  <Do caption="Keep all three choices. System follows the device.">
+    <ThemeSwitchDemo content="words" />
+  </Do>
+  <Dont caption="A switch for Dark alone takes the choice to follow the device away.">
+    <ThemeSwitchWrong />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Group of three, icons" body="For places with some room. Each icon has its word as a tooltip."><ThemeSwitchDemo /></Variant>
+  <Variant title="Group of three, icons and words" body="For places with more room. On a phone it shows the words alone."><ThemeSwitchDemo content="both" /></Variant>
+  <Variant title="Group of three, words" body="Where icons would compete with others beside them."><ThemeSwitchDemo content="words" /></Variant>
+  <Variant title="Button with a menu" body="For a full header. The icon shows the choice, and the chosen item of the menu has a check."><ThemeSwitchDemo variant="menu" /></Variant>
+  <Variant title="Select" body="For a form of settings, with a visible label."><ThemeSwitchDemo variant="select" label="Appearance" /></Variant>
+</Variants>
+
+A Theme Switch has the states of the part it is built from: see Toggle Button, Icon Button and Select.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Toggle Button" subtitle="The group of three is a Toggle Button Group." />
+  <RelatedComponent component="Menu" subtitle="Holds the three choices behind the button." />
+  <RelatedComponent component="Select" subtitle="The look for a form of settings." />
+  <RelatedComponent component="Switch" subtitle="One setting on or off. Not for a choice of three." />
+</Grid>

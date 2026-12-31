@@ -1,0 +1,91 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Theme Switch, Theme Script and the functions that read and set the theme."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Put a `ThemeScript` into the head of the page and a `ThemeSwitch` where people look for it. The script applies the kept choice before the first paint, so the page never shows in the wrong theme first.
+
+```tsx
+import type { ReactNode } from 'react';
+import { ThemeScript } from '@med-o/ui/theme-script';
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    // The script may set data-theme before React takes over.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <header>
+          <ThemeSwitch variant="menu" />
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+### In a form of settings
+
+The select has a visible label.
+
+```tsx
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
+
+export function AppearanceSetting() {
+  return <ThemeSwitch variant="select" label="Appearance" />;
+}
+```
+
+### The choice lives in an account
+
+With `value` and `onChange` the switch stores nothing and leaves the page alone. Your app keeps the choice and sets `data-theme`.
+
+```tsx
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
+
+type Theme = 'system' | 'light' | 'dark';
+
+export function AccountAppearance({ theme, onSave }: { theme: Theme; onSave: (theme: Theme) => void }) {
+  return <ThemeSwitch content="both" value={theme} onChange={onSave} />;
+}
+```
+
+### From your own code
+
+`setTheme` sets the theme and keeps the choice, as the switch does. Every switch on the page follows.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { setTheme } from '@med-o/ui/theme';
+
+export function UseDark() {
+  return <Button onPress={() => setTheme('dark')}>Use the dark theme</Button>;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- System sets no attribute. The tokens then follow `prefers-color-scheme`, also when the device changes while the page is open.
+- Give the script and every switch the same `storageKey` when you change it.
+- With a content security policy, pass the `nonce` of the page to `ThemeScript`.
+- Where the browser keeps nothing, the choice holds for the page.
+
+<StorybookCard />

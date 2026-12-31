@@ -1,0 +1,132 @@
+---
+title: Rating
+excerpt: Shows a value from 0 to 5 as stars, and asks for one in a form.
+type: component
+component: Rating
+status: beta
+storybookId: components-data-display-rating--docs
+area: components
+order: 60
+group: Data display
+keywords: [stars, review, score, feedback, rate, average, five stars]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Rating shows how something was rated: a value from 0 to 5 as stars, to the nearest half star.
+
+A Rating Field asks people for their own rating, from one to five whole stars. It is a field with a label, a description and an error, and works in a form.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A rating: five stars of which four and a half are filled, the number 4.5 and the text 128 ratings."
+  parts={[
+    { target: '.medo-rating__stars', name: 'Stars', text: 'Five stars. Filled, half filled or empty.', side: 'left' },
+    { target: '.medo-rating__value', name: 'Number (optional)', text: 'The value in digits, so nobody has to count.' },
+    { target: '.medo-rating__meta', name: 'Text (optional)', text: 'What the value rests on, such as how many people rated.', side: 'bottom' },
+  ]}
+>
+  <Rating value={4.5} showValue>128 ratings</Rating>
+</Anatomy>
+
+### Sizes
+
+`md` is the default. Stars of 16 px only show a value; stars to choose are 24 or 32 px.
+
+<Measure
+  label="The three sizes below each other: stars of 16, 24 and 32 px."
+  lines={[
+    { kind: 'size', target: '.medo-rating--sm .medo-rating__star', axis: 'block', token: 'size-icon-sm' },
+    { kind: 'size', target: '.medo-rating--md .medo-rating__star', axis: 'block', token: 'size-icon-lg' },
+    { kind: 'size', target: '.medo-rating--lg .medo-rating__star', axis: 'block', token: 'size-control-sm' },
+  ]}
+>
+  <RatingSizes />
+</Measure>
+
+| Size | Star | Use for |
+| --- | --- | --- |
+| `sm` | 16 px | A value in a list, a table or a card. Not for a field. |
+| `md` | 24 px | The default, for a value and for a field. |
+| `lg` | 32 px | The average above the reviews. A field on a phone. |
+
+### Alignment and spacing
+
+<Measure
+  label="8 px between the stars and the number."
+  lines={[
+    { kind: 'gap', from: '.medo-rating__stars', to: '.medo-rating__value', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <Rating value={4.5} showValue>128 ratings</Rating>
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Star and star | 4 px, in `sm` 2 px, in `lg` 8 px | `space-1`, `space-0-5`, `space-2` |
+| Stars, number and text | 8 px, in `sm` 6 px | `space-2`, `space-1-5` |
+| Star and star in a field on a phone | 12 px | `space-3` |
+
+- A Rating stands in the line of its text, in the middle of its height.
+- In a list every Rating starts at the same edge, so the stars form a column.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Number | `label-md`, semibold | One decimal for an average: “4.5”. |
+| Text after it | `label-md` | What the value rests on: “128 ratings”. |
+| Label of a field | `label-md` | A question: “How was your visit?” |
+| Description of a field | `body-sm` | What the ends mean: “1 star is poor, 5 stars are excellent.” |
+
+<DoDont>
+  <Do caption="Show the number and how many people rated.">
+    <Rating value={4.5} showValue>128 ratings</Rating>
+  </Do>
+  <Dont caption="Stars alone leave people counting, and say nothing about how many rated.">
+    <Rating value={4.5} />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Stars" body="The value to the nearest half star. Screen readers hear “3.5 of 5 stars”."><Rating value={3.5} /></Variant>
+  <Variant title="With the number" body="For an average, with what it rests on."><Rating value={4.5} showValue>128 ratings</Rating></Variant>
+  <Variant title="Compact" body="One star and the number, for a row of a table or a small card."><Rating value={4.5} isCompact showValue /></Variant>
+  <Variant title="Small" body="In a list of products, under the name."><Rating value={4} size="sm" showValue>32</Rating></Variant>
+  <Variant title="Large" body="The average above the reviews."><Rating value={4.5} size="lg" showValue>128 ratings</Rating></Variant>
+  <Variant title="Rating Field" body="Asks for one to five stars. The stars fill up to the pointer."><RatingField label="How was your visit?" defaultValue={4} /></Variant>
+  <Variant title="Field with a description" body="Says what one star and five stars mean."><RatingField label="Rate the delivery" description="1 star is poor, 5 stars are excellent." /></Variant>
+</Variants>
+
+### States
+
+A Rating has no states. These are the states of a Rating Field.
+
+<States wide>
+  <State name="Default" text="Nothing chosen yet: five empty stars."><RatingField label="How was your visit?" /></State>
+  <State name="Focus" text="A ring on the chosen star, or on the first one, shows where the keyboard is." target=".medo-rating__option"><RatingField label="How was your visit?" /></State>
+  <State name="Selected" text="The stars up to the chosen one are filled."><RatingField label="How was your visit?" defaultValue={4} /></State>
+  <State name="Disabled" text="Cannot be used. The stars are pale and the keyboard skips them."><RatingField label="How was your visit?" defaultValue={4} isDisabled /></State>
+  <State name="Read-only" text="Shows a rating that people gave before and cannot change."><RatingField label="Your rating" defaultValue={4} isReadOnly /></State>
+  <State name="Invalid" text="A rating is needed and missing. The message says what to do."><RatingField label="How was your visit?" isInvalid errorMessage="Choose a rating." /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Radio" subtitle="A scale with names, where every step can be read." />
+  <RelatedComponent component="Progress" subtitle="Shows how far a task is." />
+  <RelatedComponent component="Statistics" subtitle="A Meter shows a share of a whole." />
+  <RelatedComponent component="Form" subtitle="Holds a Rating Field with its label and its error." />
+</Grid>

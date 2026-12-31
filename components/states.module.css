@@ -26,4 +26,9 @@
     /* One on the smallest phones: a field with a date does not fit into half of 320 px. */
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--medo-size-width-xs)), 1fr));
   }
+
+  /* One on every phone, for an example that does not get narrower: five stars to choose, the boxes of a code. */
+  .wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

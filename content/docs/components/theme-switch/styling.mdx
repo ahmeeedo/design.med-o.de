@@ -1,0 +1,54 @@
+---
+tab: styling
+excerpt: "What the theme switch takes from the parts it is built from, and the few rules of its own."
+---
+
+## Color
+
+A Theme Switch has no colors of its own. Each look takes the tokens of its part.
+
+| Look | Part | Tokens |
+| --- | --- | --- |
+| `segmented` | Toggle Button Group | See the Styling tab of the Toggle Button. |
+| `menu` | Icon Button and Menu | See the Styling tabs of the Icon Button and the Menu. |
+| `select` | Select | See the Styling tab of the Select. |
+
+What it changes is the page: `data-theme="light"` or `data-theme="dark"` on the root element, and no attribute for System. The color tokens follow it. How that works is in the guide Theming.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Words of the group | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Items of the menu and the select | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+<Measure
+  label="A theme switch as a group of three in size md: 40 px high."
+  lines={[
+    { kind: 'size', target: '.medo-toggle-group', axis: 'block', token: 'size-control-md', place: 'left' },
+  ]}
+>
+  <ThemeSwitchDemo content="both" />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Group | Height | 40 / 2.5 | `size-control-md` |
+| Item with words, on a phone | Padding start, end | 12 / 0.75 | `space-3` |
+
+Below 640 px the group with icons and words hides its icons, so three words fit side by side.
+
+## Sizes
+
+| Size | Height |
+| --- | --- |
+| `md` | 40 px (`size-control-md`) |
+| `lg` | 48 px (`size-control-lg`) |
+
+On a phone every look is 48 px high. The menu opens as a sheet and the select as the picker of the system.
+
+## Classes and states
+
+<ClassesAndStates />

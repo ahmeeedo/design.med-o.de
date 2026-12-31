@@ -1,0 +1,33 @@
+---
+tab: accessibility
+excerpt: What the Site Footer does for accessibility, its keys and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## For designers
+
+- Use the same footer on every page, with the links in the same order (WCAG 3.2.3).
+- Keep the legal links in every size. In many countries people must reach them from every page.
+- Do not hide a link in the footer that people need to use the site. Many never get to the end of a page.
+- Name each group by what it holds.
+
+## For developers
+
+- Render the footer once per page, after `<main>`.
+- Give the logo link a name: “Harbor home”.
+- Mark the current page in the header, not in the footer.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

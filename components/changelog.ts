@@ -1,6 +1,6 @@
 /**
  * The changelogs of @med-o/ui and @med-o/design-tokens, read at build time from their CHANGELOG.md in node_modules
- * (written by Changesets) into releases the Updates and Changelog pages render. Nothing is written twice: a release
+ * (written by Changesets) into releases the Changelog page renders. Nothing is written twice: a release
  * adds its entries here on the next update.
  *
  * The format follows the writing rule for changesets, the same one the Storybook "What's new" page parses:
@@ -159,7 +159,7 @@ export interface VersionEntry extends ChangelogEntry {
 }
 
 /**
- * One version of the system: both packages release in lockstep, so the Changelog and Updates show one box per
+ * One version of the system: both packages release in lockstep, so the Changelog shows one box per
  * version (Figma 145:5698) with every entry of both packages, @med-o/ui first.
  */
 export interface Version {

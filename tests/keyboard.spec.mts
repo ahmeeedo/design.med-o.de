@@ -36,8 +36,8 @@ const skipLink = (page: Page) => page.getByRole('link', { name: 'Skip to content
 /** A control in the site header (the footer has the legal links only). */
 const inHeader = (page: Page, role: 'link' | 'button', name: string) =>
   page.getByRole('banner').getByRole(role, { name, exact: true });
-/** The theme select: React Aria names its button with the value first (“System Theme”). */
-const themeSelect = (page: Page) => page.getByRole('banner').getByRole('button', { name: /Theme$/ });
+/** The Theme Switch of the library in the header: its button says the choice in words (“Appearance: System”). */
+const themeSwitch = (page: Page) => page.getByRole('banner').getByRole('button', { name: /^Appearance: / });
 /** The bar at the bottom of a phone: Menu, Search and, on docs pages, On this page. */
 const bar = (page: Page) => page.getByRole('navigation', { name: 'Quick access' });
 const inBar = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true });
@@ -73,24 +73,23 @@ test.describe('desktop', () => {
     await expectTabOrder(page, [
       skipLink(page),
       inHeader(page, 'link', 'med.o Design System home'),
-      inHeader(page, 'link', 'Showcase'),
       inHeader(page, 'link', 'Docs'),
-      inHeader(page, 'link', 'Updates'),
+      inHeader(page, 'link', 'Create'),
       searchTrigger(page, 'desktop'),
       inHeader(page, 'link', 'Give feedback (opens in a new tab)'),
-      themeSelect(page),
+      themeSwitch(page),
       inHeader(page, 'button', 'Resources'),
     ]);
   });
 
-  test('the theme select in the header switches the theme on every page', async ({ page }) => {
-    await open(page, '/updates');
-    const theme = themeSelect(page);
+  test('the theme switch in the header switches the theme on every page', async ({ page }) => {
+    await open(page, '/imprint');
+    const theme = themeSwitch(page);
     await theme.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('option', { name: 'Dark' }).click();
+    await page.getByRole('menuitemradio', { name: 'Dark' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(theme).toHaveText(/Dark/);
+    await expect(theme).toHaveAccessibleName('Appearance: Dark');
   });
 
   test('the header controls keep their size and never overlap, at every width', async ({ page }) => {
@@ -128,36 +127,28 @@ test.describe('desktop', () => {
     await expect(button).toBeFocused();
   });
 
-  test('the theme select opens with the arrow keys, looks the same afterwards and keeps the focus', async ({ page }) => {
+  test('the theme switch opens with the arrow keys, marks the choice, keeps it under the key of the site and gives the focus back', async ({ page }) => {
     await open(page, '/');
-    const header = page.getByRole('banner');
-    const field = header.locator('.medo-select').filter({ visible: true });
-    const trigger = field.getByRole('button', { name: 'Theme' });
-    const look = () =>
-      field.evaluate((element) =>
-        [element, ...element.querySelectorAll('.medo-input, .medo-select__trigger, .medo-select__trigger > span, svg')].map((part) => {
-          const { x, y, width, height } = part.getBoundingClientRect();
-          const { color, backgroundColor, borderColor, font } = getComputedStyle(part);
-          return { x, y, width, height, color, backgroundColor, borderColor, font };
-        }),
-      );
-    const closed = await look();
-    // The closed field is only a stand-in until the first press (components/theme-select.tsx).
-    await trigger.focus();
+    const theme = themeSwitch(page);
+    await theme.focus();
     await page.keyboard.press('ArrowDown');
-    const list = page.getByRole('listbox');
-    await expect(list.getByRole('option', { name: 'System' })).toBeFocused();
+    const menu = page.getByRole('menu');
+    const item = (name: string) => menu.getByRole('menuitemradio', { name });
+    await expect(item('System')).toBeChecked();
+    await expect(item('System')).toBeFocused();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await expect(list).toBeHidden();
+    await expect(menu).toBeHidden();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(trigger).toBeFocused();
-    await trigger.click();
-    await list.getByRole('option', { name: 'System' }).click();
+    await expect(theme).toBeFocused();
+    await expect(theme).toHaveAccessibleName('Appearance: Light');
+    // The key is the one the site has always used, so people who chose before keep their theme.
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+    await theme.click();
+    await expect(item('Light')).toBeChecked();
+    await item('System').click();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-    await page.mouse.move(0, 0);
-    await trigger.blur();
-    await expect.poll(look).toEqual(closed);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
   });
 
   // QuickSearch listens for both, so either modifier opens the search on every platform.
@@ -261,6 +252,17 @@ test.describe('theme', () => {
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
+
+  test('a printed page is Light, and the chosen theme comes back after printing', async ({ page }) => {
+    await open(page, '/');
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
 });
 
 test.describe('phone', () => {
@@ -273,13 +275,15 @@ test.describe('phone', () => {
     await expect(page.getByRole('main')).toBeFocused();
   });
 
-  test('Tab reaches the logo and the theme select, then the bar with Menu and Search', async ({ page }) => {
+  test('Tab reaches the logo and the theme switch, then the bar with Menu and Search', async ({ page }) => {
     await open(page, '/');
-    // On a phone the theme select is the system's own picker.
-    const theme = page.getByRole('banner').getByRole('combobox', { name: 'Theme' });
+    const theme = themeSwitch(page);
     await expectTabOrder(page, [skipLink(page), inHeader(page, 'link', 'med.o Design System home'), theme, inBar(page, 'Menu'), inBar(page, 'Search')]);
-    await theme.selectOption('Dark');
+    // On a phone the menu of the switch opens as a sheet.
+    await theme.click();
+    await page.getByRole('menuitemradio', { name: 'Dark' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(theme).toHaveAccessibleName('Appearance: Dark');
     // Outside the docs there are no sections to open, so the bar has two entries; the header has no menu button.
     await expect(bar(page).getByRole('button')).toHaveCount(2);
     await expect(inHeader(page, 'button', 'Menu')).toHaveCount(0);
@@ -331,11 +335,11 @@ test.describe('phone', () => {
     const menu = page.getByRole('dialog', { name: 'Menu' });
     const field = menu.getByRole('searchbox', { name: 'Filter this menu' });
     await field.fill('badge');
-    await expect(menu.getByRole('link', { name: 'Showcase' })).toBeHidden();
+    await expect(menu.getByRole('link', { name: 'Create' })).toBeHidden();
     await expect(menu.getByRole('radio', { name: 'Resources' })).toBeHidden();
     await expect(menu.getByRole('link', { name: 'Badge' })).toBeVisible();
     await field.fill('');
-    await expect(menu.getByRole('link', { name: 'Showcase' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Create' })).toBeVisible();
   });
 
   for (const how of ['Escape', 'Close'] as const) {
@@ -347,7 +351,7 @@ test.describe('phone', () => {
       const menu = page.getByRole('dialog', { name: 'Menu' });
       await expect(menu).toBeVisible();
       // What the menu held before: the page links, the docs tree and Give feedback.
-      await expect(menu.getByRole('link', { name: 'Showcase' })).toBeVisible();
+      await expect(menu.getByRole('link', { name: 'Create' })).toBeVisible();
       await expect(menu.getByRole('searchbox', { name: 'Filter this menu' })).toBeVisible();
       await expect(menu.getByRole('link', { name: /Give feedback/ })).toBeVisible();
       if (how === 'Escape') await page.keyboard.press('Escape');

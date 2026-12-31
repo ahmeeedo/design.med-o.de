@@ -1,0 +1,71 @@
+---
+tab: styling
+excerpt: "The tokens behind the choice card: the edge and the surface in every state, type and structure."
+---
+
+## Color
+
+The control inside the card is the one of a Radio or a Checkbox and keeps its colors. The table lists the card.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Card | Background | `surface-default` |
+| Card | Edge | `border-default` |
+| Card: hover | Edge | `border-strong` |
+| Card: selected | Edge | `action-primary` |
+| Card: selected | Background | `surface-brand-subtle` |
+| Card: selected, hover | Edge | `action-primary-hover` |
+| Card: invalid | Edge | `border-danger` |
+| Card: disabled | Background | `surface-subtle` |
+| Card: disabled, selected | Edge | `border-strong` |
+| Card: focus | Ring | `shadow-focus-ring` |
+| Title, value | Text color | `text-primary` |
+| Description, icon | Text color | `text-secondary` |
+
+The edge of a chosen card has a contrast of at least 3 : 1 to the surface. In the high contrast mode of the operating system it takes the highlight color of the system.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Title, group `lg` | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Value | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Value, group `lg` | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Description | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+A long title wraps. The value at the end never wraps.
+
+## Structure
+
+<Measure
+  label="A choice card: 16 px of padding, 12 px to the next card."
+  lines={[
+    { kind: 'padding', target: '.medo-choice-card', side: 'left', token: 'space-4', place: 'top' },
+    { kind: 'gap', from: '.medo-choice-card:first-child', to: '.medo-choice-card:nth-child(2)', axis: 'block', token: 'space-3', place: 'right' },
+  ]}
+>
+  <ChoiceDelivery />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Card | Padding | 16 / 1 | `space-4` |
+| Card | Border radius | 12 / 0.75 | `radius-lg` |
+| Card | Edge width | 1 / 0.0625 | `border-width-thin` |
+| Card: selected | Edge width | 2 / 0.125 | `border-width-thick` |
+| Control, icon, title | Gap | 12 / 0.75 | `space-3` |
+| Icon | Size | 20 / 1.25 | `size-icon-md` |
+| Title, description | Gap | 2 / 0.125 | `space-0-5` |
+| Title, value | Gap | 12 / 0.75 | `space-3` |
+| Card, card | Gap | 12 / 0.75 | `space-3` |
+
+The thicker edge of a chosen card is drawn inside the card, so nothing moves when the choice changes. Surface and edge change in `motion-duration-fast`.
+
+## Sizes
+
+A Choice Card has one size. From 640 px the cards of a group with `orientation="horizontal"` share a row in equal parts; below, they stand in one column.
+
+## Classes and states
+
+<ClassesAndStates />

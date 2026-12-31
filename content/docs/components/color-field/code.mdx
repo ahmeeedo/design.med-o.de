@@ -1,0 +1,67 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Color Field, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The value is a hex text. `onChange` gets the new color, or an empty text when the field is emptied.
+
+```tsx
+import { useState } from 'react';
+import { ColorField } from '@med-o/ui/color-field';
+
+export function ThemeColor() {
+  const [color, setColor] = useState('#7139BF');
+  return <ColorField label="Theme color" description="Used for buttons and links." value={color} onChange={setColor} />;
+}
+```
+
+### Colors to offer
+
+`swatches` puts the colors people use most below the fields of the panel. Give a color a name when a name cannot be made from it.
+
+```tsx
+import { ColorField } from '@med-o/ui/color-field';
+
+const BRAND = [
+  { color: '#005F54', colorName: 'Green' },
+  { color: '#7139BF', colorName: 'Violet' },
+  { color: '#C2410C', colorName: 'Orange' },
+];
+
+export function ChartColor() {
+  return <ColorField label="Color of the series" defaultValue="#005F54" swatches={BRAND} swatchesLabel="Brand colors" />;
+}
+```
+
+### With transparency
+
+```tsx
+import { ColorField } from '@med-o/ui/color-field';
+
+export function OverlayColor() {
+  return <ColorField label="Overlay" name="overlay" defaultValue="#0F172B80" allowsTransparency />;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- People may type `rgb(113 57 191)` or `hsl(265 54% 49%)`. The field writes the color as hex when they leave it.
+- A text that is no color stays in the field with a message. `onChange` is not called for it.
+- On a computer the color applies while it is chosen. On a phone the sheet applies it with “Done”.
+- `overlay` sets the Popover or the Bottom Sheet for every width.
+
+<StorybookCard />

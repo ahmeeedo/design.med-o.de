@@ -9,12 +9,14 @@ import { ArrowLeft, CircleCheck, CreditCard, FileText, Landmark, Lock } from 'lu
 import { MOBILE_QUERY, useMediaQuery } from '@med-o/ui';
 import { Accordion, AccordionItem } from '@med-o/ui/accordion';
 import { Button } from '@med-o/ui/button';
-import { Divider } from '@med-o/ui/divider';
+import { ChoiceCard } from '@med-o/ui/choice-card';
 import { Form } from '@med-o/ui/form';
 import { Image } from '@med-o/ui/image';
 import { Stack } from '@med-o/ui/layout';
+import { DescriptionItem, DescriptionList } from '@med-o/ui/list';
+import { ListRow, ListView } from '@med-o/ui/list-view';
 import { NumberField } from '@med-o/ui/number-field';
-import { Radio, RadioGroup } from '@med-o/ui/radio';
+import { RadioGroup } from '@med-o/ui/radio';
 import { Step, Stepper } from '@med-o/ui/stepper';
 import { TextField } from '@med-o/ui/text-field';
 import { ToastRegion } from '@med-o/ui/toast';
@@ -49,7 +51,7 @@ const placeOrder = () => new Promise<void>((resolve) => setTimeout(resolve, 1000
 const line = 'var(--medo-border-width-thin) solid var(--medo-color-border-default)';
 const box = { border: line, borderRadius: 'var(--medo-radius-lg)', background: 'var(--medo-color-surface-default)' };
 
-/** Options to compare, one per row: name and text at the start, a price or an icon at the end. The whole row is pressable. */
+/** Options to compare, one Choice Card each: name and text, and a price at the end or an icon at the start. */
 function Options({
   label,
   options,
@@ -57,34 +59,17 @@ function Options({
   onChange,
 }: {
   label: string;
-  options: { id: string; name: string; text: string; end: ReactNode }[];
+  options: { id: string; name: string; text: string; end?: string; icon?: ReactNode }[];
   value: string;
   onChange: (value: string) => void;
 }) {
   return (
     <RadioGroup label={label} value={value} onChange={onChange}>
-      <div style={{ ...box, overflow: 'hidden' }}>
-        {options.map((option, index) => (
-          <Stack
-            key={option.id}
-            direction="horizontal"
-            align="center"
-            justify="between"
-            onClick={() => onChange(option.id)}
-            style={{
-              padding: 'var(--medo-space-4)',
-              cursor: 'pointer',
-              borderBlockStart: index ? line : undefined,
-              background: option.id === value ? 'var(--medo-color-surface-brand-subtle)' : undefined,
-            }}
-          >
-            <Radio value={option.id} description={option.text}>
-              {option.name}
-            </Radio>
-            <span className="medo-text-label-md">{option.end}</span>
-          </Stack>
-        ))}
-      </div>
+      {options.map((option) => (
+        <ChoiceCard key={option.id} value={option.id} description={option.text} trailing={option.end} icon={option.icon}>
+          {option.name}
+        </ChoiceCard>
+      ))}
     </RadioGroup>
   );
 }
@@ -101,55 +86,41 @@ function Summary({
   delivery: number;
   total: number;
 }) {
-  const row = (name: string, value: string) => (
-    <Stack direction="horizontal" justify="between" className="medo-text-body-sm">
-      <span className="medo-text-secondary">{name}</span>
-      <span>{value}</span>
-    </Stack>
-  );
   return (
     <Stack gap="content">
-      {ITEMS.map((item, index) => (
-        <Stack key={item.name} direction="horizontal" gap="content">
-          <Image src={item.picture} alt="" ratio="1:1" style={{ inlineSize: 'var(--medo-size-width-3xs)', flex: 'none' }} />
-          <Stack gap="inline" style={{ flex: 1, minInlineSize: 0 }}>
-            {/* The price stands beside the name only, so the quantity has the whole width on a phone. */}
-            <Stack direction="horizontal" gap="content" justify="between">
-              <span>
-                <span className="medo-text-label-md" style={{ display: 'block' }}>
-                  {item.name}
-                </span>
-                <span className="medo-text-body-sm medo-text-secondary">{onCount ? item.text : `${item.text}, quantity ${counts[index]}`}</span>
-              </span>
-              <span className="medo-text-label-md">{price(item.price * counts[index])}</span>
-            </Stack>
-            {onCount && (
-              <NumberField
-                showButtons
-                size="sm"
-                aria-label={`Quantity of ${item.name}`}
-                minValue={1}
-                maxValue={10}
-                value={counts[index]}
-                // An empty field is NaN. The last quantity stays then.
-                onChange={(count) => onCount(index, count || counts[index])}
-              />
-            )}
-          </Stack>
-        </Stack>
-      ))}
-      <Divider isDecorative />
-      <Stack gap="inline">
-        {row('Subtotal', price(total - delivery))}
-        {row('Delivery', price(delivery))}
-      </Stack>
-      <Divider isDecorative />
-      <Stack direction="horizontal" justify="between" align="baseline">
-        <span className="medo-text-label-lg">
-          Total <span className="medo-text-caption medo-text-secondary">with VAT</span>
-        </span>
-        <span className="medo-text-heading-md">{price(total)}</span>
-      </Stack>
+      <ListView aria-label="Products">
+        {ITEMS.map((item, index) => (
+          <ListRow
+            key={item.name}
+            id={item.name}
+            title={item.name}
+            description={onCount ? item.text : `${item.text}, quantity ${counts[index]}`}
+            leading={<Image src={item.picture} alt="" ratio="1:1" />}
+            amount={price(item.price * counts[index])}
+            controls={
+              onCount && (
+                <NumberField
+                  showButtons
+                  size="sm"
+                  aria-label={`Quantity of ${item.name}`}
+                  minValue={1}
+                  maxValue={10}
+                  value={counts[index]}
+                  // An empty field is NaN. The last quantity stays then.
+                  onChange={(count) => onCount(index, count || counts[index])}
+                />
+              )
+            }
+          />
+        ))}
+      </ListView>
+      <DescriptionList variant="sums">
+        <DescriptionItem term="Subtotal">{price(total - delivery)}</DescriptionItem>
+        <DescriptionItem term="Delivery">{price(delivery)}</DescriptionItem>
+        <DescriptionItem term="Total" isTotal note="With VAT">
+          {price(total)}
+        </DescriptionItem>
+      </DescriptionList>
     </Stack>
   );
 }
@@ -259,7 +230,7 @@ export function CheckoutScreen() {
                   onChange={setDeliveryId}
                   options={DELIVERIES.map((option) => ({ ...option, end: price(option.price) }))}
                 />
-                <Options label="Payment" value={paymentId} onChange={setPaymentId} options={PAYMENTS.map((option) => ({ ...option, end: option.icon }))} />
+                <Options label="Payment" value={paymentId} onChange={setPaymentId} options={PAYMENTS} />
               </>
             )}
             {step === REVIEW && (

@@ -10,8 +10,10 @@
  * The order is the same on every page (ORDER); a state that is unknown or out of order fails the build. Leave out
  * what the component does not have. Hover, Pressed and Focus come from the pointer and the keyboard, so nobody can
  * set them with a prop: `target` names the element that gets the attribute of the state (state-frame.tsx). Every
- * other state is set by the props of the example. The examples are pictures: the Playground is the one to try, and
- * the sentence says the same to a screen reader. Inline code in the text goes in backticks. Server component.
+ * other state is set by the props of the example. `<States wide>` shows one state per row on a phone, for an example
+ * that keeps its width there (five stars to choose, the boxes of a code). The examples are pictures: the Playground
+ * is the one to try, and the sentence says the same to a screen reader. Inline code in the text goes in backticks.
+ * Server component.
  */
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { RichText } from './rich-text';
@@ -55,7 +57,7 @@ export function State({ name, text, target, children }: StateProps) {
   );
 }
 
-export function States({ children }: { children: ReactNode }) {
+export function States({ wide, children }: { wide?: boolean; children: ReactNode }) {
   const states = Children.toArray(children).filter((child): child is ReactElement<StateProps> => isValidElement(child));
   if (states.some((child) => child.type !== State)) throw new Error('<States> takes <State> elements only.');
   const places = states.map((child) => ORDER.indexOf(child.props.name));
@@ -64,7 +66,7 @@ export function States({ children }: { children: ReactNode }) {
   }
   return (
     // Roles instead of <ul>: the prose styles keep a <ul> as narrow as running text, and these are pictures.
-    <div role="list" className={styles.states} data-block="states">
+    <div role="list" className={wide ? `${styles.states} ${styles.wide}` : styles.states} data-block="states">
       {states}
     </div>
   );

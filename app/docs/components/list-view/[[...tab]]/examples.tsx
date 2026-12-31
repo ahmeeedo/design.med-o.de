@@ -7,12 +7,14 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Archive, AtSign, Bell, CreditCard, Eye, FileText, Globe, Mail, Trash2, Users } from 'lucide-react';
+import { Archive, AtSign, Bell, CreditCard, Eye, FileText, Globe, Lamp, Mail, NotebookText, Trash2, Users } from 'lucide-react';
 import { Avatar } from '@med-o/ui/avatar';
 import { Badge } from '@med-o/ui/badge';
 import { Button } from '@med-o/ui/button';
 import { EmptyState } from '@med-o/ui/empty-state';
+import { IconButton } from '@med-o/ui/icon-button';
 import { ListCard, ListRow, ListRowIcon, ListView } from '@med-o/ui/list-view';
+import { NumberField } from '@med-o/ui/number-field';
 import { Switch } from '@med-o/ui/switch';
 import { ToastRegion, toast } from '@med-o/ui/toast';
 import { LIST_WIDTH, RowMenu } from './playground';
@@ -496,6 +498,39 @@ export function ListViewState({ isSelected, isDisabled }: { isSelected?: boolean
         disabledBehavior="all"
       >
         <ListRow id="lea" title="Lea M." description="Finance" />
+      </ListView>
+    </div>
+  );
+}
+
+const PRODUCTS = [
+  { id: 'lamp', name: 'Desk lamp', text: 'Matte black', price: 59, icon: <Lamp /> },
+  { id: 'notebook', name: 'Notebook', text: 'Dotted, A5', price: 17, icon: <NotebookText /> },
+];
+
+/** Line items: what an order holds, with the quantity to change and the amount at the end of each row. */
+export function ListViewLineItems({ label }: ExampleProps) {
+  const [counts, setCounts] = useState<Record<string, number>>({ lamp: 1, notebook: 2 });
+  const euro = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(value);
+  return (
+    <div style={LIST_WIDTH}>
+      <ListView aria-label={label}>
+        {PRODUCTS.filter((product) => counts[product.id] > 0).map((product) => (
+          <ListRow
+            key={product.id}
+            id={product.id}
+            title={product.name}
+            description={product.text}
+            leading={<ListRowIcon tone="brand">{product.icon}</ListRowIcon>}
+            amount={euro(product.price * counts[product.id])}
+            controls={
+              <>
+                <NumberField showButtons size="sm" aria-label={`Quantity of ${product.name}`} minValue={1} maxValue={10} value={counts[product.id]} onChange={(value) => value >= 1 && setCounts({ ...counts, [product.id]: value })} />
+                <IconButton aria-label={`Remove ${product.name}`} icon={<Trash2 />} size="sm" onPress={() => setCounts({ ...counts, [product.id]: 0 })} />
+              </>
+            }
+          />
+        ))}
       </ListView>
     </div>
   );

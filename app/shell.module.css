@@ -35,12 +35,12 @@
     --medo-toast-offset: calc(var(--medo-size-control-lg) + var(--medo-space-8));
   }
 
-  /* A screen of the patterns has no bar of the site; some have one of their own. */
-  .page:has([data-screen]) {
+  /* A screen of the patterns and a preview of Create have no bar of the site; some screens have one of their own. */
+  .page:has(:is([data-screen], [data-preview])) {
     padding-block-end: 0;
   }
 
-  .body:has([data-screen]):not(:has(nav[class*='tab-bar'])) {
+  .body:has(:is([data-screen], [data-preview])):not(:has(nav[class*='tab-bar'])) {
     --medo-toast-offset: 0%;
   }
 }

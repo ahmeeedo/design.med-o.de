@@ -1,0 +1,128 @@
+---
+title: Code Field
+excerpt: Takes a short code from an email, a text message or an app, with one place per character.
+type: component
+component: Code Field
+status: beta
+storybookId: components-forms-code-field--docs
+area: components
+order: 14
+group: Forms
+keywords: [otp, one-time code, pin, verification code, two-factor, 2fa, passcode, sms code]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Code Field takes a short code that people get by email, by text message or from an app: four characters by default, six or eight when set.
+
+It is one text field, whatever it looks like. People can paste the code, a phone offers it from a text message, and screen readers hear one field. When the last character is entered, the field hands the code over: no press on a button is needed.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A code field with the label Code, four boxes of which the first two are filled, and a description below."
+  parts={[
+    { target: '.medo-field__label', name: 'Label', text: 'Says what to enter: “Code”, “PIN”.', side: 'left' },
+    { target: '.medo-code-field__place[data-filled]', name: 'Place', text: 'One per character. Filled from the start.' },
+    { target: '.medo-code-field__place:not([data-filled])', name: 'Empty place', text: 'Waits for its character. With the focus in the field, the next one shows a caret.' },
+    { target: '.medo-field__footer', name: 'Description', text: 'Where the code was sent. An error stands in its place.', side: 'bottom' },
+  ]}
+>
+  <CodeField label="Code" description="We sent it to anna@example.com." defaultValue="48" autoSubmit={false} />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. On a phone the places are always 48 px.
+
+<Measure
+  label="The two sizes below each other: places of 40 and 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-code-field--md .medo-code-field__place', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-code-field--lg .medo-code-field__place', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <CodeSizes />
+</Measure>
+
+| Size | Place | Use for |
+| --- | --- | --- |
+| `md` | 40 px | The default, in a form on a desktop. |
+| `lg` | 48 px | A page with the code as its one task. Every size on a phone. |
+
+### Alignment and spacing
+
+<Measure
+  label="8 px between two places."
+  lines={[
+    { kind: 'gap', from: '.medo-code-field__place:first-child', to: '.medo-code-field__place:nth-child(2)', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <CodeField label="Code" defaultValue="48" autoSubmit={false} />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Place and place | 8 px | `space-2` |
+| Group and group | 16 px | `space-2` twice |
+| Label, places and description | 6 px | As in every field |
+
+- The places start at the edge of the form, like every other field.
+- A code of eight characters shares the width of a phone: the places get narrower, never smaller in height.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | What the code is: “Code”, “PIN”. |
+| Description | `body-sm` | Where the code was sent: “We sent it to anna@example.com.” |
+| Character | `label-lg-strong`, in `lg` `heading-sm` | Digits by default. Letters are upper case. |
+| Error | `body-sm` | What to do: “This code is not right. Check it or get a new one.” |
+
+<DoDont>
+  <Do caption="Say where the code was sent.">
+    <CodeField label="Code" description="We sent it to anna@example.com." autoSubmit={false} />
+  </Do>
+  <Dont caption="“Enter the code” leaves people searching for it.">
+    <CodeField label="Enter the code" autoSubmit={false} />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Boxes" body="One box per character. The default."><CodeField label="Code" defaultValue="48" autoSubmit={false} /></Variant>
+  <Variant title="Field" body="One plain field with room between the characters, where boxes would be too much."><CodeField label="Code" variant="field" defaultValue="48" autoSubmit={false} /></Variant>
+  <Variant title="Lines" body="A line below each character, on a calm page with the code as its one task."><CodeField label="Code" variant="lines" defaultValue="48" autoSubmit={false} /></Variant>
+  <Variant title="Six characters in two groups" body="Easier to compare with a message on another screen."><CodeField label="Code" length={6} grouped defaultValue="482" autoSubmit={false} /></Variant>
+  <Variant title="Letters and digits" body="For codes with letters. Letters are shown in upper case."><CodeField label="Code" length={6} characters="alphanumeric" defaultValue="K7M" autoSubmit={false} /></Variant>
+  <Variant title="PIN" body="Dots in place of the characters."><CodeField label="PIN" isMasked defaultValue="48" autoSubmit={false} /></Variant>
+  <Variant title="Checked in the background" body="Enter 4829: the field says that it checks, then that the code is right. Any other code gets a message and stays in the field."><CodeChecked /></Variant>
+</Variants>
+
+### States
+
+With the focus in the field, the place of the next character has an edge in the focus color and a caret. Press into an example above to see it.
+
+<States wide>
+  <State name="Default" text="Empty, and ready for the first character."><CodeField label="Code" autoSubmit={false} /></State>
+  <State name="Disabled" text="Cannot be used. The places are gray and the keyboard skips the field."><CodeField label="Code" defaultValue="4829" isDisabled autoSubmit={false} /></State>
+  <State name="Read-only" text="Shows a code that cannot be changed. Also while a code is checked."><CodeField label="Code" defaultValue="4829" isReadOnly autoSubmit={false} /></State>
+  <State name="Invalid" text="The code was not right. It stays in the field, and the message says what to do."><CodeField label="Code" defaultValue="4821" isInvalid errorMessage="This code is not right. Check it or get a new one." autoSubmit={false} /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Text Field" subtitle="A password, or a longer code with a fixed form." />
+  <RelatedComponent component="Number Field" subtitle="A number people work out themselves." />
+  <RelatedComponent component="Form" subtitle="Is sent by the complete code." />
+</Grid>

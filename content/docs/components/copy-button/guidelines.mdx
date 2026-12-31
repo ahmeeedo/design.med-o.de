@@ -1,0 +1,129 @@
+---
+title: Copy Button
+excerpt: Copies a value with one press and says so.
+type: component
+component: Copy Button
+status: beta
+storybookId: components-actions-copy-button--docs
+area: components
+order: 6
+group: Actions
+keywords: [copy, clipboard, copy to clipboard, copy link, copy value, token]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Copy Button copies a value with one press: a link, a key, a number, an address. For two seconds a check says that it worked.
+
+Without a label it is an Icon Button, with a label a Button. A Copy Value is a value that copies itself: its text and a small icon are one button.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A copy button with the label Copy link, and below it a value that copies itself."
+  parts={[
+    { target: '.medo-copy-button', name: 'Button', text: 'A Button, or an Icon Button when it has no label.', side: 'left' },
+    { target: '.medo-copy-button__face[data-shown] svg', name: 'Icon', text: 'Two sheets. A check for two seconds after the copy.' },
+    { target: '.medo-copy-value', name: 'Copy Value', text: 'The value itself is the button. Its icon stands at the end.', side: 'bottom' },
+  ]}
+>
+  <CopyAnatomy />
+</Anatomy>
+
+### Sizes
+
+The button has the sizes of every button. `md` is the default; on a phone it is always 48 px high. A Copy Value has one size, the one of its text.
+
+<Measure
+  label="The three sizes of the icon button below each other: 32, 40 and 48 px."
+  lines={[
+    { kind: 'size', target: '.medo-button--sm', axis: 'block', token: 'size-control-sm' },
+    { kind: 'size', target: '.medo-button--md', axis: 'block', token: 'size-control-md' },
+    { kind: 'size', target: '.medo-button--lg', axis: 'block', token: 'size-control-lg' },
+  ]}
+>
+  <CopySizes />
+</Measure>
+
+| Size | Height | Use for |
+| --- | --- | --- |
+| `sm` | 32 px | Beside a value in a table or a dense list. |
+| `md` | 40 px | The default, beside a field or a text. |
+| `lg` | 48 px | Beside a large field. Every size on a phone. |
+
+### Alignment and spacing
+
+<Measure
+  label="8 px between the value and its copy button."
+  lines={[
+    { kind: 'gap', from: 'code', to: '.medo-copy-button', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <CopyBeside />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Value and button | 8 px | `layout-gap-inline` |
+| Copy Value: text and icon | 6 px | `space-1-5` |
+
+- The button stands right after the value it copies, in the same line.
+- In a table the button stands in the cell of its value, not in a column of its own.
+- The button keeps its width while its label changes to “Copied”.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `label-md` | A verb and what is copied: “Copy link”, “Copy key”. |
+| Name of the icon button | Not visible | “Copy” is built in. With several on a page, name each: “Copy link”. |
+| After the copy | Same as before | “Copied” is built in, in the language of the app. |
+
+<DoDont>
+  <Do caption="Say what is copied when the value is not in view.">
+    <CopyButton value="https://example.com/invite/7f3k">Copy invitation link</CopyButton>
+  </Do>
+  <Dont caption="Nobody knows what “Copy” takes when no value stands beside it.">
+    <CopyButton value="https://example.com/invite/7f3k">Copy</CopyButton>
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Icon button" body="Beside a value people can see. The default look is quiet."><CopyBeside /></Variant>
+  <Variant title="With a label" body="Says what it copies. Use it when the value is long or not in view."><CopyButton value="https://example.com/invite/7f3k">Copy link</CopyButton></Variant>
+  <Variant title="Primary" body="When copying is the main action, such as after creating a key."><CopyButton value="sk_test_51Hb" variant="primary">Copy key</CopyButton></Variant>
+  <Variant title="Copy Value" body="The value itself is the button, for a table of tokens or a list of numbers."><CopyValue value="4821-7730-0092" /></Variant>
+  <Variant title="Copy Value as code" body="In the code font, for names and values from code. It can show one text and copy another."><CopyValue value="var(--medo-color-action-primary)" isCode>color-action-primary</CopyValue></Variant>
+  <Variant title="In a field" body="At the end of a field that people only read."><CopyInField /></Variant>
+</Variants>
+
+### States
+
+After a press the icon is a check for two seconds, and a label says “Copied”. When the browser refuses the copy, the icon is an alert in the danger color.
+
+<States>
+  <State name="Default" text="Ready to copy."><CopyButton value="https://example.com/invite/7f3k">Copy link</CopyButton></State>
+  <State name="Hover" text="The background gets darker. Touch has no hover." target=".medo-button"><CopyButton value="https://example.com/invite/7f3k">Copy link</CopyButton></State>
+  <State name="Pressed" text="Darker again, while the press lasts." target=".medo-button"><CopyButton value="https://example.com/invite/7f3k">Copy link</CopyButton></State>
+  <State name="Focus" text="A ring shows where the keyboard is." target=".medo-button"><CopyButton value="https://example.com/invite/7f3k">Copy link</CopyButton></State>
+  <State name="Disabled" text="Nothing to copy yet. The keyboard skips it."><CopyButton value="" isDisabled>Copy link</CopyButton></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Code Block" subtitle="Brings this button for a whole block of code." />
+  <RelatedComponent component="Color Swatch" subtitle="Copies the value of its color." />
+  <RelatedComponent component="Icon Button" subtitle="The button behind a Copy Button without a label." />
+  <RelatedComponent component="Text Field" subtitle="Holds a value people read and copy." />
+</Grid>

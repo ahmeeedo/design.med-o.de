@@ -1,0 +1,68 @@
+---
+tab: styling
+excerpt: "The tokens behind the copy button and the value that copies itself: color, type, structure and sizes."
+---
+
+## Color
+
+A Copy Button is a Button or an Icon Button and takes their colors: see the Styling tab of the Button. The table lists what is its own, and the Copy Value.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Icon: the copy failed | Color | `text-danger` |
+| Copy Value | Text color | `text-primary` |
+| Copy Value: icon | Color | `text-secondary` |
+| Copy Value: hover | Background | `state-hover` |
+| Copy Value: pressed | Background | `state-pressed` |
+| Copy Value: focus | Ring | `shadow-focus-ring` |
+| Copy Value: disabled | Text and icon color | `text-disabled` |
+
+The check after a copy keeps the color of the icon. It is the shape that changes, so the answer does not depend on a color.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Copy Value | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Copy Value, code | 12 px / 0.75 rem | Regular (400) | `typography-code-sm` |
+
+A long value breaks inside a Copy Value, so it never gets wider than its place.
+
+## Structure
+
+<Measure
+  label="A value that copies itself: 6 px between the text and an icon of 16 px."
+  lines={[
+    { kind: 'gap', from: '.medo-copy-value__text', to: '.medo-copy-value__icon', axis: 'inline', token: 'space-1-5' },
+    { kind: 'size', target: '.medo-copy-value__icon svg', axis: 'inline', token: 'size-icon-sm', place: 'bottom' },
+  ]}
+>
+  <CopyValue value="4821-7730-0092" />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Button: icon, label | Gap | 8 / 0.5 | `space-2` |
+| Button `sm`: icon, label | Gap | 4 / 0.25 | `space-1` |
+| Copy Value | Padding top, bottom | 2 / 0.125 | `space-0-5` |
+| Copy Value | Padding start, end | 6 / 0.375 | `space-1-5` |
+| Copy Value | Border radius | 4 / 0.25 | `radius-sm` |
+| Copy Value: text, icon | Gap | 6 / 0.375 | `space-1-5` |
+| Copy Value: icon | Size | 16 / 1 | `size-icon-sm` |
+
+The background of a Copy Value changes in `motion-duration-fast`. With reduced motion it changes at once.
+
+## Sizes
+
+| Size | Height | Icon |
+| --- | --- | --- |
+| `sm` | 32 px (`size-control-sm`) | 16 px |
+| `md` | 40 px (`size-control-md`) | 20 px |
+| `lg` | 48 px (`size-control-lg`) | 20 px |
+
+On a touch screen the button and the Copy Value have an area of 44 px, also when they look smaller.
+
+## Classes and states
+
+<ClassesAndStates />

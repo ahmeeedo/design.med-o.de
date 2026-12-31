@@ -1,0 +1,135 @@
+---
+title: Statistics
+excerpt: Numbers people should see at a glance, with their label and how they changed.
+type: component
+component: Statistics
+status: beta
+storybookId: components-data-display-statistics--docs
+area: components
+order: 61
+group: Data display
+keywords: [stat, kpi, metric, number, dashboard, meter, gauge, bar list, category bar, tracker, sparkline, trend]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Stat shows one number with its label and, if wanted, how it changed: revenue, open orders, people online. A few of them at the start of a page say how things stand.
+
+Five small parts explain a number further. A Meter shows a value in a range. A Bar List ranks a few names. A Category Bar shows the parts of a whole. A Tracker shows a state over time. A Sparkline is a small picture of how a number moved.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A stat as a tile: an icon, the label Revenue, the number €12,480, a green badge with +8.2% and the words from last week."
+  parts={[
+    { target: '.medo-stat', name: 'Tile', text: 'With a border, on a subtle surface, or none inside a Card.', side: 'left' },
+    { target: '.medo-stat__icon', name: 'Icon (optional)', text: 'Decoration that helps to find the number again.' },
+    { target: '.medo-stat__label', name: 'Label', text: 'What the number counts.' },
+    { target: '.medo-stat__value', name: 'Number', text: 'Formatted for the language of the page.', side: 'right' },
+    { target: '.medo-stat__change', name: 'Change (optional)', text: 'How much the number changed, with an arrow, and what it compares with.', side: 'bottom' },
+  ]}
+>
+  <StatTile />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. The size sets the number; the label keeps its size.
+
+| Size | Number | Use for |
+| --- | --- | --- |
+| `sm` | 20 px | Several numbers in a card or a narrow column. |
+| `md` | 30 px | The default: a row of tiles at the start of a page. |
+| `lg` | 36 px | One number a page is about. |
+
+A ring of a Meter is 48, 72 or 96 px. Its bar is 8 px high, in `sm` 4 px.
+
+### Alignment and spacing
+
+<Measure
+  label="24 px from the edge of an outlined tile to its content, and 16 px between the icon and the text."
+  lines={[
+    { kind: 'padding', target: '.medo-stat', side: 'top', token: 'space-6', place: 'right' },
+    { kind: 'gap', from: '.medo-stat__icon', to: '.medo-stat__body', axis: 'inline', token: 'space-4' },
+  ]}
+>
+  <StatTile />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Content to the edge of an outlined tile | 24 px | `space-6` |
+| Content to the edge of a filled tile | 16 px, at the sides 20 px | `space-4`, `space-5` |
+| Icon and text | 16 px | `space-4` |
+| Label, number and change | 4 px | `space-1` |
+| Number and the area below | 12 px | `space-3` |
+| Stats of a group | 24 px with a line between | `space-6` |
+
+- Tiles stand in a Grid, so they are equally wide. Plain Stats that belong together stand in a Stat Group, with lines between them.
+- A group has five Stats at most. With three or more it breaks into two columns in a narrow place, then into one.
+- Numbers use tabular figures, so numbers below each other line up.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label | `body-sm` | A short noun: “Revenue”, “Open orders”. |
+| Number | `heading-xl`, in `sm` `heading-md`, in `lg` `display-md` | Rounded where it helps: “518M” reads faster than every digit. |
+| Change | `label-sm` in a Badge | With its sign: “+8.2%”, “-4”. |
+| Comparison | `body-sm` | What the change compares with: “from last week”. |
+| No value | `heading-sm` | “No data yet”. 0 is a value and is shown as 0. |
+
+<DoDont>
+  <Do caption="Say what the change compares with.">
+    <Stat label="Revenue" value={12480} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} change="+8.2%" trend="up" comparison="from last week" />
+  </Do>
+  <Dont caption="A change without a comparison leaves open what got better.">
+    <Stat label="Revenue" value={12480} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} change="+8.2%" trend="up" />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Stat" body="Plain, inside a Card or a group. The change is a Badge with an arrow."><Stat label="Open orders" value={312} change="+12" trend="up" comparison="from yesterday" /></Variant>
+  <Variant title="Down is good" body="Set the tone when a falling number is good news, as with returns."><Stat label="Returns" value={18} change="-4" trend="down" tone="positive" comparison="from last week" /></Variant>
+  <Variant title="Compact rows" body="Label and number on one line, for several numbers in little room."><StatRows /></Variant>
+  <Variant title="Number first" body="The number above the label, for a page that shows off a number."><Stat label="Parcels delivered on time" value={0.984} formatOptions={{ style: 'percent', maximumFractionDigits: 1 }} order="value-first" size="lg" /></Variant>
+  <Variant title="Meter" body="A value in a known range. The numbers behind it stand below."><StatWide><Meter label="Storage used" value={64} description="6.4 of 10 GB" /></StatWide></Variant>
+  <Variant title="Meter as a ring" body="For a tile, or beside a Stat."><Meter shape="ring" label="Goal reached" value={72} /></Variant>
+  <Variant title="Sparkline" body="A small picture of how a number moved, as a line or as bars."><StatSparklines /></Variant>
+</Variants>
+
+<Variants layout="full">
+  <Variant title="Tiles" body="Outlined or filled tiles in a Grid, at the start of a page."><StatTiles /></Variant>
+  <Variant title="Stat Group" body="Plain Stats that belong together, in one row with lines between them."><StatGroupExample /></Variant>
+  <Variant title="Bar List" body="A ranking: each row is a name, a number and a bar as long as its share of the largest number."><StatWide><BarList label="Top pages" valueLabel="Views" items={[{ label: '/pricing', value: 4820 }, { label: '/features', value: 3110 }, { label: '/help/returns', value: 1790 }, { label: '/about', value: 640 }]} /></StatWide></Variant>
+  <Variant title="Category Bar" body="The parts of a number side by side, with a legend that names each part and its share."><StatWide><CategoryBar aria-label="Visits by source" items={[{ label: 'Direct', value: 4200 }, { label: 'Search', value: 3100 }, { label: 'Newsletter', value: 1400 }, { label: 'Social', value: 800 }]} /></StatWide></Variant>
+  <Variant title="Tracker" body="A state over time, block by block. The worse the state, the lower the block."><StatTracker /></Variant>
+</Variants>
+
+### States
+
+<States>
+  <State name="Default" text="The number with its label."><Stat label="Open orders" value={312} /></State>
+  <State name="Loading" text="A placeholder in place of the number. Screen readers hear “Loading”."><Stat label="Open orders" value={312} isLoading /></State>
+  <State name="Empty" text="No value yet. 0 would be shown as 0."><Stat label="Open orders" value={null} /></State>
+  <State name="Error" text="The number could not be loaded. A button offers the way out."><StatError /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Card" subtitle="Holds plain Stats and what explains them." />
+  <RelatedComponent component="Progress" subtitle="Shows how far a task that runs has come." />
+  <RelatedComponent component="Table" subtitle="Many numbers to compare." />
+  <RelatedComponent component="Badge" subtitle="Shows the change of a Stat." />
+</Grid>

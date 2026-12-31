@@ -1,0 +1,219 @@
+/*
+ * Create (create.tsx). From 768 px: the choices in a column of size-width-xl (320 px) at the left, the preview in all
+ * the room beside it. Both are one screen high below the header and scroll on their own, so a choice and its effect
+ * stay in view together. Below 768 px: a bar with the two actions stays below the header, the choices open in a
+ * sheet, and the preview is as high as its content, so the page scrolls as every page does. Tokens only; the size of
+ * a device is the size of its screen and comes from create.tsx.
+ */
+.create {
+  display: grid;
+  grid-template-columns: var(--medo-size-width-xl) minmax(0, 1fr);
+  block-size: calc(100dvh - var(--medo-space-16));
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  border-inline-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  background: var(--medo-color-surface-default);
+}
+
+.scroll {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--medo-space-4);
+  overflow-y: auto;
+  padding: var(--medo-space-5);
+}
+
+.controls,
+.control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.controls {
+  gap: var(--medo-space-4);
+}
+
+.control {
+  gap: var(--medo-space-2);
+}
+
+/* The steps of the theme color, lightest first: a strip to look at, not a palette to pick from. */
+.ramp {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  overflow: hidden;
+  block-size: var(--medo-space-3);
+  border-radius: var(--medo-radius-sm);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-media);
+}
+
+.hint {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--medo-space-2);
+}
+
+.hint > svg {
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+  margin-block-start: var(--medo-space-0-5);
+}
+
+.actions {
+  display: grid;
+  gap: var(--medo-space-2);
+  padding: var(--medo-space-4) var(--medo-space-5);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--medo-space-2);
+}
+
+.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-space-3);
+}
+
+.bar {
+  display: none;
+}
+
+/* ---------- The preview ---------- */
+
+/* One cell that never grows with what stands in it: a device is larger than the room before it is made smaller. */
+.stage,
+.room {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.stage {
+  overflow: hidden;
+  background: var(--medo-color-surface-subtle);
+}
+
+.room {
+  place-items: center;
+}
+
+.device {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--medo-color-surface-default);
+}
+
+.frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+@media (min-width: 48em) {
+  /* A phone or a tablet stands in the middle of the room, made smaller until it fits (create.tsx measures). */
+  .stage:not([data-device='desktop']) {
+    padding: var(--medo-space-6);
+  }
+
+  .stage:not([data-device='desktop']) .device {
+    box-sizing: content-box;
+    inline-size: var(--device-width);
+    block-size: var(--device-height);
+    border: var(--medo-space-3) solid var(--medo-color-surface-inverse);
+    box-shadow: var(--medo-shadow-elevation-4);
+    scale: var(--device-scale);
+  }
+
+  .stage[data-device='phone'] .device {
+    border-radius: var(--medo-space-12);
+  }
+
+  .stage[data-device='tablet'] .device {
+    border-radius: var(--medo-space-8);
+  }
+}
+
+@media (min-width: 48em) and (max-width: 63.99875em) {
+  .create {
+    grid-template-columns: var(--medo-size-width-lg) minmax(0, 1fr);
+  }
+
+  .scroll {
+    padding: var(--medo-space-4);
+  }
+
+  .actions {
+    padding-inline: var(--medo-space-4);
+  }
+}
+
+@media (max-width: 47.99875em) {
+  .create {
+    display: block;
+    block-size: auto;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  /* Below the header of the site, which is 56 high on a phone (control-md + 2 × space-2). */
+  .bar {
+    position: sticky;
+    z-index: var(--medo-layer-raised);
+    inset-block-start: calc(var(--medo-size-control-md) + 2 * var(--medo-space-2));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--medo-space-2);
+    padding: var(--medo-space-3) var(--medo-layout-margin);
+    border-block-end: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+    background: var(--medo-color-surface-default);
+  }
+
+  .bar > h1 {
+    grid-column: 1 / -1;
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--medo-space-6);
+    padding: var(--medo-space-2) var(--medo-space-4) var(--medo-space-4);
+  }
+
+  .stage,
+  .room,
+  .device {
+    display: block;
+    overflow: visible;
+  }
+
+  .stage {
+    background: none;
+  }
+
+  /* The preview tells how high it is (preview.tsx). Until then it takes a screen. */
+  .frame {
+    block-size: var(--preview-height, 100dvh);
+  }
+}
+
+/* <main> of the page: the tool starts right below the header, the footer follows below the fold. */
+main.main {
+  padding-block: 0;
+}

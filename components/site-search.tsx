@@ -61,16 +61,15 @@ const MAX_RESULTS = 10;
 /** Several tabs of a page can match, so more matches are read than shown. */
 const MAX_MATCHES = 24;
 
-/** The area of the site pages (Home, Showcase, Updates), as their data-pagefind-meta names it. */
+/** The area of the site pages (Home, Create), as their data-pagefind-meta names it. */
 const SITE_AREA = 'Pages';
 
 const SITE_PAGES = [
   { label: 'Home', href: '/' },
-  { label: 'Showcase', href: '/showcase' },
-  { label: 'Updates', href: '/updates' },
+  { label: 'Create', href: '/create' },
 ];
 
-/** Pagefind returns the file path ("/showcase.html"); the site links without the extension. */
+/** Pagefind returns the file path ("/create.html"); the site links without the extension. */
 const toHref = (url: string) => url.replace(/\.html$/, '') || '/';
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };

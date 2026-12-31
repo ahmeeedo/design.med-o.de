@@ -1,0 +1,70 @@
+---
+tab: styling
+excerpt: "The tokens behind the color field and its panel: color, type, structure and sizes."
+---
+
+## Color
+
+The field is a Text Field and takes its colors: see the Styling tab of the Text Field. The sample is a Color Swatch. The table lists the panel.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Area, track | Edge | `border-swatch` |
+| Thumb | Ring | `text-on-dark` |
+| Thumb | Edge around the ring | `border-swatch` |
+| Thumb | Shadow | `shadow-elevation-1` |
+| Thumb: focus | Ring | `shadow-focus-ring` |
+| Thumb: disabled | Ring | `border-default` |
+| Track of the transparency | Checkered ground | `border-default` on `surface-default` |
+
+The white ring with a dark edge makes a thumb show on every color. In the high contrast mode of the operating system the area and the tracks keep their colors: they are the content.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Value | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+| Label | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Fields of the panel | 14 px / 0.875 rem | Regular (400) | As a Text Field in `sm` |
+
+## Structure
+
+Size `md`.
+
+<Measure
+  label="A color field in size md: 40 px high."
+  lines={[
+    { kind: 'size', target: '.medo-input', axis: 'block', token: 'size-control-md', place: 'left' },
+  ]}
+>
+  <ColorWidth><ColorField label="Theme color" defaultValue="#7139BF" /></ColorWidth>
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Field | Height | 40 / 2.5 | `size-control-md` |
+| Panel | Width | 240 / 15 | `size-width-md` |
+| Panel | Gap between its parts | 16 / 1 | `space-4` |
+| Area | Height | 160 / 10 | `space-20` twice |
+| Area | Border radius | 8 / 0.5 | `radius-md` |
+| Track | Height | 12 / 0.75 | `space-3` |
+| Track | Border radius | Full | `radius-full` |
+| Thumb | Size | 20 / 1.25 | `space-5` |
+| Thumb | Ring width | 4 / 0.25 | `space-1` |
+| Fields for the value | Gap | 8 / 0.5 | `space-2` |
+
+A thumb grows to 120% while it is dragged. With reduced motion it keeps its size.
+
+## Sizes
+
+| Size | Height of the field |
+| --- | --- |
+| `sm` | 32 px (`size-control-sm`) |
+| `md` | 40 px (`size-control-md`) |
+| `lg` | 48 px (`size-control-lg`) |
+
+In a Bottom Sheet the panel is as wide as the sheet, the area is 192 px high and a thumb 28 px. Every thumb has an area of 44 px for the pointer and the finger.
+
+## Classes and states
+
+<ClassesAndStates />

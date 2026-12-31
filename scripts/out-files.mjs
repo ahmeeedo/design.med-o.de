@@ -15,6 +15,13 @@ const NOT_PAGES = new Set(['_not-found.html']);
 
 const isFile = (path) => existsSync(path) && statSync(path).isFile();
 
+/**
+ * A page that only shows inside the preview of Create: the patterns (create/preview.html) and the variants of one
+ * component (docs/components/<page>/preview.html). Such a page is not for search engines and repeats what its
+ * component page shows, without the frame of the site.
+ */
+export const isPreview = (file) => /(^|\/)preview\.html$/.test(file);
+
 function assertBuilt() {
   if (!existsSync(join(OUT, 'index.html'))) {
     throw new Error(`No static export in ${OUT}. Run "npm run build" first.`);

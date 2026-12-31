@@ -257,8 +257,8 @@ test('Checkout: the total follows the delivery, and the order ends with its numb
   await page.getByRole('button', { name: /Increase\s+Quantity of Desk lamp/ }).click();
   await expect(page.getByRole('complementary', { name: 'Your order' }).getByText('€135.00').last()).toBeVisible();
   await page.getByRole('button', { name: /Decrease\s+Quantity of Desk lamp/ }).click();
-  // The whole row chooses the option, also its price.
-  await page.getByRole('radiogroup', { name: 'Delivery' }).getByText('€9.90').click();
+  // The whole card chooses the option, also its price: the label of the card lies above it, so the press goes to the place.
+  await page.getByRole('radiogroup', { name: 'Delivery' }).getByText('€9.90').click({ force: true });
   await expect(page.getByRole('radio', { name: 'Express' })).toBeChecked();
   await expect(page.getByRole('complementary', { name: 'Your order' }).getByText('€85.90')).toBeVisible();
   await page.getByRole('button', { name: 'Check the order' }).click();

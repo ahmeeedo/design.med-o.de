@@ -1,0 +1,115 @@
+---
+title: Site Footer
+excerpt: Ends every page of a website with the copyright, the legal links and the navigation once more.
+type: component
+component: Site Footer
+status: beta
+storybookId: components-navigation-site-footer--docs
+area: components
+order: 43
+group: Navigation
+keywords: [footer, page footer, legal links, imprint, privacy, copyright, sitemap, bottom of page]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Site Footer ends every page of a website. People look there for the legal links, for the way to the main places and for the switch between Light and Dark.
+
+What it holds decides its size: the copyright and the legal links make one line. A logo and a row of links add a row above it. Groups of links make the large footer, with a sentence about the product.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A large site footer: a logo with a sentence, three groups of links, and a last line with the copyright, the legal links and a theme switch."
+  parts={[
+    { target: '.medo-site-footer__brand', name: 'Brand', text: 'The logo as a link to the start page, and one sentence about the product.', side: 'left' },
+    { target: '.medo-site-footer__group', name: 'Group', text: 'A name and up to seven links.' },
+    { target: '.medo-site-footer__copyright', name: 'Copyright', text: 'The year and the owner.', side: 'bottom' },
+    { target: '.medo-site-footer__legal', name: 'Legal links', text: 'Imprint, privacy, accessibility.', side: 'bottom' },
+    { target: '.medo-site-footer__actions', name: 'Actions', text: 'The Theme Switch and the choice of the language.', side: 'right' },
+  ]}
+>
+  <FooterLarge />
+</Anatomy>
+
+### Sizes
+
+The size follows what the footer holds. Nobody sets it.
+
+| Size | Holds | Use for |
+| --- | --- | --- |
+| One line | Copyright, legal links, actions | A small site, a tool, a landing page. |
+| Medium | A logo and one row of links above the last line | A site with a few pages. |
+| Large | A logo with a sentence, and groups of links | A site with many pages. |
+
+### Alignment and spacing
+
+<Measure
+  label="16 px above and below the last line."
+  lines={[
+    { kind: 'padding', target: '.medo-site-footer__last', side: 'top', token: 'space-4', place: 'right' },
+  ]}
+>
+  <FooterSmall />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Footer to the edge of the page | The margin of the page | `layout-margin` |
+| Last line: above and below | 16 px | `space-4` |
+| Large footer: above and below the groups | 48 px | `space-12` |
+| Medium footer: above and below the row | 32 px | `space-8` |
+| Group and group | 64 px, between rows 32 px | `space-16`, `space-8` |
+| Name of a group and its links | 12 px | `space-3` |
+| Link and link in a group | 8 px | `space-2` |
+| Legal links | 20 px | `space-5` |
+
+- The footer runs from edge to edge. On pages with centered content, `contentSize` lines it up with the Container.
+- The copyright stands at the start of the last line, the legal links and the actions at its end.
+- On a phone everything stands in one column, and the groups open and close. The first one is open.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Sentence about the product | `body-sm` | One sentence: what it is and for whom. |
+| Name of a group | `label-md-strong` | What the group holds: “Product”, “Company”, “Help”. |
+| Link | `label-md` | Where it leads, in one to three words: “Pricing”, “Contact”. |
+| Copyright | `body-sm` | The year and the owner: “© 2026 Harbor”. |
+| Legal links | `label-sm` | “Imprint”, “Privacy”, “Accessibility”. |
+
+<DoDont>
+  <Do caption="Name a group by what it holds.">
+    <FooterGroupNames good />
+  </Do>
+  <Dont caption="“More” and “Links” say nothing about where the links lead.">
+    <FooterGroupNames />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants layout="full">
+  <Variant title="One line" body="The copyright and the legal links. Enough for a small site."><FooterSmall /></Variant>
+  <Variant title="Medium" body="A logo and the main links in one row, above the last line."><FooterMedium /></Variant>
+  <Variant title="Large" body="The navigation once more, in groups, with a sentence about the product."><FooterLarge /></Variant>
+</Variants>
+
+A link of the footer has the states of every Link. On a phone the name of a group is a button that opens and closes its links.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Navigation" subtitle="The header of a website, at the other end of the page." />
+  <RelatedComponent component="Link" subtitle="Every link of the footer is a standalone Link." />
+  <RelatedComponent component="Theme Switch" subtitle="Stands at the end of the last line." />
+  <RelatedComponent component="Container" subtitle="Gives the content the width the footer lines up with." />
+</Grid>
