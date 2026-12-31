@@ -7,13 +7,18 @@
   margin: calc(-1 * var(--medo-space-0-5)) calc(-1 * var(--medo-space-1-5));
   /* On the text line, so a row with a swatch is as high as one without. */
   vertical-align: top;
+  max-inline-size: none;
 }
 
-/* The color before the name. */
+/* A token name stays in one piece, so its column takes the width of the longest name with its icon. */
 .token :global(.medo-copy-value__text) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--medo-space-2);
+  flex: none;
+}
+
+/* The color before the name, in the line of the text. */
+.token :global(.medo-color-swatch) {
+  margin-inline-end: var(--medo-space-2);
+  vertical-align: text-bottom;
 }
 
 .inRow {

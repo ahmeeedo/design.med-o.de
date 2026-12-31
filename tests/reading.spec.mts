@@ -379,6 +379,17 @@ test('token names copy their CSS variable', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('var(--medo-color-surface-raised)');
 });
 
+test('a long token name stands whole beside its copy icon', async ({ page }) => {
+  // The column takes the width of the longest name; a name that gave way would lie under the icon.
+  for (const url of ['/docs/foundations/colors/tokens', '/docs/components/dialog/styling']) {
+    await page.goto(url);
+    const names = page.locator('main .medo-copy-value__text');
+    await expect(names.first()).toBeVisible();
+    const cut = await names.evaluateAll((texts) => texts.filter((text) => text.scrollWidth > text.clientWidth + 1).map((text) => text.textContent));
+    expect(cut, `token names under their icon on ${url}`).toEqual([]);
+  }
+});
+
 test('code tab: five sections, and a part leads to its props', async ({ page }) => {
   await page.goto('/docs/components/menu/code');
   await expect(page.locator('main h2')).toHaveText(['Import', 'Parts', 'Usage', 'Props', 'Notes', 'Give feedback']);
