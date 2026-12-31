@@ -8,6 +8,13 @@
   margin-block-start: calc(-1 * var(--medo-space-16));
   padding-block-start: calc(var(--medo-space-16) + var(--medo-space-20));
   background: var(--medo-gradient-aurora);
+  /* The aurora has four lights: brand and sky at the top, violet and pink further down. Home keeps the two at the top;
+     the last two get no size, so the examples and the way to Create stand on the plain page. */
+  background-size:
+    auto,
+    auto,
+    0 0,
+    0 0;
 }
 
 .intro {
