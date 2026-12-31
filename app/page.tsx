@@ -1,6 +1,6 @@
 /**
  * Home: the intro in the middle (what is new, the headline, the install command, Get started and Browse components),
- * then live examples in three rows of cards. The last row fades out under the question that leads to Create.
+ * then live examples as a wall of cards. Its end fades out above the question that leads to Create.
  * The install command is highlighted here at build time; no highlighting code reaches the browser.
  */
 import type { Metadata } from 'next';

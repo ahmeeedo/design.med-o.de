@@ -103,7 +103,7 @@ Two kinds of pages: two site pages without a sidebar (Home, Create) and the docs
 
 | Page | URL | Content | Main audience |
 |---|---|---|---|
-| Home | `/` | An intro with the install command and two ways on, then three rows of cards built from the library (the last row fades out) | Everyone, first visit |
+| Home | `/` | An intro with the install command and two ways on, then a wall of cards built from the library (lanes of the same width, each card as high as its content; its end fades out) | Everyone, first visit |
 | Create | `/create` | Choose Base color, Theme, fonts, radius and device, see patterns or one component in that look, copy the code | Designers, developers |
 
 ### Docs tree (with sidebar)

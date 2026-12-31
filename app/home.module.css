@@ -1,6 +1,6 @@
 /*
- * Home: the intro in the middle of the page, then the live examples in rows, then the way to Create over the last,
- * fading row. <main> starts under the header (one header height up, the same amount more padding), so the aurora
+ * Home: the intro in the middle of the page, then the live examples as a wall, then the way to Create below its
+ * fading end. <main> starts under the header (one header height up, the same amount more padding), so the aurora
  * backdrop (gradient/aurora) runs through the translucent header too. Below 640 px the headline steps down to
  * display-md and the two actions take the whole width.
  */
@@ -8,6 +8,13 @@
   margin-block-start: calc(-1 * var(--medo-space-16));
   padding-block-start: calc(var(--medo-space-16) + var(--medo-space-20));
   background: var(--medo-gradient-aurora);
+  /* The aurora has four lights: brand and sky at the top, violet and pink further down. Home keeps the two at the top;
+     the last two get no size, so the examples and the way to Create stand on the plain page. */
+  background-size:
+    auto,
+    auto,
+    0 0,
+    0 0;
 }
 
 .intro {
@@ -46,13 +53,12 @@
   padding-inline: var(--medo-layout-margin);
 }
 
-/* The way on stands over the lower part of the fading row. */
+/* The way on stands below the wall, where its last cards have faded out. */
 .more {
-  position: relative;
   display: grid;
   gap: var(--medo-space-5);
   justify-items: center;
-  margin-block-start: calc(-1 * var(--medo-space-8));
+  margin-block-start: var(--medo-space-6);
   padding-block-end: var(--medo-space-16);
   text-align: center;
 }
