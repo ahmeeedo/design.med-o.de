@@ -17,5 +17,5 @@ const placeholder = (height: string) =>
 
 export const HomeExamples = dynamic(() => import('./home-examples').then((m) => m.HomeExamples), {
   ssr: false,
-  loading: placeholder('var(--medo-size-width-5xl)'),
+  loading: placeholder('calc(var(--medo-size-width-6xl) + var(--medo-size-width-xl))'),
 });

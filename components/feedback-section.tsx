@@ -1,24 +1,22 @@
 /**
- * The Feedback section at the end of every docs page and tab: a "##" heading, as in "On this page", and a Note of the
- * library with a short text. Its link opens a prefilled issue in the docs repo. A Note takes no buttons, so the way
- * to the issue is a link inside the text. The template adds the section; MDX never does, so it is not part of the
- * content schema.
+ * The Feedback section at the end of every docs page and tab (Figma Site/Feedback 120:3529): a "##" heading, as in
+ * the design and in "On this page", and a box with a short text and one button that opens a prefilled issue in the
+ * docs repo. The template adds it; MDX never does, so it is not part of the content schema.
+ * Desktop: text and button side by side; below 640 px the button moves under the text (Mobile layout).
  */
-import { Link } from '@med-o/ui';
-import { Note } from '@med-o/ui/note';
+import { Button, Stack } from '@med-o/ui';
+import { ExternalLink } from 'lucide-react';
 import { Heading } from './heading';
 import { FEEDBACK_URL, issueUrl } from './site-data';
+import styles from './feedback-section.module.css';
 
 /** The heading's id; "On this page" links to it. */
 export const FEEDBACK_ID = 'feedback';
 
-/** The words of a text that become the link. A text without them gets them as its last sentence. */
-const LINK_TEXT = 'Open an issue on GitHub';
-
-/** The texts when the page brings none. */
+/** The box's texts when the page brings none. */
 const DEFAULT_TEXT = {
   title: 'Help us improve this page',
-  text: `Something missing or wrong? ${LINK_TEXT}.`,
+  text: 'Something missing or wrong? Open an issue on GitHub.',
 };
 
 export function FeedbackSection({
@@ -28,23 +26,28 @@ export function FeedbackSection({
 }: {
   title: string;
   route: string;
-  /** Own title and text, e.g. on the Changelog. */
+  /** Own heading and text of the box, e.g. on the Changelog. */
   text?: { title: string; text: string };
 }) {
-  const whole = text.text.includes(LINK_TEXT) ? text.text : `${text.text} ${LINK_TEXT}.`;
-  const [before, after] = whole.split(LINK_TEXT);
   return (
     <section className="medo-prose" data-pagefind-ignore="all" data-print="no">
       <Heading level={2} id={FEEDBACK_ID}>
         Give feedback
       </Heading>
-      <Note title={text.title}>
-        {before}
-        <Link href={issueUrl(FEEDBACK_URL, `Feedback: ${title}`, `Page: ${route}`)} external target="_blank">
-          {LINK_TEXT}
-        </Link>
-        {after}
-      </Note>
+      <Stack direction="horizontal" gap="items" align="center" className={styles.box}>
+        <Stack gap="inline" className={styles.text}>
+          <p className="medo-text-label-md-strong">{text.title}</p>
+          <p className="medo-text-body-sm medo-text-secondary">{text.text}</p>
+        </Stack>
+        <Button
+          variant="secondary"
+          href={issueUrl(FEEDBACK_URL, `Feedback: ${title}`, `Page: ${route}`)}
+          target="_blank"
+          endIcon={<ExternalLink />}
+        >
+          Open an issue
+        </Button>
+      </Stack>
     </section>
   );
 }
