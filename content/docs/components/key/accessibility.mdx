@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What Key and Shortcut do for accessibility, why they have no keys of their own and how they are tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable focus={false} />
+
+A Key shows a shortcut. The control that the shortcut belongs to handles the keys.
+
+## For designers
+
+- Show a shortcut only where it works. On a phone there are no keys to press.
+- Offer every shortcut as a control too. A shortcut is a faster way, never the only one.
+- Use the name of a key in running text, such as “Shift”. Keep symbols for the keys that have one on every keyboard: the arrows.
+- Check a single letter as a shortcut twice. People who speak to their computer trigger it by accident.
+
+## For developers
+
+- Write shortcuts with `Shortcut` and “Mod”. Apple devices then show the Command key and all others Ctrl.
+- Do not put a Key into a button as its only content. A key is no control.
+- Let people turn off or change shortcuts of a single letter (WCAG 2.1.4).
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

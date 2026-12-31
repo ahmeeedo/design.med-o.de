@@ -127,6 +127,12 @@ export interface DocPage {
   file: VFile;
 }
 
+/**
+ * The MDX of an entry for one run of the compiler. evaluate() writes its result into the file it is given, and an entry
+ * is read more than once: by its docs page and, for a component, by the preview of Create.
+ */
+export const mdxOf = (doc: DocPage) => new VFile({ path: doc.file.path, value: String(doc.file.value) });
+
 const ROOT = path.join(process.cwd(), 'content', 'docs');
 
 /** The slug of an area's overview page. */

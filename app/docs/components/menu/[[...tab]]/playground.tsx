@@ -5,8 +5,8 @@
  */
 'use client';
 
-import type { ReactNode } from 'react';
-import { Archive, Copy, Download, Ellipsis, FolderInput, Folder, Link2, Pencil, Share2, Trash2 } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Archive, ArrowDownAZ, ArrowDownUp, ArrowDownWideNarrow, CalendarArrowDown, Copy, Download, Ellipsis, FolderInput, Folder, Link2, Pencil, Share2, Trash2 } from 'lucide-react';
 import { Menu as ItemList } from 'react-aria-components';
 import { IconButton } from '@med-o/ui/icon-button';
 import { Menu, MenuButton, MenuItem, MenuSection, MenuTrigger, Submenu } from '@med-o/ui/menu';
@@ -114,6 +114,27 @@ export function MenuShortcuts() {
         </MenuItem>
         <MenuItem id="link" icon={<Link2 />} shortcut="Mod+Shift+C">
           Copy link
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+
+/** A menu to choose from: the items are a choice, and the chosen one has a check. */
+export function MenuChoice() {
+  const [sort, setSort] = useState('date');
+  return (
+    <MenuTrigger>
+      <IconButton aria-label="Sort the files" icon={<ArrowDownUp />} />
+      <Menu title="Sort by" selectionMode="single" disallowEmptySelection selectedKeys={[sort]} onSelectionChange={(keys) => keys !== 'all' && setSort(String([...keys][0]))}>
+        <MenuItem id="name" icon={<ArrowDownAZ />}>
+          By name
+        </MenuItem>
+        <MenuItem id="date" icon={<CalendarArrowDown />}>
+          By date
+        </MenuItem>
+        <MenuItem id="size" icon={<ArrowDownWideNarrow />}>
+          By size
         </MenuItem>
       </Menu>
     </MenuTrigger>

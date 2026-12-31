@@ -6,7 +6,7 @@ component: Tooltip
 status: beta
 storybookId: components-overlays-tooltip--docs
 area: components
-order: 28
+order: 33
 group: Overlays
 keywords: [hint, hover text, info bubble]
 ---
@@ -72,7 +72,7 @@ A Tooltip stands in the middle above its control. Without room it changes to the
 | Element | Text style | Rule |
 | --- | --- | --- |
 | Text | `caption` | The name of the control, a verb first, no period: “Copy link”. |
-| Shortcut | `caption` | The keys as people see them: “⌘ C” or “Ctrl C”. |
+| Shortcut | `caption` | The keys as people see them: “⌘ C” or “Ctrl C”. `formatShortcut` writes them for the device. |
 | Full text of a cut label | `caption` | Word for word. |
 
 <DoDont>
@@ -103,4 +103,5 @@ A Tooltip has no states of its own.
   <RelatedComponent component="Popover" subtitle="Opens on press and holds controls." />
   <RelatedComponent component="Toggle Button" subtitle="Turns something on or off, also with an icon only." />
   <RelatedComponent component="Tag" subtitle="Shows a cut label in full." />
+  <RelatedComponent component="Key" subtitle="Shows keys inside running text." />
 </Grid>

@@ -6,7 +6,7 @@ component: List
 status: beta
 storybookId: components-data-display-list--docs
 area: components
-order: 48
+order: 56
 group: Data display
 keywords: [bullet list, numbered list, description list]
 ---
@@ -116,6 +116,7 @@ A List starts on the same edge as the text around it.
   <Variant title="Checks and crosses" body="For what a plan includes. What is missing comes last."><List type="check" size="md"><ListItem>Unlimited projects</ListItem><ListItem>Up to 50 members</ListItem><ListItem excluded>Audit log</ListItem></List></Variant>
   <Variant title="Two levels" body="For details of one point. There is no third level."><List size="md"><ListItem>Team plan<List><ListItem>Up to 50 members</ListItem><ListItem>Billed per month</ListItem></List></ListItem><ListItem>Enterprise plan</ListItem></List></Variant>
   <Variant title="Description list" body="For the details of one thing, such as an invoice."><DescriptionList style={{ flexBasis: 'var(--medo-size-width-3xl)' }}><DescriptionItem term="Invoice">2041</DescriptionItem><DescriptionItem term="Customer">Alpine Logistics GmbH</DescriptionItem><DescriptionItem term="Due date">30 Nov 2026</DescriptionItem><DescriptionItem term="Amount">€1,240.00</DescriptionItem></DescriptionList></Variant>
+  <Variant title="Sums" body="The amounts of an order or an invoice, each at the end of its row, with the total set apart."><DescriptionList variant="sums" style={{ flexBasis: 'var(--medo-size-width-xl)' }}><DescriptionItem term="Subtotal">€76.00</DescriptionItem><DescriptionItem term="Shipping" hint="Standard, 3 to 5 working days">€4.90</DescriptionItem><DescriptionItem term="Total" isTotal note="Includes 19% VAT: €12.92">€80.90</DescriptionItem></DescriptionList></Variant>
 </Variants>
 
 A List has no states.

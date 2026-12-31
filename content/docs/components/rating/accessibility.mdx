@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What Rating and Rating Field do for accessibility, the keys of the field and how they are tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+A Rating takes no focus. These are the keys of a Rating Field.
+
+<KeyboardTable />
+
+## For designers
+
+- Show the number with the stars of an average. Half a star is hard to see, and nobody should count.
+- Give a Rating Field a question as its label, and say what the ends of the scale mean.
+- Use stars for a rating only. For a scale with names, a Radio Group lets every step be read.
+- Do not show the average and the field with the same stars side by side. People press the wrong ones.
+
+## For developers
+
+- Leave the name of a Rating to the built-in text, or say the same in your own words with `aria-label`.
+- Give a Rating Field without a visible label an `aria-label`.
+- Use `isRequired` and `errorMessage` for a rating that is needed, as for every field.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

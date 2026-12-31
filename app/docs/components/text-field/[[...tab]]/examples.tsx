@@ -1,12 +1,12 @@
 /**
  * The examples of the Text Field page that need more than MDX can write: a field takes its icon as an element, the
- * password field holds whether its text is visible, and every field needs a width, because it fills its container
+ * field with an action holds its text, and every field needs a width, because it fills its container
  * and an example frame has none to give. Every field has its own label, because all of them are on one page.
  */
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { Copy, Eye, EyeOff, Link2, Mail } from 'lucide-react';
+import { Copy, Link2, Mail, X } from 'lucide-react';
 import { InputAction, TextField, type InputSize } from '@med-o/ui/text-field';
 
 /** The width of a form column for one field: 320 px (size-width-xl), less in a narrow frame. */
@@ -47,24 +47,10 @@ export function IconTextField({
   );
 }
 
-/** A password with the action that shows or hides it. The name of the action says what a press does now. */
-export function PasswordField({ label, description }: { label: string; description?: string }) {
-  const [visible, setVisible] = useState(false);
-  return (
-    <TextField
-      label={label}
-      type={visible ? 'text' : 'password'}
-      autoComplete="new-password"
-      description={description}
-      trailing={
-        <InputAction
-          aria-label={visible ? 'Hide password' : 'Show password'}
-          icon={visible ? <EyeOff /> : <Eye />}
-          onPress={() => setVisible((shown) => !shown)}
-        />
-      }
-    />
-  );
+/** A field with an action at its end: a button that empties it. */
+export function ClearableField({ label }: { label: string }) {
+  const [text, setText] = useState('Invoice 2041');
+  return <TextField label={label} value={text} onChange={setText} trailing={text ? <InputAction aria-label="Clear" icon={<X />} onPress={() => setText('')} /> : undefined} />;
 }
 
 /** Every part at once: a link that can be copied, with its length below. */

@@ -52,7 +52,7 @@ Decision: **Next.js 16** (App Router, static export) with React 19 and @med-o/ui
 
 | Risk | What it means here | How we limit it |
 |---|---|---|
-| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 251 kB JavaScript (gzip) for pages people read and 309 kB for pages with live components, checked in CI |
+| React on every page | More JavaScript than a static-first framework | Pages are prerendered HTML; examples load on demand; budget of 283 kB JavaScript (gzip) for pages people read and 321 kB for pages with live components, checked in CI |
 | Static export limits | No redirects, headers, ISR, server actions or on-request image resizing | Redirects and headers in nginx; images resized at build time (see Images); the site has no server logic |
 | Server and client components | `"use client"` boundaries to place correctly | @med-o/ui is marked `"use client"`; pages stay server components, examples are client components |
 | Fast major releases | About one major a year | Upgrade once per major; content and examples do not depend on Next.js APIs |
@@ -97,15 +97,14 @@ Versioning: the site documents the latest release; every page shows the package 
 
 ## Information architecture
 
-Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates) and the docs with one sidebar for all five docs areas. URLs are short and readable (`/docs/components/button`, `/docs/patterns/form`); existing Storybook links redirect to the new pages.
+Two kinds of pages: two site pages without a sidebar (Home, Create) and the docs with one sidebar for all five docs areas. URLs are short and readable (`/docs/components/button`, `/docs/patterns/form`); existing Storybook links redirect to the new pages.
 
 ### Site pages (no sidebar)
 
 | Page | URL | Content | Main audience |
 |---|---|---|---|
-| Home | `/` | Hero only, one screen high: headline, install command (Code block with tabs), Get started and Browse components, live examples in three sets (App, E-Commerce, Lifestyle) | Everyone, first visit |
-| Showcase | `/showcase` | Highlights carousel of real interfaces (each card names the components it uses) · Why med.o (6 reasons) · Light and Dark comparison with a handle | Decision makers, designers |
-| Updates | `/updates` | The last three releases in one sentence each, with the way to all their changes and to what an update needs; a link to the full Changelog · Support · Browsers | Everyone |
+| Home | `/` | An intro with the install command and two ways on, then three rows of cards built from the library (the last row fades out) | Everyone, first visit |
+| Create | `/create` | Choose Base color, Theme, fonts, radius and device, see patterns or one component in that look, copy the code | Designers, developers |
 
 ### Docs tree (with sidebar)
 
@@ -115,7 +114,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Showcase, Updates)
 | Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content, Mobile |
 | Patterns | Tasks: Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error. Screens: Sign in, Settings, Orders, Checkout |
-| Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Icon Button, Link, Menu, Toggle Button) · Forms (Checkbox, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, Pagination, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Code block, Image & Media, List, List View, Table, Tag) |
+| Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Copy Button, Icon Button, Link, Menu, Theme Switch, Toggle Button) · Forms (Checkbox, Choice Card, Code Field, Color Field, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, On This Page, Pagination, Site Footer, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Carousel, Code Block, Color Swatch, Image & Media, Inline Code, Key, List, List View, Note, Person, Rating, Statistics, Table, Tag) |
 
 Foundations, Patterns and Components follow the Storybook order; a page added there is added here.
 
@@ -140,7 +139,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Region | Content | Component |
 |---|---|---|
 | Skip link | "Skip to content", first focusable element | SkipLink |
-| Header (sticky) | Logo (links to Home) · Showcase, Docs, Updates in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
+| Header (sticky) | Logo (links to Home) · Docs and Create in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
@@ -149,7 +148,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 ### Header
 
-- **Links:** Showcase, Docs, Updates, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
+- **Links:** Docs and Create, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
 - **Search:** a field-like trigger "Search … ⌘K" from 1280 px, an icon button below; both open QuickSearch.
 - **Give feedback:** secondary button with the external icon, opens a GitHub issue.
 - **GitHub:** one of the resources in the header menu, and a link in the footer.
@@ -168,7 +167,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 ### Mobile menu (< 768 px)
 
-One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, the docs tree with the current page open, and theme and language. On Home, Showcase and Updates it shows the page links, the resources, theme and language – no docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
+One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, the docs tree with the current page open, and theme and language. On Home and Create it shows the page links, the resources, theme and language – no docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
 
 ### Gaps in the design system
 
@@ -184,8 +183,7 @@ Docs-only components (docs Figma file, not in the library): Site/Page header, Si
 ### Open questions
 
 - [x] Component pages: tabs Guidelines, Styling, Code, Accessibility; hero and tabs as separate parts (decided)
-- [x] Updates: in the header and in the footer (decided)
-- [x] Header: Showcase, Docs, Updates in the middle; sidebar only in the docs (decided)
+- [x] Header: Docs and Create in the middle; sidebar only in the docs (decided; Showcase and Updates left the site with design system 0.40, the releases are in the Changelog)
 - [x] Home: hero only, one screen high, slim footer (decided)
 
 ## Content model
@@ -202,7 +200,7 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
 | Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
 
-Site pages (Home, Showcase, Updates) have their own fixed layouts from Figma. Updates reads the changelogs of both packages, so nothing is written twice.
+Site pages (Home, Create) have their own fixed layouts. The Changelog reads the changelogs of both packages, so nothing is written twice.
 
 Writing rules, applied on every page:
 
@@ -222,7 +220,7 @@ The site behaves like a product built with the system: every behavior below uses
 |---|---|---|
 | Search | Cmd/Ctrl + K opens a modal; results by relevance with their area as a label (component, pattern, token, guide); token names and props are indexed; works offline after first load | Quick search pattern, Pagefind index |
 | Theme | Follows the system; a switch in the header stores Light or Dark; examples follow the page theme | `data-theme`, Theming guide |
-| Navigation | Header with Showcase, Docs and Updates; one sidebar in the docs; "On this page" rail from 1440 px; bottom of each page: previous and next | Side navigation |
+| Navigation | Header with Docs and Create; one sidebar in the docs; "On this page" rail from 1440 px; bottom of each page: previous and next | Side navigation |
 | Mobile | Below 640 px the sidebar becomes a drawer; tables stack; examples scroll inside their frame | Drawer, StackTable rules from Storybook |
 | Examples | Live, keyboard usable, "Show code" and "Copy"; "Open in Storybook" for every prop | Client components, Shiki |
 | Copy | Copy buttons on code, token names and hex values, with a toast | Toast |
@@ -244,7 +242,7 @@ The same bar as the components: checks run on every pull request and a failing o
 | SEO | Title and description per page, canonical URLs, sitemap, Open Graph image per page | Next.js sitemap, build check |
 | Spelling | US English, the design system's word list | cspell |
 
-The JavaScript budget stops regressions: 251 kB gzip for pages people read, 309 kB for pages with live components (`scripts/js-budget.mjs`). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
+The JavaScript budget stops regressions: 283 kB gzip for pages people read, 321 kB for pages with live components, 363 kB for the patterns in the preview of Create (`scripts/js-budget.mjs`). The first proposal of 100 kB is out of reach, because React and Next.js alone take 140 kB.
 
 ## Hosting and operations
 

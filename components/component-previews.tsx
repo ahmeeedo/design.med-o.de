@@ -9,10 +9,10 @@
  */
 import type { ReactNode } from 'react';
 import {
-  Accordion, AccordionItem, Alert, AlertDialog, Avatar, Badge, BottomSheet, Breadcrumbs, BulkActionBar, Button, ButtonGroup, Card, Cell, Checkbox, CodeBlock, Code,
-  Column, Combobox, DatePicker, Dialog, DialogTrigger, Divider, Drawer, EmptyState, Form, IconButton, Link, List, ListBox, ListItem, ListRow, ListView, Menu,
-  MenuItem, MenuTrigger, NavItem, NavList, NumberField, OnThisPage, Option, Pagination, Popover, PopoverTrigger, ProgressBar, Radio, RadioGroup, Row, SearchField,
-  Select, Slider, Stack, Step, Stepper, Switch, Tab, TabList, TabPanel, Table, TableBody, TableHeader, Tabs, Tag, TagGroup, TextField, ToastRegion,
+  Accordion, AccordionItem, Alert, AlertDialog, Avatar, Badge, BottomSheet, Breadcrumbs, BulkActionBar, Button, ButtonGroup, Card, Cell, Checkbox, ChoiceCard, CodeBlock, Code, CodeField, ColorField, ColorSwatch, CopyButton,
+  Column, Combobox, DatePicker, Dialog, DialogTrigger, Divider, Drawer, EmptyState, FooterLink, Form, IconButton, Link, List, ListBox, ListItem, ListRow, ListView, Menu,
+  MenuItem, MenuTrigger, NavItem, NavList, Note, NumberField, OnThisPage, Option, Pagination, Person, Popover, PopoverTrigger, ProgressBar, Radio, RadioGroup, Rating, Row, SearchField,
+  Select, Shortcut, SiteFooter, Slider, Stack, Stat, Step, Stepper, Switch, Tab, TabList, TabPanel, Table, TableBody, TableHeader, Tabs, Tag, TagGroup, TextField, ThemeSwitch, ToastRegion,
   ToggleButton, ToggleButtonGroup, Tooltip, TooltipTrigger, UploadField, toast,
 } from '@med-o/ui';
 import { parseDate } from '@internationalized/date';
@@ -362,6 +362,68 @@ export const PREVIEWS: Record<string, Preview> = {
         </TableBody>
       </Table>
     ),
+  },
+  key: {
+    render: () => <Shortcut keys="Mod+K" />,
+  },
+  person: {
+    render: () => <Person name="Lea Meyer" description="Product designer" />,
+  },
+  rating: {
+    render: () => (
+      <Rating value={4.5} showValue>
+        128 ratings
+      </Rating>
+    ),
+  },
+  'choice-card': {
+    render: () => (
+      <RadioGroup aria-label="Delivery" defaultValue="express">
+        <ChoiceCard value="standard" trailing="Free">
+          Standard
+        </ChoiceCard>
+        <ChoiceCard value="express" trailing="€4.90">
+          Express
+        </ChoiceCard>
+      </RadioGroup>
+    ),
+    wide: true,
+  },
+  'code-field': {
+    render: () => <CodeField label="Code" defaultValue="48" autoSubmit={false} />,
+  },
+  'color-field': {
+    render: () => <ColorField label="Theme color" defaultValue="#7139BF" />,
+  },
+  'color-swatch': {
+    render: () => <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" />,
+  },
+  statistics: {
+    render: () => <Stat label="Revenue" value="€12,480" change="+8.2%" trend="up" comparison="from last week" />,
+  },
+  'site-footer': {
+    render: () => (
+      <SiteFooter
+        copyright="© 2026 Harbor"
+        legal={
+          <>
+            <FooterLink href="#imprint">Imprint</FooterLink>
+            <FooterLink href="#privacy">Privacy</FooterLink>
+          </>
+        }
+      />
+    ),
+    wide: true,
+  },
+  'theme-switch': {
+    render: () => <ThemeSwitch content="words" value="light" onChange={noop} />,
+  },
+  'copy-button': {
+    render: () => <CopyButton value="example.com/invite">Copy link</CopyButton>,
+  },
+  note: {
+    render: () => <Note kind="tip">Export the table as CSV.</Note>,
+    wide: true,
   },
   tag: {
     render: () => (

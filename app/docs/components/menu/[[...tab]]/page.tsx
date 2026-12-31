@@ -11,6 +11,7 @@ import {
   MenuGroups,
   MenuNouns,
   MenuPlayground,
+  MenuChoice,
   MenuShortcuts,
   MenuSizeSpec,
   MenuStateItem,
@@ -20,7 +21,7 @@ import {
 
 const route = componentRoute(
   'menu',
-  { MenuAnatomy, MenuSizeSpec, MenuVerbs, MenuNouns, MenuActions, MenuGroups, MenuShortcuts, MenuSubmenu, MenuDisabledItem, MenuDanger, MenuStateItem },
+  { MenuAnatomy, MenuSizeSpec, MenuVerbs, MenuNouns, MenuActions, MenuGroups, MenuChoice, MenuShortcuts, MenuSubmenu, MenuDisabledItem, MenuDanger, MenuStateItem },
   { playground: { stage: MenuPlayground } },
 );
 

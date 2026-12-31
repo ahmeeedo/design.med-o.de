@@ -39,8 +39,8 @@ const PAGES = [
   // First screen only: the release list comes from the installed packages and changes with every release.
   { path: '/docs/overview/changelog', full: false },
   { path: '/', full: false },
-  { path: '/showcase', full: false },
-  { path: '/updates', full: false },
+  // First screen only: the preview is a frame that loads after the page.
+  { path: '/create', full: false },
 ];
 
 const SHOTS = [
@@ -89,7 +89,7 @@ for (const shot of SHOTS) {
         await expect(page).toHaveScreenshot(`${slug(path)}-${shot.name}.png`, {
           fullPage: full,
           clip: full ? { x: 0, y: 0, width: shot.viewport.width, height: Math.min(height, MAX_HEIGHT) } : undefined,
-          mask: [page.getByText(/^Updated\s/), page.getByText(/^What's new in version/)],
+          mask: [page.getByText(/^Updated\s/), page.getByText(/^What[’']s new in version/)],
           animations: 'disabled',
           timeout: 15_000,
         });

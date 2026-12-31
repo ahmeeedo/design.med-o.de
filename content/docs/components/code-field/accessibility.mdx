@@ -1,0 +1,33 @@
+---
+tab: accessibility
+excerpt: What the Code Field does for accessibility, its keys and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## For designers
+
+- Say above the field where the code was sent, and that it is checked as soon as it is complete.
+- Put the way to get a new code right below the field.
+- Keep the button that sends the form. People who are surprised by a form that sends itself can still decide.
+- Give people time. A code that ends after a few minutes needs a way to get a new one (WCAG 2.2.1).
+
+## For developers
+
+- Do not build the places from several inputs. One field can be pasted into, filled by the phone and read as one.
+- Leave a wrong code in the field. People want to see what they typed.
+- Reject the promise of `onComplete` with a message that says what to do.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

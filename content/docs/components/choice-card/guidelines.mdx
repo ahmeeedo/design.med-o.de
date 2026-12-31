@@ -1,0 +1,118 @@
+---
+title: Choice Card
+excerpt: A choice as a card, with room for an explanation, an icon or a price.
+type: component
+component: Choice Card
+status: beta
+storybookId: components-forms-choice-card--docs
+area: components
+order: 13
+group: Forms
+keywords: [radio card, checkbox card, option card, selectable card, plan, delivery, payment, tile]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Choice Card is a radio button or a checkbox with room: a title, a short explanation, an icon, a Badge and a value at the end.
+
+It stands in a Radio Group, where one card is chosen, or in a Checkbox Group, where several are. The group brings the label, the error message and the name in a form.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A chosen choice card: a radio button, the title Express, the price €4.90 at the end and one line of explanation below."
+  parts={[
+    { target: '.medo-choice-card[data-selected]', name: 'Card', text: 'The whole card is the area to press. Chosen, it has a thicker edge and a tinted surface.', side: 'left' },
+    { target: '.medo-choice-card[data-selected] .medo-choice__control', name: 'Control', text: 'A radio button or a checkbox. It can be hidden.' },
+    { target: '.medo-choice-card[data-selected] .medo-choice-card__title', name: 'Title', text: 'Names the choice in a few words.' },
+    { target: '.medo-choice-card[data-selected] .medo-choice-card__trailing', name: 'Value (optional)', text: 'A short text at the end of the first line, such as a price.' },
+    { target: '.medo-choice-card[data-selected] .medo-choice-card__description', name: 'Description (optional)', text: 'One or two lines that say what the choice means.', side: 'bottom' },
+  ]}
+>
+  <ChoiceDelivery />
+</Anatomy>
+
+### Sizes
+
+A Choice Card has one size. It is as wide as its group, and as high as its text. The text takes the size of the group: `lg` on a phone.
+
+### Alignment and spacing
+
+<Measure
+  label="16 px from the edge of a card to its content, and 12 px between two cards."
+  lines={[
+    { kind: 'padding', target: '.medo-choice-card', side: 'left', token: 'space-4', place: 'top' },
+    { kind: 'gap', from: '.medo-choice-card:first-child', to: '.medo-choice-card:nth-child(2)', axis: 'block', token: 'space-3', place: 'right' },
+  ]}
+>
+  <ChoiceDelivery />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Content to the edge | 16 px | `space-4` |
+| Card and card | 12 px | `space-3` |
+| Control, icon and title | 12 px | `space-3` |
+| Title and description | 2 px | `space-0-5` |
+| Title and Badge | 8 px | `space-2` |
+
+- The description starts below the title, not below the control.
+- Cards stand below each other. Two to four cards with short texts may stand in a row; on a phone they always stand in one column.
+- All cards of a row are equally wide and equally high.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Label of the group | `label-md` | What is chosen: “Delivery”, “Plan”. Says whether one or several can be chosen when the control is hidden. |
+| Title | `label-md-strong` | The choice in one to three words. |
+| Description | `body-sm` | One or two lines: what the choice means for the person. |
+| Value | `label-md` | A price or a time: “€4.90”, “Free”. |
+| Badge | `label-sm` | One word that helps to choose: “Popular”. |
+
+<DoDont>
+  <Do caption="Build every card of a group the same way.">
+    <ChoiceDelivery />
+  </Do>
+  <Dont caption="One card with a description and one without look like two kinds of things.">
+    <ChoiceUneven />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants layout="full">
+  <Variant title="One of several" body="In a Radio Group. The arrow keys move from card to card and choose."><ChoiceDelivery /></Variant>
+  <Variant title="Several of several" body="In a Checkbox Group. Each card is chosen on its own."><ChoiceAddOns /></Variant>
+  <Variant title="With an icon and a Badge" body="An icon before the title, and one Badge that helps to choose."><ChoicePlans /></Variant>
+  <Variant title="In a row" body="Two to four cards with short texts. On a phone they stand below each other."><ChoiceRow /></Variant>
+  <Variant title="Without the control" body="The edge and the surface alone show the choice. The label of the group says that people choose, and how many."><ChoicePlain /></Variant>
+</Variants>
+
+### States
+
+<States wide>
+  <State name="Default" text="Not chosen: a thin edge."><ChoiceState /></State>
+  <State name="Hover" text="The edge gets darker. Touch has no hover." target=".medo-choice-card__button"><ChoiceState /></State>
+  <State name="Focus" text="A ring around the whole card shows where the keyboard is." target=".medo-choice-card__button"><ChoiceState /></State>
+  <State name="Selected" text="A thicker edge in the action color, a tinted surface and a checked control."><ChoiceState isSelected /></State>
+  <State name="Disabled" text="Cannot be chosen. The surface is gray and the keyboard skips the card."><ChoiceState isDisabled /></State>
+  <State name="Invalid" text="A choice is needed and missing. The edge is red and the group says what to do."><ChoiceState isInvalid /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Radio" subtitle="Short choices that need no explanation. Brings the group for one of several cards." />
+  <RelatedComponent component="Checkbox" subtitle="Brings the group for several of several cards." />
+  <RelatedComponent component="Select" subtitle="More than six choices in little room." />
+  <RelatedComponent component="Card" subtitle="Opens a page. It is a link, not a choice." />
+</Grid>

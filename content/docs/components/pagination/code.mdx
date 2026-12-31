@@ -86,6 +86,18 @@ export function BlogPages({
 }
 ```
 
+### Previous and next
+
+`PreviousNext` is a navigation of its own for pages that follow each other. Leave `previous` out on the first page and `next` on the last.
+
+```tsx
+import { PreviousNext } from '@med-o/ui/previous-next';
+
+export function PageEnd() {
+  return <PreviousNext previous={{ href: '/docs/colors', title: 'Colors' }} next={{ href: '/docs/typography', title: 'Typography' }} />;
+}
+```
+
 ## Props
 
 <PropsTables />

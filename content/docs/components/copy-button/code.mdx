@@ -1,0 +1,88 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Copy Button and Copy Value, for the people who build with them."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`value` is what a press copies. Without children the button is an icon button named “Copy”.
+
+```tsx
+import { CopyButton } from '@med-o/ui/copy-button';
+import { Stack } from '@med-o/ui/layout';
+
+export function InviteLink({ link }: { link: string }) {
+  return (
+    <Stack direction="horizontal" gap="inline" align="center">
+      <code>{link}</code>
+      <CopyButton value={link} aria-label="Copy link" />
+    </Stack>
+  );
+}
+```
+
+### With a label
+
+```tsx
+import { CopyButton } from '@med-o/ui/copy-button';
+
+export function CopyKey({ apiKey }: { apiKey: string }) {
+  return (
+    <CopyButton value={apiKey} variant="primary">
+      Copy key
+    </CopyButton>
+  );
+}
+```
+
+### A value that copies itself
+
+`CopyValue` shows its value. With children it shows one text and copies another: the name of a token that copies its CSS variable.
+
+```tsx
+import { CopyValue } from '@med-o/ui/copy-button';
+
+export function TokenName({ name }: { name: string }) {
+  return (
+    <CopyValue value={`var(--medo-${name})`} isCode>
+      {name}
+    </CopyValue>
+  );
+}
+```
+
+### After the copy
+
+`onCopied` runs with the value once it is on the clipboard. Use it to count, not to show a toast: the check is the answer.
+
+```tsx
+import { CopyButton } from '@med-o/ui/copy-button';
+
+export function TrackedCopy({ link, onUse }: { link: string; onUse: (link: string) => void }) {
+  return (
+    <CopyButton value={link} onCopied={onUse}>
+      Copy link
+    </CopyButton>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Copying needs a secure page (HTTPS or localhost). Where the browser refuses, the button says so and screen readers hear it.
+- The check shows for two seconds, then the button is ready again.
+- A labelled button keeps the width of its longer label, so nothing beside it moves.
+
+<StorybookCard />

@@ -1,0 +1,80 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Code Field, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+In a `Form` a complete code sends the form. The save of the form is the check.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { CodeField } from '@med-o/ui/code-field';
+import { Form } from '@med-o/ui/form';
+
+export function ConfirmEmail({ email, onConfirm }: { email: string; onConfirm: (code: string) => void }) {
+  return (
+    <Form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onConfirm(String(new FormData(event.currentTarget).get('code')));
+      }}
+    >
+      <CodeField label="Code" name="code" description={`We sent it to ${email}.`} isRequired />
+      <Button type="submit">Confirm</Button>
+    </Form>
+  );
+}
+```
+
+### Checked in the background
+
+Return a promise from `onComplete`. The field is locked and says that it checks. When the promise resolves, the code is right and the form is sent. When it rejects, the message of the error stands below the field and the code stays.
+
+```tsx
+import { CodeField } from '@med-o/ui/code-field';
+
+async function checkCode(code: string) {
+  const response = await fetch('/api/codes/check', { method: 'POST', body: JSON.stringify({ code }) });
+  if (!response.ok) throw new Error('This code is not right. Check it or get a new one.');
+}
+
+export function SignInCode() {
+  return <CodeField label="Code" length={6} grouped description="Open your authenticator app." onComplete={checkCode} />;
+}
+```
+
+### A PIN
+
+`isMasked` shows dots. `autoSubmit={false}` leaves the sending to the button.
+
+```tsx
+import { useState } from 'react';
+import { CodeField } from '@med-o/ui/code-field';
+
+export function Pin() {
+  const [pin, setPin] = useState('');
+  return <CodeField label="PIN" value={pin} onChange={setPin} isMasked autoSubmit={false} />;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- `length` is 4, 6 or 8. Group six or eight characters with `grouped`.
+- A pasted code loses its spaces and dashes: “482 913” fills six places.
+- The field sets `autocomplete="one-time-code"`, so a phone offers the code from a text message.
+- Keep a button in the form. It is the way to try again after a failed check.
+
+<StorybookCard />

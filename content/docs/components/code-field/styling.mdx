@@ -1,0 +1,76 @@
+---
+tab: styling
+excerpt: "The tokens behind the code field: the places in every look and state, type, structure and sizes."
+---
+
+## Color
+
+Label, description and error are the ones of every field. The table lists the places.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Place | Background | `surface-default` |
+| Place | Border | `border-strong` |
+| Place: hover | Border | `border-strong-hover` |
+| Place: active | Border | `focus-ring` |
+| Place: invalid | Border | `border-danger` |
+| Place: read-only | Border | `border-default` |
+| Place, boxes: read-only | Background | `surface-subtle` |
+| Place: disabled | Border | `border-default` |
+| Place, boxes: disabled | Background | `action-disabled` |
+| Character, caret | Text color | `text-primary` |
+| Character: disabled | Text color | `text-disabled` |
+| Status of the check | Text color | `text-secondary` |
+| Status: the code is right | Text color | `feedback-success-text` |
+
+In the look `lines` a place has no background and only its lower edge. In the look `field` the places are one Text Field with its colors.
+
+## Typography
+
+Digits are tabular figures, so every place looks the same whatever digit it holds.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Character (`md`) | 16 px / 1 rem | Bold (700) | `typography-label-lg-strong` |
+| Character (`lg`) | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Status of the check | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+
+## Structure
+
+Size `md`, look `boxes`.
+
+<Measure
+  label="A code field in size md: places of 40 px, 8 px apart."
+  lines={[
+    { kind: 'size', target: '.medo-code-field__place', axis: 'block', token: 'size-control-md', place: 'left' },
+    { kind: 'gap', from: '.medo-code-field__place:first-child', to: '.medo-code-field__place:nth-child(2)', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <CodeField label="Code" defaultValue="48" autoSubmit={false} />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Place | Width, height | 40 / 2.5 | `size-control-md` |
+| Place | Border width | 1 / 0.0625 | `border-width-thin` |
+| Place | Border radius | 8 / 0.5 | `radius-md` |
+| Place, place | Gap | 8 / 0.5 | `space-2` |
+| Group, group | Extra gap | 8 / 0.5 | `space-2` |
+| Place, lines | Lower edge | 2 / 0.125 | `border-width-thick` |
+| Caret | Width | 2 / 0.125 | `border-width-thick` |
+| Dot of a PIN | Size | 8 / 0.5 | `space-2` |
+
+The caret blinks while the field has the focus. Border and ring change in `motion-duration-fast`.
+
+## Sizes
+
+| Size | Place | Character |
+| --- | --- | --- |
+| `md` | 40 px (`size-control-md`) | `label-lg-strong` |
+| `lg` | 48 px (`size-control-lg`) | `heading-sm` |
+
+On a phone the places are 48 px high. A long code shares the width of the screen: the places get narrower.
+
+## Classes and states
+
+<ClassesAndStates />

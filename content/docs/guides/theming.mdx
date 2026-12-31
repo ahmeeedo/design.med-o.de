@@ -29,74 +29,40 @@ Each theme also sets `color-scheme`, so scrollbars and native form controls swit
 
 ### Add a theme switch
 
-A theme switch only sets or removes `data-theme` on `<html>`. Store the choice, so the next visit starts in the same theme.
+A theme switch only sets or removes `data-theme` on `<html>` and keeps the choice, so the next visit starts in the same theme. The library has both parts: the [Theme Switch](/docs/components/theme-switch) to choose with, and the Theme Script that applies the kept choice before the first paint. A script that runs later paints the system theme first, so the page flashes.
 
-```ts title="theme.ts" lineNumbers
-export type Theme = 'system' | 'light' | 'dark';
+```tsx title="app/layout.tsx" lineNumbers
+import type { ReactNode } from 'react';
+import { ThemeScript } from '@med-o/ui/theme-script';
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
 
-/** Applies the choice and stores it. "system" removes both, so the tokens follow the system setting again. */
-export function setTheme(theme: Theme) {
-  const root = document.documentElement;
-  if (theme === 'system') root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme', theme);
-
-  try {
-    if (theme === 'system') localStorage.removeItem('theme');
-    else localStorage.setItem('theme', theme);
-  } catch {
-    // Storage is blocked: the choice still applies to this page.
-  }
-}
-
-/** The stored choice, or "system" when there is none. */
-export function getTheme(): Theme {
-  try {
-    const stored = localStorage.getItem('theme');
-    return stored === 'light' || stored === 'dark' ? stored : 'system';
-  } catch {
-    return 'system';
-  }
-}
-```
-
-The switch itself can be a segmented Toggle Button Group with the three choices.
-
-```tsx title="ThemeSwitch.tsx" lineNumbers
-'use client';
-
-import { useEffect, useState } from 'react';
-import { ToggleButton, ToggleButtonGroup } from '@med-o/ui/toggle-button';
-import { getTheme, setTheme, type Theme } from './theme';
-
-export function ThemeSwitch() {
-  const [theme, setValue] = useState<Theme>('system');
-  // The server does not know the stored choice, so it is read after the first render.
-  useEffect(() => setValue(getTheme()), []);
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <ToggleButtonGroup
-      aria-label="Theme"
-      selectedKeys={[theme]}
-      onSelectionChange={([key]) => {
-        setTheme(key as Theme);
-        setValue(key as Theme);
-      }}
-    >
-      <ToggleButton id="system">System</ToggleButton>
-      <ToggleButton id="light">Light</ToggleButton>
-      <ToggleButton id="dark">Dark</ToggleButton>
-    </ToggleButtonGroup>
+    // The script may set data-theme before React takes over.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <header>
+          <ThemeSwitch />
+        </header>
+        {children}
+      </body>
+    </html>
   );
 }
 ```
 
-Apply the stored choice in `<head>`, before the first paint. A script that runs later paints the system theme first, so the page flashes.
+The switch comes as a group of three buttons, a menu behind one button or a select with a label. Its page shows when to use which.
+
+A page that cannot render a component into its head, such as the `index.html` of Vite, takes the same script as text. The key is `medo-theme`, the one the Theme Switch writes to.
 
 ```html title="index.html" lineNumbers
 <head>
   <script>
     try {
-      const theme = localStorage.getItem('theme');
+      const theme = localStorage.getItem('medo-theme');
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {
       // Storage is blocked: the page follows the system setting.
@@ -105,7 +71,7 @@ Apply the stored choice in `<head>`, before the first paint. A script that runs 
 </head>
 ```
 
-In Next.js, put the script into the `<head>` of `app/layout.tsx` with `dangerouslySetInnerHTML`, and add `suppressHydrationWarning` to `<html>`, because the script sets the attribute before React hydrates. In Vite, it goes into `index.html` as shown.
+To set the theme from your own code, call `setTheme` from `@med-o/ui/theme`. Every switch on the page follows.
 
 ### Set your brand
 

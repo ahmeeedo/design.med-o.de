@@ -1,0 +1,289 @@
+/*
+ * The cards of Home and of the patterns in Create (home-cards.tsx): the rows of Home and the small parts the cards
+ * draw themselves. Tokens only.
+ */
+
+/* The patterns of Create: columns of size-width-xl (320 px) that the cards fill one after the other. */
+.wall {
+  columns: var(--medo-size-width-xl);
+  column-gap: var(--medo-layout-gap-items);
+}
+.wall > * {
+  break-inside: avoid;
+  margin-block-end: var(--medo-layout-gap-items);
+}
+.wall__wide {
+  column-span: all;
+}
+
+/* Home: three rows with a different number of cards. Cards of a row are equally tall; the last row fades out. */
+.rows {
+  display: grid;
+  gap: var(--medo-layout-gap-items);
+}
+.rows__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-layout-gap-items);
+}
+.rows__row > * {
+  min-inline-size: 0;
+}
+.rows__row > :nth-child(n + 2) {
+  display: none;
+}
+.rows__row[data-row="2"] > :first-child {
+  display: none;
+}
+.rows__row[data-row="2"] > :nth-child(2) {
+  display: flex;
+}
+.rows__row[data-row="3"] {
+  max-block-size: var(--medo-size-width-md);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    var(--medo-color-text-primary) 10%,
+    transparent 80%
+  );
+  mask-image: linear-gradient(
+    var(--medo-color-text-primary) 10%,
+    transparent 80%
+  );
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 40em) {
+  .rows__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rows__row > :nth-child(2) {
+    display: flex;
+  }
+  .rows__row[data-row="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rows__row[data-row="2"] > :first-child {
+    display: flex;
+  }
+  .rows__row[data-row="2"] > :nth-child(2) {
+    display: none;
+  }
+}
+@media (min-width: 60em) {
+  .rows__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rows__row > :nth-child(3) {
+    display: flex;
+  }
+  .rows__row[data-row="2"] {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .rows__row[data-row="2"] > :nth-child(2) {
+    display: flex;
+  }
+  .rows__row[data-row="2"] > :nth-child(3) {
+    display: none;
+  }
+}
+@media (min-width: 80em) {
+  .rows__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rows__row > :nth-child(4) {
+    display: flex;
+  }
+  .rows__row[data-row="2"] {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .rows__row[data-row="2"] > :nth-child(3) {
+    display: flex;
+  }
+}
+@media (min-width: 110em) {
+  .rows__row[data-row="3"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .rows__row[data-row="3"] > :nth-child(5) {
+    display: flex;
+  }
+}
+
+/* Parts of the cards. */
+.ex-full {
+  inline-size: 100%;
+}
+.ex-figure {
+  font-variant-numeric: tabular-nums;
+}
+.ex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--medo-layout-gap-inline);
+}
+.ex-inline {
+  display: flex;
+  align-items: end;
+  gap: var(--medo-space-2);
+}
+.ex-inline > :global(.medo-field) {
+  flex: 1;
+  min-inline-size: 0;
+}
+.ex-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--medo-space-3);
+}
+
+.ex-chart {
+  position: relative;
+  block-size: var(--medo-size-width-2xs);
+}
+.ex-chart svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.ex-chart path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.ex-chart__grid {
+  stroke: var(--medo-color-border-default);
+  stroke-width: 1;
+}
+.ex-chart .ex-chart__area {
+  fill: url(#ex-area);
+}
+.ex-chart__from {
+  stop-color: var(--medo-color-action-primary);
+  stop-opacity: 0.28;
+}
+.ex-chart__to {
+  stop-color: var(--medo-color-action-primary);
+  stop-opacity: 0;
+}
+.ex-chart__now {
+  stroke: var(--medo-color-action-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ex-chart__before {
+  stroke: var(--medo-color-border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.ex-chart__mark {
+  stroke: var(--medo-color-border-strong);
+  stroke-width: 1;
+}
+.ex-chart__dot {
+  position: absolute;
+  inline-size: var(--medo-space-3);
+  block-size: var(--medo-space-3);
+  margin: calc(var(--medo-space-3) / -2);
+  border: var(--medo-border-width-thick) solid var(--medo-color-surface-default);
+  border-radius: var(--medo-radius-full);
+  background: var(--medo-color-action-primary);
+  pointer-events: none;
+}
+.ex-chart__points {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--medo-radius-sm);
+  cursor: crosshair;
+  /* A finger moves along the chart; up and down it still scrolls the page. */
+  touch-action: pan-y;
+}
+.ex-chart__points:focus-visible {
+  outline: none;
+  box-shadow: var(--medo-shadow-focus-ring-inset);
+}
+
+.ex-cart__picture {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: var(--medo-space-16);
+  block-size: var(--medo-space-16);
+  border-radius: var(--medo-radius-md);
+  background: var(--medo-color-surface-brand-subtle);
+  color: var(--medo-color-text-brand);
+}
+.ex-cart__picture svg {
+  inline-size: var(--medo-space-8);
+  block-size: var(--medo-space-8);
+  stroke-width: 1.5;
+}
+.ex-cart__picture--sm {
+  grid-row: auto;
+  inline-size: var(--medo-space-10);
+  block-size: var(--medo-space-10);
+  background: var(--medo-color-surface-default);
+}
+.ex-cart__picture--sm svg {
+  inline-size: var(--medo-space-5);
+  block-size: var(--medo-space-5);
+}
+.ex-cart__name {
+  display: grid;
+  min-inline-size: 0;
+}
+.ex-offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--medo-space-3);
+  padding: var(--medo-space-3);
+  border-radius: var(--medo-radius-md);
+  background: var(--medo-color-surface-subtle);
+}
+
+.ex-code {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, var(--medo-size-width-md));
+  margin-inline: auto;
+  padding: var(--medo-space-2);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-white-0);
+}
+.ex-code svg {
+  display: block;
+  inline-size: 100%;
+  fill: var(--medo-color-slate-900);
+  transition: opacity var(--medo-motion-duration-normal);
+}
+.ex-code[data-expired] svg {
+  opacity: 0.12;
+}
+.ex-code :global(.medo-button) {
+  position: absolute;
+}
+.ex-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--medo-space-1) var(--medo-space-4);
+  margin-block-start: calc(-1 * var(--medo-space-2));
+}
+.ex-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-2);
+}
+.ex-legend span::before {
+  content: "";
+  inline-size: var(--medo-space-4);
+  border-block-start: var(--medo-border-width-thick) solid
+    var(--medo-color-action-primary);
+}
+.ex-legend [data-line="before"]::before {
+  border-block-start: var(--medo-border-width-thick) dashed
+    var(--medo-color-border-strong);
+}

@@ -1,0 +1,92 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Choice Card, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+Put the cards into a `RadioGroup` to choose one. The group has the label and the value.
+
+```tsx
+import { ChoiceCard } from '@med-o/ui/choice-card';
+import { RadioGroup } from '@med-o/ui/radio';
+
+export function Delivery() {
+  return (
+    <RadioGroup label="Delivery" name="delivery" defaultValue="standard">
+      <ChoiceCard value="standard" description="Arrives in 3 to 5 working days." trailing="Free">
+        Standard
+      </ChoiceCard>
+      <ChoiceCard value="express" description="Arrives tomorrow before noon." trailing="€4.90">
+        Express
+      </ChoiceCard>
+    </RadioGroup>
+  );
+}
+```
+
+### Several of several
+
+In a `CheckboxGroup` every card is a checkbox.
+
+```tsx
+import { CheckboxGroup } from '@med-o/ui/checkbox';
+import { ChoiceCard } from '@med-o/ui/choice-card';
+
+export function AddOns() {
+  return (
+    <CheckboxGroup label="Add to your order" name="add-ons">
+      <ChoiceCard value="wrap" description="Paper and a card with your text." trailing="€2.50">
+        Gift wrap
+      </ChoiceCard>
+      <ChoiceCard value="insurance" description="Covers loss and damage on the way." trailing="€1.90">
+        Insurance
+      </ChoiceCard>
+    </CheckboxGroup>
+  );
+}
+```
+
+### An icon, a Badge and no control
+
+`showControl={false}` hides the radio buttons. Set it on every card of the group, and let the label say that people choose.
+
+```tsx
+import { Building2, User } from 'lucide-react';
+import { Badge } from '@med-o/ui/badge';
+import { ChoiceCard } from '@med-o/ui/choice-card';
+import { RadioGroup } from '@med-o/ui/radio';
+
+export function Plan() {
+  return (
+    <RadioGroup label="Choose one plan" name="plan" defaultValue="team" orientation="horizontal">
+      <ChoiceCard value="solo" icon={<User />} description="For one person." trailing="€9" showControl={false}>
+        Solo
+      </ChoiceCard>
+      <ChoiceCard value="team" icon={<Building2 />} badge={<Badge size="sm">Popular</Badge>} description="For up to 20 people." trailing="€29" showControl={false}>
+        Team
+      </ChoiceCard>
+    </RadioGroup>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- A card needs a group. Label, error message, `isRequired`, `isDisabled` and the name in a form are props of the group.
+- The whole card is one control. A button, a link or a field inside it would be a control in a control.
+- `orientation="horizontal"` on the group puts the cards in a row from 640 px.
+
+<StorybookCard />

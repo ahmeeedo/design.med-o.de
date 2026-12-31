@@ -1,0 +1,98 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Color Swatch and Color Swatch Picker, for the people who build with them."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+`color` takes any CSS color, also a token variable. A token needs a name, because none can be made from a variable.
+
+```tsx
+import { ColorSwatch } from '@med-o/ui/color-swatch';
+
+export function BrandColor() {
+  return <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="action-primary" />;
+}
+```
+
+### A legend
+
+The smallest size beside a name.
+
+```tsx
+import { ColorSwatch } from '@med-o/ui/color-swatch';
+import { Stack } from '@med-o/ui/layout';
+
+const SERIES = [
+  { name: 'Online orders', color: 'var(--medo-color-data-1)' },
+  { name: 'Store orders', color: 'var(--medo-color-data-2)' },
+];
+
+export function Legend() {
+  return (
+    <Stack direction="horizontal" gap="content" wrap>
+      {SERIES.map((series) => (
+        <ColorSwatch key={series.name} color={series.color} size="xs" shape="circle" label={series.name} />
+      ))}
+    </Stack>
+  );
+}
+```
+
+### Copying a value
+
+`allowsCopying` makes the swatch a button. It copies `copyValue`, else `value`, else the color as a hex value.
+
+```tsx
+import { ColorSwatch } from '@med-o/ui/color-swatch';
+
+export function TokenSwatch({ token }: { token: string }) {
+  return <ColorSwatch color={`var(--medo-color-${token})`} label={token} allowsCopying copyValue={`var(--medo-color-${token})`} />;
+}
+```
+
+### Choosing one of a few colors
+
+The value of a `ColorSwatchPicker` is the `color` of the chosen item, written the same way.
+
+```tsx
+import { useState } from 'react';
+import { ColorSwatchPicker, ColorSwatchPickerItem } from '@med-o/ui/color-swatch';
+
+const COLORS = [
+  { color: 'var(--medo-color-data-1)', name: 'Green' },
+  { color: 'var(--medo-color-data-2)', name: 'Violet' },
+  { color: 'var(--medo-color-data-3)', name: 'Orange' },
+];
+
+export function LabelColor() {
+  const [color, setColor] = useState(COLORS[0].color);
+  return (
+    <ColorSwatchPicker label="Label color" value={color} onChange={setColor}>
+      {COLORS.map((each) => (
+        <ColorSwatchPickerItem key={each.color} color={each.color} colorName={each.name} />
+      ))}
+    </ColorSwatchPicker>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- `transparent`, or any color without opacity, shows as “no color”: a surface with a slash.
+- A sample in the `stacked` layout fills the width of its place. Put the steps of a palette into a Grid.
+- To show a token in both themes, wrap each sample in an element with `data-theme="light"` or `data-theme="dark"`.
+
+<StorybookCard />

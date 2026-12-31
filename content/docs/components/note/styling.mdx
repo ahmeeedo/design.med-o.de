@@ -1,0 +1,60 @@
+---
+tab: styling
+excerpt: "The tokens behind the note: the color of each kind, type, structure and size."
+---
+
+## Color
+
+The surface is the same for every kind. The kind sets one color for the line, the icon and the title. A Note is not interactive, so it has no hover, pressed, focus or disabled colors.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Container | Background | `surface-subtle` |
+| Text | Text color | `text-primary` |
+| Line, icon, title: note | Color | `feedback-info-text` |
+| Line, icon, title: tip | Color | `feedback-success-text` |
+| Line, icon, title: warning | Color | `feedback-warning-text` |
+| Line, icon, title: caution | Color | `feedback-danger-text` |
+
+In the high contrast mode of the operating system the Note gets a border on every side, in the text color of the system.
+
+## Typography
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Title | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Text | 16 px / 1 rem | Regular (400) | `typography-body-md` |
+
+A long word or an address breaks inside the text, so the Note never gets wider than its column.
+
+## Structure
+
+<Measure
+  label="A note: 16 px of padding and an icon of 20 px."
+  lines={[
+    { kind: 'padding', target: '.medo-note', side: 'top', token: 'space-4', place: 'right' },
+    { kind: 'size', target: '.medo-note__icon', axis: 'inline', token: 'size-icon-md' },
+  ]}
+>
+  <Note kind="tip">Export the table as CSV to open it in a spreadsheet.</Note>
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Container | Padding | 16 / 1 | `space-4` |
+| Container | Border radius | 8 / 0.5 | `radius-md` |
+| Line at the start | Width | 2 / 0.125 | `border-width-thick` |
+| Icon, content | Gap | 12 / 0.75 | `space-3` |
+| Icon | Size | 20 / 1.25 | `size-icon-md` |
+| Title | Margin below | 4 / 0.25 | `space-1` |
+| Paragraphs, lists | Gap | 8 / 0.5 | `space-2` |
+| List | Padding start | 20 / 1.25 | `space-5` |
+| Container: high contrast mode | Border width | 1 / 0.0625 | `border-width-thin` |
+
+## Sizes
+
+A Note has one size. Its width follows the column, its height the text.
+
+## Classes and states
+
+<ClassesAndStates />

@@ -41,8 +41,16 @@ import type { Metadata } from 'next';
 import { DocsPage } from './docs-page';
 import { docForParams, docsMetadata, docsStaticParams } from './docs-route';
 import { componentsComponentsFor, type PlaygroundOptions, type RouteComponents } from './mdx/components';
+import { VariantsPreview } from './variants-preview';
 
 const AREA = 'components';
+
+/**
+ * One more path of every component page, <page>/preview: the variants of the page alone, without the docs around them
+ * (variants-preview.tsx). The preview of Create shows it in its frame. It is a path of this route, so it ships the
+ * examples of its own page only; no tab and no link of the docs leads to it, and search engines leave it out.
+ */
+export const PREVIEW = 'preview';
 
 interface Props {
   params: Promise<{ tab?: string[] }>;
@@ -53,13 +61,20 @@ export function componentRoute(page: string, components: RouteComponents, option
     async generateStaticParams() {
       const params = (await docsStaticParams(AREA, { tabs: true })).filter((p) => p.page === page);
       if (!params.length) throw new Error(`app/docs/components/${page}: no content in content/docs/components/${page}/`);
-      return params.map((p) => ({ tab: 'tab' in p ? p.tab : undefined }));
+      return [...params.map((p) => ({ tab: 'tab' in p ? p.tab : undefined })), { tab: [PREVIEW] }];
     },
     async generateMetadata({ params }: Props): Promise<Metadata> {
-      return docsMetadata(AREA, { page, ...(await params) });
+      const { tab } = await params;
+      if (tab?.[0] === PREVIEW) return { title: `${(await docForParams(AREA, { page })).title}, preview`, robots: { index: false } };
+      return docsMetadata(AREA, { page, tab });
     },
     async Page({ params }: Props) {
-      const doc = await docForParams(AREA, { page, ...(await params) });
+      const { tab } = await params;
+      if (tab?.[0] === PREVIEW) {
+        const doc = await docForParams(AREA, { page });
+        return <VariantsPreview doc={doc} components={await componentsComponentsFor(doc, components, options.playground)} />;
+      }
+      const doc = await docForParams(AREA, { page, tab });
       return <DocsPage doc={doc} components={await componentsComponentsFor(doc, components, options.playground)} />;
     },
   };

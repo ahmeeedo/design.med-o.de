@@ -12,10 +12,12 @@
  * One exception: color-contrast skips [data-contrast-example], the don't samples on foundation pages that show a
  * failing color pair on purpose. They are pictures of a wrong example (WCAG 1.4.3, incidental text), named for screen
  * readers. The page is scanned without them, then they are scanned on their own with every rule but color-contrast.
+ * The pages inside the preview of Create repeat the variants of their component page without the frame of the site,
+ * so two of them stand for all: the patterns and the variants of the Button. The hydration test opens every one.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { listPages, pageUrl } from '../scripts/out-files.mjs';
+import { isPreview, listPages, pageUrl } from '../scripts/out-files.mjs';
 
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 /** Don't samples that fail contrast on purpose; see the header. */
@@ -25,6 +27,10 @@ const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   phone: { width: 390, height: 844 },
 };
+
+/** The previews that are scanned; see the header. */
+const PREVIEWS = new Set(['create/preview.html', 'docs/components/button/preview.html']);
+const PAGES = listPages().filter((file) => !isPreview(file) || PREVIEWS.has(file));
 
 type Violation = Awaited<ReturnType<AxeBuilder['analyze']>>['violations'][number];
 
@@ -42,7 +48,7 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
   test.describe(device, () => {
     test.use({ viewport });
 
-    for (const file of listPages()) {
+    for (const file of PAGES) {
       const url = pageUrl(file);
 
       for (const theme of THEMES) {

@@ -1,0 +1,67 @@
+---
+tab: styling
+excerpt: "The tokens behind the stars and the field that asks for them: color, type, structure and sizes."
+---
+
+## Color
+
+A filled star and the outline of an empty one both have a contrast of at least 3 : 1 to every content surface. Filled and empty also differ by their shape.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Star: filled | Fill | `data-rating` |
+| Star: outline | Stroke | `border-strong` |
+| Number | Text color | `text-primary` |
+| Text after it | Text color | `text-secondary` |
+| Star of a field: focus | Ring | `shadow-focus-ring` |
+| Star of a field: disabled | Opacity | `opacity-40` |
+
+In the high contrast mode of the operating system the outline takes the text color of the system and the fill its highlight color.
+
+## Typography
+
+The number uses tabular figures, so numbers below each other line up.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Number, text (`sm`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Number, text (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Number, text (`lg`) | 16 px / 1 rem | Medium (500) | `typography-label-lg` |
+| Number | Same size | Semibold (600) | `font-weight-semibold` |
+
+## Structure
+
+Size `md`.
+
+<Measure
+  label="A rating in size md: stars of 24 px, 8 px to the number."
+  lines={[
+    { kind: 'size', target: '.medo-rating__star', axis: 'block', token: 'size-icon-lg', place: 'left' },
+    { kind: 'gap', from: '.medo-rating__stars', to: '.medo-rating__value', axis: 'inline', token: 'space-2' },
+  ]}
+>
+  <Rating value={4.5} showValue>128 ratings</Rating>
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Star | Size | 24 / 1.5 | `size-icon-lg` |
+| Star, star | Gap | 4 / 0.25 | `space-1` |
+| Stars, number, text | Gap | 8 / 0.5 | `space-2` |
+| Star of a field | Border radius of the ring | 4 / 0.25 | `radius-sm` |
+
+A pressed star of a field shrinks to 90% in `motion-duration-fast`. With reduced motion it does not move.
+
+## Sizes
+
+| Size | Star | Gap between stars | Text |
+| --- | --- | --- | --- |
+| `sm` | 16 px (`size-icon-sm`) | 2 px (`space-0-5`) | `label-sm` |
+| `md` | 24 px (`size-icon-lg`) | 4 px (`space-1`) | `label-md` |
+| `lg` | 32 px (`size-control-sm`) | 8 px (`space-2`) | `label-lg` |
+
+On a phone the stars of a field are 32 px with 12 px between them. On every touch screen each star has an area of 44 px.
+
+## Classes and states
+
+<ClassesAndStates />

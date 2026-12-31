@@ -108,6 +108,11 @@
     grid-template-columns: var(--medo-size-width-lg) minmax(0, 1fr);
   }
 
+  /* A preview of Create has no sidebar (components/site-chrome.tsx): the page takes the whole width. */
+  .docs:not(:has(> .sidebar)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .sidebar {
     position: sticky;
     inset-block-start: var(--medo-space-16);

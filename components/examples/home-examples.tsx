@@ -1,66 +1,73 @@
 /**
- * The live examples on Home: three sets (App, E-Commerce, Lifestyle) switched with the library Tabs, as the Figma
- * frames 37:2288, 55:4578 and 55:5594 show. The tab list sits under the intro, the selected set on the right; the
- * Tabs element itself takes no box (display: contents) so both join the hero's grid.
- * Only the App set loads with the page. E-Commerce and Lifestyle are separate chunks (next/dynamic), so they do not
- * count against the page's JavaScript; the page fetches them once it is idle, so the first switch shows them at once
- * instead of an empty panel. Should a tab come first, a Skeleton of the wall's height holds the place. Panels of
- * other tabs are not kept in the DOM.
+ * The live examples on Home: three rows of cards with a different number of cards each, by the width of the window.
+ * Every card is a small piece of a product that works (home-cards.tsx). The last row fades out below the question
+ * that leads to Create: it is a picture of what comes next, so it takes no press and no focus, and assistive
+ * technology leaves it out.
+ * The cards load after the page (lazy.tsx): the static HTML holds the text of the page, the examples follow.
+ * Create shows the same cards as its patterns, all of them and in columns (Patterns).
  */
 'use client';
 
-import { useEffect } from 'react';
-import dynamic from 'next/dynamic';
-import { Skeleton, Tab, TabList, TabPanel, Tabs } from '@med-o/ui';
+import { useState, type ComponentType } from 'react';
+import { Button, Card, RatingField, TextField, toast } from '@med-o/ui';
 import { ExampleSandbox } from '../example-sandbox';
-import { HomeApp } from './home-app';
-import styles from './home-examples.module.css';
+import { BookingCard, CartCard, CustomerCard, FilesCard, OrdersCard, PackageCard, RevenueCard, ScanCard, SettingsCard, TeamCard, TodayCard, c } from './home-cards';
 
-const loadCommerce = () => import('./home-commerce');
-const loadLifestyle = () => import('./home-lifestyle');
-const loading = () => <Skeleton shape="rect" width="100%" height="var(--medo-size-width-xl)" />;
-const HomeCommerce = dynamic(() => loadCommerce().then((m) => m.HomeCommerce), { loading });
-const HomeLifestyle = dynamic(() => loadLifestyle().then((m) => m.HomeLifestyle), { loading });
+function FeedbackCard() {
+  const [score, setScore] = useState(4);
+  return (
+    <Card title="Give feedback" subtitle="How was your visit?" headingLevel={2}>
+      <form
+        className="medo-stack medo-gap-content"
+        onSubmit={(event) => {
+          event.preventDefault();
+          toast('Thank you for your feedback');
+        }}
+      >
+        <RatingField label="Your rating" value={score} onChange={setScore} />
+        <TextField label="What can we do better?" multiline characterLimit={200} placeholder="Tell us in a sentence or two." />
+        <Button type="submit" className={c('ex-full')}>
+          Send feedback
+        </Button>
+      </form>
+    </Card>
+  );
+}
+
+/** Three rows with a different number of cards. The widths of the window decide how many of a row show. */
+const ROWS: ComponentType[][] = [
+  [RevenueCard, TeamCard, CustomerCard, SettingsCard],
+  [OrdersCard, CartCard, ScanCard],
+  [BookingCard, FilesCard, PackageCard, TodayCard, FeedbackCard],
+];
 
 export function HomeExamples() {
-  // The other two sets, fetched in the browser's idle time (after about 1.5 s where there is no idle callback).
-  useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 1500));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(() => {
-      void loadCommerce();
-      void loadLifestyle();
-    });
-    return () => cancel(id);
-  }, []);
-
   return (
-    <Tabs defaultSelectedKey="app" className={styles.tabs}>
-      <div className={styles.switch} data-pagefind-ignore="all">
-        <p className="medo-text-caption medo-text-secondary" id="live-examples">
-          Live examples
-        </p>
-        <TabList aria-labelledby="live-examples">
-          <Tab id="app">App</Tab>
-          <Tab id="commerce">E-Commerce</Tab>
-          <Tab id="lifestyle">Lifestyle</Tab>
-        </TabList>
+    <ExampleSandbox className={c('rows')}>
+      {ROWS.map((row, i) => (
+        <div key={i} className={c('rows__row')} data-row={i + 1} {...(i === 2 && { inert: true, 'aria-hidden': true })}>
+          {row.map((Each, k) => (
+            <Each key={k} />
+          ))}
+        </div>
+      ))}
+    </ExampleSandbox>
+  );
+}
+
+/** The patterns of Create: every card in columns, with the table over the whole width between them. */
+export function Patterns() {
+  return (
+    <ExampleSandbox className={c('wall')}>
+      {[RevenueCard, CartCard, TeamCard, CustomerCard, ScanCard, SettingsCard].map((Each, i) => (
+        <Each key={i} />
+      ))}
+      <div className={c('wall__wide')}>
+        <OrdersCard />
       </div>
-      <TabPanel id="app" keepMounted={false} className={styles.panel}>
-        <ExampleSandbox>
-          <HomeApp />
-        </ExampleSandbox>
-      </TabPanel>
-      <TabPanel id="commerce" keepMounted={false} className={styles.panel}>
-        <ExampleSandbox>
-          <HomeCommerce />
-        </ExampleSandbox>
-      </TabPanel>
-      <TabPanel id="lifestyle" keepMounted={false} className={styles.panel}>
-        <ExampleSandbox>
-          <HomeLifestyle />
-        </ExampleSandbox>
-      </TabPanel>
-    </Tabs>
+      {[BookingCard, FilesCard, PackageCard, TodayCard, FeedbackCard].map((Each, i) => (
+        <Each key={i} />
+      ))}
+    </ExampleSandbox>
   );
 }

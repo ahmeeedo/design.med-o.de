@@ -64,6 +64,28 @@ export function Invoice() {
 }
 ```
 
+### Sums
+
+`variant="sums"` puts each amount at the end of its row. `isTotal` sets the total apart, `hint` explains a row and `note` stands below the total.
+
+```tsx
+import { DescriptionItem, DescriptionList } from '@med-o/ui/list';
+
+export function OrderSums() {
+  return (
+    <DescriptionList variant="sums">
+      <DescriptionItem term="Subtotal">€76.00</DescriptionItem>
+      <DescriptionItem term="Shipping" hint="Standard, 3 to 5 working days">
+        €4.90
+      </DescriptionItem>
+      <DescriptionItem term="Total" isTotal note="Includes 19% VAT: €12.92">
+        €80.90
+      </DescriptionItem>
+    </DescriptionList>
+  );
+}
+```
+
 ## Props
 
 <PropsTables />

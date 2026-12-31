@@ -6,7 +6,7 @@ component: Pagination
 status: beta
 storybookId: components-navigation-pagination--docs
 area: components
-order: 37
+order: 42
 group: Navigation
 keywords: [paging, pager, load more]
 ---
@@ -100,6 +100,11 @@ Pagination stands right below its list and is as wide as it. The range is at the
   <Variant title="As links" body="For websites. Every page has its own address, and the back button works."><PaginationLinks label="Search result pages" /></Variant>
   <Variant title="Few pages" body="Up to 7 pages all show. With one page nothing shows."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>
   <Variant title="Many pages" body="The bar always has seven places, so it does not jump."><Stack gap="content"><PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} /><PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} /></Stack></Variant>
+</Variants>
+
+<Variants layout="full">
+  <Variant title="Previous and next" body="At the end of a page that follows another one: docs, articles, the steps of a guide. Each link names the page it leads to."><PreviousNext previous={{ href: '#colors', title: 'Colors' }} next={{ href: '#typography', title: 'Typography' }} /></Variant>
+  <Variant title="Previous and next as cards" body="Each link is a card that is pressed as a whole. On a phone the cards stand below each other."><PreviousNext variant="cards" previous={{ href: '#colors', title: 'Colors' }} next={{ href: '#typography', title: 'Typography' }} /></Variant>
 </Variants>
 
 ### States

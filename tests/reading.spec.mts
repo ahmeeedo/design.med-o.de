@@ -37,7 +37,7 @@ for (const width of [1280, 1440, 1920]) {
 }
 
 test('one page title style on every page type', async ({ page }) => {
-  for (const url of ['/docs/components/button', '/docs/overview/getting-started', '/showcase', '/updates', '/imprint', '/nope']) {
+  for (const url of ['/docs/components/button', '/docs/overview/getting-started', '/imprint', '/nope']) {
     await page.setViewportSize(DESKTOP);
     await page.goto(url);
     expect(await fontSize(page, 'h1'), `${url} at desktop width`).toBe('48px');
@@ -226,14 +226,15 @@ test('a spec image keeps a readable size on a phone and scrolls', async ({ page 
 test('previous and next: the neighbor pages in sidebar order', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Previous and next page' });
   await page.goto('/docs/overview/getting-started');
-  await expect(nav.getByRole('link')).toHaveText(['Introduction', 'For designers']);
-  await expect(nav.getByRole('link', { name: 'For designers' })).toHaveAttribute('href', /\/docs\/overview\/for-designers\/?$/);
+  // Each link says its direction before the title, also to a screen reader: “Next: For designers”.
+  await expect(nav.getByRole('link')).toHaveText([/Previous: Introduction$/, /Next: For designers$/]);
+  await expect(nav.getByRole('link', { name: 'Next: For designers' })).toHaveAttribute('href', /\/docs\/overview\/for-designers\/?$/);
   // The first page of the docs has no previous one.
   await page.goto('/docs/overview/introduction');
-  await expect(nav.getByRole('link')).toHaveText(['Getting started']);
+  await expect(nav.getByRole('link')).toHaveText([/Next: Getting started$/]);
   // A tab is a part of its page: it links to the neighbor pages, not to the next tab.
   await page.goto('/docs/components/button/styling');
-  await expect(nav.getByRole('link')).toHaveText(['Stack', 'Icon Button']);
+  await expect(nav.getByRole('link')).toHaveText([/Previous: Stack$/, /Next: Copy Button$/]);
 });
 
 test('overviews: every page of an area is a card, on the page and in the sidebar', async ({ page }) => {
@@ -289,6 +290,28 @@ test('home: the two buttons stay on the site', async ({ page }) => {
   await page.getByRole('link', { name: 'Browse components' }).click();
   await expect(page).toHaveURL(/\/docs\/components$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components');
+});
+
+test('home: the chart of Revenue is one stop for the keyboard, and the arrow keys walk its points', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.medo-card', { has: page.getByRole('heading', { name: 'Revenue' }) }).first();
+  const chart = card.getByRole('slider', { name: 'Revenue per day' });
+  await chart.focus();
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Sun, €1,980');
+  // No point takes a stop of its own: a row of points was up to twelve stops, each too narrow to hit.
+  await expect(card.getByRole('button', { name: /^Mon, / })).toHaveCount(0);
+  await page.keyboard.press('ArrowLeft');
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Sat, €2,890');
+  // People who see the card read the same value in it.
+  await expect(card.getByText('€2,890', { exact: true })).toBeVisible();
+  await page.keyboard.press('Home');
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Mon, €1,420');
+  await page.keyboard.press('ArrowLeft');
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Mon, €1,420');
+  // A pointer shows the point it is nearest to: the middle of the chart is Thursday.
+  const box = (await chart.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Thu, €1,310');
 });
 
 test('migration: every breaking change says what to do, one section per version', async ({ page }) => {
@@ -352,7 +375,7 @@ test('playground: the settings are in the URL, a link opens them, Reset clears t
 test('token names copy their CSS variable', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/docs/components/dialog/styling');
-  await page.getByRole('button', { name: 'surface-raised copy as CSS variable' }).first().click();
+  await page.getByRole('button', { name: /^surface-raised as CSS variable/ }).first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('var(--medo-color-surface-raised)');
 });
 
@@ -397,9 +420,10 @@ test('a link in an example leads nowhere, also in what the example opens', async
   for (const link of await page.locator('[data-part="variant"] a[href]:not([data-heading-link])').all()) await link.click();
   expect(page.url()).toBe(url);
   expect(context.pages()).toHaveLength(1);
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Forgot password?' }).first().click();
-  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe('/');
+  // The cards of Home and Create are examples too. The patterns of Create show the one with a link.
+  await page.goto('/create/preview');
+  await page.getByRole('link', { name: 'Track package' }).first().click();
+  expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe('/create/preview');
 });
 
 test('every heading of a page has its own address, and a click copies it', async ({ page, context }) => {
@@ -423,13 +447,11 @@ test('the 404 page has the search and four ways on', async ({ page }) => {
 });
 
 test('the page holds on a low window, on a narrow phone and on a wide screen', async ({ page }) => {
-  // Home: the intro is never cut, however low the window is.
+  // Home: the intro shows whole in a low window, down to its two buttons. The examples follow below.
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.goto('/');
-  const last = await page.getByRole('tab', { name: 'Lifestyle' }).evaluate((element) => element.getBoundingClientRect().bottom);
-  // Measured second: the tabs arrive with the examples, after the page.
-  const hero = await page.locator('main > div').first().evaluate((element) => element.getBoundingClientRect().bottom);
-  expect(last).toBeLessThanOrEqual(hero);
+  const buttons = await page.getByRole('link', { name: 'Browse components' }).evaluate((element) => element.getBoundingClientRect().bottom);
+  expect(buttons).toBeLessThanOrEqual(650);
   // 320 px: all four tabs show, nothing scrolls sideways.
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/docs/components/button');
@@ -508,20 +530,6 @@ test('playground code: a component without content closes itself, and a function
   await expect(code).toHaveText('<Table>…</Table>');
   await page.goto('/docs/components/toast');
   await expect(code).toHaveCount(0);
-});
-
-test('updates: three releases in one sentence each, with the way to every change; a change in both packages stands once', async ({ page }) => {
-  await page.goto('/updates');
-  const releases = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: /^\d+\.\d+\.\d+$/ }) });
-  await expect(releases).toHaveCount(3);
-  for (const text of await releases.locator('.medo-text-body-lg').allInnerTexts()) expect(text).toMatch(/^[A-Z].*\.$/);
-  const link = releases.first().getByRole('link', { name: /changes? in/ });
-  const target = await link.getAttribute('href');
-  await link.click();
-  await expect(page).toHaveURL(new RegExp(`${target}$`));
-  const entries = await page.locator('section', { has: page.locator(`[id="${target!.split('#')[1]}"]`) }).last().getByRole('listitem').allInnerTexts();
-  expect(entries.length).toBeGreaterThan(0);
-  expect(new Set(entries).size).toBe(entries.length);
 });
 
 test('related pages: cards at the end of a page that has no Related section of its own, and only on its first tab', async ({ page }) => {

@@ -1,0 +1,83 @@
+---
+tab: styling
+excerpt: "The tokens behind the Stat and its parts: color, type, structure and sizes."
+---
+
+## Color
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Label, comparison | Text color | `text-secondary` |
+| Number | Text color | `text-primary` |
+| Text in place of the number | Text color | `text-secondary` |
+| Tile: outlined | Background | `surface-default` |
+| Tile: outlined | Border | `border-default` |
+| Tile: filled | Background | `surface-subtle` |
+| Icon | Background | `surface-brand-subtle` |
+| Icon | Color | `text-brand` |
+| Stat Group | Lines between the Stats | `border-default` |
+| Ring of a Meter: track | Stroke | `surface-subtle` |
+| Bar of a Bar List | Background | `surface-brand-muted` |
+
+The change is a Badge: green for good news, red for bad, gray for none. An arrow and a word say the same, so the color is never the only sign. The parts of a Category Bar and the lines of a Sparkline take the colors for data, `data-1` to `data-8`, in their order.
+
+## Typography
+
+Numbers use tabular figures.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Label | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Number (`sm`) | 20 px / 1.25 rem | Semibold (600) | `typography-heading-md` |
+| Number (`md`) | 30 px / 1.875 rem | Semibold (600) | `typography-heading-xl` |
+| Number (`lg`) | 36 px / 2.25 rem | Semibold (600) | `typography-display-md` |
+| Number, compact row | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Text in place of the number | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
+| Comparison | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
+| Value in a ring | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Row of a Bar List | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+An outlined tile in size `md`.
+
+<Measure
+  label="An outlined tile: 24 px of padding, an icon of 40 px and 16 px to the text."
+  lines={[
+    { kind: 'padding', target: '.medo-stat', side: 'top', token: 'space-6', place: 'right' },
+    { kind: 'size', target: '.medo-stat__icon', axis: 'block', token: 'size-control-md', place: 'left' },
+    { kind: 'gap', from: '.medo-stat__icon', to: '.medo-stat__body', axis: 'inline', token: 'space-4' },
+  ]}
+>
+  <StatTile />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Tile: outlined | Padding | 24 / 1.5 | `space-6` |
+| Tile: outlined | Border radius | 12 / 0.75 | `radius-lg` |
+| Tile: filled | Padding top, bottom | 16 / 1 | `space-4` |
+| Tile: filled | Padding start, end | 20 / 1.25 | `space-5` |
+| Tile: filled | Border radius | 8 / 0.5 | `radius-md` |
+| Icon | Size of its box | 40 / 2.5 | `size-control-md` |
+| Icon | Size | 20 / 1.25 | `space-5` |
+| Icon, text | Gap | 16 / 1 | `space-4` |
+| Label, number, change | Gap | 4 / 0.25 | `space-1` |
+| Area below the number | Margin above | 12 / 0.75 | `space-3` |
+| Stat Group | Padding between Stats | 24 / 1.5 | `space-6` |
+| Row of a Bar List | Min height | 32 / 2 | `space-8` |
+| Rows of a Bar List | Gap | 8 / 0.5 | `space-2` |
+
+The fill of a ring and the bars of a Bar List move to their value with `motion-spring-smooth`. With reduced motion they are there at once.
+
+## Sizes
+
+| Part | `sm` | `md` | `lg` |
+| --- | --- | --- | --- |
+| Number of a Stat | 20 px | 30 px | 36 px |
+| Bar of a Meter | 4 px | 8 px | None |
+| Ring of a Meter | 48 px (`space-12`) | 72 px | 96 px (`space-24`) |
+
+## Classes and states
+
+<ClassesAndStates />

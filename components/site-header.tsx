@@ -1,9 +1,10 @@
 /**
- * Site header (Figma Site/Header 10:2250): logo, the page links Showcase, Docs and Updates in the middle, and the
- * actions search, Give feedback, the theme select and resources (GitHub is one of them, and it stands in the footer). The theme select lives here, so every page has it,
- * not only the docs pages with a sidebar.
+ * Site header (Figma Site/Header 10:2250): logo, the page links Docs and Create in the middle, and the
+ * actions search, Give feedback, the theme switch and resources (GitHub is one of them, and it stands in the footer).
+ * The theme switch is the Theme Switch of the library as a button with a menu, its look for a full header. It lives
+ * here, so every page has it, not only the docs pages with a sidebar.
  *
- * Below 768 px the header keeps the logo and the theme select, and a bar floats at the bottom, in thumb reach: Menu,
+ * Below 768 px the header keeps the logo and the theme switch, and a bar floats at the bottom, in thumb reach: Menu,
  * Search and, on docs pages, On this page. The bar leaves while the page scrolls down and returns when it scrolls up
  * (the library's floating Bottom tab bar). Menu opens a sheet with what the mobile menu held before: the page links,
  * on docs pages a Contents | Resources switch with the docs tree, elsewhere the resources, and Give feedback pinned
@@ -19,6 +20,7 @@ import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { BottomTabBar, IconButton, NavItem, QuickSearchTrigger, SiteHeader as MedoSiteHeader, TabBarButton } from '@med-o/ui';
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
 import { List, Menu, Search } from 'lucide-react';
 import { FeedbackLink } from './feedback-link';
 import { useOutline } from './outline-store';
@@ -26,7 +28,7 @@ import { ResourcesMenu } from './resources-menu';
 import { OPEN_SEARCH } from './search-opener';
 import { PAGES, isWithin, type DocsArea } from './site-data';
 import { SiteLogo } from './site-logo';
-import { ThemeSelect } from './theme-select';
+import { THEME_KEY } from './theme';
 import styles from './site-header.module.css';
 
 const loadSearch = () => import('./site-search');
@@ -82,6 +84,8 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
     setSheet(which);
   };
   const closeSheet = () => setSheet(null);
+  // In the header of a phone the switch keeps its 40 px (medo-keep-size); the library draws its touch area larger.
+  const themeSwitch = <ThemeSwitch variant="menu" storageKey={THEME_KEY} className={`medo-keep-size ${styles.theme}`} />;
   const searchIcon = (className?: string) => (
     <IconButton variant="ghost" size="md" icon={<Search />} aria-label="Search" shortcut="Mod+K" className={className} onPress={openSearch} />
   );
@@ -105,11 +109,11 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
             {searchIcon(styles.icon)}
             <FeedbackLink className={styles.wide} />
             <FeedbackLink compact className={styles.narrow} />
-            <ThemeSelect className={styles.theme} />
+            {themeSwitch}
             <ResourcesMenu className={styles.resources} />
           </>
         }
-        compactActions={<ThemeSelect className={styles.theme} />}
+        compactActions={themeSwitch}
         compactMenu={false}
       >
         {PAGES.map((page) => (

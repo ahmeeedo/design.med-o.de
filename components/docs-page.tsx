@@ -20,7 +20,7 @@ import styles from '../app/docs/docs.module.css';
 import { componentGroups } from './area-overview';
 import { RECENT, getVersions, isBreaking } from './changelog';
 import { checkSections } from './content-schema';
-import type { DocPage } from './docs-content';
+import { mdxOf, type DocPage } from './docs-content';
 import { remarkExampleCode } from './example-frames';
 import { DocsHero, type DocsHeroProps } from './docs-hero';
 import { DocsOutline } from './docs-outline';
@@ -85,7 +85,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
   const usedBlocks: string[] = [];
   // Live examples stand on the Guidelines tab of a component and on a pattern; scripts/example-code.mjs has written their code.
   const examplePage = doc.type === 'component' && doc.tab?.slug === 'guidelines' ? doc.slug : doc.type === 'task' || doc.type === 'screen' ? `pattern-${doc.slug}` : undefined;
-  const { default: Content } = await evaluate(doc.file, {
+  const { default: Content } = await evaluate(mdxOf(doc), {
     ...runtime,
     remarkPlugins: [remarkGfm, ...(examplePage ? [[remarkExampleCode, { page: examplePage }] as [typeof remarkExampleCode, { page: string }]] : [])],
     rehypePlugins: [rehypeCodeMeta, [rehypeSections, { headings, outline, blocks: Object.keys(DATA_BLOCKS), usedBlocks }]],

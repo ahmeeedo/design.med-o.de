@@ -1,0 +1,78 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of the Note, for the people who build with it."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The text is the child. `kind` says what the reader should do with it.
+
+```tsx
+import { Note } from '@med-o/ui/note';
+
+export function ExportTip() {
+  return <Note kind="tip">Export the table as CSV to open it in a spreadsheet.</Note>;
+}
+```
+
+### A title of your own
+
+Without `title` the kind is the title. With one, screen readers hear the kind first: “Warning: Before you update”.
+
+```tsx
+import { Note } from '@med-o/ui/note';
+
+export function UpdateWarning() {
+  return (
+    <Note kind="warning" title="Before you update">
+      Export your data first. The update changes the format of the files.
+    </Note>
+  );
+}
+```
+
+### More than a sentence
+
+Paragraphs, links, inline code and a short list keep their distances inside a Note.
+
+```tsx
+import { Code } from '@med-o/ui/code';
+import { Link } from '@med-o/ui/link';
+import { Note } from '@med-o/ui/note';
+
+export function TokenNote() {
+  return (
+    <Note title="Two packages">
+      <p>
+        The styles come from <Code>@med-o/design-tokens</Code>, the components from <Code>@med-o/ui</Code>.
+      </p>
+      <ul>
+        <li>Update both together.</li>
+        <li>
+          Read the <Link href="/changelog">changelog</Link> first.
+        </li>
+      </ul>
+    </Note>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- The built-in titles follow the language of the app: “Note”, “Tip”, “Warning”, “Caution”.
+- `hideTitle` hides the title from the eye only. Screen readers still hear the kind.
+- A Note takes no buttons. For a message with actions, use an Alert.
+
+<StorybookCard />

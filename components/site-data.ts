@@ -23,9 +23,8 @@ export interface DocsArea {
 
 /** Page links in the header and the mobile menu. Home has none: the logo leads there. */
 export const PAGES: (SiteLink & { match: string })[] = [
-  { label: 'Showcase', href: '/showcase', match: '/showcase' },
   { label: 'Docs', href: '/docs/overview/introduction', match: '/docs' },
-  { label: 'Updates', href: '/updates', match: '/updates' },
+  { label: 'Create', href: '/create', match: '/create' },
 ];
 
 export const STORYBOOK_URL = 'https://storybook.med-o.de';

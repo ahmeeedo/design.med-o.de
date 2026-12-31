@@ -1,0 +1,144 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Stat, Stat Group, Meter, Bar List, Category Bar, Tracker and Sparkline."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A number is formatted for the language of the page. `formatOptions` says how.
+
+```tsx
+import { Stat } from '@med-o/ui/stat';
+
+export function Revenue({ total }: { total: number }) {
+  return <Stat label="Revenue" value={total} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }} change="+8.2%" trend="up" comparison="from last week" />;
+}
+```
+
+### Tiles at the start of a page
+
+```tsx
+import { Grid } from '@med-o/ui/layout';
+import { Stat } from '@med-o/ui/stat';
+
+export function Today() {
+  return (
+    <Grid minItemSize="var(--medo-size-width-md)">
+      <Stat variant="outlined" label="Open orders" value={312} change="+12" trend="up" comparison="from yesterday" />
+      <Stat variant="outlined" label="Returns" value={18} change="-4" trend="down" tone="positive" comparison="from last week" />
+      <Stat variant="outlined" label="Average order" value={40} formatOptions={{ style: 'currency', currency: 'EUR' }} />
+    </Grid>
+  );
+}
+```
+
+### Loading, empty and failed
+
+`isLoading` shows a placeholder. Without a value the Stat says that there is no data yet. `errorMessage` stands in place of the number, with a way out.
+
+```tsx
+import { Button } from '@med-o/ui/button';
+import { Stat } from '@med-o/ui/stat';
+
+export function OpenOrders({ count, isLoading, hasFailed, onRetry }: { count: number | null; isLoading: boolean; hasFailed: boolean; onRetry: () => void }) {
+  return (
+    <Stat
+      label="Open orders"
+      value={count}
+      isLoading={isLoading}
+      errorMessage={hasFailed ? 'Could not load' : undefined}
+      errorAction={
+        <Button variant="text" size="sm" onPress={onRetry}>
+          Try again
+        </Button>
+      }
+    />
+  );
+}
+```
+
+### A number with what explains it
+
+The children of a Stat stand below the number: a Meter, a Category Bar, a Sparkline.
+
+```tsx
+import { Meter } from '@med-o/ui/meter';
+import { Sparkline } from '@med-o/ui/sparkline';
+import { Stat } from '@med-o/ui/stat';
+
+export function Storage() {
+  return (
+    <Stat label="Storage used" value={0.64} formatOptions={{ style: 'percent' }}>
+      <Meter aria-label="Storage used" value={64} showValue={false} description="6.4 of 10 GB" />
+    </Stat>
+  );
+}
+
+export function WeekRevenue({ days }: { days: number[] }) {
+  return (
+    <Stat label="This week" value={days.reduce((sum, day) => sum + day, 0)} formatOptions={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }}>
+      <Sparkline values={days} />
+    </Stat>
+  );
+}
+```
+
+### A ranking and the parts of a whole
+
+```tsx
+import { BarList } from '@med-o/ui/bar-list';
+import { CategoryBar } from '@med-o/ui/category-bar';
+import { Stack } from '@med-o/ui/layout';
+
+const PAGES = [
+  { label: '/pricing', value: 4820, href: '/analytics/pricing' },
+  { label: '/features', value: 3110, href: '/analytics/features' },
+  { label: '/about', value: 640, href: '/analytics/about' },
+];
+
+const SOURCES = [
+  { label: 'Direct', value: 4200 },
+  { label: 'Search', value: 3100 },
+  { label: 'Newsletter', value: 1400 },
+];
+
+export function Visits() {
+  return (
+    <Stack gap="group">
+      <BarList label="Top pages" valueLabel="Views" items={PAGES} />
+      <CategoryBar aria-label="Visits by source" items={SOURCES} />
+    </Stack>
+  );
+}
+```
+
+### A state over time
+
+```tsx
+import { Tracker, type TrackerItem } from '@med-o/ui/tracker';
+
+export function Uptime({ days }: { days: TrackerItem[] }) {
+  return <Tracker aria-label="Uptime, last 30 days" items={days} startLabel="30 days ago" endLabel="Today" />;
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- `tone` follows `trend`: up is good, down is bad. Set it when down is good news, as with returns or costs.
+- 0 is a value. Only `null` or no value at all shows “No data yet”.
+- A Meter has no thresholds. The product sets `tone`, such as `warning` when storage runs out.
+- The parts of a Category Bar take the colors for data in their order. Keep the order, so a part keeps its color.
+
+<StorybookCard />

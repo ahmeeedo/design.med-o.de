@@ -53,32 +53,30 @@ export function ProjectKey() {
 }
 ```
 
+### A password
+
+`type="password"` brings the button that shows the password, and a note when Caps Lock is on.
+
+```tsx
+import { TextField } from '@med-o/ui/text-field';
+
+export function Password() {
+  return <TextField label="Password" name="password" type="password" autoComplete="current-password" />;
+}
+```
+
 ### With a button inside
 
-`InputAction` stands at the end of the field.
+`InputAction` stands at the end of the field. Its name says what a press does.
 
 ```tsx
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { X } from 'lucide-react';
 import { InputAction, TextField } from '@med-o/ui/text-field';
 
-export function Password() {
-  const [isShown, setShown] = useState(false);
-  return (
-    <TextField
-      label="Password"
-      name="password"
-      type={isShown ? 'text' : 'password'}
-      autoComplete="current-password"
-      trailing={
-        <InputAction
-          icon={isShown ? <EyeOff /> : <Eye />}
-          aria-label={isShown ? 'Hide password' : 'Show password'}
-          onPress={() => setShown(!isShown)}
-        />
-      }
-    />
-  );
+export function SearchTerm() {
+  const [term, setTerm] = useState('');
+  return <TextField label="Search term" value={term} onChange={setTerm} trailing={term ? <InputAction icon={<X />} aria-label="Clear" onPress={() => setTerm('')} /> : undefined} />;
 }
 ```
 

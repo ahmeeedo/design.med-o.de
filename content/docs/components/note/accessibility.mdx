@@ -1,0 +1,35 @@
+---
+tab: accessibility
+excerpt: What the Note does for accessibility, why it has no keys and how it is tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable focus={false} />
+
+A link inside the text keeps its own place in the tab order.
+
+## For designers
+
+- Choose the kind by what the reader should do, not by how loud it should look.
+- Keep the kind in the title or write a title that says the same. The color alone tells nobody.
+- Use few notes. When every paragraph has one, nobody reads them.
+- Use an Alert for a message people have to notice at once. Nobody hears a Note when the page loads.
+
+## For developers
+
+- Leave the role as it is. A Note is not a landmark and not a live region.
+- Keep `hideTitle` for short remarks. The kind is still read.
+- Write the title in the language of the page, or leave it to the built-in text.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

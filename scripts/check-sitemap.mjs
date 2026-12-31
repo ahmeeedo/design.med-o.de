@@ -1,12 +1,13 @@
 /**
  * Sitemap check: out/sitemap.xml must list every page of the static export, and nothing else. Pages are the HTML files
- * in out/ as scripts/out-files.mjs finds them, without 404.html, the search index (pagefind/) and the screens of the patterns (screens/, not for search engines), mapped to their clean
+ * in out/ as scripts/out-files.mjs finds them, without 404.html, the search index (pagefind/), the screens of the
+ * patterns (screens/) and the pages inside the preview of Create (both not for search engines), mapped to their clean
  * URL. The check fails with the differences in both directions, and when out/robots.txt does not name the sitemap.
  * Run it after `npm run build`. Node's own modules only, so CI runs it without npm ci.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OUT, listPages, pageUrl } from './out-files.mjs';
+import { OUT, isPreview, listPages, pageUrl } from './out-files.mjs';
 
 const NOT_LISTED = new Set(['404.html']);
 
@@ -20,7 +21,7 @@ const urls = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>\s*([^<]+?)\s*
 const origins = new Set(urls.map((url) => url.origin));
 const listed = urls.map((url) => decodeURIComponent(url.pathname));
 const pages = listPages()
-  .filter((file) => !NOT_LISTED.has(file) && !file.startsWith('pagefind/') && !file.startsWith('screens/'))
+  .filter((file) => !NOT_LISTED.has(file) && !file.startsWith('pagefind/') && !file.startsWith('screens/') && !isPreview(file))
   .map(pageUrl);
 
 const problems = [];

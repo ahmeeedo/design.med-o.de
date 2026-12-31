@@ -1,0 +1,68 @@
+---
+tab: styling
+excerpt: "The tokens behind a key and a shortcut: the three looks, type, structure and sizes."
+---
+
+## Color
+
+A Key is not interactive, so it has no hover, pressed, focus or disabled colors.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Key: boxed | Background | `surface-subtle` |
+| Key: boxed | Border | `border-default` |
+| Key: boxed | Text color | `text-primary` |
+| Key: plain | Text color | `text-secondary` |
+| Key: inverse | Background | `state-hover-inverse` |
+| Key: inverse | Text color | `text-inverse` |
+| Then | Text color | `text-secondary` |
+| Then: inverse | Text color | `text-inverse-secondary` |
+
+In the high contrast mode of the operating system an inverse key gets a border, so its shape stays visible.
+
+## Typography
+
+A key never wraps. A shortcut stays in one line.
+
+| Element | Font size | Font weight | Token |
+| --- | --- | --- | --- |
+| Key (`md`) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Key (`sm`) | 12 px / 0.75 rem | Bold (700) | `typography-label-sm-strong` |
+| Key, plain (`md`) | 14 px / 0.875 rem | Medium (500) | `typography-label-md` |
+| Key, plain (`sm`) | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+| Then | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
+
+## Structure
+
+Size `md`. Height and padding are fixed; the width follows the label and is never less than the height.
+
+<Measure
+  label="A key in size md: 24 px high, 4 px to the next key."
+  lines={[
+    { kind: 'size', target: '.medo-key', axis: 'block', token: 'size-icon-lg', place: 'left' },
+    { kind: 'gap', from: '.medo-key:first-child', to: '.medo-key:last-child', axis: 'inline', token: 'space-1' },
+  ]}
+>
+  <Shortcut keys="Mod+K" />
+</Measure>
+
+| Element | Property | px / rem | Token |
+| --- | --- | --- | --- |
+| Key | Height, min width | 24 / 1.5 | `size-icon-lg` |
+| Key: boxed, inverse | Padding start, end | 6 / 0.375 | `space-1-5` |
+| Key: boxed, inverse | Border radius | 4 / 0.25 | `radius-sm` |
+| Key: boxed | Border width | 1 / 0.0625 | `border-width-thin` |
+| Shortcut | Gap | 4 / 0.25 | `space-1` |
+
+A plain key has no box, so it has no padding and no radius.
+
+## Sizes
+
+| Size | Height | Padding | Label |
+| --- | --- | --- | --- |
+| `sm` | 20 px (`size-icon-md`) | 4 px (`space-1`) | `label-sm-strong` |
+| `md` | 24 px (`size-icon-lg`) | 6 px (`space-1-5`) | `label-md-strong` |
+
+## Classes and states
+
+<ClassesAndStates />

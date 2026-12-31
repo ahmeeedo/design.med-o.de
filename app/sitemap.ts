@@ -15,8 +15,7 @@ export const dynamic = 'force-static';
 /** Pages outside the docs, with the source file that dates them. The legal pages are dated by their text. */
 const PAGES = [
   { path: '/', source: 'app/page.tsx' },
-  { path: '/showcase', source: 'app/showcase/page.tsx' },
-  { path: '/updates', source: 'app/updates/page.tsx' },
+  { path: '/create', source: 'app/create/page.tsx' },
   { path: '/imprint', source: 'content/legal/imprint.mdx' },
   { path: '/privacy', source: 'content/legal/privacy.mdx' },
 ];

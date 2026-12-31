@@ -1,0 +1,119 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Site Footer, Footer Group and Footer Link."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+The copyright and the legal links make the footer of one line.
+
+```tsx
+import { FooterLink, SiteFooter } from '@med-o/ui/site-footer';
+
+export function Footer() {
+  return (
+    <SiteFooter
+      copyright="© 2026 Harbor"
+      legal={
+        <>
+          <FooterLink href="/imprint">Imprint</FooterLink>
+          <FooterLink href="/privacy">Privacy</FooterLink>
+        </>
+      }
+    />
+  );
+}
+```
+
+### A logo and a row of links
+
+```tsx
+import { FooterLink, SiteFooter } from '@med-o/ui/site-footer';
+import { ThemeSwitch } from '@med-o/ui/theme-switch';
+
+export function Footer() {
+  return (
+    <SiteFooter
+      logo={
+        <a href="/" aria-label="Harbor home">
+          Harbor
+        </a>
+      }
+      links={
+        <>
+          <FooterLink href="/product">Product</FooterLink>
+          <FooterLink href="/pricing">Pricing</FooterLink>
+          <FooterLink href="/contact">Contact</FooterLink>
+        </>
+      }
+      copyright="© 2026 Harbor"
+      legal={
+        <>
+          <FooterLink href="/imprint">Imprint</FooterLink>
+          <FooterLink href="/privacy">Privacy</FooterLink>
+        </>
+      }
+      actions={<ThemeSwitch />}
+    />
+  );
+}
+```
+
+### Groups of links
+
+`FooterGroup`s as children make the large footer. On a phone each group opens and closes.
+
+```tsx
+import { FooterGroup, FooterLink, SiteFooter } from '@med-o/ui/site-footer';
+
+export function Footer() {
+  return (
+    <SiteFooter
+      logo={
+        <a href="/" aria-label="Harbor home">
+          Harbor
+        </a>
+      }
+      description="Shipping for small shops, from the label to the door."
+      copyright="© 2026 Harbor"
+      legal={
+        <>
+          <FooterLink href="/imprint">Imprint</FooterLink>
+          <FooterLink href="/privacy">Privacy</FooterLink>
+        </>
+      }
+      contentSize="xl"
+    >
+      <FooterGroup title="Product">
+        <FooterLink href="/features">Features</FooterLink>
+        <FooterLink href="/pricing">Pricing</FooterLink>
+      </FooterGroup>
+      <FooterGroup title="Company">
+        <FooterLink href="/about">About</FooterLink>
+        <FooterLink href="/jobs">Jobs</FooterLink>
+      </FooterGroup>
+    </SiteFooter>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- Put the footer after `<main>`, not inside it. Only there it is the landmark screen readers look for.
+- The size follows what you pass. With groups, leave `links` out.
+- `contentSize` lines the footer up with a `Container` of the same size.
+- A link to another website gets `external`.
+
+<StorybookCard />

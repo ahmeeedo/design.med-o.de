@@ -1,0 +1,32 @@
+---
+tab: accessibility
+excerpt: What Copy Button and Copy Value do for accessibility, their keys and how they are tested.
+---
+
+## Built in
+
+<A11yNotes />
+
+## Keyboard
+
+<KeyboardTable />
+
+## For designers
+
+- Put the button beside the value. People should see what they copy.
+- With several copy buttons on a page, plan a name for each: “Copy link”, “Copy key”.
+- Do not add a toast. Two answers to one press are one too many.
+
+## For developers
+
+- Give an icon button a name of its own with `aria-label` when a page has more than one.
+- Keep the name of the button stable. “Copied” is announced by itself and must not replace the name.
+- Do not copy on focus or on hover. Only a press copies.
+
+## Test results
+
+<TestingStatus />
+
+## Test with a screen reader
+
+<ScreenReaderSteps />

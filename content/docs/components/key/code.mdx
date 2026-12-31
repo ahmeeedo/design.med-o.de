@@ -1,0 +1,96 @@
+---
+tab: code
+excerpt: "Import, examples and every prop of Key and Shortcut, for the people who build with them."
+---
+
+## Import
+
+<ImportCode />
+
+## Parts
+
+<PartsTable />
+
+## Usage
+
+A `Key` takes what is printed on the key as its child.
+
+```tsx
+import { Key } from '@med-o/ui/key';
+
+export function CloseHint() {
+  return (
+    <p>
+      Press <Key>Esc</Key> to close.
+    </p>
+  );
+}
+```
+
+### A shortcut
+
+Write the keys in the syntax of `aria-keyshortcuts`. “Mod” is the Command key on Apple devices and Ctrl everywhere else, so one text fits every keyboard.
+
+```tsx
+import { Shortcut } from '@med-o/ui/key';
+
+export function SearchHint() {
+  return (
+    <p>
+      Open the search with <Shortcut keys="Mod+K" />.
+    </p>
+  );
+}
+```
+
+### Keys one after the other
+
+A list is a sequence. The word “then” stands between its keys.
+
+```tsx
+import { Shortcut } from '@med-o/ui/key';
+
+export function DashboardHint() {
+  return <Shortcut keys={['G', 'D']} />;
+}
+```
+
+### A list of shortcuts
+
+```tsx
+import { Shortcut } from '@med-o/ui/key';
+import { Stack } from '@med-o/ui/layout';
+
+const SHORTCUTS = [
+  { action: 'Open the search', keys: 'Mod+K' },
+  { action: 'Save', keys: 'Mod+S' },
+  { action: 'Go to the dashboard', keys: ['G', 'D'] },
+];
+
+export function ShortcutList() {
+  return (
+    <ul>
+      {SHORTCUTS.map(({ action, keys }) => (
+        <li key={action}>
+          <Stack direction="horizontal" justify="between" align="center">
+            {action}
+            <Shortcut keys={keys} />
+          </Stack>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+## Props
+
+<PropsTables />
+
+## Notes
+
+- A Key only shows a shortcut. Your app has to listen for it.
+- On the server a Shortcut shows Ctrl for “Mod”. On an Apple device it changes to the Command key when the page is ready.
+- To tell screen readers that a button has a shortcut, set `shortcut` on the Icon Button or `aria-keyshortcuts` yourself.
+
+<StorybookCard />

@@ -6,7 +6,7 @@ component: Code Block
 status: experimental
 storybookId: components-data-display-code-block--docs
 area: components
-order: 45
+order: 51
 group: Data display
 keywords: [code snippet, syntax highlighting, copy code]
 ---
@@ -81,7 +81,7 @@ A Code Block fills its container. Title, tabs and code start on one line.
 | Title | `label-sm` | The path of the file: “app/layout.tsx”. Without a file the tool: “Terminal”. |
 | Code | `code-sm` | Complete and short, so it works after copying. No real data. |
 | Tab | `label-md` | The version, 1–2 words: “npm”. |
-| Copy button | `label-md` | Built in: “Copy”, then “Copied”. |
+| Copy button | `label-md` | Built in: “Copy”, then “Copied”. When the browser refuses, it says “Not copied”. |
 
 <DoDont>
   <Do caption="Show everything the code needs to work.">
@@ -109,6 +109,6 @@ A Code Block has no states of its own.
 <Grid minItemSize="var(--medo-size-width-lg)">
   <RelatedComponent component="Inline Code" subtitle="Marks a name or a value in a sentence." />
   <RelatedComponent component="Tabs" subtitle="Switch between views of the same thing." />
-  <RelatedComponent component="Button" subtitle="Runs an action, such as copying." />
+  <RelatedComponent component="Copy Button" subtitle="Copies one value, such as a link or a key." />
   <RelatedComponent component="Image & Media" subtitle="Shows a screenshot, when code does not help." />
 </Grid>

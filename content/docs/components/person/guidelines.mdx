@@ -1,0 +1,125 @@
+---
+title: Person
+excerpt: Shows a person in one line, with the picture, the name and a second line when it helps.
+type: component
+component: Person
+status: beta
+storybookId: components-data-display-person--docs
+area: components
+order: 59
+group: Data display
+keywords: [user, member, author, byline, assignee, owner, profile, identity]
+---
+
+## Playground
+
+<Playground />
+
+## Overview
+
+A Person shows who something belongs to: the picture, the name and, from the medium size on, one more line.
+
+It takes the width its text needs and never more than its place. A name that does not fit is cut off with three dots.
+
+<UsageWhen />
+
+## Layout
+
+### Anatomy
+
+<Anatomy
+  label="A person: a round picture with the initials LM, the name Lea Meyer and the line Product designer below it."
+  parts={[
+    { target: '.medo-avatar', name: 'Picture', text: 'An Avatar: a photo, or the initials on a color of their own.', side: 'left' },
+    { target: '.medo-person__name', name: 'Name', text: 'The full name of the person or the organization.' },
+    { target: '.medo-person__description', name: 'Second line (optional)', text: 'One short fact: a role, an address, a time.', side: 'bottom' },
+  ]}
+>
+  <Person name="Lea Meyer" description="Product designer" />
+</Anatomy>
+
+### Sizes
+
+`md` is the default. Use one size in a list or a table.
+
+<Measure
+  label="The three sizes below each other: pictures of 24, 32 and 40 px."
+  lines={[
+    { kind: 'size', target: '.medo-person--sm .medo-avatar', axis: 'block', token: 'space-6' },
+    { kind: 'size', target: '.medo-person--md .medo-avatar', axis: 'block', token: 'space-8' },
+    { kind: 'size', target: '.medo-person--lg .medo-avatar', axis: 'block', token: 'space-10' },
+  ]}
+>
+  <PersonSizes />
+</Measure>
+
+| Size | Picture | Lines | Use for |
+| --- | --- | --- | --- |
+| `sm` | 24 px | The name | A table row, a menu, a tight list. |
+| `md` | 32 px | The name and one more | The default: a list, a card, a byline. |
+| `lg` | 40 px | The name and one more | The head of a profile or of a card. |
+
+### Alignment and spacing
+
+<Measure
+  label="12 px between the picture and the text."
+  lines={[
+    { kind: 'gap', from: '.medo-avatar', to: '.medo-person__text', axis: 'inline', token: 'space-3' },
+  ]}
+>
+  <Person name="Lea Meyer" description="Product designer" />
+</Measure>
+
+| Element | Distance | Token |
+| --- | --- | --- |
+| Picture and text | 12 px, in `sm` 8 px | `space-3`, `space-2` |
+| Name and second line | None | None |
+
+- The picture stands in the middle of the height of the text.
+- In a table every Person starts at the same edge, so the pictures form a column.
+
+## Content
+
+| Element | Text style | Rule |
+| --- | --- | --- |
+| Name | `label-md-strong`, in `sm` `label-md`, in `lg` `label-lg-strong` | The full name as the person writes it. No title, no “Mr” or “Ms”. |
+| Second line | `caption`, in `lg` `body-sm` | One fact that tells people apart or says what to expect: a role, an address, a time. |
+
+<DoDont>
+  <Do caption="One fact in the second line.">
+    <Person name="Sam Klein" description="Editor" />
+  </Do>
+  <Dont caption="Several facts do not fit into one line. Show them in a List Row or a Card.">
+    <PersonCrowded />
+  </Dont>
+</DoDont>
+
+## Variants and states
+
+<Variants>
+  <Variant title="Small" body="The picture and the name in one line, for a table row or a menu."><Person name="Lea Meyer" size="sm" /></Variant>
+  <Variant title="Medium" body="The default, with a second line when it helps."><Person name="Lea Meyer" description="Product designer" /></Variant>
+  <Variant title="Large" body="For the head of a profile or of a card."><Person name="Lea Meyer" description="Product designer" size="lg" /></Variant>
+  <Variant title="With a status" body="A dot on the picture says whether the person is there. Screen readers hear it after the name."><Person name="Jonas Becker" description="Support" status="online" /></Variant>
+  <Variant title="An organization" body="A square picture for a company, a team or a workspace."><Person name="Harbor Logistics" description="12 members" shape="square" /></Variant>
+  <Variant title="As a link" body="The whole person leads to a profile. The name gets a line below it under the pointer."><Person name="Mara Lind" description="mara@example.com" href="#profile" /></Variant>
+  <Variant title="A long name" body="With too little room the name ends in three dots. It is still read in full."><PersonNarrow /></Variant>
+</Variants>
+
+### States
+
+Only a Person that is a link has states.
+
+<States>
+  <State name="Default" text="Looks like a Person that is no link."><Person name="Mara Lind" description="mara@example.com" href="#profile" /></State>
+  <State name="Hover" text="The name gets a line below it. Touch has no hover." target=".medo-person"><Person name="Mara Lind" description="mara@example.com" href="#profile" /></State>
+  <State name="Focus" text="A ring around the whole person shows where the keyboard is." target=".medo-person"><Person name="Mara Lind" description="mara@example.com" href="#profile" /></State>
+</States>
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <RelatedComponent component="Avatar" subtitle="The picture alone, or several in a group." />
+  <RelatedComponent component="List View" subtitle="A row that is pressed as a whole and holds more than a name." />
+  <RelatedComponent component="Table" subtitle="Shows a Person in a cell." />
+</Grid>
