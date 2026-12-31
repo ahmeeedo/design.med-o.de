@@ -1,6 +1,6 @@
 /*
- * Home: the intro in the middle of the page, then the live examples in rows, then the way to Create over the last,
- * fading row. <main> starts under the header (one header height up, the same amount more padding), so the aurora
+ * Home: the intro in the middle of the page, then the live examples as a wall, then the way to Create below its
+ * fading end. <main> starts under the header (one header height up, the same amount more padding), so the aurora
  * backdrop (gradient/aurora) runs through the translucent header too. Below 640 px the headline steps down to
  * display-md and the two actions take the whole width.
  */
@@ -46,13 +46,12 @@
   padding-inline: var(--medo-layout-margin);
 }
 
-/* The way on stands over the lower part of the fading row. */
+/* The way on stands below the wall, where its last cards have faded out. */
 .more {
-  position: relative;
   display: grid;
   gap: var(--medo-space-5);
   justify-items: center;
-  margin-block-start: calc(-1 * var(--medo-space-8));
+  margin-block-start: var(--medo-space-6);
   padding-block-end: var(--medo-space-16);
   text-align: center;
 }

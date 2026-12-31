@@ -1,112 +1,89 @@
 /*
- * The cards of Home and of the patterns in Create (home-cards.tsx): the rows of Home and the small parts the cards
- * draw themselves. Tokens only.
+ * The cards of Home and of the patterns in Create (home-cards.tsx): the wall they stand in (wall.tsx) and the small
+ * parts the cards draw themselves. Tokens only.
  */
 
-/* The patterns of Create: columns of size-width-xl (320 px) that the cards fill one after the other. */
+/* The wall is its own container: the number of lanes follows the room it has, on Home and in the frame of Create. */
+.wall-box {
+  container-type: inline-size;
+}
 .wall {
-  columns: var(--medo-size-width-xl);
-  column-gap: var(--medo-layout-gap-items);
-}
-.wall > * {
-  break-inside: avoid;
-  margin-block-end: var(--medo-layout-gap-items);
-}
-.wall__wide {
-  column-span: all;
-}
-
-/* Home: three rows with a different number of cards. Cards of a row are equally tall; the last row fades out. */
-.rows {
+  --_lanes: 1;
   display: grid;
+  grid-template-columns: repeat(var(--_lanes), minmax(0, 1fr));
   gap: var(--medo-layout-gap-items);
+  align-items: start;
 }
-.rows__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--medo-layout-gap-items);
-}
-.rows__row > * {
+.wall__cell {
   min-inline-size: 0;
 }
-.rows__row > :nth-child(n + 2) {
-  display: none;
+@container (min-width: 40rem) {
+  .wall {
+    --_lanes: 2;
+  }
+  /* The table takes two lanes, the last two, and stands at the top: no card ends above it, so no hole opens. */
+  .wall__cell[data-wide] {
+    grid-column: -3 / -1;
+    grid-row-start: 1;
+  }
 }
-.rows__row[data-row="2"] > :first-child {
-  display: none;
+@container (min-width: 60rem) {
+  .wall {
+    --_lanes: 3;
+  }
 }
-.rows__row[data-row="2"] > :nth-child(2) {
-  display: flex;
+@container (min-width: 80rem) {
+  .wall {
+    --_lanes: 4;
+  }
 }
-.rows__row[data-row="3"] {
-  max-block-size: var(--medo-size-width-md);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    var(--medo-color-text-primary) 10%,
-    transparent 80%
+@container (min-width: 104rem) {
+  .wall {
+    --_lanes: 5;
+  }
+}
+@container (min-width: 128rem) {
+  .wall {
+    --_lanes: 6;
+  }
+}
+
+/*
+ * Packed, once the cards are measured (wall.tsx): thin rows without a gap, and a card spans its height and one gap.
+ * The grid puts each card into the first free place, which is the top of the shortest lane.
+ */
+.wall[data-lanes]:not([data-lanes="1"]) {
+  grid-auto-rows: var(--medo-space-0-5);
+  row-gap: 0;
+  /* The gap below the last cards belongs to no card. */
+  margin-block-end: calc(-1 * var(--medo-layout-gap-items));
+}
+.wall[data-lanes]:not([data-lanes="1"]) > .wall__cell {
+  grid-row-end: span var(--_rows, 1);
+}
+
+/*
+ * Home shows the top of the wall. The frame may take this much room (80rem, two cards and the table); the wall ends
+ * inside it, a little below a card that is whole. Cards that reach over the end fade out from their own top.
+ */
+.wall-cut {
+  max-block-size: calc(2 * var(--medo-size-width-5xl));
+  overflow-x: visible;
+  overflow-y: clip;
+}
+/* The fade drops fast at first: a tall card that fades reads as a picture near its top already, not only at its end. */
+.wall__cell[data-fade] {
+  --_mask: linear-gradient(
+    var(--medo-color-text-primary),
+    color-mix(in srgb, var(--medo-color-text-primary) 50%, transparent) calc(0.3 * var(--_fade)),
+    transparent var(--_fade)
   );
-  mask-image: linear-gradient(
-    var(--medo-color-text-primary) 10%,
-    transparent 80%
-  );
-  pointer-events: none;
+  -webkit-mask-image: var(--_mask);
+  mask-image: var(--_mask);
   user-select: none;
 }
-@media (min-width: 40em) {
-  .rows__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .rows__row > :nth-child(2) {
-    display: flex;
-  }
-  .rows__row[data-row="2"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rows__row[data-row="2"] > :first-child {
-    display: flex;
-  }
-  .rows__row[data-row="2"] > :nth-child(2) {
-    display: none;
-  }
-}
-@media (min-width: 60em) {
-  .rows__row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .rows__row > :nth-child(3) {
-    display: flex;
-  }
-  .rows__row[data-row="2"] {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-  .rows__row[data-row="2"] > :nth-child(2) {
-    display: flex;
-  }
-  .rows__row[data-row="2"] > :nth-child(3) {
-    display: none;
-  }
-}
-@media (min-width: 80em) {
-  .rows__row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .rows__row > :nth-child(4) {
-    display: flex;
-  }
-  .rows__row[data-row="2"] {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .rows__row[data-row="2"] > :nth-child(3) {
-    display: flex;
-  }
-}
-@media (min-width: 110em) {
-  .rows__row[data-row="3"] {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .rows__row[data-row="3"] > :nth-child(5) {
-    display: flex;
-  }
+.wall__cell[data-fade="out"] {
+  visibility: hidden;
 }
 
 /* Parts of the cards. */
