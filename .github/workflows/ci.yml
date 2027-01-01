@@ -26,7 +26,9 @@
 #   lighthouse Lighthouse on mobile for one page per type, with the scores and LCP in the summary and the reports in
 #            the "lighthouse" artifact. Red = accessibility, best practices or SEO below 100 on a page. Performance
 #            below 95 and LCP over 2.5 s only warn until images show before hydration (the library Image).
-# “Deploy” starts only when all of them passed for a push to main. The job names are the required checks of main.
+#   tested   on main only: were the same files tested in the pull request already? Then the jobs above are skipped.
+# “Deploy” starts only when all of them passed for a push to main, there or in the pull request with the same files. The
+# job names are the required checks of main.
 name: CI
 
 on:
@@ -35,17 +37,44 @@ on:
     branches: [main]
   # By hand, on any branch: the same checks.
   workflow_dispatch:
+  # Every Monday, all checks on main: new versions of the packages and of the browser show up without a commit.
+  schedule:
+    - cron: '23 4 * * 1'
 
-# A new push to the same branch cancels the run that is still going.
+# A new push to the same branch cancels the run that is still going. A run by hand or by the clock has a group of its own:
+# it never stops the run “Deploy” waits for.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  # Runs first: on main, the same files as in the pull request that just passed are not tested again. In every doubt the
+  # answer is no, and all checks run, also when this job fails (scripts/already-tested.mjs, held to it by
+  # tests/ci.spec.mts). Only a push may skip them: a pull request always runs them all.
+  tested:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      done: ${{ steps.tested.outputs.done }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: tested
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/already-tested.mjs ci.yml
+
   lint:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -61,6 +90,8 @@ jobs:
       - run: npm run check:content
 
   samples:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -75,6 +106,8 @@ jobs:
       - run: npm run check:samples
 
   getting-started:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -88,6 +121,8 @@ jobs:
       - run: npm run check:getting-started
 
   spelling:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -102,6 +137,8 @@ jobs:
       - run: npm run check:spelling
 
   build:
+    needs: tested
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -124,10 +161,10 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  # The a11y tests run in three shards side by side: in one job they need more than 15 minutes since the Experimental
-  # pages. The job "a11y" below collects the shards, so the name of the required check stays the same.
+  # The a11y tests run in eight shards side by side: with three, the slowest took nine minutes and everything waited for
+  # it. The job "a11y" below collects the shards, so the name of the required check stays the same.
   a11y-shard:
-    name: a11y (${{ matrix.shard }}/3)
+    name: a11y (${{ matrix.shard }}/8)
     needs: build
     # Fixed OS: Chromium relies on the libraries of this image. Raise this together with a Playwright update.
     runs-on: ubuntu-24.04
@@ -135,7 +172,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -152,7 +189,7 @@ jobs:
         with:
           name: site
           path: out
-      - run: npm run test:a11y -- --shard=${{ matrix.shard }}/3
+      - run: npm run test:a11y -- --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -162,8 +199,9 @@ jobs:
           retention-days: 14
 
   a11y:
-    needs: a11y-shard
-    if: always()
+    needs: [tested, a11y-shard]
+    # Also after a failed shard, or the required check would be skipped and count as passed.
+    if: ${{ always() && (github.event_name != 'push' || needs.tested.outputs.done != 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
