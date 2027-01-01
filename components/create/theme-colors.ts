@@ -11,11 +11,15 @@ import { BRANDS, GRAYS, STEPS, type Colors } from './theme';
 
 /** Chroma per step, relative to the peak of a theme color: light and dark steps carry less color. */
 const PROFILE = [0.12, 0.22, 0.42, 0.66, 0.92, 1, 0.94, 0.8, 0.64, 0.5, 0.34];
-/** Hue and chroma per step of the base colors that are not the gray of med.o. Tinted takes its hue from the theme color. */
+/**
+ * In Dark the page is the step 950 and its cards are 900, so these two carry little color: the page of a product
+ * takes the tone of its base color and stays calm, and fills and borders show the color.
+ * Hue and chroma per step of the base colors that are not the gray of med.o. Tinted takes its hue from the theme color.
+ */
 const GRAY_CHROMA: Record<string, { hue?: number; chroma: number[] }> = {
   gray: { hue: 0, chroma: STEPS.map(() => 0) },
-  warm: { hue: 70, chroma: [0.002, 0.003, 0.005, 0.008, 0.012, 0.014, 0.014, 0.013, 0.012, 0.01, 0.008] },
-  tinted: { chroma: [0.004, 0.007, 0.012, 0.02, 0.03, 0.034, 0.034, 0.032, 0.03, 0.026, 0.02] },
+  warm: { hue: 70, chroma: [0.002, 0.003, 0.005, 0.008, 0.012, 0.014, 0.014, 0.013, 0.01, 0.003, 0.002] },
+  tinted: { chroma: [0.004, 0.007, 0.012, 0.02, 0.03, 0.034, 0.034, 0.032, 0.02, 0.004, 0.003] },
 };
 
 const toLinearChannel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);

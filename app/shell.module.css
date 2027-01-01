@@ -9,6 +9,11 @@
   background: var(--medo-color-surface-default);
 }
 
+/* A preview of Create is the page of a product, not of this site: its ground is the page color of the system. */
+.page:has([data-preview]) {
+  background: var(--medo-color-surface-canvas);
+}
+
 /* A phone in landscape: the page starts beside the camera, not under it (viewport-fit=cover in layout.tsx). */
 .body {
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);

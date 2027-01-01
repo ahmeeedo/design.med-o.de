@@ -29,6 +29,12 @@
   padding: var(--medo-space-5);
 }
 
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .controls,
 .control {
   display: grid;
@@ -57,14 +63,14 @@
 .hint {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--medo-space-2);
+  align-items: center;
+  gap: var(--medo-space-1-5);
 }
 
 .hint > svg {
   inline-size: var(--medo-size-icon-sm);
   block-size: var(--medo-size-icon-sm);
-  margin-block-start: var(--medo-space-0-5);
+  color: var(--medo-color-feedback-success-text);
 }
 
 .actions {
@@ -92,7 +98,10 @@
 
 /* ---------- The preview ---------- */
 
-/* One cell that never grows with what stands in it: a device is larger than the room before it is made smaller. */
+/*
+ * The preview is a window of its own on the ground of the site: what stands in it is the product of the reader,
+ * with its own background, and the site around it keeps its look.
+ * One cell that never grows with what stands in it: a device is larger than the room before it is made smaller. */
 .stage,
 .room {
   display: grid;
@@ -103,7 +112,7 @@
 
 .stage {
   overflow: hidden;
-  background: var(--medo-color-surface-subtle);
+  padding: var(--medo-space-6);
 }
 
 .room {
@@ -113,8 +122,12 @@
 .device {
   inline-size: 100%;
   block-size: 100%;
+  box-sizing: border-box;
   overflow: hidden;
-  background: var(--medo-color-surface-default);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-xl);
+  background: var(--medo-color-surface-canvas);
+  box-shadow: var(--medo-shadow-elevation-2);
 }
 
 .frame {
@@ -126,10 +139,6 @@
 
 @media (min-width: 48em) {
   /* A phone or a tablet stands in the middle of the room, made smaller until it fits (create.tsx measures). */
-  .stage:not([data-device='desktop']) {
-    padding: var(--medo-space-6);
-  }
-
   .stage:not([data-device='desktop']) .device {
     box-sizing: content-box;
     inline-size: var(--device-width);
@@ -200,11 +209,15 @@
   .room,
   .device {
     display: block;
-    overflow: visible;
   }
 
   .stage {
-    background: none;
+    overflow: visible;
+    padding: var(--medo-space-2);
+  }
+
+  .device {
+    block-size: auto;
   }
 
   /* The preview tells how high it is (preview.tsx). Until then it takes a screen. */
