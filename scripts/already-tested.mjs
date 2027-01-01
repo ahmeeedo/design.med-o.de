@@ -8,6 +8,7 @@
  * every check runs:
  *   - the event is a push, and the commit is the merge of a pull request from this repository
  *   - main has the same files as the last commit of the pull request (the same git tree): nothing else came in
+ *   - the pull request had everything main had before the merge, so its checks ran on exactly these files
  *   - the newest run of this workflow for that last commit passed
  */
 import { appendFileSync } from 'node:fs';
@@ -21,6 +22,9 @@ export async function alreadyTested({ event, sha, repository, workflow, get }) {
   if (pull.head.repo?.full_name !== repository) return { done: false, reason: `pull request ${pull.number} comes from a fork` };
   const [main, head] = await Promise.all([sha, pull.head.sha].map((each) => get(`git/commits/${each}`)));
   if (!main.tree?.sha || main.tree.sha !== head.tree?.sha) return { done: false, reason: `main has other files than pull request ${pull.number}` };
+  const before = main.parents?.[0]?.sha;
+  const { behind_by: behind } = before ? await get(`compare/${before}...${pull.head.sha}`) : {};
+  if (behind !== 0) return { done: false, reason: `pull request ${pull.number} was not up to date with main` };
   const { workflow_runs: runs } = await get(`actions/workflows/${workflow}/runs?event=pull_request&head_sha=${pull.head.sha}&per_page=20`);
   const last = runs.filter((run) => run.head_sha === pull.head.sha).sort((a, b) => b.run_number - a.run_number)[0];
   if (last?.status !== 'completed' || last.conclusion !== 'success') return { done: false, reason: `the checks of pull request ${pull.number} did not all pass` };

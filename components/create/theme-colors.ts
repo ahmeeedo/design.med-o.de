@@ -107,13 +107,16 @@ export function getColors(): Promise<Colors> {
   return colors;
 }
 
-/** What a control is drawn with, and where it stands: WCAG 1.4.11 asks for 3 : 1. */
+/** What a chart or a rating is drawn with. They stand on every surface for content, and WCAG 1.4.11 asks for 3 : 1. */
+const DATA_GROUNDS = ['surface/canvas', 'surface/default', 'surface/raised', 'surface/subtle'];
+const dataColors = (tokens: Tokens) => Object.keys(tokens.light).filter((key) => key.startsWith('color.data.')).map((key) => key.slice(6).replaceAll('.', '/'));
+/** What a control is drawn with, and where it stands: 3 : 1 as well. */
 const CONTROLS = ['action/control', 'border/strong', 'action/toggle-off'];
 const GROUNDS = ['surface/canvas', 'surface/default', 'surface/raised'];
 
 /**
- * The same check for the browser, where people bring colors of their own (/colors): every pair of text and background
- * and every control on its ground, with the tokens both modes give them. A color is a value, a step of the two scales
+ * The same check for the browser, where people bring colors of their own (/colors): every pair of text and background,
+ * and every control and every color of a chart on its ground, with the tokens both modes give them. A color is a value, a step of the two scales
  * that change ("primary:6"), or another token it follows ("action/primary").
  */
 export async function getRules(): Promise<Rules> {
@@ -122,6 +125,7 @@ export async function getRules(): Promise<Rules> {
   const pairs = [
     ...tokens.pairs.map((pair) => ({ ...pair, min: tokens.min })),
     ...GROUNDS.flatMap((surface) => CONTROLS.map((text) => ({ surface, text, group: 'Controls', min: 3 }))),
+    ...DATA_GROUNDS.flatMap((surface) => dataColors(tokens).map((text) => ({ surface, text, group: 'Charts', min: 3 }))),
   ];
   const names = [...new Set(pairs.flatMap((pair) => [pair.surface, pair.text])), 'feedback/danger/solid', 'feedback/warning/solid', 'feedback/success/solid'];
   const refs = (mode: Mode) =>

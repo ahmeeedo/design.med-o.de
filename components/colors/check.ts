@@ -34,7 +34,7 @@ export interface Pair {
   mode: Mode;
   colors: [string, string];
   ratio: number;
-  /** What WCAG asks for: 4.5 for text, 3 for controls. */
+  /** What WCAG asks for: 4.5 for text, 3 for controls and charts. */
   min: number;
 }
 export interface Result {
@@ -134,8 +134,13 @@ export function closest(hex: string, holds: (hex: string) => boolean) {
 export interface SavedTheme extends Choice {
   name: string;
 }
-/** A theme as it was stored: everything else in the storage of the browser is left out. */
+/** A color as a theme names it: a value, a step ("primary:6") or another token ("action/primary"). */
+const isRef = (value: unknown) => typeof value === 'string' && (isHex(value) || /^(primary|neutral):([0-9]|10)$/.test(value) || /^[a-z0-9-]+(\/[a-z0-9-]+)+$/.test(value));
+/** A theme as it was stored: everything else in the storage of the browser is left out, and nothing in it reaches a style unchecked. */
 export const isSaved = (each: unknown): each is SavedTheme => {
   const theme = each as SavedTheme | null;
-  return typeof theme?.name === 'string' && typeof theme.gray === 'string' && isHex(String(theme.brand)) && (theme.tokens === undefined || (typeof theme.tokens === 'object' && Object.values(theme.tokens ?? {}).every((token) => typeof token?.light === 'string' && typeof token.dark === 'string')));
+  if (typeof theme?.name !== 'string' || !isHex(String(theme.brand)) || !/^([a-z]+|#[0-9a-f]{6})$/i.test(String(theme.gray))) return false;
+  if (theme.grayStep !== undefined && !STEPS.includes(theme.grayStep)) return false;
+  if (theme.tokens === undefined) return true;
+  return typeof theme.tokens === 'object' && theme.tokens !== null && Object.entries(theme.tokens).every(([token, value]) => /^[a-z0-9/-]+$/.test(token) && isRef(value?.light) && isRef(value?.dark));
 };

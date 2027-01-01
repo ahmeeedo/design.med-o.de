@@ -4,7 +4,7 @@ import { alreadyTested } from '../scripts/already-tested.mjs';
 
 const pull = { number: 7, merged_at: '2027-01-01', merge_commit_sha: 'main', head: { sha: 'head', repo: { full_name: 'me/site' } } };
 const run = { head_sha: 'head', run_number: 3, status: 'completed', conclusion: 'success', html_url: 'https://example.org/run' };
-const ask = ({ event = 'push', pulls = [pull] as unknown[], trees = { main: 'a', head: 'a' } as Record<string, string>, runs = [run] as unknown[] } = {}) =>
+const ask = ({ event = 'push', pulls = [pull] as unknown[], trees = { main: 'a', head: 'a' } as Record<string, string>, behind = 0 as number | undefined, runs = [run] as unknown[] } = {}) =>
   alreadyTested({
     event,
     sha: 'main',
@@ -12,7 +12,8 @@ const ask = ({ event = 'push', pulls = [pull] as unknown[], trees = { main: 'a',
     workflow: 'ci.yml',
     get: async (path: string) => {
       if (path.endsWith('/pulls')) return pulls;
-      if (path.startsWith('git/commits/')) return { tree: { sha: trees[path.split('/')[2]] } };
+      if (path.startsWith('git/commits/')) return { tree: { sha: trees[path.split('/')[2]] }, parents: [{ sha: 'before' }] };
+      if (path === 'compare/before...head') return { behind_by: behind };
       return { workflow_runs: runs };
     },
   });
@@ -28,6 +29,7 @@ test('everything else is tested', async () => {
     ['a commit pushed without a pull request', { pulls: [] }],
     ['a pull request from a fork', { pulls: [{ ...pull, head: { ...pull.head, repo: { full_name: 'them/site' } } }] }],
     ['main moved on before the merge', { trees: { main: 'b', head: 'a' } }],
+    ['a pull request that was behind main, although the files are the same in the end', { behind: 2 }],
     ['trees that are not known', { trees: {} }],
     ['checks that failed', { runs: [{ ...run, conclusion: 'failure' }] }],
     ['checks that were cancelled after an earlier success', { runs: [run, { ...run, run_number: 4, conclusion: 'cancelled' }] }],

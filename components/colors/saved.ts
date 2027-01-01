@@ -1,4 +1,4 @@
-/** Themes people saved on /colors: a name, the two colors and the way they work, kept in the browser. Twelve at most. */
+/** Themes people saved on /colors: a name, the two colors and the way they work, kept in the browser. */
 import { useSyncExternalStore } from 'react';
 import { isSaved, type SavedTheme } from './check';
 
@@ -11,20 +11,23 @@ function read() {
   if (saved) return saved;
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    saved = Array.isArray(stored) ? stored.filter(isSaved).slice(0, 12) : NONE;
+    saved = Array.isArray(stored) ? stored.filter(isSaved) : NONE;
   } catch {
     saved = NONE;
   }
   return saved;
 }
+/** False when the browser does not store anything: then the themes live as long as the page. */
 function write(next: SavedTheme[]) {
   saved = next;
+  let kept = true;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
-    // Storage blocked: the themes live as long as the page.
+    kept = false;
   }
   listeners.forEach((listener) => listener());
+  return kept;
 }
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -41,5 +44,6 @@ const subscribe = (listener: () => void) => {
   };
 };
 export const useSaved = () => useSyncExternalStore(subscribe, read, () => NONE);
-export const save = (theme: SavedTheme) => write([...read().filter((each) => each.name !== theme.name), theme].slice(-12));
+/** A theme of the same name is replaced where it stands. */
+export const save = (theme: SavedTheme) => write(read().some((each) => each.name === theme.name) ? read().map((each) => (each.name === theme.name ? theme : each)) : [...read(), theme]);
 export const remove = (name: string) => write(read().filter((each) => each.name !== name));

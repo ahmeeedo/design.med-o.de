@@ -3,6 +3,9 @@
  * preview is a page in a frame (components/create/preview.tsx), so each test reads the frame as the browser shows it.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { advise } from '../components/colors/advice';
+import { DEFAULT, cssTokens, textOf } from '../components/create/theme';
+import { getColors, getRules } from '../components/create/theme-colors';
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -247,7 +250,7 @@ test.describe('a theme from Colors', () => {
     await expect(async () => {
       await field.fill('#F5C542');
       await field.press('Enter');
-      await expect(page.getByText('Not accessible yet')).toBeVisible({ timeout: 1000 });
+      await expect(page.getByText('Your colors do not pass yet')).toBeVisible({ timeout: 1000 });
     }).toPass();
     const save = page.getByRole('button', { name: 'Save for Create' });
     await expect(save).toBeDisabled();
@@ -257,13 +260,13 @@ test.describe('a theme from Colors', () => {
     await expect(ways.getByRole('radio', { checked: true })).toHaveCount(0);
     // The label covers the whole card, so the press goes to it.
     await ways.getByText('Dark text on your color').click({ force: true });
-    await expect(page.getByText('Your theme is accessible')).toBeVisible();
+    await expect(page.getByText('Your colors pass', { exact: true })).toBeVisible();
     await page.getByRole('textbox', { name: 'Name' }).fill('Sun');
     await save.click();
-    await expect(page.getByRole('status').filter({ hasText: 'Sun is saved.' }).getByRole('link', { name: 'See it in Create' })).toHaveAttribute('href', '/create');
-
-    await open(page);
-    await choose(page, 'Theme', 'Sun');
+    // The link opens Create with the theme, and the fonts and the radius stay.
+    await page.getByRole('status').filter({ hasText: 'Sun is saved.' }).getByRole('link', { name: 'See it in Create' }).click();
+    await expect(page).toHaveURL(/\/create$/);
+    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Sun/);
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe('#f5c542');
     await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeDisabled();
     // The button is yellow with dark text, the checkbox darker with a light check.
@@ -272,7 +275,11 @@ test.describe('a theme from Colors', () => {
     await page.getByRole('button', { name: 'Get the code' }).click();
     const code = await page.getByRole('dialog', { name: 'Your theme' }).locator('pre').innerText();
     expect(code).toContain('--medo-color-text-on-action: var(--medo-color-neutral-950);');
-    expect(code).toMatch(/\[data-theme="dark"\] \{\s+--medo-color-action-control: var\(--medo-color-primary-600\);/);
+    // Every token stands in Dark too, also those with the same value in both modes: the package sets its own there.
+    const [light, byHand, bySystem] = ['[data-theme="light"] {', '[data-theme="dark"] {', ':root:not([data-theme="light"]) {'].map((start) => [...code.split(start)[1].split('}')[0].matchAll(/--medo-color-[a-z]+-[a-z0-9-]+(?=:)/g)].map(([token]) => token).filter((token) => !/-(primary|neutral)-\d+$/.test(token)));
+    expect(light.length).toBeGreaterThan(8);
+    expect(byHand).toEqual(light);
+    expect(bySystem).toEqual(light);
     await page.getByRole('button', { name: 'Close' }).last().click();
     // It stays after a reload, and a theme of med.o takes its place.
     await page.reload();
@@ -310,6 +317,90 @@ test.describe('a theme from Colors', () => {
     await expect(page.getByRole('option', { name: 'Plum' })).toBeVisible();
   });
 
+  test('the code of a theme gives the colors of the preview, in every mode and inside an area with a mode of its own', async ({ page }) => {
+    const tokens = ['--medo-color-action-primary', '--medo-color-text-on-action', '--medo-color-action-control', '--medo-color-text-on-control', '--medo-color-surface-brand-bold', '--medo-color-text-on-brand', '--medo-color-data-1', '--medo-color-data-muted'];
+    const { theme } = advise({ brand: '#FFE600', gray: 'slate' }, await getRules());
+    const own = { name: 'Sun', ...theme.find((way) => way.id === 'dark-text')!.choice };
+    await page.goto('/imprint');
+    await page.addStyleTag({ content: textOf(cssTokens({ ...DEFAULT, own }, await getColors())) });
+    const colors = (mode: string | null, area?: string) =>
+      page.evaluate(
+        ([names, on, inside]) => {
+          if (on) document.documentElement.dataset.theme = on as string;
+          else delete document.documentElement.dataset.theme;
+          const box = document.body.appendChild(document.createElement('div'));
+          if (inside) box.dataset.theme = inside as string;
+          const probe = box.appendChild(document.createElement('i'));
+          const seen = (names as string[]).map((name) => ((probe.style.color = `var(${name})`), getComputedStyle(probe).color));
+          box.remove();
+          return seen;
+        },
+        [tokens, mode, area ?? null] as const,
+      );
+    const light = await colors('light');
+    const dark = await colors('dark');
+    expect(light[0]).toBe('rgb(255, 230, 0)');
+    // What the package has in Dark must not come through, such as its white text.
+    expect(dark.slice(0, 2)).toEqual(light.slice(0, 2));
+    expect(dark).not.toEqual(light);
+    await page.emulateMedia({ colorScheme: 'light' });
+    expect(await colors(null)).toEqual(light);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await colors(null)).toEqual(dark);
+    expect(await colors('dark', 'light')).toEqual(light);
+    expect(await colors('light', 'dark')).toEqual(dark);
+    // Paper is light.
+    await page.emulateMedia({ media: 'print' });
+    expect(await colors('dark')).toEqual(light);
+  });
+
+  test('a theme is replaced only when the button says so, and any number can be kept', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('medo-themes', JSON.stringify(Array.from({ length: 14 }, (_, i) => ({ name: `T${i + 1}`, brand: '#395ED8', gray: 'slate' })))));
+    await page.goto('/colors');
+    await expect(page.getByRole('grid', { name: 'Saved themes' }).getByRole('row')).toHaveCount(14);
+    const name = page.getByRole('textbox', { name: 'Name' });
+    await name.fill('T5');
+    await expect(page.getByRole('button', { name: 'Replace T5' })).toBeVisible();
+    await name.fill('T15');
+    // A second press saves the same theme once more, not another one.
+    await page.getByRole('button', { name: 'Save for Create' }).dblclick();
+    await expect(page.getByRole('status').filter({ hasText: 'T15 is saved.' })).toBeVisible();
+    await expect(page.getByRole('grid', { name: 'Saved themes' }).getByRole('row')).toHaveCount(15);
+  });
+
+  test('what was stored by something else never reaches the page', async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'medo-themes',
+        JSON.stringify([
+          { name: 'Good', brand: '#395ED8', gray: 'slate' },
+          { name: 'Style', brand: '#395ED8', gray: 'slate', tokens: { 'action/primary': { light: 'red;background:url(x)', dark: '#ffffff' } } },
+          { name: 'Key', brand: '#395ED8', gray: 'slate', tokens: { 'a;b': { light: '#ffffff', dark: '#ffffff' } } },
+          { name: 'Empty', brand: '#395ED8', gray: 'slate', tokens: null },
+        ]),
+      ),
+    );
+    await page.goto('/colors');
+    await expect(page.getByRole('grid', { name: 'Saved themes' }).getByRole('row')).toHaveText([/Good/]);
+  });
+
+  test('the result is said aloud after a change, in both tools', async ({ page }) => {
+    await page.goto('/colors');
+    const field = page.getByRole('textbox', { name: 'Theme color' });
+    await expect(async () => {
+      await field.fill('#F5C542');
+      await field.press('Enter');
+      await expect(page.getByRole('status').filter({ hasText: /Your colors do not pass yet\. \d+ of \d+ checks fail\./ })).toHaveCount(1, { timeout: 2500 });
+    }).toPass();
+    await page.goto('/colors/contrast');
+    await page.getByRole('textbox', { name: 'Foreground color' }).fill('#BBBBBB');
+    await page.getByRole('textbox', { name: 'Foreground color' }).press('Enter');
+    await expect(page.getByRole('status').filter({ hasText: /: 1\. Below the minimum\./ })).toHaveCount(1);
+    await page.getByRole('button', { name: 'Black as foreground' }).press('Enter');
+    await expect(page.getByText('Meets the minimum').first()).toBeVisible();
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('DIV');
+  });
+
   test('each tool of Colors has an address of its own, and the color stays when people change the tool', async ({ page }) => {
     await page.goto('/colors/contrast');
     await expect(page).toHaveTitle(/^Contrast checker/);
@@ -332,11 +423,12 @@ test.describe('a theme from Colors', () => {
     await expect(async () => {
       await field.fill('#F5C542');
       await field.press('Enter');
-      await expect(page.getByText('Not accessible yet')).toBeVisible({ timeout: 1000 });
+      await expect(page.getByText('Your colors do not pass yet')).toBeVisible({ timeout: 1000 });
     }).toPass();
     await page.getByText('Dark text on your color').click({ force: true });
-    await page.getByRole('button', { name: 'Back to your color as it was' }).click();
-    await expect(page.getByText('Not accessible yet')).toBeVisible();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.getByRole('radio', { name: /^Dark text on your color/ })).toBeFocused();
+    await expect(page.getByText('Your colors do not pass yet')).toBeVisible();
     const about = page.getByRole('button', { name: 'About color blindness' });
     await about.focus();
     await page.keyboard.press('Enter');

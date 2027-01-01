@@ -7,14 +7,15 @@
  */
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Braces, CircleCheck, Eye, Monitor, RotateCcw, Shuffle, SlidersHorizontal, Smartphone, Tablet } from 'lucide-react';
 import { BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, Link, ListBoxSection, Option, Select } from '@med-o/ui';
 import { Popover, PopoverTrigger } from '@med-o/ui/popover';
 import { useSaved } from '../colors/saved';
+import { useTheme, write } from './chosen';
 import styles from './create.module.css';
 import { HEIGHT, LOOK } from './preview';
-import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, known, shuffle, stepsOf, textOf, vars, type Colors, type Theme } from './theme';
+import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, shuffle, stepsOf, textOf, vars, type Colors, type Theme } from './theme';
 
 /** A component page that has a preview, as the choice lists it. */
 export interface PreviewPage {
@@ -33,57 +34,6 @@ const DEVICES = {
   phone: { name: 'Phone', icon: <Smartphone />, size: [393, 852] },
 } as const;
 type Device = keyof typeof DEVICES;
-
-/* ---------- The theme, kept in the browser ---------- */
-
-const KEY = 'create-theme';
-let current: Theme | undefined;
-const listeners = new Set<() => void>();
-
-function read(): Theme {
-  if (current) return current;
-  try {
-    const stored: unknown = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    current = known(typeof stored === 'object' && stored ? stored : {});
-  } catch {
-    current = DEFAULT;
-  }
-  return current;
-}
-
-function write(theme: Theme) {
-  current = theme;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(theme));
-  } catch {
-    // Storage blocked: the theme lives as long as the page.
-  }
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  // Another tab changed the theme.
-  const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY) return;
-    current = undefined;
-    onChange();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
-/** The static build renders the default look; the stored theme follows before the first paint. */
-const useStoredTheme = () => useSyncExternalStore(subscribe, read, () => DEFAULT);
-/** An own theme is the one saved on /colors: changed there, it changes here, and deleted there, the theme chosen before it is back. */
-function useTheme(): Theme {
-  const theme = useStoredTheme();
-  const saved = useSaved();
-  return theme.own ? { ...theme, own: saved.find((each) => each.name === theme.own?.name) } : theme;
-}
 
 /* ---------- Small pictures of a choice ---------- */
 
@@ -182,7 +132,7 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
         </div>
         <p className={`${styles.hint} medo-text-caption medo-text-secondary`}>
           <CircleCheck aria-hidden="true" />
-          Meets WCAG 2.2 AA
+          Colors pass WCAG 2.2 AA
           <Link href="/colors" variant="standalone" size="sm">
             Use your own color
           </Link>

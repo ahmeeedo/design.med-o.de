@@ -16,7 +16,7 @@ export function HowItWorksDialog({ checks, isOpen, onOpenChange }: { checks: num
       <div className="medo-prose">
         <h3>Create a theme</h3>
         <ol>
-          <li>Enter your theme color, the color of your brand. Choose a base color, the gray beside it.</li>
+          <li>Enter your theme color, the color of your brand. Choose a base color, the gray for text, lines and backgrounds.</li>
           <li>See at once whether your colors pass.</li>
           <li>If they do not, choose one of our recommendations. Most of them keep your color and change what stands on it.</li>
           <li>Look at the result in Light and Dark, also through the eyes of people who are color blind.</li>
@@ -25,15 +25,15 @@ export function HowItWorksDialog({ checks, isOpen, onOpenChange }: { checks: num
         <h3>Contrast checker</h3>
         <p>Enter two colors, one for the text and one for the background. You see the contrast between them, and whether it is enough for normal text, large text and icons.</p>
         <h3>What is checked</h3>
-        <p>{`We measure ${checks} pairs of colors, every one our components use, in Light and Dark. The minimum comes from WCAG 2.2, level AA, the standard most laws on accessibility refer to:`}</p>
+        <p>{`We measure ${checks} pairs of colors for text, controls and charts, in Light and Dark. The minimum comes from WCAG 2.2, level AA, the standard most laws on accessibility refer to:`}</p>
         <ul>
           <li>Text needs a contrast of 4.5 : 1 to its background.</li>
-          <li>Controls, such as a checkbox or the edge of a field, need 3 : 1.</li>
+          <li>Controls, such as a checkbox or the edge of a field, and the colors of charts need 3 : 1.</li>
         </ul>
         <h3>What the result means</h3>
-        <p>If everything passes, the colors of your theme meet these minimums in all our components. Colors are one part of accessibility. Clear words, a good order and use without a mouse still need a look of their own.</p>
+        <p>If everything passes, your colors meet these minimums. Colors are only one part of accessibility: check clear words, a good order and the keyboard yourself.</p>
         <p>
-          More on this stands in the <Link href="/docs/foundations/colors/guidelines">guidelines for colors</Link>.
+          Read more in the <Link href="/docs/foundations/colors/guidelines">guidelines for colors</Link>, and in <Link href="/docs/guides/theming">Theming</Link> how your app takes a theme.
         </p>
       </div>
     </Dialog>

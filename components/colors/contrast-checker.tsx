@@ -5,7 +5,7 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowLeftRight, Check, Heart, X } from 'lucide-react';
 import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Slider } from '@med-o/ui';
 import { fixes } from './advice';
@@ -13,6 +13,7 @@ import { isHex, ratioOf } from './check';
 import { Explained } from './explained';
 import { useKept } from './kept';
 import { atLightness, partsOf } from './math';
+import { Spoken } from './spoken';
 import styles from './colors.module.css';
 
 function ColorCard({ title, label, value, onChange }: { title: string; label: string; value: string; onChange: (hex: string) => void }) {
@@ -60,6 +61,9 @@ export function ContrastChecker() {
   const value = ratioOf(front, back);
   const ways = fixes(front, back);
   const colors = { color: front, background: back };
+  const verdict = value >= 4.5 ? 'Meets the minimum' : value >= 3 ? 'Enough for large text and icons only' : 'Below the minimum';
+  // The buttons that fix a pair leave with the press, so focus moves on to the result.
+  const outcome = useRef<HTMLDivElement>(null);
   return (
     <div className="medo-stack medo-gap-items">
       <div className={styles.pair}>
@@ -87,11 +91,12 @@ export function ContrastChecker() {
           </Button>
         }
       >
-        <div className={styles.ratio}>
+        <Spoken>{`${value.toFixed(2)} : 1. ${verdict}.`}</Spoken>
+        <div ref={outcome} tabIndex={-1} className={styles.ratio}>
           <p className={`medo-text-display-lg ${styles.number}`}>{`${value.toFixed(2)} : 1`}</p>
           <Alert
             tone={value >= 4.5 ? 'success' : value >= 3 ? 'warning' : 'danger'}
-            title={value >= 4.5 ? 'Meets the minimum' : value >= 3 ? 'Enough for large text and icons only' : 'Below the minimum'}
+            title={verdict}
           >
             {value >= 4.5 ? (
               'WCAG 2.2 AA asks for 4.5 : 1 for text. This pair works for text of every size, and for icons.'
@@ -109,6 +114,7 @@ export function ContrastChecker() {
                       onPress={() => {
                         setFront(way.front);
                         setBack(way.back);
+                        outcome.current?.focus();
                       }}
                     >
                       {way.id === 'ink' ? `${way.front === '#FFFFFF' ? 'White' : 'Black'} as foreground` : way.id === 'front' ? `${way.front} as foreground` : `${way.back} as background`}

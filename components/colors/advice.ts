@@ -7,7 +7,7 @@ import { brandSteps, check, closest, isHex, painter, type Choice, type Result, t
 import { STEPS, contrast, luminance, partsOf } from './math';
 
 export interface Way {
-  id: 'white-text' | 'dark-text' | 'neutral-buttons' | 'darker-buttons' | 'closest' | 'place' | 'closest-base';
+  id: 'charts' | 'white-text' | 'dark-text' | 'neutral-buttons' | 'darker-buttons' | 'closest' | 'place' | 'closest-base';
   title: string;
   text: string;
   /** Your color stays as it is. */
@@ -26,6 +26,13 @@ const controls = (steps: string[]): Tokens => ({
   'action/control-hover': { light: steps[7], dark: 'primary:3' },
   'action/control-pressed': { light: steps[8], dark: 'primary:2' },
   'text/on-control': { light: WHITE, dark: INK },
+});
+
+/** Charts in a darker shade in Light. In Dark they keep the steps med.o gives them. */
+const charts = (steps: string[]): Tokens => ({
+  'data/1': { light: steps[6], dark: 'primary:4' },
+  'data/muted': { light: steps[4], dark: 'primary:4' },
+  'data/strong': { light: steps[6], dark: 'primary:2' },
 });
 
 /** A bold area in your color, as it is, with dark text on it, in both modes. */
@@ -58,6 +65,8 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
 
   const shade = closest(choice.brand, (hex) => check({ ...beside, brand: hex }, rules).failed.length === 0);
   const steps = shade && brandSteps(shade, rules);
+  // Lines and bars in a light color are lost on white.
+  const pale = now.failed.some((pair) => pair.group === 'Charts') && steps ? charts(steps) : undefined;
   const dark: Tokens = {
     ...DARK_ON_AREA,
     'text/on-action': both(INK),
@@ -66,27 +75,31 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
     'action/primary-pressed': both('primary:2'),
   };
   // A light color is too faint for a checkbox on white, and some colors are strong enough for both.
-  const faint = check({ ...beside, tokens: dark }, rules).failed.length > 0;
+  const faint = check({ ...beside, tokens: { ...dark, ...pale } }, rules).failed.length > 0;
+  const also = pale ? ' Charts take a darker shade in Light.' : '';
   const ways: Omit<Way, 'result'>[] = [
+    ...(pale
+      ? [{ id: 'charts' as const, keeps: true, title: 'A darker shade for charts', text: 'Lines and bars take a darker shade of your color in Light, so they stand out from white. Everything else stays as it is.', choice: { ...beside, tokens: pale } }]
+      : []),
     {
       id: 'white-text',
       keeps: true,
       title: 'White for the smaller text',
-      text: 'Smaller text on a bold area turns plain white. It was a light shade of your color.',
-      choice: { ...beside, tokens: { 'text/on-brand-secondary': both(WHITE) } },
+      text: `Smaller text on a bold area turns plain white. It was a light shade of your color.${also}`,
+      choice: { ...beside, tokens: { 'text/on-brand-secondary': both(WHITE), ...pale } },
     },
     {
       id: 'dark-text',
       keeps: true,
       title: 'Dark text on your color',
-      text: `Buttons and bold areas keep your color, and the text on them turns almost black.${faint ? ' Checkboxes and switches get a darker shade in Light, so they stand out from white.' : ''}`,
-      choice: { ...beside, tokens: { ...dark, ...(faint && steps && controls(steps)) } },
+      text: `Buttons and bold areas keep your color, and the text on them turns almost black.${faint ? ' Checkboxes, switches and charts get a darker shade in Light, so they stand out from white.' : also}`,
+      choice: { ...beside, tokens: { ...dark, ...pale, ...(faint && steps && controls(steps)) } },
     },
     {
       id: 'neutral-buttons',
       keeps: true,
       title: 'Dark buttons, your color for large areas',
-      text: 'Bold areas show your color with dark text. Buttons and controls are almost black in Light, and your color in Dark.',
+      text: `Bold areas show your color with dark text. Buttons and controls are almost black in Light, and your color in Dark.${also}`,
       choice: {
         ...beside,
         tokens: {
@@ -94,6 +107,7 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
           'action/primary': { light: 'neutral:9', dark: 'primary:6' },
           'action/primary-hover': { light: 'neutral:8', dark: 'primary:3' },
           'action/primary-pressed': { light: 'neutral:7', dark: 'primary:2' },
+          ...pale,
         },
       },
     },
@@ -104,7 +118,7 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
         id: 'darker-buttons',
         keeps: true,
         title: 'Darker buttons, your color for large areas',
-        text: `Bold areas show your color with dark text. Buttons and controls take ${shade.toUpperCase()} with white text in Light.`,
+        text: `Bold areas show your color with dark text. Buttons and controls take ${shade.toUpperCase()} with white text in Light.${also}`,
         choice: {
           ...beside,
           tokens: {
@@ -112,6 +126,7 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
             'action/primary': { light: steps[6], dark: 'primary:4' },
             'action/primary-hover': { light: steps[7], dark: 'primary:3' },
             'action/primary-pressed': { light: steps[8], dark: 'primary:2' },
+            ...pale,
           },
         },
       },
@@ -119,13 +134,13 @@ export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[
         id: 'closest',
         keeps: false,
         title: `Change the color to ${shade.toUpperCase()}`,
-        text: 'The closest color of the same hue that works everywhere with white text. Your own color is given up.',
+        text: 'The closest color of the same hue that works everywhere with white text. This replaces your color.',
         choice: { ...beside, brand: shade },
       },
     );
   }
   const measured = ways.map((way): Way => ({ ...way, result: check(way.choice, rules) }));
-  const smallest = measured.find((way) => way.id === 'white-text' && way.result.failed.length === 0);
+  const smallest = measured.find((way) => (way.id === 'charts' || way.id === 'white-text') && way.result.failed.length === 0);
   const theme = measured
     // Only what passes everything is a recommendation.
     .filter((way) => way.result.failed.length === 0)
@@ -157,8 +172,8 @@ export interface Hint {
   id: 'like-danger' | 'like-warning' | 'like-success' | 'mixed-up' | 'same-hover';
   title: string;
   text: string;
-  /** The choice with the hint solved, where tokens can solve it. */
-  choice?: Choice;
+  /** The tokens that solve it, where tokens can. Only these: the rest of the choice may still change. */
+  tokens?: Tokens;
   action?: string;
 }
 
@@ -187,13 +202,13 @@ export function hints(choice: Choice, rules: Rules): Hint[] {
   }
   const [rest, hover] = [paint('action/primary', 'light'), paint('action/primary-hover', 'light')];
   if (contrast(rest, hover) < 1.15) {
-    const next: Choice = { ...choice, tokens: { ...choice.tokens, 'action/primary-hover': { light: 'primary:5', dark: 'primary:3' }, 'action/primary-pressed': { light: 'primary:4', dark: 'primary:2' } } };
-    const helps = check(next, rules).failed.length <= check(choice, rules).failed.length;
+    const tokens: Tokens = { 'action/primary-hover': { light: 'primary:5', dark: 'primary:3' }, 'action/primary-pressed': { light: 'primary:4', dark: 'primary:2' } };
+    const helps = check({ ...choice, tokens: { ...choice.tokens, ...tokens } }, rules).failed.length <= check(choice, rules).failed.length;
     out.push({
       id: 'same-hover',
       title: 'Buttons hardly change under the pointer',
       text: 'The shade under the pointer lies too close to your color, so nothing seems to happen.',
-      ...(helps && { choice: next, action: 'Lighter under the pointer' }),
+      ...(helps && { tokens, action: 'Lighter under the pointer' }),
     });
   }
   return out;
