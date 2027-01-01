@@ -28,7 +28,17 @@ function write(next: SavedTheme[]) {
 }
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
-  return () => void listeners.delete(listener);
+  // Another tab saved or deleted a theme.
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== KEY) return;
+    saved = undefined;
+    listener();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
 };
 export const useSaved = () => useSyncExternalStore(subscribe, read, () => NONE);
 export const save = (theme: SavedTheme) => write([...read().filter((each) => each.name !== theme.name), theme].slice(-12));

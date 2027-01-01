@@ -56,7 +56,7 @@ export const issueUrl = (base: string, title: string, body: string) =>
 const pageOf = (path: string) => path.split(/[?#]/)[0].split('/').slice(0, 4).join('/');
 
 /** True when a link leads from one tab of a docs page to another tab of the same page. */
-export const isTabChange = (from: string, to: string) => /^\/docs\/[^/]+\/[^/]+/.test(to) && !to.includes('#') && from !== to && pageOf(from) === pageOf(to);
+export const isTabChange = (from: string, to: string) => (isWithin(from, '/colors') && isWithin(to, '/colors')) || (/^\/docs\/[^/]+\/[^/]+/.test(to) && !to.includes('#') && from !== to && pageOf(from) === pageOf(to));
 
 /** True when `pathname` is `match` or below it. */
 export const isWithin = (pathname: string, match: string) => pathname === match || pathname.startsWith(`${match}/`);

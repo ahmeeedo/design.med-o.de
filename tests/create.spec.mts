@@ -281,6 +281,51 @@ test.describe('a theme from Colors', () => {
     await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeEnabled();
   });
 
+  test('a theme that is deleted in Colors is gone from Create, and a saved one opens again after a reload', async ({ page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', 'yes');
+      localStorage.setItem('medo-themes', JSON.stringify([{ name: 'Ocean', brand: '#395ED8', gray: 'slate' }, { name: 'Plum', brand: '#7139BF', gray: 'warm' }]));
+    });
+    await open(page);
+    await choose(page, 'Theme', 'Ocean');
+    await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe('#395ed8');
+
+    await page.goto('/colors');
+    const saved = page.getByRole('grid', { name: 'Saved themes' });
+    await saved.getByRole('row', { name: 'Plum' }).click();
+    await expect(page.getByRole('textbox', { name: 'Theme color' })).toHaveValue('#7139BF');
+    await page.reload();
+    await saved.getByRole('row', { name: 'Ocean' }).click();
+    await expect(page.getByRole('textbox', { name: 'Theme color' })).toHaveValue('#395ED8');
+    await saved.getByRole('row', { name: 'Ocean' }).getByRole('button').click();
+    await expect(saved.getByRole('row', { name: 'Ocean' })).toHaveCount(0);
+
+    // The theme was in use: Create goes back to the theme of med.o that was chosen before.
+    await open(page);
+    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Green/);
+    await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeEnabled();
+    await choices(page).getByRole('button', { name: /Theme$/ }).click();
+    await expect(page.getByRole('option', { name: 'Ocean' })).toHaveCount(0);
+    await expect(page.getByRole('option', { name: 'Plum' })).toBeVisible();
+  });
+
+  test('each tool of Colors has an address of its own, and the color stays when people change the tool', async ({ page }) => {
+    await page.goto('/colors/contrast');
+    await expect(page).toHaveTitle(/^Contrast checker/);
+    await expect(page.getByRole('tab', { name: 'Contrast checker' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('textbox', { name: 'Foreground color' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Create a theme' }).click();
+    await expect(page).toHaveURL(/\/colors$/);
+    const field = page.getByRole('textbox', { name: 'Theme color' });
+    await field.fill('#7139BF');
+    await field.press('Enter');
+    await page.getByRole('tab', { name: 'Contrast checker' }).click();
+    await expect(page).toHaveURL(/\/colors\/contrast$/);
+    await page.goBack();
+    await expect(field).toHaveValue('#7139BF');
+  });
+
   test('back to the color as it was, and the explanations open by keyboard', async ({ page }) => {
     await page.goto('/colors');
     const field = page.getByRole('textbox', { name: 'Theme color' });

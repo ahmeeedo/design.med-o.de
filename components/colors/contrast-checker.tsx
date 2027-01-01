@@ -11,6 +11,7 @@ import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Slider } from '@me
 import { fixes } from './advice';
 import { isHex, ratioOf } from './check';
 import { Explained } from './explained';
+import { useKept } from './kept';
 import { atLightness, partsOf } from './math';
 import styles from './colors.module.css';
 
@@ -54,8 +55,8 @@ const Level = ({ name, needs, value }: { name: string; needs: number; value: num
 );
 
 export function ContrastChecker() {
-  const [front, setFront] = useState('#005F54');
-  const [back, setBack] = useState('#FFFFFF');
+  const [front, setFront] = useKept('front', '#005F54');
+  const [back, setBack] = useKept('back', '#FFFFFF');
   const value = ratioOf(front, back);
   const ways = fixes(front, back);
   const colors = { color: front, background: back };

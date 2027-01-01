@@ -5,18 +5,23 @@
  */
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { Check, Lightbulb, Save, Square, Undo2, X } from 'lucide-react';
-import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Link, Option, Select, Tag, TagGroup, TextField } from '@med-o/ui';
+import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Link, Option, Select, TextField } from '@med-o/ui';
 import { StaticTable } from '@med-o/ui/static-table';
 import { GRAYS, STEPS } from '../create/theme';
 import { advise, hints } from './advice';
 import { LARGE, brandSteps, check, graySteps, isHex, type Choice, type Mode, type Pair, type Result, type Rules, type Tokens } from './check';
 import { Explained } from './explained';
 import { Sample, VISIONS, VisionFilters, type Seen } from './sample';
+import { useKept } from './kept';
 import { remove, save, useSaved } from './saved';
 import { Ways, varsOf } from './ways';
 import styles from './colors.module.css';
+
+/** Loads when there is a saved theme to show. */
+const SavedThemes = dynamic(() => import('./saved-themes').then((each) => each.SavedThemes), { ssr: false });
 
 const OWN = 'own';
 const Dot = ({ color }: { color: string }) => <ColorSwatch color={color} size="xs" shape="circle" aria-hidden="true" />;
@@ -152,14 +157,14 @@ function Failures({ failed }: { failed: Pair[] }) {
 
 export function ThemeMaker({ rules }: { rules: Rules }) {
   const saved = useSaved();
-  const [brand, setBrand] = useState('#395ED8');
-  const [base, setBase] = useState('slate');
-  const [ownBase, setOwnBase] = useState('#5E6472');
+  const [brand, setBrand] = useKept('brand', '#395ED8');
+  const [base, setBase] = useKept('base', 'slate');
+  const [ownBase, setOwnBase] = useKept('own-base', '#5E6472');
   // The ways that were chosen, and a small change a hint offered. A new color starts again without them.
-  const [themeWay, setThemeWay] = useState<string | null>(null);
-  const [baseWay, setBaseWay] = useState<string | null>(null);
-  const [extra, setExtra] = useState<Tokens>();
-  const [stored, setStored] = useState<Choice>();
+  const [themeWay, setThemeWay] = useKept<string | null>('theme-way', null);
+  const [baseWay, setBaseWay] = useKept<string | null>('base-way', null);
+  const [extra, setExtra] = useKept<Tokens | undefined>('extra', undefined);
+  const [stored, setStored] = useKept<Choice | undefined>('stored', undefined);
   const [seen, setSeen] = useState<Seen>('all');
   const [name, setName] = useState('');
   const [done, setDone] = useState('');
@@ -210,6 +215,20 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
     <div className={styles.maker}>
       <Card title="Your colors" headingLevel={2} className={styles.settings}>
         <div className="medo-stack medo-gap-fields">
+          {saved.length > 0 && (
+            <SavedThemes
+              themes={saved}
+              onRemove={remove}
+              onOpen={(theme) => {
+                fresh(() => {
+                  setBrand(theme.brand);
+                  setBase(isHex(theme.gray) ? OWN : theme.gray);
+                  if (isHex(theme.gray)) setOwnBase(theme.gray);
+                });
+                setStored({ brand: theme.brand, gray: theme.gray, tokens: theme.tokens, grayStep: theme.grayStep });
+              }}
+            />
+          )}
           <ColorField label="Theme color" description="The color of buttons, links and what is selected." value={brand} onChange={(hex) => isHex(hex) && hex !== brand && fresh(() => setBrand(hex))} />
           <div className="medo-stack medo-gap-inline">
             <div className={`medo-text-label-md ${styles.label}`}>
@@ -257,28 +276,6 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
             </div>
             {!passes && <p className="medo-text-body-sm medo-text-secondary">A theme can be saved as soon as all checks pass.</p>}
           </form>
-          {saved.length > 0 && (
-            <TagGroup
-              label="Saved themes"
-              onRemove={(keys) => [...keys].forEach((key) => remove(String(key)))}
-              onAction={(key) => {
-                const theme = saved.find((each) => each.name === key);
-                if (!theme) return;
-                fresh(() => {
-                  setBrand(theme.brand);
-                  setBase(isHex(theme.gray) ? OWN : theme.gray);
-                  if (isHex(theme.gray)) setOwnBase(theme.gray);
-                });
-                setStored({ brand: theme.brand, gray: theme.gray, tokens: theme.tokens, grayStep: theme.grayStep });
-              }}
-            >
-              {saved.map((theme) => (
-                <Tag key={theme.name} id={theme.name} icon={<Dot color={theme.brand} />} textValue={theme.name}>
-                  {theme.name}
-                </Tag>
-              ))}
-            </TagGroup>
-          )}
         </div>
       </Card>
 

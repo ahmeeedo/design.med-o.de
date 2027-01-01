@@ -42,6 +42,7 @@ const PAGES = [
   // First screen only: the preview is a frame that loads after the page.
   { path: '/create', full: false },
   { path: '/colors', full: false },
+  { path: '/colors/contrast', full: false },
 ];
 
 const SHOTS = [

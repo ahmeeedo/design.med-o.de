@@ -78,6 +78,12 @@ function subscribe(onChange: () => void) {
 
 /** The static build renders the default look; the stored theme follows before the first paint. */
 const useStoredTheme = () => useSyncExternalStore(subscribe, read, () => DEFAULT);
+/** An own theme is the one saved on /colors: changed there, it changes here, and deleted there, the theme chosen before it is back. */
+function useTheme(): Theme {
+  const theme = useStoredTheme();
+  const saved = useSaved();
+  return theme.own ? { ...theme, own: saved.find((each) => each.name === theme.own?.name) } : theme;
+}
 
 /* ---------- Small pictures of a choice ---------- */
 
@@ -115,11 +121,9 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
   const { ramp, gray: grayRamp } = stepsOf(theme, colors);
   const { own } = theme;
   const saved = useSaved();
-  // A theme stays in the list while it is in use, also when it was removed on /colors.
-  const mine = own && !saved.some((each) => each.name === own.name) ? [...saved, own] : saved;
   const setTheme = (value: unknown) => {
     const id = String(value ?? '');
-    const made = id.startsWith(MINE) ? mine.find((each) => MINE + each.name === id) : undefined;
+    const made = id.startsWith(MINE) ? saved.find((each) => MINE + each.name === id) : undefined;
     if (made) write({ ...theme, own: made });
     else if (id) write({ ...theme, own: undefined, brand: id });
   };
@@ -156,10 +160,10 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
       </Select>
       <div className={styles.control}>
         <Select label="Theme" value={own ? MINE + own.name : theme.brand} onChange={setTheme} leadingIcon={<Dot color={ramp[6]} />}>
-          {mine.length ? (
+          {saved.length > 0 ? (
             <>
               <ListBoxSection title="Your themes">
-                {mine.map((each) => (
+                {saved.map((each) => (
                   <Option key={each.name} id={MINE + each.name} icon={<Dot color={each.brand} />}>
                     {each.name}
                   </Option>
@@ -311,7 +315,7 @@ function Frame({ view, look }: { view: string; look: string }) {
 }
 
 export function Create({ colors, pages }: { colors: Colors; pages: PreviewPage[] }) {
-  const theme = useStoredTheme();
+  const theme = useTheme();
   const [device, setDevice] = useState<Device>('desktop');
   const [view, setView] = useState(PATTERNS);
   const look = Object.entries(vars(theme, colors))
