@@ -9,7 +9,7 @@
  * The library switches to the compact header at 768 px itself.
  */
 .field {
-  flex: 0 1 var(--medo-size-width-lg);
+  flex: 0 1 var(--medo-size-width-sm);
   min-inline-size: 0;
 }
 

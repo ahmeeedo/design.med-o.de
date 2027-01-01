@@ -9,11 +9,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Braces, CircleCheck, Eye, Monitor, RotateCcw, Shuffle, SlidersHorizontal, Smartphone, Tablet } from 'lucide-react';
-import { BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, ListBoxSection, Option, Select } from '@med-o/ui';
+import { BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, Link, ListBoxSection, Option, Select } from '@med-o/ui';
 import { Popover, PopoverTrigger } from '@med-o/ui/popover';
+import { useSaved } from '../colors/saved';
 import styles from './create.module.css';
 import { HEIGHT, LOOK } from './preview';
-import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, known, shuffle, textOf, vars, type Colors, type Theme } from './theme';
+import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, known, shuffle, stepsOf, textOf, vars, type Colors, type Theme } from './theme';
 
 /** A component page that has a preview, as the choice lists it. */
 export interface PreviewPage {
@@ -96,6 +97,9 @@ const cornerOf = (id: string) => (RADII.find((radius) => radius.id === id) ?? RA
 
 /* ---------- The choices ---------- */
 
+/** The id of a theme from /colors in the list: this before its name. */
+const MINE = 'mine:';
+
 interface PreviewOptionsProps {
   pages: PreviewPage[];
   view: string;
@@ -108,6 +112,22 @@ interface PreviewOptionsProps {
 function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
   const set = (key: keyof Theme) => (value: unknown) => value != null && write({ ...theme, [key]: String(value) });
   const brand = colors.brands[theme.brand];
+  const { ramp, gray: grayRamp } = stepsOf(theme, colors);
+  const { own } = theme;
+  const saved = useSaved();
+  // A theme stays in the list while it is in use, also when it was removed on /colors.
+  const mine = own && !saved.some((each) => each.name === own.name) ? [...saved, own] : saved;
+  const setTheme = (value: unknown) => {
+    const id = String(value ?? '');
+    const made = id.startsWith(MINE) ? mine.find((each) => MINE + each.name === id) : undefined;
+    if (made) write({ ...theme, own: made });
+    else if (id) write({ ...theme, own: undefined, brand: id });
+  };
+  const brands = BRANDS.map((each) => (
+    <Option key={each.id} id={each.id} icon={<Dot color={colors.brands[each.id].ramp[6]} />}>
+      {each.name}
+    </Option>
+  ));
   const fonts = FONTS.map((font) => (
     <Option key={font.id} id={font.id}>
       {font.name}
@@ -115,7 +135,19 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
   ));
   return (
     <div className={styles.controls}>
-      <Select label="Base color" value={theme.gray} onChange={set('gray')} leadingIcon={<Dot color={brand.grays[theme.gray][5]} />}>
+      <Select
+        label="Base color"
+        value={own ? MINE : theme.gray}
+        onChange={set('gray')}
+        isDisabled={!!own}
+        description={own && 'Comes with your theme.'}
+        leadingIcon={<Dot color={grayRamp[5]} />}
+      >
+        {own && (
+          <Option id={MINE} icon={<Dot color={grayRamp[5]} />}>
+            {GRAYS.find((gray) => gray.id === own.gray)?.name ?? 'Your own'}
+          </Option>
+        )}
         {GRAYS.map((gray) => (
           <Option key={gray.id} id={gray.id} icon={<Dot color={brand.grays[gray.id][5]} />}>
             {gray.name}
@@ -123,21 +155,33 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
         ))}
       </Select>
       <div className={styles.control}>
-        <Select label="Theme" value={theme.brand} onChange={set('brand')} leadingIcon={<Dot color={brand.ramp[6]} />}>
-          {BRANDS.map((each) => (
-            <Option key={each.id} id={each.id} icon={<Dot color={colors.brands[each.id].ramp[6]} />}>
-              {each.name}
-            </Option>
-          ))}
+        <Select label="Theme" value={own ? MINE + own.name : theme.brand} onChange={setTheme} leadingIcon={<Dot color={ramp[6]} />}>
+          {mine.length ? (
+            <>
+              <ListBoxSection title="Your themes">
+                {mine.map((each) => (
+                  <Option key={each.name} id={MINE + each.name} icon={<Dot color={each.brand} />}>
+                    {each.name}
+                  </Option>
+                ))}
+              </ListBoxSection>
+              <ListBoxSection title="Themes of med.o">{brands}</ListBoxSection>
+            </>
+          ) : (
+            brands
+          )}
         </Select>
         <div className={styles.ramp} aria-hidden="true">
-          {brand.ramp.map((color, i) => (
+          {ramp.map((color, i) => (
             <i key={STEPS[i]} style={{ background: color }} />
           ))}
         </div>
         <p className={`${styles.hint} medo-text-caption medo-text-secondary`}>
           <CircleCheck aria-hidden="true" />
-          Accessible in Light and Dark (WCAG 2.2 AA)
+          Meets WCAG 2.2 AA
+          <Link href="/colors" variant="standalone" size="sm">
+            Use your own color
+          </Link>
         </p>
       </div>
       <Select label="Heading font" value={theme.heading} onChange={set('heading')}>

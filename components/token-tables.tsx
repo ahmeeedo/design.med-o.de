@@ -24,7 +24,9 @@ export const TokenNameCell = ({ token }: { token: DocToken }) => (
 
 function lightToDark(token: DocToken) {
   if (!token.ref) return String(token.light);
-  return `${token.ref} / ${token.darkRef ?? token.ref}`;
+  // A token that is the same in both modes, or follows another one, names it once.
+  const dark = token.darkRef ?? token.ref;
+  return dark === token.ref ? token.ref : `${token.ref} / ${dark}`;
 }
 
 /** The first sentence of a description: the rest explains details the token table does not need. */

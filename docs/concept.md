@@ -97,13 +97,14 @@ Versioning: the site documents the latest release; every page shows the package 
 
 ## Information architecture
 
-Two kinds of pages: two site pages without a sidebar (Home, Create) and the docs with one sidebar for all five docs areas. URLs are short and readable (`/docs/components/button`, `/docs/patterns/form`); existing Storybook links redirect to the new pages.
+Two kinds of pages: three site pages without a sidebar (Home, Create, Colors) and the docs with one sidebar for all five docs areas. URLs are short and readable (`/docs/components/button`, `/docs/patterns/form`); existing Storybook links redirect to the new pages.
 
 ### Site pages (no sidebar)
 
 | Page | URL | Content | Main audience |
 |---|---|---|---|
 | Home | `/` | An intro with the install command and two ways on, then a wall of cards built from the library (lanes of the same width, each card as high as its content; its end fades out) | Everyone, first visit |
+| Colors | `/colors` | Make a theme from your own colors and see whether it is accessible, with recommendations when it is not; measure the contrast of two colors | Designers, developers |
 | Create | `/create` | Choose Base color, Theme, fonts, radius and device, see patterns or one component in that look, copy the code | Designers, developers |
 
 ### Docs tree (with sidebar)
@@ -139,7 +140,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 | Region | Content | Component |
 |---|---|---|
 | Skip link | "Skip to content", first focusable element | SkipLink |
-| Header (sticky) | Logo (links to Home) · Docs and Create in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
+| Header (sticky) | Logo (links to Home) · Docs, Create and Colors in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
 | Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
@@ -148,7 +149,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 ### Header
 
-- **Links:** Docs and Create, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
+- **Links:** Docs, Create and Colors, centered; the current page is marked. The logo leads to Home, so Home has no link of its own.
 - **Search:** a field-like trigger "Search … ⌘K" from 1280 px, an icon button below; both open QuickSearch.
 - **Give feedback:** secondary button with the external icon, opens a GitHub issue.
 - **GitHub:** one of the resources in the header menu, and a link in the footer.
@@ -167,7 +168,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 ### Mobile menu (< 768 px)
 
-One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, the docs tree with the current page open, and theme and language. On Home and Create it shows the page links, the resources, theme and language – no docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
+One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, the docs tree with the current page open, and theme and language. On Home, Create and Colors it shows the page links, the resources, theme and language – no docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
 
 ### Gaps in the design system
 
@@ -183,7 +184,7 @@ Docs-only components (docs Figma file, not in the library): Site/Page header, Si
 ### Open questions
 
 - [x] Component pages: tabs Guidelines, Styling, Code, Accessibility; hero and tabs as separate parts (decided)
-- [x] Header: Docs and Create in the middle; sidebar only in the docs (decided; Showcase and Updates left the site with design system 0.40, the releases are in the Changelog)
+- [x] Header: Docs, Create and Colors in the middle; sidebar only in the docs (decided; Showcase and Updates left the site with design system 0.40, the releases are in the Changelog)
 - [x] Home: hero only, one screen high, slim footer (decided)
 
 ## Content model
@@ -200,7 +201,7 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
 | Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
 
-Site pages (Home, Create) have their own fixed layouts. The Changelog reads the changelogs of both packages, so nothing is written twice.
+Site pages (Home, Create, Colors) have their own fixed layouts. The Changelog reads the changelogs of both packages, so nothing is written twice.
 
 Writing rules, applied on every page:
 
@@ -220,7 +221,7 @@ The site behaves like a product built with the system: every behavior below uses
 |---|---|---|
 | Search | Cmd/Ctrl + K opens a modal; results by relevance with their area as a label (component, pattern, token, guide); token names and props are indexed; works offline after first load | Quick search pattern, Pagefind index |
 | Theme | Follows the system; a switch in the header stores Light or Dark; examples follow the page theme | `data-theme`, Theming guide |
-| Navigation | Header with Docs and Create; one sidebar in the docs; "On this page" rail from 1440 px; bottom of each page: previous and next | Side navigation |
+| Navigation | Header with Docs, Create and Colors; one sidebar in the docs; "On this page" rail from 1440 px; bottom of each page: previous and next | Side navigation |
 | Mobile | Below 640 px the sidebar becomes a drawer; tables stack; examples scroll inside their frame | Drawer, StackTable rules from Storybook |
 | Examples | Live, keyboard usable, "Show code" and "Copy"; "Open in Storybook" for every prop | Client components, Shiki |
 | Copy | Copy buttons on code, token names and hex values, with a toast | Toast |
