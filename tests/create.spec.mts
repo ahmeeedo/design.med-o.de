@@ -103,12 +103,12 @@ test.describe('desktop', () => {
     await open(page);
     const root = page.locator('iframe').evaluate((frame: HTMLIFrameElement) => frame.contentDocument!.documentElement.getAttribute('data-theme'));
     expect(await root).toBeNull();
-    const theme = page.getByRole('banner').getByRole('button', { name: /^Appearance: / });
+    const theme = page.getByRole('banner').getByRole('button', { name: /Appearance$/ });
     await theme.click();
-    await page.getByRole('menuitemradio', { name: 'Dark' }).click();
+    await page.getByRole('option', { name: 'Dark' }).click();
     await expect(preview(page).locator('html')).toHaveAttribute('data-theme', 'dark');
     await theme.click();
-    await page.getByRole('menuitemradio', { name: 'System' }).click();
+    await page.getByRole('option', { name: 'System' }).click();
     await expect(preview(page).locator('html')).not.toHaveAttribute('data-theme');
   });
 
@@ -236,4 +236,69 @@ test('a preview opened on its own keeps the look of med.o and stays out of searc
       for (const weight of [400, 500, 600, 700]) expect(faces, url).toContain(`${family} ${weight}`);
     }
   }
+});
+
+test.describe('a theme from Colors', () => {
+  test.use({ viewport: DESKTOP });
+
+  test('a light yellow fails, a recommendation makes it pass, and Create shows the saved theme', async ({ page }) => {
+    await page.goto('/colors');
+    const field = page.getByRole('textbox', { name: 'Theme color' });
+    await expect(async () => {
+      await field.fill('#F5C542');
+      await field.press('Enter');
+      await expect(page.getByText('Not accessible yet')).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    const save = page.getByRole('button', { name: 'Save for Create' });
+    await expect(save).toBeDisabled();
+    // The recommendations come with a reason, and none is chosen for people.
+    await expect(page.getByText(/has a contrast of 1\.\d+ : 1 in Light and needs 4\.5 : 1/)).toBeVisible();
+    const ways = page.getByRole('radiogroup', { name: 'Recommendations for your theme color' });
+    await expect(ways.getByRole('radio', { checked: true })).toHaveCount(0);
+    // The label covers the whole card, so the press goes to it.
+    await ways.getByText('Dark text on your color').click({ force: true });
+    await expect(page.getByText('Your theme is accessible')).toBeVisible();
+    await page.getByRole('textbox', { name: 'Name' }).fill('Sun');
+    await save.click();
+    await expect(page.getByRole('status').filter({ hasText: 'Sun is saved.' }).getByRole('link', { name: 'See it in Create' })).toHaveAttribute('href', '/create');
+
+    await open(page);
+    await choose(page, 'Theme', 'Sun');
+    await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe('#f5c542');
+    await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeDisabled();
+    // The button is yellow with dark text, the checkbox darker with a light check.
+    const button = preview(page).locator('.medo-button--primary').first();
+    await expect(button).toHaveCSS('background-color', 'rgb(245, 197, 66)');
+    await page.getByRole('button', { name: 'Get the code' }).click();
+    const code = await page.getByRole('dialog', { name: 'Your theme' }).locator('pre').innerText();
+    expect(code).toContain('--medo-color-text-on-action: var(--medo-color-neutral-950);');
+    expect(code).toMatch(/\[data-theme="dark"\] \{\s+--medo-color-action-control: var\(--medo-color-primary-600\);/);
+    await page.getByRole('button', { name: 'Close' }).last().click();
+    // It stays after a reload, and a theme of med.o takes its place.
+    await page.reload();
+    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Sun/);
+    await choose(page, 'Theme', 'Blue');
+    await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeEnabled();
+  });
+
+  test('back to the color as it was, and the explanations open by keyboard', async ({ page }) => {
+    await page.goto('/colors');
+    const field = page.getByRole('textbox', { name: 'Theme color' });
+    await expect(async () => {
+      await field.fill('#F5C542');
+      await field.press('Enter');
+      await expect(page.getByText('Not accessible yet')).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await page.getByText('Dark text on your color').click({ force: true });
+    await page.getByRole('button', { name: 'Back to your color as it was' }).click();
+    await expect(page.getByText('Not accessible yet')).toBeVisible();
+    const about = page.getByRole('button', { name: 'About color blindness' });
+    await about.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'About color blindness' })).toContainText('1 in 12 men');
+    await page.keyboard.press('Escape');
+    await expect(about).toBeFocused();
+    await page.getByRole('button', { name: 'How it works' }).click();
+    await expect(page.getByRole('dialog', { name: 'How the color checker works' })).toBeVisible();
+  });
 });

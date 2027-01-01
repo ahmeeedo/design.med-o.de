@@ -25,6 +25,7 @@ export interface DocsArea {
 export const PAGES: (SiteLink & { match: string })[] = [
   { label: 'Docs', href: '/docs/overview/introduction', match: '/docs' },
   { label: 'Create', href: '/create', match: '/create' },
+  { label: 'Colors', href: '/colors', match: '/colors' },
 ];
 
 export const STORYBOOK_URL = 'https://storybook.med-o.de';

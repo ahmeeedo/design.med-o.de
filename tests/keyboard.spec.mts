@@ -36,8 +36,8 @@ const skipLink = (page: Page) => page.getByRole('link', { name: 'Skip to content
 /** A control in the site header (the footer has the legal links only). */
 const inHeader = (page: Page, role: 'link' | 'button', name: string) =>
   page.getByRole('banner').getByRole(role, { name, exact: true });
-/** The Theme Switch of the library in the header: its button says the choice in words (“Appearance: System”). */
-const themeSwitch = (page: Page) => page.getByRole('banner').getByRole('button', { name: /^Appearance: / });
+/** The Theme Switch of the library in the header: a select that says the choice beside its icon (“System”). */
+const themeSwitch = (page: Page) => page.getByRole('banner').getByRole('button', { name: /Appearance$/ });
 /** The bar at the bottom of a phone: Menu, Search and, on docs pages, On this page. */
 const bar = (page: Page) => page.getByRole('navigation', { name: 'Quick access' });
 const inBar = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true });
@@ -75,6 +75,7 @@ test.describe('desktop', () => {
       inHeader(page, 'link', 'med.o Design System home'),
       inHeader(page, 'link', 'Docs'),
       inHeader(page, 'link', 'Create'),
+      inHeader(page, 'link', 'Colors'),
       searchTrigger(page, 'desktop'),
       inHeader(page, 'link', 'Give feedback (opens in a new tab)'),
       themeSwitch(page),
@@ -87,9 +88,9 @@ test.describe('desktop', () => {
     const theme = themeSwitch(page);
     await theme.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('menuitemradio', { name: 'Dark' }).click();
+    await page.getByRole('option', { name: 'Dark' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(theme).toHaveAccessibleName('Appearance: Dark');
+    await expect(theme).toHaveAccessibleName('Dark Appearance');
   });
 
   test('the header controls keep their size and never overlap, at every width', async ({ page }) => {
@@ -132,20 +133,20 @@ test.describe('desktop', () => {
     const theme = themeSwitch(page);
     await theme.focus();
     await page.keyboard.press('ArrowDown');
-    const menu = page.getByRole('menu');
-    const item = (name: string) => menu.getByRole('menuitemradio', { name });
-    await expect(item('System')).toBeChecked();
+    const menu = page.getByRole('listbox');
+    const item = (name: string) => menu.getByRole('option', { name });
+    await expect(item('System')).toHaveAttribute('aria-selected', 'true');
     await expect(item('System')).toBeFocused();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await expect(menu).toBeHidden();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(theme).toBeFocused();
-    await expect(theme).toHaveAccessibleName('Appearance: Light');
+    await expect(theme).toHaveAccessibleName('Light Appearance');
     // The key is the one the site has always used, so people who chose before keep their theme.
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
     await theme.click();
-    await expect(item('Light')).toBeChecked();
+    await expect(item('Light')).toHaveAttribute('aria-selected', 'true');
     await item('System').click();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
@@ -256,7 +257,7 @@ test.describe('theme', () => {
   test('a printed page is Light, and the chosen theme comes back after printing', async ({ page }) => {
     await open(page, '/');
     await page.evaluate(() => localStorage.setItem('theme', 'dark'));
-    await page.reload();
+    await open(page, '/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -277,13 +278,12 @@ test.describe('phone', () => {
 
   test('Tab reaches the logo and the theme switch, then the bar with Menu and Search', async ({ page }) => {
     await open(page, '/');
-    const theme = themeSwitch(page);
+    // On a phone a select opens the list of the device.
+    const theme = page.getByRole('banner').getByRole('combobox', { name: 'Appearance' });
     await expectTabOrder(page, [skipLink(page), inHeader(page, 'link', 'med.o Design System home'), theme, inBar(page, 'Menu'), inBar(page, 'Search')]);
-    // On a phone the menu of the switch opens as a sheet.
-    await theme.click();
-    await page.getByRole('menuitemradio', { name: 'Dark' }).click();
+    await theme.selectOption('Dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(theme).toHaveAccessibleName('Appearance: Dark');
+    await expect(themeSwitch(page)).toHaveText('Dark');
     // Outside the docs there are no sections to open, so the bar has two entries; the header has no menu button.
     await expect(bar(page).getByRole('button')).toHaveCount(2);
     await expect(inHeader(page, 'button', 'Menu')).toHaveCount(0);

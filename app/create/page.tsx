@@ -6,7 +6,7 @@
 import type { Metadata } from 'next';
 import { highlight, type CodeTokens } from '@med-o/ui/highlight';
 import { Create } from '../../components/create/create';
-import { BRANDS, FONTS, GRAYS, RADII, cssTokens, textOf, type Theme } from '../../components/create/theme';
+import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, cssTokens, textOf, type Theme } from '../../components/create/theme';
 import { getColors } from '../../components/create/theme-colors';
 import { getDocs } from '../../components/docs-content';
 import { PageMain } from '../../components/page-main';
@@ -31,6 +31,7 @@ async function checkCodeColors(colors: Awaited<ReturnType<typeof getColors>>) {
     { brand: BRANDS[1].id, gray: GRAYS[1].id, radius: RADII[0].id, heading: FONTS[4].id, font: FONTS[1].id },
     { brand: BRANDS[0].id, gray: GRAYS[3].id, radius: RADII[3].id, heading: FONTS[5].id, font: FONTS[5].id },
     { brand: BRANDS[0].id, gray: GRAYS[0].id, radius: RADII[2].id, heading: FONTS[0].id, font: FONTS[0].id },
+    { ...DEFAULT, own: { name: 'Sun', brand: '#F5C542', gray: '#766652', tokens: { 'text/on-action': { light: 'neutral:10', dark: 'neutral:10' }, 'action/control': { light: '#826509', dark: 'primary:6' } } } },
   ];
   for (const theme of themes) {
     const ours = cssTokens(theme, colors);

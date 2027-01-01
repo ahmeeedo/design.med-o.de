@@ -1,0 +1,356 @@
+/*
+ * Colors (/colors). Create a theme: the settings at the left (size-width-xl) stay in view while the results beside
+ * them scroll; below 1024 px they stand above each other. Contrast checker: two cards side by side, the ratio below
+ * them, then one card per use. Tokens only; the colors people choose come as inline styles.
+ */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--medo-space-5);
+}
+
+.maker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-layout-gap-items);
+  align-items: start;
+}
+
+.results,
+.pair,
+.uses,
+.looks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--medo-layout-gap-items);
+}
+
+.save {
+  padding-block-start: var(--medo-space-5);
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.save button[type='submit'] {
+  inline-size: 100%;
+}
+
+/* Always there, so a screen reader hears the message when it comes. */
+.done:not(:empty) {
+  margin-block-start: var(--medo-space-3);
+}
+
+.take {
+  justify-self: start;
+  align-self: start;
+}
+
+.group {
+  white-space: nowrap;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--medo-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps > li {
+  min-inline-size: 0;
+}
+
+.steps > [data-own] {
+  border-radius: var(--medo-radius-md);
+  outline: var(--medo-border-width-thick) solid var(--medo-color-border-strong);
+  outline-offset: var(--medo-space-1);
+}
+
+/* Cards in one row are equally high, and their content starts at the top. */
+.card {
+  align-content: start;
+}
+
+.explained {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medo-space-1);
+  /* The info button is higher than the text and must not push the lines around it apart. */
+  margin-block: calc(-1 * var(--medo-space-1));
+}
+
+.label {
+  padding-inline-start: var(--medo-space-0-5);
+  color: var(--medo-color-text-primary);
+}
+
+.way {
+  display: grid;
+  gap: var(--medo-space-3);
+}
+
+/* A look at the way: its button, its control, its bold area and its link, in Light and Dark side by side. */
+.peek {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-md);
+  font: var(--medo-typography-label-sm);
+}
+
+.peek > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--medo-space-2);
+  padding: var(--medo-space-3);
+  background: var(--medo-color-surface-default);
+}
+
+.peekButton,
+.peekArea {
+  padding: var(--medo-space-1) var(--medo-space-2);
+  border-radius: var(--medo-radius-sm);
+}
+
+.peekButton {
+  background: var(--medo-color-action-primary);
+  color: var(--medo-color-text-on-action);
+}
+
+.peekArea {
+  background: var(--medo-color-surface-brand-bold);
+  color: var(--medo-color-text-on-brand);
+}
+
+.peekLink {
+  color: var(--medo-color-text-brand);
+  text-decoration: underline;
+}
+
+.peekText {
+  color: var(--medo-color-text-primary);
+}
+
+.peekQuiet {
+  color: var(--medo-color-text-secondary);
+}
+
+.peekCheck {
+  display: grid;
+  place-items: center;
+  inline-size: var(--medo-size-icon-sm);
+  block-size: var(--medo-size-icon-sm);
+  border-radius: var(--medo-radius-xs);
+  background: var(--medo-color-action-control);
+  color: var(--medo-color-text-on-control);
+}
+
+.peekCheck > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.seen {
+  max-inline-size: var(--medo-size-width-xl);
+}
+
+.filters {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.hints {
+  display: grid;
+  gap: var(--medo-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hints > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--medo-space-3);
+  color: var(--medo-color-text-primary);
+}
+
+.hints > li > svg {
+  inline-size: var(--medo-size-icon-md);
+  block-size: var(--medo-size-icon-md);
+  color: var(--medo-color-text-secondary);
+}
+
+.looks figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--medo-space-2);
+  margin: 0;
+}
+
+.sample {
+  display: grid;
+  align-content: start;
+  gap: var(--medo-space-4);
+  padding: var(--medo-space-5);
+  border: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+  border-radius: var(--medo-radius-lg);
+  background: var(--medo-color-surface-canvas);
+  color: var(--medo-color-text-primary);
+}
+
+.sample p {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--medo-space-3);
+}
+
+.bold {
+  display: grid;
+  gap: var(--medo-space-1);
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-md);
+  background: var(--medo-color-surface-brand-bold);
+  color: var(--medo-color-text-on-brand);
+}
+
+.bold > :last-child {
+  color: var(--medo-color-text-on-brand-secondary);
+}
+
+.failures,
+.levels {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.failures > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--medo-space-3);
+  padding-block: var(--medo-space-3);
+}
+
+.failures > li + li,
+.levels > li + li {
+  border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
+}
+
+.failure {
+  display: grid;
+  place-items: center;
+  inline-size: var(--medo-size-control-lg);
+  block-size: var(--medo-size-control-lg);
+  border-radius: var(--medo-radius-md);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
+  font: var(--medo-typography-label-md);
+}
+
+.place,
+.value {
+  display: grid;
+  gap: var(--medo-space-0-5);
+}
+
+.value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.area {
+  block-size: var(--medo-space-24);
+  border-radius: var(--medo-radius-md);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
+}
+
+.ratio {
+  display: grid;
+  gap: var(--medo-space-5);
+  align-items: center;
+}
+
+.number {
+  color: var(--medo-color-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.use {
+  display: flex;
+  align-items: center;
+  gap: var(--medo-space-4);
+  min-block-size: var(--medo-space-24);
+  margin-block-end: var(--medo-space-3);
+  padding: var(--medo-space-4);
+  border-radius: var(--medo-radius-md);
+  box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
+}
+
+.use p {
+  margin: 0;
+  color: inherit;
+}
+
+.field {
+  padding: var(--medo-space-2) var(--medo-space-3);
+  border: var(--medo-border-width-thin) solid currentcolor;
+  border-radius: var(--medo-radius-md);
+}
+
+.levels > li {
+  display: grid;
+  grid-template-columns: var(--medo-space-10) minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: var(--medo-space-3);
+  color: var(--medo-color-text-primary);
+}
+
+.ways > :global(.medo-field__options) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40em) {
+  .steps {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+
+  .pair,
+  .looks,
+  .ways > :global(.medo-field__options) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ratio {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--medo-space-8);
+  }
+}
+
+@media (min-width: 64em) {
+  .maker {
+    grid-template-columns: var(--medo-size-width-xl) minmax(0, 1fr);
+  }
+
+  .settings {
+    position: sticky;
+    inset-block-start: calc(var(--medo-space-16) + var(--medo-space-4));
+  }
+
+  .uses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

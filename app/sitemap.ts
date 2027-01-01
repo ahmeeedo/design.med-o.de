@@ -16,6 +16,7 @@ export const dynamic = 'force-static';
 const PAGES = [
   { path: '/', source: 'app/page.tsx' },
   { path: '/create', source: 'app/create/page.tsx' },
+  { path: '/colors', source: 'app/colors/page.tsx' },
   { path: '/imprint', source: 'content/legal/imprint.mdx' },
   { path: '/privacy', source: 'content/legal/privacy.mdx' },
 ];

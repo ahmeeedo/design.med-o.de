@@ -85,7 +85,7 @@ export function SiteHeader({ docsTree }: { docsTree: DocsArea[] }) {
   };
   const closeSheet = () => setSheet(null);
   // In the header of a phone the switch keeps its 40 px (medo-keep-size); the library draws its touch area larger.
-  const themeSwitch = <ThemeSwitch variant="menu" storageKey={THEME_KEY} className={`medo-keep-size ${styles.theme}`} />;
+  const themeSwitch = <ThemeSwitch variant="select" storageKey={THEME_KEY} className={`medo-keep-size ${styles.theme}`} />;
   const searchIcon = (className?: string) => (
     <IconButton variant="ghost" size="md" icon={<Search />} aria-label="Search" shortcut="Mod+K" className={className} onPress={openSearch} />
   );

@@ -2,11 +2,14 @@
  * A theme of Create: five choices that stand for a few token values. A theme color replaces the steps of
  * color-primary, a base color the steps of color-neutral, and each step keeps the luminance of the step it replaces.
  * So every pair of text and background the design system checks holds for every choice: theme-colors.ts works the
- * colors out at build time and stops the build if one pair fails. What runs in the browser is this file alone.
+ * colors out at build time and stops the build if one pair fails. A theme people made on /colors comes with its own
+ * colors, which were checked there before they could be saved.
  */
 import type { CodeToken, CodeTokens } from '@med-o/ui';
+import { brandSteps, graySteps, isSaved, type SavedTheme, type Scales } from '../colors/check';
+import { STEPS } from '../colors/math';
 
-export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+export { STEPS };
 
 export interface Theme {
   brand: string;
@@ -14,6 +17,8 @@ export interface Theme {
   radius: string;
   heading: string;
   font: string;
+  /** A theme from /colors. It brings the theme color and the base color, and the choices above rest. */
+  own?: SavedTheme;
 }
 
 export const DEFAULT: Theme = { brand: 'green', gray: 'slate', radius: 'default', heading: 'dm-sans', font: 'dm-sans' };
@@ -71,14 +76,45 @@ export const known = (theme: Partial<Theme>): Theme => ({
   radius: RADII.find((each) => each.id === theme.radius)?.id ?? DEFAULT.radius,
   heading: pick(FONTS, theme.heading ?? '').id,
   font: pick(FONTS, theme.font ?? '').id,
+  ...(isSaved(theme.own) && { own: theme.own }),
 });
+
+/** The steps med.o has, which the colors of an own theme start from. */
+const scales = (colors: Colors): Scales => ({ primary: colors.brands[DEFAULT.brand].ramp, neutral: colors.brands[DEFAULT.brand].grays[DEFAULT.gray] });
+/** The steps of the theme color and of the base color. */
+export function stepsOf(theme: Theme, colors: Colors) {
+  const brand = colors.brands[theme.brand];
+  return theme.own ? { ramp: brandSteps(theme.own.brand, scales(colors)), gray: graySteps(theme.own, scales(colors)) } : { ramp: brand.ramp, gray: brand.grays[theme.gray] };
+}
+/** A color as an own theme names it: a value, a step ("primary:6") or another token ("action/primary"). */
+function cssOf(ref: string) {
+  if (ref.startsWith('#')) return ref;
+  const [scale, step] = ref.split(':');
+  return step === undefined ? `var(--medo-color-${ref.replaceAll('/', '-')})` : `var(--medo-color-${scale}-${STEPS[Number(step)]})`;
+}
+
+interface Group {
+  title: string;
+  vars: [string, string][];
+  /** The values in Dark, where they differ. */
+  dark?: [string, string][];
+}
 
 /** What differs from the default look, as groups of custom properties. */
 export function groups(theme: Theme, colors: Colors) {
-  const out: { title: string; vars: [string, string][] }[] = [];
-  const brand = colors.brands[theme.brand];
-  if (theme.brand !== DEFAULT.brand) out.push({ title: 'Theme', vars: STEPS.map((step, i) => [`--medo-color-primary-${step}`, brand.ramp[i]]) });
-  if (theme.gray !== DEFAULT.gray) out.push({ title: 'Base color', vars: STEPS.map((step, i) => [`--medo-color-neutral-${step}`, brand.grays[theme.gray][i]]) });
+  const out: Group[] = [];
+  const { ramp, gray } = stepsOf(theme, colors);
+  const { own } = theme;
+  if (own || theme.brand !== DEFAULT.brand) out.push({ title: 'Theme', vars: STEPS.map((step, i) => [`--medo-color-primary-${step}`, ramp[i]]) });
+  if (own ? own.gray !== DEFAULT.gray : theme.gray !== DEFAULT.gray) out.push({ title: 'Base color', vars: STEPS.map((step, i) => [`--medo-color-neutral-${step}`, gray[i]]) });
+  if (own?.tokens) {
+    const tokens = Object.entries(own.tokens).map(([token, { light, dark }]) => ({ name: `--medo-color-${token.replaceAll('/', '-')}`, light: cssOf(light), dark: cssOf(dark) }));
+    out.push({
+      title: 'Where your color needs it',
+      vars: tokens.map(({ name, light }) => [name, light]),
+      dark: tokens.filter(({ light, dark }) => light !== dark).map(({ name, dark }) => [name, dark]),
+    });
+  }
   if (theme.radius !== DEFAULT.radius) {
     const { values } = pick(RADII, theme.radius);
     out.push({ title: 'Radius', vars: RADIUS_STEPS.map((step, i) => [`--medo-radius-${step}`, `${values[i]}px`]) });
@@ -91,11 +127,17 @@ export function groups(theme: Theme, colors: Colors) {
 }
 
 /** The custom properties of a theme, for the root element of the preview. */
-export const vars = (theme: Theme, colors: Colors): Record<string, string> => Object.fromEntries(groups(theme, colors).flatMap((group) => group.vars));
+export function vars(theme: Theme, colors: Colors): Record<string, string> {
+  const all = groups(theme, colors);
+  const dark = Object.fromEntries(all.flatMap((group) => group.dark ?? []));
+  return Object.fromEntries(all.flatMap((group) => group.vars.map(([name, value]) => [name, name in dark ? `light-dark(${value}, ${dark[name]})` : value])));
+}
 
 const plain = (content: string): CodeToken => ({ content });
 /** A value as Shiki colors it in CSS: a hex color and a number are constants, a unit is a keyword, a font name in quotes a string. */
 function valueTokens(value: string): CodeToken[] {
+  const other = value.match(/^var\((.+)\)$/);
+  if (other) return [{ content: 'var', role: 'function' }, { content: `(${other[1]})`, role: 'constant' }];
   const size = value.match(/^(\d+)(px)$/);
   if (size) return [{ content: size[1], role: 'constant' }, { content: size[2], role: 'keyword' }];
   return value.split(',').flatMap((part, i): CodeToken[] => {
@@ -113,14 +155,33 @@ function valueTokens(value: string): CodeToken[] {
 export function cssTokens(theme: Theme, colors: Colors): CodeTokens {
   const all = groups(theme, colors);
   if (all.length === 0) return [[{ content: '/* Nothing to add: this is the default look of med.o. */', role: 'comment' }]];
+  const line =
+    (indent: string) =>
+    ([name, value]: [string, string]): CodeToken[] => [plain(`${indent}${name}`), { content: ':', role: 'keyword' }, plain(' '), ...valueTokens(value), plain(';')];
+  const dark = all.flatMap((group) => group.dark ?? []);
   return [
     [{ content: ':root', role: 'function' }, plain(' {')],
     ...all.flatMap((group, i): CodeTokens => [
       ...(i ? [[]] : []),
       [plain('  '), { content: `/* ${group.title} */`, role: 'comment' }],
-      ...group.vars.map(([name, value]): CodeToken[] => [plain(`  ${name}`), { content: ':', role: 'keyword' }, plain(' '), ...valueTokens(value), plain(';')]),
+      ...group.vars.map(line('  ')),
     ]),
     [plain('}')],
+    // Dark by the switch of the app, and Dark by the system while the app has not chosen Light.
+    ...(dark.length
+      ? [
+          [],
+          [plain('['), { content: 'data-theme', role: 'function' as const }, { content: '=', role: 'keyword' as const }, { content: '"dark"', role: 'string' as const }, plain('] {')],
+          ...dark.map(line('  ')),
+          [plain('}')],
+          [],
+          [{ content: '@media', role: 'keyword' as const }, plain(' (prefers-color-scheme'), { content: ':', role: 'keyword' as const }, plain(' dark) {')],
+          [plain('  '), { content: ':root:not', role: 'function' as const }, plain('(['), { content: 'data-theme', role: 'function' as const }, { content: '=', role: 'keyword' as const }, { content: '"light"', role: 'string' as const }, plain(']) {')],
+          ...dark.map(line('    ')),
+          [plain('  }')],
+          [plain('}')],
+        ]
+      : []),
   ];
 }
 
