@@ -8,8 +8,9 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
-import { Braces, Monitor, RotateCcw, Shuffle, SlidersHorizontal, Smartphone, SunMoon, Tablet } from 'lucide-react';
-import { Alert, BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, ListBoxSection, Option, Select } from '@med-o/ui';
+import { Braces, CircleCheck, Eye, Monitor, RotateCcw, Shuffle, SlidersHorizontal, Smartphone, Tablet } from 'lucide-react';
+import { BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, ListBoxSection, Option, Select } from '@med-o/ui';
+import { Popover, PopoverTrigger } from '@med-o/ui/popover';
 import styles from './create.module.css';
 import { HEIGHT, LOOK } from './preview';
 import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, known, shuffle, textOf, vars, type Colors, type Theme } from './theme';
@@ -95,9 +96,7 @@ const cornerOf = (id: string) => (RADII.find((radius) => radius.id === id) ?? RA
 
 /* ---------- The choices ---------- */
 
-interface ControlsProps {
-  theme: Theme;
-  colors: Colors;
+interface PreviewOptionsProps {
   pages: PreviewPage[];
   view: string;
   onView: (view: string) => void;
@@ -106,10 +105,9 @@ interface ControlsProps {
   onDevice?: (device: Device) => void;
 }
 
-function Controls({ theme, colors, pages, view, onView, device, onDevice }: ControlsProps) {
+function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
   const set = (key: keyof Theme) => (value: unknown) => value != null && write({ ...theme, [key]: String(value) });
   const brand = colors.brands[theme.brand];
-  const groups = [...new Set(pages.map((page) => page.group))];
   const fonts = FONTS.map((font) => (
     <Option key={font.id} id={font.id}>
       {font.name}
@@ -117,20 +115,6 @@ function Controls({ theme, colors, pages, view, onView, device, onDevice }: Cont
   ));
   return (
     <div className={styles.controls}>
-      <Combobox label="Preview" description="Type the name of a component." value={view} onChange={(value) => value != null && onView(String(value))}>
-        <Option id={PATTERNS}>Patterns</Option>
-        {groups.map((group) => (
-          <ListBoxSection key={group} title={group}>
-            {pages
-              .filter((page) => page.group === group)
-              .map((page) => (
-                <Option key={page.id} id={page.id}>
-                  {page.title}
-                </Option>
-              ))}
-          </ListBoxSection>
-        ))}
-      </Combobox>
       <Select label="Base color" value={theme.gray} onChange={set('gray')} leadingIcon={<Dot color={brand.grays[theme.gray][5]} />}>
         {GRAYS.map((gray) => (
           <Option key={gray.id} id={gray.id} icon={<Dot color={brand.grays[gray.id][5]} />}>
@@ -151,10 +135,11 @@ function Controls({ theme, colors, pages, view, onView, device, onDevice }: Cont
             <i key={STEPS[i]} style={{ background: color }} />
           ))}
         </div>
+        <p className={`${styles.hint} medo-text-caption medo-text-secondary`}>
+          <CircleCheck aria-hidden="true" />
+          Accessible in Light and Dark (WCAG 2.2 AA)
+        </p>
       </div>
-      <Alert tone="success" title="Accessible" announce={false}>
-        All {colors.pairs} pairs of text and background pass WCAG 2.2 AA with every base color and theme, in Light and Dark.
-      </Alert>
       <Select label="Heading font" value={theme.heading} onChange={set('heading')}>
         {fonts}
       </Select>
@@ -168,6 +153,15 @@ function Controls({ theme, colors, pages, view, onView, device, onDevice }: Cont
           </Option>
         ))}
       </Select>
+    </div>
+  );
+}
+
+/** What the preview shows, not how it looks: a component instead of the patterns, and the size of the screen. */
+function PreviewOptions({ pages, view, onView, device, onDevice }: PreviewOptionsProps) {
+  const groups = [...new Set(pages.map((page) => page.group))];
+  return (
+    <div className={styles.controls}>
       {device && onDevice && (
         <Select label="Device" value={device} onChange={(value) => value != null && onDevice(String(value) as Device)} leadingIcon={DEVICES[device].icon}>
           {Object.entries(DEVICES).map(([id, { name, icon, size }]) => (
@@ -177,10 +171,20 @@ function Controls({ theme, colors, pages, view, onView, device, onDevice }: Cont
           ))}
         </Select>
       )}
-      <p className={`${styles.hint} medo-text-body-sm medo-text-secondary`}>
-        <SunMoon aria-hidden="true" />
-        For Light and Dark, use the switch in the header.
-      </p>
+      <Combobox label="Show" description="Type the name of a component." value={view} onChange={(value) => value != null && onView(String(value))}>
+        <Option id={PATTERNS}>Patterns</Option>
+        {groups.map((group) => (
+          <ListBoxSection key={group} title={group}>
+            {pages
+              .filter((page) => page.group === group)
+              .map((page) => (
+                <Option key={page.id} id={page.id}>
+                  {page.title}
+                </Option>
+              ))}
+          </ListBoxSection>
+        ))}
+      </Combobox>
     </div>
   );
 }
@@ -269,13 +273,23 @@ export function Create({ colors, pages }: { colors: Colors; pages: PreviewPage[]
   const look = Object.entries(vars(theme, colors))
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
-  const controls = { theme, colors, pages, view, onView: setView };
+  const options = { pages, view, onView: setView };
   return (
     <div className={styles.create}>
       <aside className={styles.menu} aria-label="Your style">
         <div className={styles.scroll}>
-          <h1 className="medo-text-heading-md">Create</h1>
-          <Controls {...controls} device={device} onDevice={setDevice} />
+          <div className={styles.head}>
+            <h1 className="medo-text-heading-md">Create</h1>
+            <PopoverTrigger>
+              <Button variant="ghost" size="sm" startIcon={<Eye />}>
+                Preview
+              </Button>
+              <Popover title="Preview" placement="bottom end">
+                <PreviewOptions {...options} device={device} onDevice={setDevice} />
+              </Popover>
+            </PopoverTrigger>
+          </div>
+          <Controls theme={theme} colors={colors} />
         </div>
         <div className={styles.actions}>
           <More theme={theme} />
@@ -297,7 +311,8 @@ export function Create({ colors, pages }: { colors: Colors; pages: PreviewPage[]
             )}
           >
             <div className={styles.sheet}>
-              <Controls {...controls} />
+              <Controls theme={theme} colors={colors} />
+              <PreviewOptions {...options} />
               <More theme={theme} />
             </div>
           </BottomSheet>

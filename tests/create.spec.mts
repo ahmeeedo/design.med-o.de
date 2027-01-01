@@ -31,6 +31,20 @@ async function choose(page: Page, label: string, option: string) {
   await page.getByRole('option', { name: new RegExp(`^${option}`) }).click();
 }
 
+/** What the preview shows stands behind its own button, so the choices of the look have the room. */
+const previewOptions = async (page: Page) => {
+  const dialog = page.getByRole('dialog', { name: 'Preview' });
+  if (!(await dialog.isVisible())) await choices(page).getByRole('button', { name: 'Preview' }).click();
+  return dialog;
+};
+async function chooseDevice(page: Page, option: string) {
+  await (await previewOptions(page)).getByRole('button', { name: /Device$/ }).click();
+  await page.getByRole('option', { name: new RegExp(`^${option}`) }).click();
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await page.getByRole('dialog', { name: 'Preview' }).getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByRole('dialog', { name: 'Preview' })).toHaveCount(0);
+}
+
 test.describe('desktop', () => {
   test.use({ viewport: DESKTOP });
 
@@ -102,7 +116,7 @@ test.describe('desktop', () => {
     await open(page);
     await choose(page, 'Theme', 'Berry');
     const berry = await inPreview(page, '--medo-color-primary-600');
-    const field = page.getByRole('combobox', { name: 'Preview' });
+    const field = (await previewOptions(page)).getByRole('combobox', { name: 'Show' });
     await field.fill('Badge');
     await page.getByRole('option', { name: 'Badge', exact: true }).click();
     await expect(page.locator('iframe')).toHaveAttribute('src', '/docs/components/badge/preview');
@@ -117,14 +131,60 @@ test.describe('desktop', () => {
   test('a device gives the preview the width of its screen and fits into the room', async ({ page }) => {
     await open(page);
     const width = () => page.locator('iframe').evaluate((frame: HTMLIFrameElement) => frame.contentWindow!.innerWidth);
-    expect(await width()).toBe(DESKTOP.width - 320);
-    await choose(page, 'Device', 'Phone');
+    expect(await width()).toBe(DESKTOP.width - 320 - 2 * 24 - 2);
+    await chooseDevice(page, 'Phone');
     await expect.poll(width).toBe(393);
-    await choose(page, 'Device', 'Tablet');
+    await chooseDevice(page, 'Tablet');
     await expect.poll(width).toBe(820);
     const [device, stage] = await Promise.all([page.locator('iframe').boundingBox(), page.getByRole('region', { name: 'Preview' }).boundingBox()]);
     expect(device!.y).toBeGreaterThan(stage!.y);
     expect(device!.y + device!.height).toBeLessThan(stage!.y + stage!.height);
+  });
+
+  test('the choices of the look fit without a scrollbar on a small laptop', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 720 });
+    await open(page);
+    for (const label of ['Base color', 'Theme', 'Heading font', 'Body font', 'Radius']) await expect(choices(page).getByRole('button', { name: new RegExp(`${label}$`) })).toBeInViewport({ ratio: 1 });
+    expect(await choices(page).evaluate((menu) => menu.firstElementChild!.scrollHeight - menu.firstElementChild!.clientHeight)).toBe(0);
+  });
+
+  test('the preview is a window of its own: it takes the background of the theme, and the site around it does not', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await open(page);
+    const site = () => page.evaluate(() => [document.body, document.querySelector('header')!, document.querySelector('aside')!, document.querySelector('[data-device]')!].map((part) => getComputedStyle(part).backgroundColor).join());
+    const product = () => preview(page).locator('.medo-card').first().evaluate((card) => getComputedStyle(card).backgroundColor);
+    const [siteBefore, productBefore] = [await site(), await product()];
+    await choose(page, 'Base color', 'Warm');
+    await expect.poll(product).not.toBe(productBefore);
+    expect(await site()).toBe(siteBefore);
+    // The page of a product is surface-canvas, its cards are surface-default, in both modes.
+    for (const colorScheme of ['dark', 'light'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect
+        .poll(() =>
+          preview(page)
+            .locator('[data-preview]')
+            .evaluate((element) => {
+              const color = (name: string) => {
+                const probe = element.ownerDocument.body.appendChild(element.ownerDocument.createElement('i'));
+                probe.style.background = `var(${name})`;
+                const value = getComputedStyle(probe).backgroundColor;
+                probe.remove();
+                return value;
+              };
+              let ground: Element = element;
+              while (getComputedStyle(ground).backgroundColor === 'rgba(0, 0, 0, 0)') ground = ground.parentElement!;
+              const card = element.querySelector('.medo-card')!;
+              return [getComputedStyle(ground).backgroundColor === color('--medo-color-surface-canvas'), getComputedStyle(card).backgroundColor === color('--medo-color-surface-default')];
+            }),
+        )
+        .toEqual([true, true]);
+    }
+    // Room on every side sets the window off from the site.
+    const [frame, stage] = await Promise.all([page.locator('iframe').boundingBox(), page.getByRole('region', { name: 'Preview' }).boundingBox()]);
+    expect(frame!.x - stage!.x).toBeGreaterThanOrEqual(24);
+    expect(frame!.y - stage!.y).toBeGreaterThanOrEqual(24);
+    expect(stage!.y + stage!.height - frame!.y - frame!.height).toBeGreaterThanOrEqual(24);
   });
 
   test('the tool is one screen high, and the footer with the legal links follows it', async ({ page }) => {
@@ -158,6 +218,7 @@ for (const width of [PHONE.width, 320]) {
     // One device, the one in the hand.
     await page.getByRole('button', { name: 'Customize' }).click();
     await expect(sheet.getByRole('combobox', { name: 'Radius' })).toBeVisible();
+    await expect(sheet.getByRole('button', { name: /^Show/ })).toBeVisible();
     await expect(sheet.getByRole('combobox', { name: 'Device' })).toHaveCount(0);
   });
 }
