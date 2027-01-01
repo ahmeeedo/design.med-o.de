@@ -1,6 +1,6 @@
 /*
  * Colors (/colors). Create a theme: the settings at the left (size-width-xl) stay in view while the results beside
- * them scroll; below 1024 px they stand above each other. Contrast checker: two cards side by side, the ratio below
+ * them scroll, on a screen high enough for them; below 1024 px they stand above each other. Contrast checker: two cards side by side, the ratio below
  * them, then one card per use. Tokens only; the colors people choose come as inline styles.
  */
 .hero {
@@ -345,12 +345,15 @@
     grid-template-columns: var(--medo-size-width-xl) minmax(0, 1fr);
   }
 
+  .uses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Only where the whole card fits: on a lower screen its end would stay out of reach until the page ends. */
+@media (min-width: 64em) and (min-height: 60em) {
   .settings {
     position: sticky;
     inset-block-start: calc(var(--medo-space-16) + var(--medo-space-4));
-  }
-
-  .uses {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

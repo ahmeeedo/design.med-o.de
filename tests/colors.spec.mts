@@ -58,6 +58,21 @@ test('a blue that fails in one place gets the smallest change: white for the sma
   expect(theme[0].result.failed).toEqual([]);
 });
 
+test('charts count: a light color gets darker lines and bars, and when only they fail, only they change', async () => {
+  const rules = await getRules();
+  const yellow = advise({ brand: '#FFE600', gray: 'slate' }, rules).theme.find((way) => way.id === 'dark-text')!;
+  const paint = painter(yellow.choice, rules);
+  for (const token of ['data/1', 'data/muted', 'data/strong']) expect(ratioOf(paint(token, 'light'), '#ffffff'), token).toBeGreaterThanOrEqual(3);
+  // The strongest bar stands out from the quiet ones, in both modes.
+  for (const mode of ['light', 'dark'] as const) expect(paint('data/strong', mode)).not.toBe(paint('data/muted', mode));
+  expect(check({ brand: '#FFE600', gray: 'slate' }, rules).failed.some((pair) => pair.group === 'Charts')).toBe(true);
+});
+
+test('a contrast just below the minimum does not count as the minimum', () => {
+  // 4.4994 : 1, which two decimals would round up to 4.50.
+  expect(ratioOf('#0876DF', '#FFFFFF')).toBeLessThan(4.5);
+});
+
 test('a color that passes needs no advice', async () => {
   expect((await ways({ brand: '#395ED8', gray: 'slate' })).theme).toEqual([]);
 });

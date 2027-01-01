@@ -5,18 +5,25 @@
  */
 'use client';
 
-import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { useMemo, useRef, useState } from 'react';
 import { Check, Lightbulb, Save, Square, Undo2, X } from 'lucide-react';
-import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Link, Option, Select, Tag, TagGroup, TextField } from '@med-o/ui';
+import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Link, Option, Select, TextField } from '@med-o/ui';
 import { StaticTable } from '@med-o/ui/static-table';
+import { choose } from '../create/chosen';
 import { GRAYS, STEPS } from '../create/theme';
 import { advise, hints } from './advice';
-import { LARGE, brandSteps, check, graySteps, isHex, type Choice, type Mode, type Pair, type Result, type Rules, type Tokens } from './check';
+import { LARGE, brandSteps, check, graySteps, isHex, type Choice, type Mode, type Pair, type Result, type Rules, type SavedTheme, type Tokens } from './check';
 import { Explained } from './explained';
 import { Sample, VISIONS, VisionFilters, type Seen } from './sample';
+import { useKept } from './kept';
 import { remove, save, useSaved } from './saved';
+import { Spoken } from './spoken';
 import { Ways, varsOf } from './ways';
 import styles from './colors.module.css';
+
+/** Loads when there is a saved theme to show. */
+const SavedThemes = dynamic(() => import('./saved-themes').then((each) => each.SavedThemes), { ssr: false });
 
 const OWN = 'own';
 const Dot = ({ color }: { color: string }) => <ColorSwatch color={color} size="xs" shape="circle" aria-hidden="true" />;
@@ -40,6 +47,10 @@ const TEXT: Record<string, string> = {
   'action/control': 'A checked box or an active switch',
   'border/strong': 'The edge of a field',
   'action/toggle-off': 'An inactive switch',
+  'data/1': 'The main color of a chart',
+  'data/muted': 'A quiet bar of a chart',
+  'data/strong': 'The strongest bar of a chart',
+  'data/rating': 'A star of a rating',
 };
 const SURFACE: Record<string, string> = {
   'surface/canvas': 'on the page',
@@ -57,7 +68,7 @@ const SURFACE: Record<string, string> = {
   'action/primary-hover': 'of the main button under the pointer',
   'action/primary-pressed': 'of the pressed main button',
 };
-const where = (pair: Pair) => `${TEXT[pair.text] ?? (pair.text.startsWith('code/') ? 'Code' : pair.text)} ${SURFACE[pair.surface] ?? `on ${pair.surface}`}`;
+const where = (pair: Pair) => `${TEXT[pair.text] ?? (pair.text.startsWith('code/') ? 'Code' : pair.text.startsWith('data/') ? 'A color of a chart' : pair.text)} ${SURFACE[pair.surface] ?? `on ${pair.surface}`}`;
 
 const Verdict = ({ pass, large }: { pass: boolean; large?: boolean }) => (
   <Badge size="sm" tone={pass ? 'success' : large ? 'warning' : 'danger'} icon={pass ? <Check /> : <X />}>
@@ -119,14 +130,19 @@ function Checked({ result }: { result: Result }) {
   );
 }
 
+/** Focus moves to the first field of a part when the button that was pressed is gone. */
+const focusIn = (part: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${part} input`)?.focus());
+
 const FIRST = 5;
 function Failures({ failed }: { failed: Pair[] }) {
   const [all, setAll] = useState(false);
+  // The button leaves with the press, so focus moves on to the first place it brought.
+  const next = useRef<HTMLLIElement>(null);
   return (
     <div className="medo-stack medo-gap-content">
       <ul className={styles.failures}>
-        {(all ? failed : failed.slice(0, FIRST)).map((pair) => (
-          <li key={`${pair.mode}-${pair.text}-${pair.surface}`}>
+        {(all ? failed : failed.slice(0, FIRST)).map((pair, i) => (
+          <li ref={i === FIRST ? next : undefined} tabIndex={i === FIRST ? -1 : undefined} key={`${pair.mode}-${pair.text}-${pair.surface}`}>
             <span className={styles.failure} style={{ color: pair.colors[0], background: pair.colors[1] }} aria-hidden="true">
               {pair.min === LARGE ? <Square fill="currentColor" /> : 'Aa'}
             </span>
@@ -142,7 +158,10 @@ function Failures({ failed }: { failed: Pair[] }) {
         ))}
       </ul>
       {failed.length > FIRST && !all && (
-        <Button variant="text" size="sm" onPress={() => setAll(true)}>
+        <Button variant="text" size="sm" onPress={() => {
+            setAll(true);
+            requestAnimationFrame(() => next.current?.focus());
+          }}>
           {`Show all ${failed.length}`}
         </Button>
       )}
@@ -152,33 +171,40 @@ function Failures({ failed }: { failed: Pair[] }) {
 
 export function ThemeMaker({ rules }: { rules: Rules }) {
   const saved = useSaved();
-  const [brand, setBrand] = useState('#395ED8');
-  const [base, setBase] = useState('slate');
-  const [ownBase, setOwnBase] = useState('#5E6472');
+  const [brand, setBrand] = useKept('brand', '#395ED8');
+  const [base, setBase] = useKept('base', 'slate');
+  const [ownBase, setOwnBase] = useKept('own-base', '#5E6472');
   // The ways that were chosen, and a small change a hint offered. A new color starts again without them.
-  const [themeWay, setThemeWay] = useState<string | null>(null);
-  const [baseWay, setBaseWay] = useState<string | null>(null);
-  const [extra, setExtra] = useState<Tokens>();
-  const [stored, setStored] = useState<Choice>();
+  const [themeWay, setThemeWay] = useKept<string | null>('theme-way', null);
+  const [baseWay, setBaseWay] = useKept<string | null>('base-way', null);
+  const [extra, setExtra] = useKept<Tokens | undefined>('extra', undefined);
+  const [stored, setStored] = useKept<Choice | undefined>('stored', undefined);
   const [seen, setSeen] = useState<Seen>('all');
   const [name, setName] = useState('');
-  const [done, setDone] = useState('');
+  const [done, setDone] = useState<{ theme: SavedTheme; kept: boolean } | null>(null);
   const fresh = (change: () => void) => {
     change();
     setThemeWay(null);
     setBaseWay(null);
     setExtra(undefined);
     setStored(undefined);
-    setDone('');
+    setDone(null);
+  };
+  /** Another way: a small change that was made to the one before does not fit it. */
+  const take = (set: (id: string | null) => void) => (id: string | null) => {
+    set(id);
+    setExtra(undefined);
+    setDone(null);
   };
 
   const plain: Choice = useMemo(() => ({ brand, gray: base === OWN ? ownBase : base }), [brand, base, ownBase]);
-  const baseWays = useMemo(() => advise(plain, rules).base, [plain, rules]);
+  const advice = useMemo(() => advise(plain, rules), [plain, rules]);
+  const baseWays = advice.base;
   const withBase: Choice = useMemo(() => {
     const way = baseWays.find((each) => each.id === baseWay)?.choice;
     return way ? { brand, gray: way.gray, grayStep: way.grayStep } : plain;
   }, [baseWays, baseWay, brand, plain]);
-  const themeWays = useMemo(() => advise(withBase, rules).theme, [withBase, rules]);
+  const themeWays = useMemo(() => (withBase === plain ? advice : advise(withBase, rules)).theme, [advice, plain, rules, withBase]);
   const choice: Choice = useMemo(() => {
     if (stored) return stored;
     const way = themeWays.find((each) => each.id === themeWay)?.choice;
@@ -201,15 +227,39 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
   };
   const back = (onPress: () => void) => (
     <Button variant="ghost" size="sm" startIcon={<Undo2 />} className={styles.take} onPress={onPress}>
-      Back to your color as it was
+      Undo
     </Button>
   );
   const chosen = themeWay !== null || baseWay !== null;
+  const title = name.trim() || choice.brand.toUpperCase();
+  const replaces = !done && saved.some((each) => each.name === title);
+  const verdict = passes ? 'Your colors pass' : result.level === 'warning' ? 'Almost there' : 'Your colors do not pass yet';
+  const summary = passes ? `All ${result.pairs.length} checks pass, in Light and Dark.` : `${count} of ${result.pairs.length} checks ${count === 1 ? 'fails' : 'fail'}.`;
 
   return (
     <div className={styles.maker}>
       <Card title="Your colors" headingLevel={2} className={styles.settings}>
-        <div className="medo-stack medo-gap-fields">
+        <div id="your-colors" className="medo-stack medo-gap-fields">
+          {saved.length > 0 && (
+            <SavedThemes
+              themes={saved}
+              onRemove={(each) => {
+                remove(each);
+                if (saved.length === 1) focusIn('your-colors');
+              }}
+              onOpen={(theme) => {
+                fresh(() => {
+                  setBrand(theme.brand);
+                  setBase(isHex(theme.gray) ? OWN : theme.gray);
+                  if (isHex(theme.gray)) setOwnBase(theme.gray);
+                });
+                setName(theme.name);
+                // One that was saved before a check was added starts again from its color, with our recommendations.
+                const made = { brand: theme.brand, gray: theme.gray, tokens: theme.tokens, grayStep: theme.grayStep };
+                if (check(made, rules).failed.length === 0) setStored(made);
+              }}
+            />
+          )}
           <ColorField label="Theme color" description="The color of buttons, links and what is selected." value={brand} onChange={(hex) => isHex(hex) && hex !== brand && fresh(() => setBrand(hex))} />
           <div className="medo-stack medo-gap-inline">
             <div className={`medo-text-label-md ${styles.label}`}>
@@ -226,59 +276,42 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
             </Select>
           </div>
           {base === OWN && <ColorField label="Your base color" description="A gray with a touch of color works best." value={ownBase} onChange={(hex) => isHex(hex) && hex !== ownBase && fresh(() => setOwnBase(hex))} />}
-          <Alert tone={result.level} title={passes ? 'Your theme is accessible' : result.level === 'warning' ? 'Almost accessible' : 'Not accessible yet'}>
+          <Alert tone={result.level} title={verdict}>
             {passes
-              ? `All ${result.pairs.length} checks pass, in Light and Dark.`
-              : `${count} of ${result.pairs.length} checks ${count === 1 ? 'fails' : 'fail'}. ${ways > 0 && !chosen ? `We have ${ways === 1 ? 'a recommendation' : `${ways} recommendations`} that ${ways === 1 ? 'makes' : 'make'} your ${baseWays.length > 0 && themeWays.length > 0 ? 'colors' : 'color'} work.` : ''}`}
+              ? summary
+              : `${summary} ${ways > 0 && !chosen ? `We have ${ways === 1 ? 'a recommendation' : `${ways} recommendations`} that ${ways === 1 ? 'makes' : 'make'} your ${baseWays.length > 0 && themeWays.length > 0 ? 'colors' : 'color'} work.` : ''}`}
           </Alert>
+          <Spoken>{`${verdict}. ${summary}`}</Spoken>
           <form
             className={`medo-stack medo-gap-content ${styles.save}`}
             onSubmit={(event) => {
               event.preventDefault();
-              const title = name.trim() || brand.toUpperCase();
-              save({ name: title, ...choice });
-              setName('');
-              setDone(title);
+              const theme = { name: title, ...choice };
+              setDone({ theme, kept: save(theme) });
+              setName(title);
             }}
           >
-            <TextField label="Name" placeholder="Brand blue" description="Your theme stands under this name in Create." value={name} onChange={setName} />
+            <TextField label="Name" placeholder="Brand blue" description="You find your theme under this name in Create." value={name} onChange={(next) => {
+              setName(next);
+              setDone(null);
+            }} />
             <div>
               <Button type="submit" startIcon={<Save />} isDisabled={!passes}>
-                Save for Create
+                {replaces ? `Replace ${title}` : 'Save for Create'}
               </Button>
               <p role="status" className={`medo-text-body-sm medo-text-secondary ${styles.done}`}>
                 {done && (
                   <>
-                    {`${done} is saved. `}
-                    <Link href="/create">See it in Create</Link>
+                    {done.kept ? `${done.theme.name} is saved. ` : `Your browser does not store anything, so ${done.theme.name} is gone when you close this page. `}
+                    <Link href="/create" onPress={() => choose(done.theme)}>
+                      See it in Create
+                    </Link>
                   </>
                 )}
               </p>
             </div>
             {!passes && <p className="medo-text-body-sm medo-text-secondary">A theme can be saved as soon as all checks pass.</p>}
           </form>
-          {saved.length > 0 && (
-            <TagGroup
-              label="Saved themes"
-              onRemove={(keys) => [...keys].forEach((key) => remove(String(key)))}
-              onAction={(key) => {
-                const theme = saved.find((each) => each.name === key);
-                if (!theme) return;
-                fresh(() => {
-                  setBrand(theme.brand);
-                  setBase(isHex(theme.gray) ? OWN : theme.gray);
-                  if (isHex(theme.gray)) setOwnBase(theme.gray);
-                });
-                setStored({ brand: theme.brand, gray: theme.gray, tokens: theme.tokens, grayStep: theme.grayStep });
-              }}
-            >
-              {saved.map((theme) => (
-                <Tag key={theme.name} id={theme.name} icon={<Dot color={theme.brand} />} textValue={theme.name}>
-                  {theme.name}
-                </Tag>
-              ))}
-            </TagGroup>
-          )}
         </div>
       </Card>
 
@@ -286,24 +319,30 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
         {!stored && baseWays.length > 0 && (
           <Card
             title={`Our ${baseWays.length === 1 ? 'recommendation' : 'recommendations'} for your base color`}
-            subtitle={`${reason({ brand: rules.primary[6], gray: plain.gray }, 'Your gray does not work everywhere yet.')} Choose one to try it, and everything below changes with it.`}
+            subtitle={`${reason({ brand: rules.primary[6], gray: plain.gray }, baseWay === null ? 'Your gray does not work everywhere yet.' : 'As it was, your gray did not work everywhere.')} Choose one to try it, and everything below changes with it.`}
             headingLevel={2}
           >
-            <div className="medo-stack medo-gap-content">
-              <Ways kind="base" label="Recommendations for your base color" ways={baseWays} rules={rules} value={baseWay} onChange={setBaseWay} />
-              {baseWay !== null && back(() => setBaseWay(null))}
+            <div id="base-ways" className="medo-stack medo-gap-content">
+              <Ways kind="base" label="Recommendations for your base color" ways={baseWays} rules={rules} value={baseWay} onChange={take(setBaseWay)} />
+              {baseWay !== null && back(() => {
+                take(setBaseWay)(null);
+                focusIn('base-ways');
+              })}
             </div>
           </Card>
         )}
         {!stored && themeWays.length > 0 && (
           <Card
             title={`Our ${themeWays.length === 1 ? 'recommendation' : 'recommendations'} for your theme color`}
-            subtitle={`${reason(withBase, 'Your color does not work everywhere yet.')} Choose one to try it, and everything below changes with it.`}
+            subtitle={`${reason(withBase, themeWay === null ? 'Your color does not work everywhere yet.' : 'As it was, your color did not work everywhere.')} Choose one to try it, and everything below changes with it.`}
             headingLevel={2}
           >
-            <div className="medo-stack medo-gap-content">
-              <Ways kind="theme" label="Recommendations for your theme color" ways={themeWays} rules={rules} value={themeWay} onChange={setThemeWay} />
-              {themeWay !== null && back(() => setThemeWay(null))}
+            <div id="theme-ways" className="medo-stack medo-gap-content">
+              <Ways kind="theme" label="Recommendations for your theme color" ways={themeWays} rules={rules} value={themeWay} onChange={take(setThemeWay)} />
+              {themeWay !== null && back(() => {
+                take(setThemeWay)(null);
+                focusIn('theme-ways');
+              })}
             </div>
           </Card>
         )}
@@ -317,7 +356,7 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
         >
           <div className="medo-stack medo-gap-fields">
             <Steps title="Theme" text={choice.brand === brand ? 'Your color stands at step 600 as it is. The other steps follow its hue.' : 'The closest color that works stands at step 600.'} colors={primary} own={600} />
-            <Steps title="Base color" text={isHex(choice.gray) ? `${choice.gray === ownBase ? 'Your gray' : 'The closest gray that works'} stands at step ${choice.grayStep ?? 600}.` : 'The gray beside it.'} colors={neutral} own={isHex(choice.gray) ? (choice.grayStep ?? 600) : undefined} />
+            <Steps title="Base color" text={isHex(choice.gray) ? `${choice.gray === ownBase ? 'Your gray' : 'The closest gray that works'} stands at step ${choice.grayStep ?? 600}.` : 'The gray for text, lines and backgrounds.'} colors={neutral} own={isHex(choice.gray) ? (choice.grayStep ?? 600) : undefined} />
           </div>
         </Card>
         <Card
@@ -363,18 +402,18 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
               What was checked
             </Explained>
           }
-          subtitle="Text needs 4.5 : 1, controls need 3 : 1 (WCAG 2.2 AA)."
+          subtitle="Text needs 4.5 : 1, controls and charts need 3 : 1 (WCAG 2.2 AA)."
           headingLevel={2}
         >
           <Checked result={result} />
         </Card>
         {count > 0 && (
-          <Card title="What does not pass" subtitle={`${count} ${count === 1 ? 'place' : 'places'} where people would have trouble to see something, the hardest first.`} headingLevel={2}>
+          <Card title="What does not pass" subtitle={`${count} ${count === 1 ? 'place that is' : 'places that are'} hard to see${count === 1 ? '' : ', the worst first'}.`} headingLevel={2}>
             <Failures failed={result.failed} />
           </Card>
         )}
         {good.length > 0 && (
-          <Card title="Good to know" subtitle="No rule asks for this, and people still trip over it." headingLevel={2}>
+          <Card title="Good to know" subtitle="No rule asks for this, but it helps people." headingLevel={2}>
             <ul className={styles.hints}>
               {good.map((hint) => (
                 <li key={hint.id}>
@@ -382,8 +421,11 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
                   <div className="medo-stack medo-gap-inline">
                     <h3 className="medo-text-label-md-strong">{hint.title}</h3>
                     <p className="medo-text-body-sm medo-text-secondary">{hint.text}</p>
-                    {hint.choice && !stored && (
-                      <Button variant="secondary" size="sm" className={styles.take} onPress={() => setExtra(hint.choice?.tokens)}>
+                    {hint.tokens && !stored && (
+                      <Button variant="secondary" size="sm" className={styles.take} onPress={() => {
+                        setExtra(hint.tokens);
+                        setDone(null);
+                      }}>
                         {hint.action}
                       </Button>
                     )}

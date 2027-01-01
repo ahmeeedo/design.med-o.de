@@ -96,7 +96,7 @@ function cssOf(ref: string) {
 interface Group {
   title: string;
   vars: [string, string][];
-  /** The values in Dark, where they differ. */
+  /** The values in Dark, for all of them: a token that is left out would take the value med.o has in Dark. */
   dark?: [string, string][];
 }
 
@@ -112,7 +112,7 @@ export function groups(theme: Theme, colors: Colors) {
     out.push({
       title: 'Where your color needs it',
       vars: tokens.map(({ name, light }) => [name, light]),
-      dark: tokens.filter(({ light, dark }) => light !== dark).map(({ name, dark }) => [name, dark]),
+      dark: tokens.map(({ name, dark }) => [name, dark]),
     });
   }
   if (theme.radius !== DEFAULT.radius) {
@@ -130,7 +130,7 @@ export function groups(theme: Theme, colors: Colors) {
 export function vars(theme: Theme, colors: Colors): Record<string, string> {
   const all = groups(theme, colors);
   const dark = Object.fromEntries(all.flatMap((group) => group.dark ?? []));
-  return Object.fromEntries(all.flatMap((group) => group.vars.map(([name, value]) => [name, name in dark ? `light-dark(${value}, ${dark[name]})` : value])));
+  return Object.fromEntries(all.flatMap((group) => group.vars.map(([name, value]) => [name, name in dark && dark[name] !== value ? `light-dark(${value}, ${dark[name]})` : value])));
 }
 
 const plain = (content: string): CodeToken => ({ content });
@@ -147,6 +147,8 @@ function valueTokens(value: string): CodeToken[] {
   });
 }
 
+const inMode = (mode: 'light' | 'dark'): CodeToken[] => [plain('['), { content: 'data-theme', role: 'function' }, { content: '=', role: 'keyword' }, { content: `"${mode}"`, role: 'string' }, plain(']')];
+
 /**
  * The theme as the lines people copy, in pieces with their roles, as highlight() of @med-o/ui gives them: the code is
  * made here, in the browser, and no highlighting code should load for it. app/create/page.tsx compares the pieces
@@ -160,7 +162,8 @@ export function cssTokens(theme: Theme, colors: Colors): CodeTokens {
     ([name, value]: [string, string]): CodeToken[] => [plain(`${indent}${name}`), { content: ':', role: 'keyword' }, plain(' '), ...valueTokens(value), plain(';')];
   const dark = all.flatMap((group) => group.dark ?? []);
   return [
-    [{ content: ':root', role: 'function' }, plain(' {')],
+    // As the package does it: an area with data-theme keeps its mode, and paper is always Light.
+    ...(dark.length ? [[{ content: ':root', role: 'function' as const }, { content: ',', role: 'punctuation' as const }], [...inMode('light'), plain(' {')]] : [[{ content: ':root', role: 'function' as const }, plain(' {')]]),
     ...all.flatMap((group, i): CodeTokens => [
       ...(i ? [[]] : []),
       [plain('  '), { content: `/* ${group.title} */`, role: 'comment' }],
@@ -171,12 +174,14 @@ export function cssTokens(theme: Theme, colors: Colors): CodeTokens {
     ...(dark.length
       ? [
           [],
-          [plain('['), { content: 'data-theme', role: 'function' as const }, { content: '=', role: 'keyword' as const }, { content: '"dark"', role: 'string' as const }, plain('] {')],
-          ...dark.map(line('  ')),
+          [{ content: '@media', role: 'keyword' as const }, plain(' '), { content: 'screen', role: 'constant' as const }, plain(' {')],
+          [plain('  '), ...inMode('dark'), plain(' {')],
+          ...dark.map(line('    ')),
+          [plain('  }')],
           [plain('}')],
           [],
-          [{ content: '@media', role: 'keyword' as const }, plain(' (prefers-color-scheme'), { content: ':', role: 'keyword' as const }, plain(' dark) {')],
-          [plain('  '), { content: ':root:not', role: 'function' as const }, plain('(['), { content: 'data-theme', role: 'function' as const }, { content: '=', role: 'keyword' as const }, { content: '"light"', role: 'string' as const }, plain(']) {')],
+          [{ content: '@media', role: 'keyword' as const }, plain(' '), { content: 'screen', role: 'constant' as const }, plain(' '), { content: 'and', role: 'keyword' as const }, plain(' (prefers-color-scheme'), { content: ':', role: 'keyword' as const }, plain(' dark) {')],
+          [plain('  '), { content: ':root:not', role: 'function' as const }, plain('('), ...inMode('light'), plain(') {')],
           ...dark.map(line('    ')),
           [plain('  }')],
           [plain('}')],

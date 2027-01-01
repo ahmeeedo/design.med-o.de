@@ -136,15 +136,15 @@
   fill: url(#ex-area);
 }
 .ex-chart__from {
-  stop-color: var(--medo-color-action-primary);
+  stop-color: var(--medo-color-data-1);
   stop-opacity: 0.28;
 }
 .ex-chart__to {
-  stop-color: var(--medo-color-action-primary);
+  stop-color: var(--medo-color-data-1);
   stop-opacity: 0;
 }
 .ex-chart__now {
-  stroke: var(--medo-color-action-primary);
+  stroke: var(--medo-color-data-1);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -165,7 +165,7 @@
   margin: calc(var(--medo-space-3) / -2);
   border: var(--medo-border-width-thick) solid var(--medo-color-surface-default);
   border-radius: var(--medo-radius-full);
-  background: var(--medo-color-action-primary);
+  background: var(--medo-color-data-1);
   pointer-events: none;
 }
 .ex-chart__points {
@@ -258,7 +258,7 @@
   content: "";
   inline-size: var(--medo-space-4);
   border-block-start: var(--medo-border-width-thick) solid
-    var(--medo-color-action-primary);
+    var(--medo-color-data-1);
 }
 .ex-legend [data-line="before"]::before {
   border-block-start: var(--medo-border-width-thick) dashed

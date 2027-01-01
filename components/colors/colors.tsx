@@ -1,27 +1,32 @@
-/** The two tools of /colors as tabs: a theme from your own colors, and the contrast of two colors. */
+/**
+ * The two tools of /colors as tabs: a theme from your own colors (/colors), and the contrast of two colors
+ * (/colors/contrast). Each tab is a page of its own, so a tool can be linked and bookmarked. The tabs stand in the
+ * layout of both pages and stay while the tool below them changes.
+ */
 'use client';
 
-import dynamic from 'next/dynamic';
+import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { Tab, TabList, TabPanel, Tabs } from '@med-o/ui';
-import type { Rules } from './check';
-import { ThemeMaker } from './theme-maker';
 
-/** The second tool loads when its tab opens. */
-const ContrastChecker = dynamic(() => import('./contrast-checker').then((each) => each.ContrastChecker), { ssr: false });
+const TOOLS = [
+  { href: '/colors', label: 'Create a theme' },
+  { href: '/colors/contrast', label: 'Contrast checker' },
+];
 
-export function Colors({ rules }: { rules: Rules }) {
+export function Colors({ children }: { children: ReactNode }) {
+  const current = usePathname();
+  // Manual activation: the arrow keys move between the tabs, and Enter opens the page of one.
   return (
-    <Tabs defaultSelectedKey="theme" size="lg">
+    <Tabs selectedKey={current} keyboardActivation="manual" size="lg">
       <TabList aria-label="Tools">
-        <Tab id="theme">Create a theme</Tab>
-        <Tab id="contrast">Contrast checker</Tab>
+        {TOOLS.map(({ href, label }) => (
+          <Tab key={href} id={href} href={href}>
+            {label}
+          </Tab>
+        ))}
       </TabList>
-      <TabPanel id="theme">
-        <ThemeMaker rules={rules} />
-      </TabPanel>
-      <TabPanel id="contrast">
-        <ContrastChecker />
-      </TabPanel>
+      <TabPanel id={current}>{children}</TabPanel>
     </Tabs>
   );
 }

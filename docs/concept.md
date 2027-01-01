@@ -104,7 +104,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Create, Colors) an
 | Page | URL | Content | Main audience |
 |---|---|---|---|
 | Home | `/` | An intro with the install command and two ways on, then a wall of cards built from the library (lanes of the same width, each card as high as its content; its end fades out) | Everyone, first visit |
-| Colors | `/colors` | Make a theme from your own colors and see whether it is accessible, with recommendations when it is not; measure the contrast of two colors | Designers, developers |
+| Colors | `/colors`, `/colors/contrast` | Make a theme from your own colors and see whether it is accessible, with recommendations when it is not; measure the contrast of two colors | Designers, developers |
 | Create | `/create` | Choose Base color, Theme, fonts, radius and device, see patterns or one component in that look, copy the code | Designers, developers |
 
 ### Docs tree (with sidebar)

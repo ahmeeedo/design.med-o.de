@@ -7,14 +7,15 @@
  */
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Braces, CircleCheck, Eye, Monitor, RotateCcw, Shuffle, SlidersHorizontal, Smartphone, Tablet } from 'lucide-react';
 import { BottomSheet, Button, CodeBlock, ColorSwatch, Combobox, Dialog, DialogTrigger, Link, ListBoxSection, Option, Select } from '@med-o/ui';
 import { Popover, PopoverTrigger } from '@med-o/ui/popover';
 import { useSaved } from '../colors/saved';
+import { useTheme, write } from './chosen';
 import styles from './create.module.css';
 import { HEIGHT, LOOK } from './preview';
-import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, known, shuffle, stepsOf, textOf, vars, type Colors, type Theme } from './theme';
+import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, STEPS, cssTokens, fontsToLoad, shuffle, stepsOf, textOf, vars, type Colors, type Theme } from './theme';
 
 /** A component page that has a preview, as the choice lists it. */
 export interface PreviewPage {
@@ -33,51 +34,6 @@ const DEVICES = {
   phone: { name: 'Phone', icon: <Smartphone />, size: [393, 852] },
 } as const;
 type Device = keyof typeof DEVICES;
-
-/* ---------- The theme, kept in the browser ---------- */
-
-const KEY = 'create-theme';
-let current: Theme | undefined;
-const listeners = new Set<() => void>();
-
-function read(): Theme {
-  if (current) return current;
-  try {
-    const stored: unknown = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    current = known(typeof stored === 'object' && stored ? stored : {});
-  } catch {
-    current = DEFAULT;
-  }
-  return current;
-}
-
-function write(theme: Theme) {
-  current = theme;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(theme));
-  } catch {
-    // Storage blocked: the theme lives as long as the page.
-  }
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  // Another tab changed the theme.
-  const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY) return;
-    current = undefined;
-    onChange();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener('storage', onStorage);
-  };
-}
-
-/** The static build renders the default look; the stored theme follows before the first paint. */
-const useStoredTheme = () => useSyncExternalStore(subscribe, read, () => DEFAULT);
 
 /* ---------- Small pictures of a choice ---------- */
 
@@ -115,11 +71,9 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
   const { ramp, gray: grayRamp } = stepsOf(theme, colors);
   const { own } = theme;
   const saved = useSaved();
-  // A theme stays in the list while it is in use, also when it was removed on /colors.
-  const mine = own && !saved.some((each) => each.name === own.name) ? [...saved, own] : saved;
   const setTheme = (value: unknown) => {
     const id = String(value ?? '');
-    const made = id.startsWith(MINE) ? mine.find((each) => MINE + each.name === id) : undefined;
+    const made = id.startsWith(MINE) ? saved.find((each) => MINE + each.name === id) : undefined;
     if (made) write({ ...theme, own: made });
     else if (id) write({ ...theme, own: undefined, brand: id });
   };
@@ -156,10 +110,10 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
       </Select>
       <div className={styles.control}>
         <Select label="Theme" value={own ? MINE + own.name : theme.brand} onChange={setTheme} leadingIcon={<Dot color={ramp[6]} />}>
-          {mine.length ? (
+          {saved.length > 0 ? (
             <>
               <ListBoxSection title="Your themes">
-                {mine.map((each) => (
+                {saved.map((each) => (
                   <Option key={each.name} id={MINE + each.name} icon={<Dot color={each.brand} />}>
                     {each.name}
                   </Option>
@@ -178,7 +132,7 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
         </div>
         <p className={`${styles.hint} medo-text-caption medo-text-secondary`}>
           <CircleCheck aria-hidden="true" />
-          Meets WCAG 2.2 AA
+          Colors meet WCAG AA
           <Link href="/colors" variant="standalone" size="sm">
             Use your own color
           </Link>
@@ -311,7 +265,7 @@ function Frame({ view, look }: { view: string; look: string }) {
 }
 
 export function Create({ colors, pages }: { colors: Colors; pages: PreviewPage[] }) {
-  const theme = useStoredTheme();
+  const theme = useTheme();
   const [device, setDevice] = useState<Device>('desktop');
   const [view, setView] = useState(PATTERNS);
   const look = Object.entries(vars(theme, colors))

@@ -27,11 +27,20 @@ const rgb = (hex: string) => {
   const alpha = hex.length === 9 ? parseInt(hex.slice(7, 9), 16) / 255 : 1;
   return [1, 3, 5].map((i) => toLinearChannel((parseInt(hex.slice(i, i + 2), 16) / 255) * alpha + 1 - alpha));
 };
-export const luminance = (hex: string) => luminanceOf(rgb(hex));
-/** Contrast as the build of the tokens rounds it. */
+/** One check measures the same few colors hundreds of times, and looking for a color that works runs it again and again. */
+const known = new Map<string, number>();
+export function luminance(hex: string) {
+  let value = known.get(hex);
+  if (value === undefined) {
+    if (known.size > 20_000) known.clear();
+    known.set(hex, (value = luminanceOf(rgb(hex))));
+  }
+  return value;
+}
+/** Contrast with two decimals, rounded down: 4.496 is not 4.5, and WCAG does not round up. */
 export function contrast(a: string, b: string) {
-  const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100;
+  const [x, y] = [luminance(a), luminance(b)];
+  return Math.floor(((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)) * 100 + 1e-6) / 100;
 }
 
 /** OKLCH to linear RGB. */
