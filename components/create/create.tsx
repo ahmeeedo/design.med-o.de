@@ -132,7 +132,7 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
         </div>
         <p className={`${styles.hint} medo-text-caption medo-text-secondary`}>
           <CircleCheck aria-hidden="true" />
-          Colors pass WCAG 2.2 AA
+          Colors meet WCAG AA
           <Link href="/colors" variant="standalone" size="sm">
             Use your own color
           </Link>
