@@ -25,7 +25,7 @@
     "smoke:data": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/smoke-data.mjs"
   },
   "dependencies": {
-    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/dm-mono": "^6.0.0",
     "@fontsource/dm-sans": "^5.3.1",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
