@@ -1,4 +1,4 @@
-/** A heading or a label with an explanation behind an info button: what the word means, for people who meet it first. */
+/** A label with an explanation behind an info button: what the word means, for people who meet it first. */
 import type { ReactNode } from 'react';
 import { Toggletip } from '@med-o/ui';
 import styles from './colors.module.css';

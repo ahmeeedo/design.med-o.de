@@ -178,7 +178,7 @@ export async function invite(data: FormData) {
 
 Use `useActionState` when the form has to work before the scripts have loaded, such as a sign-in on a slow connection. React then sends the form without JavaScript, and the page comes back with the errors in it.
 
-It asks more of you. React empties a form after every action, also after one with errors. So the action sends the values back, and each field takes its own as `defaultValue`.
+It asks more of you. Without the scripts the page that comes back is a new one, with empty fields. So the action sends the values back, and each field takes its own as `defaultValue`. Once the scripts run, the Form keeps what people typed by itself.
 
 ```ts title="app/sign-up/actions.ts" lineNumbers
 'use server';
@@ -237,7 +237,7 @@ What you give up against `onSave`:
 
 | | `onSave` | `useActionState` |
 | --- | --- | --- |
-| Typed values after an error | Stay by themselves | Come back from the server, field by field. Never send a password back. |
+| Typed values after an error | Stay | Stay once the scripts run. Before that they come back from the server, field by field. Never send a password back. |
 | No connection, or the action throws | A toast with “Retry”, and the values stay | The nearest error page replaces the form, and the values are gone |
 | Pending button | By itself | `isPending` on the Button |
 | Before the scripts have loaded | Waits for the scripts | Works, with Text Fields. A Select needs the scripts. |
@@ -249,7 +249,7 @@ What you give up against `onSave`:
 - `throw new Error('Email is taken')` in a server action: in a production build Next.js replaces the text, so people only read that saving failed. Return the errors.
 - The result of the action ignored, as in `onSave={inviteMember}`: the promise fulfills with the errors in it, and the Form takes that for a success. Throw `FieldErrors`.
 - A submit button that stays disabled until all is right: it does not say what is missing. The errors do.
-- A Date Picker in a Next.js app with `cacheComponents`, which new apps turn on: the build stops, because the field reads today’s date. Put it into `<Suspense>`.
+- `today()` or `now()` in your own component, in a Next.js app with `cacheComponents`, which new apps turn on: the build stops, because the page would keep the day it was built. Read the date in an event or an effect, or put the component into `<Suspense>`. The date fields themselves need nothing.
 
 ## What to check
 

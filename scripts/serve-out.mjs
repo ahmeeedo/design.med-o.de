@@ -1,6 +1,6 @@
 /**
  * Serves out/ locally the way nginx serves it in production: clean URLs (/docs/a → docs/a.html), the 404 page with
- * status 404 for unknown paths, the redirects and the security headers of nginx.conf, and gzip as in nginx.conf (level 6,
+ * status 404 for unknown paths, the redirects, the old addresses of Storybook and the security headers of nginx.conf, and gzip as in nginx.conf (level 6,
  * files from 1 KB, HTML and the text types listed there), so Lighthouse measures the bytes a visitor downloads and
  * every test runs under the Content Security Policy of production. No caching headers. The Playwright tests and
  * Lighthouse start it; run it by hand with `node scripts/serve-out.mjs`. Port: PORT, default 4173.
@@ -60,8 +60,30 @@ function send(request, response, status, file) {
 /** The `rewrite <pattern> <target> permanent;` lines of nginx.conf, in order; the first match wins, as in nginx. */
 const REDIRECTS = [...NGINX.matchAll(/^\s*rewrite (\S+) (\S+) permanent;$/gm)].map(([, pattern, target]) => [new RegExp(pattern), target]);
 
+/** The map of old addresses in nginx.conf: a pattern for `?path=` and its target, which may name a part of the pattern. */
+const OLD_ADDRESSES = [...(/^map \$arg_path [^{]+\{([\s\S]*?)^\}/m.exec(NGINX)?.[1] ?? '').matchAll(/^\s*"~\*(\S+)"\s+(\S+);$/gm)].map(
+  ([, pattern, target]) => [new RegExp(pattern, 'i'), target],
+);
+if (!OLD_ADDRESSES.length) throw new Error('nginx.conf: no map of old addresses in the form "~*<pattern>" <target>;');
+
+/** Where an old address of Storybook leads, as the map and `location = /iframe.html` say. */
+function oldAddress({ pathname, search }) {
+  if (pathname === '/iframe.html') return `https://storybook.med-o.de/iframe.html${search}`;
+  const path = pathname === '/' ? /[?&]path=([^&]*)/.exec(search)?.[1] : undefined;
+  for (const [pattern, target] of path ? OLD_ADDRESSES : []) {
+    const match = pattern.exec(path);
+    if (match) return target.replace(/\$(\w+)/g, (_, name) => (name === 'arg_path' ? path : match.groups[name]));
+  }
+}
+
 const server = createServer((request, response) => {
-  const path = new URL(request.url ?? '/', 'http://localhost').pathname.replace(/\/{2,}/g, '/');
+  const url = new URL(request.url ?? '/', 'http://localhost');
+  const old = oldAddress(url);
+  if (old) {
+    response.writeHead(301, { ...HEADERS, Location: old }).end();
+    return;
+  }
+  const path = url.pathname.replace(/\/{2,}/g, '/');
   const redirect = REDIRECTS.find(([pattern]) => pattern.test(path));
   if (redirect) {
     response.writeHead(301, { ...HEADERS, Location: path.replace(...redirect) }).end();

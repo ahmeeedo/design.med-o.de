@@ -32,7 +32,7 @@ Checks (each one is a job in `.github/workflows/ci.yml`):
 
 - `lint` – ESLint without warnings, then the TypeScript check.
 - `test:a11y` – axe (WCAG 2.2 AA) and hydration on every page, Light and Dark, at 1440 and 390 px.
-- `test:keyboard` – the keyboard path through header, search and menu, the reading measures, the spec images, the patterns, Home, Create and the Color checker.
+- `test:keyboard` – the keyboard path through header, search and menu, the reading measures, the spec images, the patterns, Home, Create, the Color checker and the old addresses of Storybook.
 - `test:screenshots` – every template page against its reference in `tests/screenshots/` (references come from CI; see `tests/screenshots.spec.mts`).
 - `check:js-budget` – JavaScript per page (gzip): at most 283 kB for pages people read, 321 kB with live components, 363 kB for the preview of Create.
 - `check:links` – every internal link reaches a file.
@@ -46,3 +46,7 @@ Checks (each one is a job in `.github/workflows/ci.yml`):
 Data:
 
 - `smoke:data` – prints what the build reads from the packages: the component manifest, the token groups and the releases.
+
+## License
+
+The code of this site is under the [MIT License](LICENSE). The texts in `content/` and the med.o logo are not: all rights reserved (see [content/LICENSE](content/LICENSE)). The code samples in the texts are free to use under the MIT License.

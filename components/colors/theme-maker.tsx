@@ -12,7 +12,7 @@
 import dynamic from 'next/dynamic';
 import { memo, useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { Check, Lightbulb, Save, Square, Undo2, X } from 'lucide-react';
-import { Alert, Badge, Button, Card, ColorSwatch, Link, Option, Select, TextField } from '@med-o/ui';
+import { Alert, Badge, Button, Card, ColorSwatch, Link, Option, Select, TextField, Toggletip } from '@med-o/ui';
 import { StaticTable } from '@med-o/ui/static-table';
 import { choose } from '../create/chosen';
 import { GRAYS, STEPS } from '../create/theme';
@@ -190,11 +190,8 @@ const Outcome = memo(function Outcome({ from, rules, onTry }: { from: { choice: 
   return (
     <>
       <Card
-        title={
-          <Explained about="About the steps" text="One color is not enough for a product. It needs light shades for backgrounds and dark ones for text, for hover and for Dark. We build these eleven steps from your color, from 50, the lightest, to 950, the darkest.">
-            The steps med.o builds
-          </Explained>
-        }
+        title="The steps med.o builds"
+        titleAction={<Toggletip aria-label="About the steps">One color is not enough for a product. It needs light shades for backgrounds and dark ones for text, for hover and for Dark. We build these eleven steps from your color, from 50, the lightest, to 950, the darkest.</Toggletip>}
         headingLevel={2}
       >
         <div className="medo-stack medo-gap-fields">
@@ -203,11 +200,8 @@ const Outcome = memo(function Outcome({ from, rules, onTry }: { from: { choice: 
         </div>
       </Card>
       <Card
-        title={
-          <Explained about="About the preview" text="A small piece of a product, made of our components in your theme. It follows every change you make, in Light and Dark at once.">
-            How it looks
-          </Explained>
-        }
+        title="How it looks"
+        titleAction={<Toggletip aria-label="About the preview">A small piece of a product, made of our components in your theme. It follows every change you make, in Light and Dark at once.</Toggletip>}
         headingLevel={2}
       >
         <div className="medo-stack medo-gap-content">
@@ -240,11 +234,8 @@ const Outcome = memo(function Outcome({ from, rules, onTry }: { from: { choice: 
         </div>
       </Card>
       <Card
-        title={
-          <Explained about="About the checks" text="Contrast is how far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. Each row is one use of color in our components and shows its weakest pair.">
-            What was checked
-          </Explained>
-        }
+        title="What was checked"
+        titleAction={<Toggletip aria-label="About the checks">Contrast is how far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. Each row is one use of color in our components and shows its weakest pair.</Toggletip>}
         subtitle="Text needs 4.5 : 1, controls and charts need 3 : 1 (WCAG 2.2 AA)."
         headingLevel={2}
       >
