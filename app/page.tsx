@@ -9,6 +9,7 @@ import ui from '@med-o/ui/package.json';
 import { ArrowRight } from 'lucide-react';
 import { HomeExamples } from '../components/examples/lazy';
 import { Install } from '../components/install';
+import { JsonLd, homeGraph } from '../components/json-ld';
 import { PageMain } from '../components/page-main';
 import { pageMetadata } from '../components/site-metadata';
 import styles from './home.module.css';
@@ -21,6 +22,7 @@ const RELEASE = ui.version.split('.').slice(0, 2).join('.');
 export default function Home() {
   return (
     <PageMain className={styles.main}>
+      <JsonLd graph={homeGraph(ui.version)} />
       <section className={styles.intro} data-pagefind-body data-pagefind-meta="area:Pages">
         <Link href="/docs/overview/changelog" variant="standalone" size="sm" arrow>
           {`What’s new in version ${RELEASE}`}

@@ -64,7 +64,7 @@ The concept (`docs/concept.md`) says what the site is and why. This file says ho
 - **Tabs are routes** (`/docs/components/button/styling`): each tab has its own title, search entry and section anchors.
 - **One route per docs area:** Next ships every client component in a route's modules on every page of that route, so each area loads only its own client code. **Components go one step further, one route per page:** a component page's Playground and examples are client code, and with one shared route every component page would load every component (12 more components took the Button page from 269 to 342 kB).
 - **Figma first:** build only what an approved screen shows. Everything else is a design step, done in Figma before code.
-- **A designed Open Graph image waits for a Figma design.** Until then every page shares `public/og.png` (`scripts/og-image.mjs`). Previous and next links stand at the end of every docs page (`components/page-nav.tsx`), in sidebar order.
+- **Share pictures.** Every docs page and every tool has its own, drawn at build time (`app/og`). Home and the legal pages share `public/og.png` with the logo (`scripts/og-image.mjs`). Previous and next links stand at the end of every docs page (`components/page-nav.tsx`), in sidebar order.
 - **No count badges on tabs:** nothing on a docs page is a count.
 - **Foundation sections follow Figma:** Guidelines starts with free sections for the combinations, then Light and Dark, Do and don't, Related; Code has CSS, Tailwind, JavaScript.
 - **Playground controls by kind:** 5 or more options are a Select, up to 4 a segmented group, a boolean a Switch. The controls and the screen reader steps come from the manifest, so Storybook and the site agree.

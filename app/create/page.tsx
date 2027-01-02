@@ -10,14 +10,11 @@ import { BRANDS, DEFAULT, FONTS, GRAYS, RADII, cssTokens, textOf, type Theme } f
 import { getColors } from '../../components/create/theme-colors';
 import { getDocs } from '../../components/docs-content';
 import { PageMain } from '../../components/page-main';
+import { TOOLS } from '../../components/share-pages';
 import { pageMetadata } from '../../components/site-metadata';
 import styles from '../../components/create/create.module.css';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Create',
-  description: 'Set the brand color, base color, fonts and radius of med.o, see every component in your style and copy the code.',
-  path: '/create',
-});
+export const metadata: Metadata = pageMetadata({ ...TOOLS.create, pictureOf: TOOLS.create.path });
 
 /** The role of every character, line by line: two ways to cut the same code into pieces compare equal. */
 const roles = (tokens: CodeTokens) => tokens.map((line) => line.flatMap((token) => [...token.content].map((char) => `${char}:${token.role ?? ''}`)).join(' '));

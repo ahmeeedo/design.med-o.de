@@ -1,8 +1,6 @@
 # Builds the docs site (Next.js static export in out/) and serves it with nginx. The server only runs this image.
 # Run: docker build -t design-med-o-de . && docker run --rm -p 8080:80 design-med-o-de   # http://localhost:8080
-# Search engines: every response carries "X-Robots-Tag: noindex, nofollow" (ROBOTS_TAG below), so dev and preview
-# need no setting. As production, run with -e ROBOTS_TAG= (empty): then no X-Robots-Tag is sent.
-# Launch: the production resource in Coolify gets the environment variable ROBOTS_TAG with an empty value.
+# Search engines: only responses for design.med-o.de may be indexed, every other host sends noindex (see nginx.conf).
 # Rollback: in Coolify, set the image tag to an earlier sha-<commit> and redeploy.
 # Logs: nginx writes to stdout and stderr; the server's Docker daemon caps them (json-file, max-size 10m, max-file 3 –
 # Coolify's default). The privacy policy relies on this cap, so keep it on any other host.
@@ -18,13 +16,7 @@ COPY . .
 RUN npm run build
 
 FROM nginx:alpine
-# X-Robots-Tag value; empty sends no header. The filter limits the template step to this one variable.
-ENV ROBOTS_TAG="noindex, nofollow" \
-    NGINX_ENVSUBST_FILTER="^ROBOTS_TAG\$"
-# nginx.conf is a template: the image renders it at start (see nginx.conf). The stock default.conf is removed, so a
-# skipped template step leaves no server and the health check fails instead of serving the nginx welcome page.
-RUN rm /etc/nginx/conf.d/default.conf
-COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 80
 

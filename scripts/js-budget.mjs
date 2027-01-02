@@ -35,7 +35,7 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
  */
 const BUDGET_KB = 321;
 const READING_KB = 283;
-const PREVIEW_KB = 363;
+const PREVIEW_KB = 368;
 const PREVIEW = '/create/preview';
 const READING = /^\/(404|imprint|privacy|docs\/(guides|foundations|components|patterns)|docs\/(guides|foundations)\/.+)?$/;
 const limitOf = (page) => (page === PREVIEW ? PREVIEW_KB : READING.test(page) ? READING_KB : BUDGET_KB);

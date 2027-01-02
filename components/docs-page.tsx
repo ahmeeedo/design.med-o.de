@@ -5,7 +5,8 @@
  * check runs here, after the MDX is compiled and its headings are known, so a page that misses a required section
  * stops the build. Data blocks (DATA_BLOCKS) are MDX components that render their own sections from package data,
  * such as the Changelog's versions; their sections join the outline and the schema check like "##" headings.
- * A tab is titled "<Page> · <Tab>", in the document title and in the search index (Pagefind takes the h1 otherwise).
+ * A tab is titled "<Page>, <Tab>" in the search index (Pagefind takes the h1 otherwise) and in the document title, where
+ * the first tab stands for the whole page (pageTitle).
  * The MDX map comes from the route (components/mdx/), so a page carries only the client components of its area.
  */
 import { readFile } from 'node:fs/promises';
@@ -20,12 +21,13 @@ import styles from '../app/docs/docs.module.css';
 import { componentGroups } from './area-overview';
 import { RECENT, getVersions, isBreaking } from './changelog';
 import { checkSections } from './content-schema';
-import { mdxOf, type DocPage } from './docs-content';
+import { INDEX, mdxOf, type DocPage } from './docs-content';
 import { remarkExampleCode } from './example-frames';
 import { DocsHero, type DocsHeroProps } from './docs-hero';
 import { DocsOutline } from './docs-outline';
 import { DocsTabs } from './docs-tabs';
 import { FEEDBACK_ID, FeedbackSection } from './feedback-section';
+import { JsonLd, docGraph } from './json-ld';
 import { getComponent, type ManifestComponent } from './manifest';
 import { getUpdated } from './page-dates';
 import { PageNav } from './page-nav';
@@ -35,15 +37,25 @@ import { RELATED_ID, RelatedPages } from './related-pages';
 import { NPM_URL, REPO_URL, storybookDocsUrl } from './site-data';
 import { pageMetadata } from './site-metadata';
 
-/** "Introduction" for a flat page, "Button · Styling" for a tab, the first one included. */
+/** "Introduction" for a flat page, "Button, Styling" for a tab, the first one included. */
 export const docTitle = (doc: DocPage) => (doc.tab ? `${doc.title}, ${doc.tab.label}` : doc.title);
+
+/**
+ * The title in a browser tab and in search results. The first tab is the page itself: a component says what it is, because
+ * people search for “React button component” and not for “Guidelines”.
+ */
+export const pageTitle = (doc: DocPage) => {
+  if (doc.slug === INDEX) return doc.area === 'components' ? 'React components' : doc.title;
+  if (doc.href !== doc.pageHref) return docTitle(doc);
+  return doc.type === 'component' ? `${doc.title}, React component` : doc.title;
+};
 
 /**
  * Title (the layout's template adds the site name), description, canonical URL and share tags of one entry, and the
  * address of the page as plain text (scripts/markdown.mjs), which has one file for all tabs of a page.
  */
 export const docMetadata = (doc: DocPage): Metadata => {
-  const metadata = pageMetadata({ title: docTitle(doc), description: doc.excerpt, path: doc.href });
+  const metadata = pageMetadata({ title: pageTitle(doc), description: doc.excerpt, path: doc.href, pictureOf: doc.pageHref });
   return { ...metadata, alternates: { ...metadata.alternates, types: { 'text/markdown': `${doc.pageHref}.md` } } };
 };
 
@@ -122,6 +134,7 @@ export async function DocsPage({ doc, components }: { doc: DocPage; components: 
 
   return (
     <div className={styles.article}>
+      <JsonLd graph={docGraph(doc, pageTitle(doc))} />
       {/* Only the hero and the body are indexed for search; the area comes from the hero's category line. */}
       <div className={styles.column} data-pagefind-body data-pagefind-meta={doc.tab ? `title:${docTitle(doc)}` : undefined}>
         <DocsTabs tabs={doc.tabs} current={doc.href} header={hero}>

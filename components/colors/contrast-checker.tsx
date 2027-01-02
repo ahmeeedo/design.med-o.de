@@ -8,11 +8,10 @@
 
 import { useRef, useState } from 'react';
 import { ArrowLeftRight, Check, Heart, X } from 'lucide-react';
-import { Alert, Badge, Button, Card, ColorSwatch, Slider } from '@med-o/ui';
+import { Alert, Badge, Button, Card, ColorSwatch, Slider, Toggletip } from '@med-o/ui';
 import { fixes } from './advice';
 import { ratioOf } from './check';
 import { ColorInput } from './color-input';
-import { Explained } from './explained';
 import { useKept } from './kept';
 import { atLightness, partsOf } from './math';
 import { Spoken } from './spoken';
@@ -69,11 +68,8 @@ export function ContrastChecker() {
   return (
     <div className="medo-stack medo-gap-items">
       <Card
-        title={
-          <Explained about="About the contrast ratio" text="How far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. The higher the number, the easier it is to read.">
-            Contrast ratio
-          </Explained>
-        }
+        title="Contrast ratio"
+        titleAction={<Toggletip aria-label="About the contrast ratio">How far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. The higher the number, the easier it is to read.</Toggletip>}
         headingLevel={2}
         className={styles.result}
         headerActions={
@@ -129,11 +125,8 @@ export function ContrastChecker() {
       )}
       <div className={styles.uses}>
         <Card
-          title={
-            <Explained about="About AA and AAA" text="AA and AAA are levels of WCAG, the standard for accessible websites. AA is the minimum most laws ask for. AAA is stricter and helps people with low vision.">
-              Normal text
-            </Explained>
-          }
+          title="Normal text"
+          titleAction={<Toggletip aria-label="About AA and AAA">AA and AAA are levels of WCAG, the standard for accessible websites. AA is the minimum most laws ask for. AAA is stricter and helps people with low vision.</Toggletip>}
           subtitle="Body text, labels, links." headingLevel={3}>
           <div className={styles.use} style={colors}>
             <p className="medo-text-body-md">The quick brown fox jumps over the lazy dog.</p>
@@ -153,11 +146,8 @@ export function ContrastChecker() {
           </ul>
         </Card>
         <Card
-          title={
-            <Explained about="About icons and controls" text="Everything people need to see to use a page, apart from text. WCAG asks for 3 : 1 here and has no AAA level for it. Pure decoration needs no contrast.">
-              Icons and controls
-            </Explained>
-          }
+          title="Icons and controls"
+          titleAction={<Toggletip aria-label="About icons and controls">Everything people need to see to use a page, apart from text. WCAG asks for 3 : 1 here and has no AAA level for it. Pure decoration needs no contrast.</Toggletip>}
           subtitle="Icons, borders of fields, the focus ring." headingLevel={3}>
           <div className={styles.use} style={colors} aria-hidden="true">
             <Heart />
