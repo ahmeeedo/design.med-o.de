@@ -8,14 +8,16 @@
  * the front matter). A page is one result, however many of its tabs match: the best tab stands for it, and a query
  * that names the page leads to its start. Otherwise the result opens at the section that matches best, and names it.
  * The engine also returns pages that match only the first letters of a word; those are no results here.
- * The names of the pages and their other names come from the menu tree, so they are found without the index too: when it
- * did not load (the next search tries again), in `next dev`, and with one or two wrong letters.
+ * The names of the pages and their other names come from the menu tree and, for the tools of the site, from SITE
+ * below, so they are found without the index too: when it did not load (the next search tries again), in `next dev`,
+ * and with one or two wrong letters. A page with nearly the name that was typed is always in the list (“buton” finds
+ * Button): first when no text holds the word as it was typed, else at the end.
  * Suggestions and results use different id
  * prefixes: React Aria keeps an item's id for its lifetime.
  */
 'use client';
 
-import { useRef, useState, type Key } from 'react';
+import { useEffect, useRef, useState, type Key } from 'react';
 import { useRouter } from 'next/navigation';
 import { Badge, Highlight, ListBoxSection, Option, QuickSearch } from '@med-o/ui';
 import type { DocsArea } from './site-data';
@@ -61,13 +63,21 @@ const MAX_RESULTS = 10;
 /** Several tabs of a page can match, so more matches are read than shown. */
 const MAX_MATCHES = 24;
 
-/** The area of the site pages (Home, Create), as their data-pagefind-meta names it. */
-const SITE_AREA = 'Pages';
-
-const SITE_PAGES = [
-  { label: 'Home', href: '/' },
-  { label: 'Create', href: '/create' },
-];
+/**
+ * The pages that are no docs, as an area of the search. Their names and texts stand here and not in the index: both
+ * tools of /colors share one title and one text there, and two results would look the same. `keywords` are the words
+ * of somebody who looks for the tool and does not know its name.
+ */
+const SITE = {
+  label: 'Pages',
+  pages: [
+    { label: 'Home', href: '/', keywords: 'start', text: 'What med.o is, with its components in small pieces of a product.' },
+    { label: 'Create', href: '/create', keywords: 'theme builder generator customize custom brand color my own font fonts radius preview playground code css', text: 'Set the colors, fonts and radius of med.o, see every component in your style and copy the code.' },
+    { label: 'Color checker', href: '/colors', keywords: 'theme builder generator brand color colors palette my own base gray accessible accessibility wcag contrast', text: 'Make a theme from your own colors, see whether it is accessible, and get recommendations when it is not.' },
+    { label: 'Contrast checker', href: '/colors/contrast', keywords: 'contrast ratio color colors accessible accessibility wcag aa aaa foreground background', text: 'Measure the contrast of any two colors and see what they are good for.' },
+  ],
+};
+const isSitePage = (href: string) => SITE.pages.some((page) => page.href === href);
 
 /** Pagefind returns the file path ("/create.html"); the site links without the extension. */
 const toHref = (url: string) => url.replace(/\.html$/, '') || '/';
@@ -101,7 +111,9 @@ function toHit(query: string, { url, excerpt, meta, sub_results: sections }: Pag
   const page = path.split('/').slice(0, 4).join('/') || '/';
   const [name, tab] = (meta.title ?? path).split(/, (?=[^,]*$)/);
   const isFirstTab = path === page;
-  const hit = { page, area: meta.area ?? SITE_AREA, title: isFirstTab ? name : `${name}, ${tab}` };
+  const site = SITE.pages.find((each) => each.href === path);
+  if (site) return { page: path, href: path, title: site.label, excerpt: site.text, area: SITE.label };
+  const hit = { page, area: meta.area ?? SITE.label, title: isFirstTab ? name : `${name}, ${tab}` };
   const words = wordsOf(query);
   const named = (text = '') => words.every((word) => wordsOf(text).some((part) => part.startsWith(word)));
   const atStart = { ...hit, title: name, href: page, excerpt: meta.summary ?? meta.description ?? toText(excerpt) };
@@ -118,12 +130,26 @@ function toHit(query: string, { url, excerpt, meta, sub_results: sections }: Pag
   return { ...hit, href: `${path}#${best.url.split('#')[1]}`, section: best.title, excerpt: withoutTitle(toText(best.excerpt), best.title) };
 }
 
-/** Before the order of the engine: the page with this name (“button” is Button), then names that start with it (Button before Toggle Button). */
-function rankOf(query: string, { title }: Hit) {
+/**
+ * Before the order of the engine: the page with this name (“button” is Button), then names that start with it (Button
+ * before Toggle Button), then the tools of the site that do what the query names (Color checker for “contrast”).
+ */
+function rankOf(query: string, { title, page }: Hit, tools: Set<string>) {
   const [name, term] = [title.toLowerCase(), query.toLowerCase()];
   if (name === term) return 0;
-  return name.startsWith(term) ? 1 : 2;
+  if (name.startsWith(term)) return 1;
+  return tools.has(page) ? 2 : 3;
 }
+
+/** True when a text holds a word of the query as it was typed. The engine also finds texts by the first letters of a word. */
+const hasWord = (query: string, results: PagefindResult[]) => {
+  const words = wordsOf(query);
+  return results.some(({ excerpt, sub_results: sections }) =>
+    [excerpt, ...sections.map((section) => section.excerpt)].some((text) =>
+      [...text.matchAll(/<mark>(.*?)<\/mark>/g)].some(([, marked]) => wordsOf(toText(marked)).some((mark) => words.some((word) => mark.startsWith(word)))),
+    ),
+  );
+};
 
 /** How many letters differ (inserted, left out or swapped for another), counted up to `max`. */
 function distance(a: string, b: string, max: number) {
@@ -137,20 +163,23 @@ function distance(a: string, b: string, max: number) {
   return row[b.length];
 }
 
+/** An area of the docs, or the pages of the site, which bring their text with them. */
+type SearchArea = { label: string; pages: { label: string; href: string; keywords?: string; text?: string }[] };
+
 /** The pages whose name, or another name of theirs, matches the query. `typos`: with one wrong letter, or two in a long word. */
-function pagesNamed(query: string, docsTree: DocsArea[], typos: boolean): Hit[] {
+function pagesNamed(query: string, areas: SearchArea[], typos: boolean): Hit[] {
   const words = wordsOf(query);
   const fits = (word: string, part: string) => {
     const max = word.length < 4 ? 0 : word.length < 8 ? 1 : 2;
     return typos ? distance(word, part, max) <= max : part.startsWith(word);
   };
-  return docsTree.flatMap((area) =>
+  return areas.flatMap((area) =>
     area.pages
       .filter((page) => {
         const parts = wordsOf(`${page.label} ${page.keywords ?? ''}`);
         return words.length > 0 && words.every((word) => parts.some((part) => fits(word, part)));
       })
-      .map((page) => ({ page: page.href, href: page.href, title: page.label, excerpt: '', area: area.label })),
+      .map((page) => ({ page: page.href, href: page.href, title: page.label, excerpt: page.text ?? '', area: area.label })),
   );
 }
 
@@ -174,6 +203,7 @@ export function SiteSearch({
   const [status, setStatus] = useState<Status>('idle');
   const pagefind = useRef<Promise<Pagefind | null> | null>(null);
   const latest = useRef('');
+  const areas: SearchArea[] = [...docsTree, SITE];
 
   // First open: fetch the Pagefind script. A failed import means there is no index (next dev).
   const load = () => {
@@ -196,16 +226,19 @@ export function SiteSearch({
     return pagefind.current;
   };
 
-  // Every open starts empty with the suggestions. The dialog closes on Esc at once; the × in the field clears it.
+  // Every open starts empty with the suggestions, whatever closed the dialog before: Esc, a result, the browser's Back.
+  // The × in the field clears it.
+  if (!isOpen && query) {
+    setQuery('');
+    setHits([]);
+    setPending(false);
+  }
+  useEffect(() => {
+    if (!isOpen) latest.current = '';
+  }, [isOpen]);
   const open = (value: boolean) => {
     onOpenChange(value);
     if (value) void load();
-    else {
-      latest.current = '';
-      setQuery('');
-      setHits([]);
-      setPending(false);
-    }
   };
 
   const onInputChange = async (value: string) => {
@@ -218,13 +251,15 @@ export function SiteSearch({
       return;
     }
     setPending(true);
-    const named = pagesNamed(term, docsTree, false);
-    const similar = () => pagesNamed(term, docsTree, true);
-    const show = (found: Hit[]) => setHits(found.toSorted((a, b) => rankOf(term, a) - rankOf(term, b)).slice(0, MAX_RESULTS));
+    const named = pagesNamed(term, areas, false);
+    // Only when no page has the name: “card” is Card, and not also Chart.
+    const similar = named.length > 0 ? [] : pagesNamed(term, areas, true);
+    const tools = new Set([...named, ...similar].map((hit) => hit.page).filter(isSitePage));
+    const ranked = (found: Hit[]) => found.toSorted((a, b) => rankOf(term, a, tools) - rankOf(term, b, tools));
     const api = await load();
     if (latest.current !== term) return;
     if (!api) {
-      show(named.length > 0 ? named : similar());
+      setHits(ranked([...named, ...similar]).slice(0, MAX_RESULTS));
       return setPending(false);
     }
     const search = await api.debouncedSearch(term, {}, 300);
@@ -239,7 +274,10 @@ export function SiteSearch({
     }
     // A page with this name belongs in the list, also when the engine has better matches in the texts of others.
     for (const hit of named) if (!pages.has(hit.page)) pages.set(hit.page, hit);
-    show(pages.size > 0 ? [...pages.values()] : similar());
+    const close = similar.map((hit) => pages.get(hit.page) ?? hit);
+    const others = ranked([...pages.values()].filter((hit) => !close.includes(hit)));
+    // Without the word in any text it is a slip of the finger. With it, the close names keep the last places.
+    setHits(hasWord(term, data) ? [...others.slice(0, MAX_RESULTS - close.length), ...close] : [...close, ...others].slice(0, MAX_RESULTS));
     setPending(false);
   };
 
@@ -281,24 +319,15 @@ export function SiteSearch({
               </span>
             </Option>
           ))
-        : [
-            ...docsTree.map((area) => (
-              <ListBoxSection key={`docs-${area.label}`} id={`docs-${area.label}`} title={area.label}>
-                {area.pages.map((page) => (
-                  <Option key={toKey('page', page.href)} id={toKey('page', page.href)}>
-                    {page.label}
-                  </Option>
-                ))}
-              </ListBoxSection>
-            )),
-            <ListBoxSection key="pages" id="pages" title={SITE_AREA}>
-              {SITE_PAGES.map((page) => (
+        : areas.map((area) => (
+            <ListBoxSection key={area.label} id={`area-${area.label}`} title={area.label}>
+              {area.pages.map((page) => (
                 <Option key={toKey('page', page.href)} id={toKey('page', page.href)}>
                   {page.label}
                 </Option>
               ))}
-            </ListBoxSection>,
-          ]}
+            </ListBoxSection>
+          ))}
     </QuickSearch>
   );
 }

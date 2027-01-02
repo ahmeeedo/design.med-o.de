@@ -16,10 +16,44 @@ excerpt: "The tokens behind the Stat and its parts: color, type, structure and s
 | Icon | Background | `surface-brand-subtle` |
 | Icon | Color | `text-brand` |
 | Stat Group | Lines between the Stats | `border-default` |
-| Ring of a Meter: track | Stroke | `surface-subtle` |
-| Bar of a Bar List | Background | `surface-brand-muted` |
 
-The change is a Badge: green for good news, red for bad, gray for none. An arrow and a word say the same, so the color is never the only sign. The parts of a Category Bar and the lines of a Sparkline take the colors for data, `data-1` to `data-8`, in their order.
+The change is a Badge: green for good news, red for bad, gray for none. An arrow and a word say the same, so the color is never the only sign.
+
+### Meter and Bar List
+
+A bar of a Meter has the track of a Progress Bar.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Meter: track | Background, stroke | `surface-subtle` |
+| Meter: fill | Background, stroke | `action-control` |
+| Meter: fill, success | Background, stroke | `feedback-success-text` |
+| Meter: fill, warning | Background, stroke | `feedback-warning-text` |
+| Meter: fill, danger | Background, stroke | `feedback-danger-text` |
+| Meter: mark of the target, value in a ring | Color | `text-primary` |
+| Bar List: names, numbers | Text color | `text-primary` |
+| Bar List: headings | Text color | `text-secondary` |
+| Bar List: bar | Background | `surface-brand-muted` |
+| Bar List: row that is a link, hover | Background | `state-hover` |
+| Bar List: row that is a link, pressed | Background | `state-pressed` |
+| Bar List: row that is a link, focus | Outline | `focus-ring` |
+
+### Category Bar, Tracker and Sparkline
+
+These parts take the colors for data, which have 3 : 1 or more to every content surface. The parts of a Category Bar take `data-1` to `data-8` in their order.
+
+| Element | Property | Token |
+| --- | --- | --- |
+| Category Bar: first to eighth part | Background | `data-1` to `data-8` |
+| Category Bar: the rest as “Other” | Background | `data-neutral` |
+| Tracker: success | Background | `data-success` |
+| Tracker: warning | Background | `data-warning` |
+| Tracker: danger | Background | `data-danger` |
+| Tracker: no data | Background | `data-neutral` |
+| Category Bar, Tracker: focus | Outline | `focus-ring` |
+| Sparkline: line, bars without emphasis | Stroke, background | `data-1` |
+| Sparkline: the bar that stands out | Background | `data-strong` |
+| Sparkline: the other bars | Background | `data-muted` |
 
 ## Typography
 
@@ -34,7 +68,9 @@ Numbers use tabular figures.
 | Number, compact row | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
 | Text in place of the number | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
 | Comparison | 14 px / 0.875 rem | Regular (400) | `typography-body-sm` |
-| Value in a ring | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Value in a ring (`sm`) | 12 px / 0.75 rem | Bold (700) | `typography-label-sm-strong` |
+| Value in a ring (`md`) | 14 px / 0.875 rem | Bold (700) | `typography-label-md-strong` |
+| Value in a ring (`lg`) | 18 px / 1.125 rem | Semibold (600) | `typography-heading-sm` |
 | Row of a Bar List | 12 px / 0.75 rem | Medium (500) | `typography-label-sm` |
 
 ## Structure

@@ -8,7 +8,7 @@ storybookId: components-forms-color-field--docs
 area: components
 order: 15
 group: Forms
-keywords: [color picker, hex, rgb, hsl, color input, hue, saturation, theme color, transparency]
+keywords: [color picker, hex, rgb, hsl, color input, hue, saturation, brand color, theme color, transparency]
 ---
 
 ## Playground
@@ -28,16 +28,16 @@ The button at the end opens a panel to choose the color by eye: an area for satu
 ### Anatomy
 
 <Anatomy
-  label="A color field with the label Theme color: a violet sample, the value #7139BF, a button at the end and a description below."
+  label="A color field with the label Brand color: a violet sample, the value #7139BF, a button at the end and a description below."
   parts={[
     { target: '.medo-field__label', name: 'Label', text: 'Says what the color is for.', side: 'left' },
     { target: '.medo-color-field__sample', name: 'Sample', text: 'Shows the color of the value.' },
     { target: '.medo-input__control', name: 'Value', text: 'The color as hex. People type or paste it.' },
     { target: '.medo-input button', name: 'Panel button', text: 'Opens the panel to choose the color by eye.' },
-    { target: '.medo-field__footer', name: 'Description', text: 'Where the color shows. An error stands in its place.', side: 'bottom' },
+    { target: '.medo-field__footer', name: 'Description', text: 'Where the color shows. An error takes its place.', side: 'bottom' },
   ]}
 >
-  <ColorWidth><ColorField label="Theme color" description="Used for buttons and links." defaultValue="#7139BF" /></ColorWidth>
+  <ColorWidth><ColorField label="Brand color" description="Used for buttons and links." defaultValue="#7139BF" /></ColorWidth>
 </Anatomy>
 
 ### Sizes
@@ -76,14 +76,14 @@ The button at the end opens a panel to choose the color by eye: an area for satu
 
 | Element | Text style | Rule |
 | --- | --- | --- |
-| Label | `label-md` | What the color is for: “Theme color”, “Label color”. |
+| Label | `label-md` | What the color is for: “Brand color”, “Label color”. |
 | Value | `body-md` | Hex in capitals: “#7139BF”. With transparency two more digits. |
 | Description | `body-sm` | Where the color shows: “Used for buttons and links.” |
 | Label of the offered colors | `label-md` | What they are: “Brand colors”. |
 
 <DoDont>
   <Do caption="Say what the color is for.">
-    <ColorWidth><ColorField label="Theme color" description="Used for buttons and links." defaultValue="#7139BF" /></ColorWidth>
+    <ColorWidth><ColorField label="Brand color" description="Used for buttons and links." defaultValue="#7139BF" /></ColorWidth>
   </Do>
   <Dont caption="“Color” says nothing about where it shows.">
     <ColorWidth><ColorField label="Color" defaultValue="#7139BF" /></ColorWidth>
@@ -95,21 +95,21 @@ The button at the end opens a panel to choose the color by eye: an area for satu
 Press the button at the end of a field to open its panel.
 
 <Variants>
-  <Variant title="Color Field" body="A value to type and a panel to choose by eye."><ColorWidth><ColorField label="Theme color" defaultValue="#7139BF" /></ColorWidth></Variant>
+  <Variant title="Color Field" body="A value to type and a panel to choose by eye."><ColorWidth><ColorField label="Brand color" defaultValue="#7139BF" /></ColorWidth></Variant>
   <Variant title="With transparency" body="One more slider and one more field. The value gets two more digits."><ColorWidth><ColorField label="Overlay" defaultValue="#0F172B80" allowsTransparency /></ColorWidth></Variant>
-  <Variant title="With colors to offer" body="The colors people use most stand below the fields of the panel."><ColorWithSwatches /></Variant>
+  <Variant title="With colors to offer" body="The colors people use most are below the fields of the panel."><ColorWithSwatches /></Variant>
   <Variant title="Empty" body="No color yet. A sample value shows how to write one."><ColorWidth><ColorField label="Accent color" placeholder="#000000" /></ColorWidth></Variant>
 </Variants>
 
 ### States
 
 <States>
-  <State name="Default" text="Ready to type."><ColorField aria-label="Theme color" defaultValue="#7139BF" /></State>
-  <State name="Hover" text="The border gets darker. Touch has no hover." target=".medo-input"><ColorField aria-label="Theme color" defaultValue="#7139BF" /></State>
-  <State name="Focus" text="A blue border. People can type now." target=".medo-input"><ColorField aria-label="Theme color" defaultValue="#7139BF" /></State>
-  <State name="Disabled" text="Cannot be used, and Tab skips it."><ColorField aria-label="Theme color" defaultValue="#7139BF" isDisabled /></State>
-  <State name="Read-only" text="Can be read and copied, but not changed. The panel does not open."><ColorField aria-label="Theme color" defaultValue="#7139BF" isReadOnly /></State>
-  <State name="Invalid" text="The text is no color. It stays in the field, and a message says how to enter one."><ColorField aria-label="Theme color" defaultValue="#7139BF" isInvalid errorMessage="Enter a color, such as #7139BF." /></State>
+  <State name="Default" text="Ready to type."><ColorField aria-label="Brand color" defaultValue="#7139BF" /></State>
+  <State name="Hover" text="The border gets darker. Touch has no hover." target=".medo-input"><ColorField aria-label="Brand color" defaultValue="#7139BF" /></State>
+  <State name="Focus" text="A blue border. People can type now." target=".medo-input"><ColorField aria-label="Brand color" defaultValue="#7139BF" /></State>
+  <State name="Disabled" text="Cannot be used, and Tab skips it."><ColorField aria-label="Brand color" defaultValue="#7139BF" isDisabled /></State>
+  <State name="Read-only" text="Can be read and copied, but not changed. The panel does not open."><ColorField aria-label="Brand color" defaultValue="#7139BF" isReadOnly /></State>
+  <State name="Invalid" text="The text is no color. It stays in the field, and a message says how to enter one."><ColorField aria-label="Brand color" defaultValue="#7139BF" isInvalid errorMessage="Enter a color, such as #7139BF." /></State>
 </States>
 
 ## Related
@@ -119,4 +119,5 @@ Press the button at the end of a field to open its panel.
   <RelatedComponent component="Text Field" subtitle="The field behind the value." />
   <RelatedComponent component="Slider" subtitle="One number on a track." />
   <RelatedComponent component="Popover" subtitle="Holds the panel on a computer." />
+  <Card title="Color checker" subtitle="Tells you whether people can read text on a color." href="/colors/contrast" density="compact" />
 </Grid>

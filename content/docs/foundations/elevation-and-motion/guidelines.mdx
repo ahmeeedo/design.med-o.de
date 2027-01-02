@@ -1,5 +1,6 @@
 ---
 tab: guidelines
+excerpt: Which elevation a surface needs, how layers stack, and how long a movement takes.
 ---
 
 ## Choosing an elevation
@@ -55,12 +56,12 @@ Opacity and blur are for layers and media, not for states. A state needs a color
 
 ## Light and Dark
 
-Elevation and motion switch with the theme without a change in your code. The shadow, surface and scrim tokens carry the difference.
+Elevation and motion switch between Light and Dark without a change in your code. The shadow, surface and scrim tokens carry the difference.
 
 - Shadows use the shadow colors, slate in Light and black in Dark: never write a shadow with a fixed color.
 - surface-raised is white in Light and neutral-800 in Dark, the lighter step that shows height on a dark page.
 - The scrim behind modal layers, overlay-scrim, is black at 40% in Light and 60% in Dark.
-- Motion is the same in both themes.
+- Motion is the same in both modes.
 
 ## Do and don’t
 
@@ -73,7 +74,7 @@ Elevation and motion switch with the theme without a change in your code. The sh
       'Show a disabled state with the disabled colors.',
     ],
     dont: [
-      'Write your own box-shadow. It does not switch with the theme.',
+      'Write your own box-shadow. It does not switch between Light and Dark.',
       'Use numbers such as 9999. They land above dialogs and toasts.',
       'Slide or scale without a reduced-motion rule.',
       'Use opacity for disabled. Its contrast depends on the background.',

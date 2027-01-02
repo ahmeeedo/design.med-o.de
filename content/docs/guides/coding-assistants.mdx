@@ -1,0 +1,178 @@
+---
+title: Coding assistants
+excerpt: "Give an assistant the facts about the components, a few rules for your project, and checks that catch what it gets wrong."
+type: guide
+area: guides
+order: 9
+keywords: [AI, agent, AGENTS.md, llms.txt, manifest.json, prompt, code generation, rules]
+---
+
+## Goal
+
+An assistant that writes your screens uses the components as they are: with props that exist, tokens that exist, and labels people understand. It can, because every fact about the library is in a file it can read. It does so only when your project says where.
+
+Left alone, an assistant writes from memory. It has seen many libraries, and it mixes them: a prop from one, a class name from another, a color it finds nice. Three things help, in this order: facts, rules and checks.
+
+## Steps
+
+### Know the sources
+
+| Source | What is in it | Good for |
+| --- | --- | --- |
+| `@med-o/ui/manifest.json` | Every component: when to use it and when not, props with types and defaults, keyboard, classes | Looking up one component. It is the installed version, so it is always right. |
+| The types of the package | Every prop with its description | Your editor and the type check |
+| [llms.txt](https://design.med-o.de/llms.txt) | A list of all pages of this site, one line each | Finding the page for a question |
+| A page with `.md` at the end | The same page as plain text, such as [/docs/patterns/form.md](/docs/patterns/form.md) | Reading a pattern or a guide without the HTML around it |
+| `CHANGELOG.md` in both packages | What changed, with the steps for an update | Updates |
+
+### Show how to look things up
+
+The manifest is a file of about 1 MB. Read as a whole it fills the memory of an assistant and leaves no room for your code, so ask it for one component at a time. First the list, to choose:
+
+```bash
+node -p "require('@med-o/ui/manifest.json').components.map((c) => c.name + ': ' + c.subtitle).join('\n')"
+```
+
+Then one component, with its rules and its props:
+
+```bash
+node -p "const c = require('@med-o/ui/manifest.json').components.find((c) => c.name === 'Select'); JSON.stringify({ usage: c.usage, parts: c.parts, keyboard: c.a11y.keyboard }, null, 1)"
+```
+
+### Write the rules down
+
+Most assistants read a file called `AGENTS.md` at the root of a project before they start. Copy this text into it and change what is different for you.
+
+```md title="AGENTS.md" lineNumbers
+## User interface
+
+Screens are built with `@med-o/ui` (React components) and `@med-o/design-tokens` (CSS variables).
+Docs: https://design.med-o.de/llms.txt. Every page is also plain text at its address plus `.md`.
+
+Before you write a screen:
+
+- Look for a component first. List them:
+  `node -p "require('@med-o/ui/manifest.json').components.map((c) => c.name + ': ' + c.subtitle).join('\n')"`
+- Read the props and rules of each component you use. Never guess a prop:
+  `node -p "const c = require('@med-o/ui/manifest.json').components.find((c) => c.name === 'Select'); JSON.stringify({ usage: c.usage, parts: c.parts }, null, 1)"`
+- For a form, a list, a dialog or a settings page, read the pattern in the docs.
+- Look at a screen that exists in this project, and build the new one the same way.
+
+Rules:
+
+- Use the component, not the HTML element: `Button`, `Link`, `TextField`, `Select`, `Checkbox`, `Table`.
+- Events and states are named as in React Aria: `onPress`, `isDisabled`, `isRequired`, `isSelected`.
+- Every field has a visible `label`. Every button that is only an icon has an `aria-label`.
+- Colors, spacing, radius and shadows come from `--medo-*` variables. No hex values, no pixel values.
+- Spacing between things comes from `Stack` and `Grid`, not from margins.
+- Light and Dark come with the tokens. Write no rules for dark mode.
+- Don’t restyle components and don’t use the classes inside them. If a design asks for it, say so.
+- One primary button per area. Its label is a verb and the result: “Save changes”.
+- If no component fits, stop and ask. Don’t add another library.
+
+Before you say that you are done:
+
+- Run the type check, the linter, the tests and `node scripts/check-tokens.mjs`.
+- Open the screen at 390 and 1440 pixels, in Light and in Dark, and use it with the keyboard.
+- Say what you could not check.
+```
+
+Keep it about this long. Rules nobody checks are forgotten, and a long file pushes the important ones out of sight. When you correct the same thing twice, add one line for it.
+
+### Let the computer check first
+
+A mistake a tool can find should never reach you. The type check finds props and values that do not exist, and it is the most useful check of all:
+
+```bash
+npx tsc --noEmit   # in a Vite app: npx tsc -b
+```
+
+It does not know CSS variables. An invented one does nothing, and no tool warns you, so this script looks for them:
+
+```js title="scripts/check-tokens.mjs" lineNumbers
+/** Every --medo-* variable in the code has to exist. An invented one does nothing, and nobody warns you. */
+import { globSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const { resolve } = createRequire(import.meta.url);
+const styles = ['@med-o/design-tokens/css/tokens.css', '@med-o/ui/styles.min.css'];
+const variables = (file) => new Set(readFileSync(file, 'utf8').match(/--medo-[\w-]*\w(?![\w-])/g));
+const known = new Set(styles.flatMap((file) => [...variables(resolve(file))]));
+
+for (const file of globSync('{app,src,components}/**/*.{css,ts,tsx}')) {
+  for (const name of variables(file)) {
+    if (known.has(name)) continue;
+    console.error(`${file}: ${name} does not exist`);
+    process.exitCode = 1;
+  }
+}
+```
+
+The script needs Node.js 22 or later. Run both in CI as well, so nothing depends on whether the assistant remembered.
+
+### Read what it wrote
+
+These are the places where it goes wrong most often. Search the change for them before you read it line by line.
+
+| You find | It should be |
+| --- | --- |
+| `<button`, `<input`, `<a href` | `Button` or `IconButton`, a field, `Link` |
+| `onClick` on a component | `onPress`. Both work, so the type check does not report it, but one name is enough. |
+| `#0b5cad`, `13px`, `bg-white` | A token |
+| `dark:` or `prefers-color-scheme` | Nothing. The tokens do it. |
+| `.medo-` in a stylesheet or in a test | A prop, a token or a role and a name |
+| `!important`, `as any`, `@ts-expect-error` | The reason, and then a fix for it |
+| A new package in `package.json` | A component you have already |
+
+Then use the screen. Code that looks right can still put the focus in the wrong place or say “Submit” on every button.
+
+## Examples
+
+### A task that goes well
+
+Say what people want to do, which parts belong on the screen and how you will know that it is right. Leave the look to the components.
+
+```text
+Build the page /members/invite. People invite one person by email and choose a role, Admin or Member.
+
+- Follow the pattern Form (https://design.med-o.de/docs/patterns/form.md) and our page app/profile.
+- Send with the server action inviteMember. An address that is a member already gets its error at the field.
+- After success show a toast and go to /members.
+- Write tests for the success, the error of the server and the empty form.
+```
+
+The same wish as “make a nice invite page” gets you a page with a headline, three cards and a gradient.
+
+### An update with an assistant
+
+An assistant is good at the dull part of an update, because the steps are written down.
+
+```text
+Update @med-o/ui and @med-o/design-tokens to the newest version, both together.
+Read the entries since our version in node_modules/@med-o/ui/CHANGELOG.md, above all those marked Breaking.
+Change our code for each one, run the checks, and list what you changed and why.
+```
+
+## Pitfalls
+
+- The whole manifest or the whole site in one conversation: the assistant forgets the beginning, and your rules stand there. Look up one component at a time.
+- Rules copied from another project: they name components and props of another library, and they win over the facts. Delete them.
+- An old answer about med.o: before version 1 a minor release may change a prop. The manifest in `node_modules` belongs to your version; a page on the web belongs to the newest.
+- Texts nobody has read: an assistant likes long and cheerful sentences. [Content](/docs/foundations/content) has the rules for labels, errors and empty pages.
+- Tests written after the code, by the same assistant, in the same minute: they prove that the code does what it does. Say first what should happen.
+
+## What to check
+
+- Ask for the props of one component and compare the answer with its Code tab here. If they differ, the assistant did not look them up.
+- Ask for a small screen in a new conversation. It should use the components, without a hint from you.
+- The type check and `node scripts/check-tokens.mjs` run in CI.
+- A person has used each new screen with the keyboard, in Light and in Dark. That stays your part.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Testing" subtitle="Tests that also check the work of an assistant." href="/docs/guides/testing" density="compact" />
+  <Card title="Patterns" subtitle="Whole tasks and screens to point an assistant to." href="/docs/patterns" density="compact" />
+  <Card title="Content" subtitle="How labels, errors and buttons are worded." href="/docs/foundations/content" density="compact" />
+  <Card title="Versioning & support" subtitle="What may change, and when." href="/docs/guides/versioning-and-support" density="compact" />
+</Grid>

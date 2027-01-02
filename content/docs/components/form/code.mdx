@@ -117,7 +117,7 @@ export function Feedback({ send }: { send: (data: FormData) => Promise<void> }) 
 - Save in `onSave`, not in `onSubmit`. It runs only when every field is valid, and its promise keeps the form pending.
 - Give every field a `name`. The Form finds the field for a message by the keys of `FieldErrors`.
 - For problems of a field, reject with `new FieldErrors({ email: '…' })`. Any other rejection shows the message that saving failed.
-- The submit Button is pending by itself. Use the children function `({ isPending }) => …` only to change its label.
-- Pass the result of a server action as `validationErrors`.
+- The submit Button is pending automatically. Use the children function `({ isPending }) => …` only to change its label.
+- Pass the result of a server action as `validationErrors`. [Forms with a server](/docs/guides/forms-with-a-server) has the whole code.
 
 <StorybookCard />

@@ -153,6 +153,9 @@ test('tables of one kind have the same columns on every page', async ({ page }) 
   expect(keys).toEqual(await firstColumn('/docs/components/accordion/accessibility', 'Key'));
 });
 
+/** The code of a Playground starts with what has to be imported. */
+const BUTTON_IMPORT = "import { Button } from '@med-o/ui/button';\n\n";
+
 test('playground: the main choice and one button in the bar, the other settings in a popover below it, the code as its own block', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto('/docs/components/button');
@@ -162,7 +165,7 @@ test('playground: the main choice and one button in the bar, the other settings 
   await expect(bar.getByRole('button', { name: /Variant/ })).toBeVisible();
   await expect(bar.getByRole('radiogroup')).toHaveCount(0);
   await expect(bar.getByRole('switch')).toHaveCount(0);
-  await expect(code).toHaveText('<Button>Button</Button>');
+  await expect(code).toHaveText(`${BUTTON_IMPORT}<Button>Button</Button>`);
   const more = bar.getByRole('button', { name: 'More settings' });
   await more.click();
   const settings = page.getByRole('dialog', { name: 'More settings' });
@@ -175,10 +178,10 @@ test('playground: the main choice and one button in the bar, the other settings 
   await settings.getByRole('radio', { name: 'lg' }).click();
   // The switch itself is the library's hidden input; people press its label.
   await settings.getByText('Disabled', { exact: true }).click();
-  await expect(code).toHaveText('<Button size="lg" isDisabled>Button</Button>');
+  await expect(code).toHaveText(`${BUTTON_IMPORT}<Button size="lg" isDisabled>Button</Button>`);
   await expect(bar.getByRole('button', { name: 'More settings (2)' })).toBeVisible();
   await settings.getByRole('button', { name: 'Reset' }).click();
-  await expect(code).toHaveText('<Button>Button</Button>');
+  await expect(code).toHaveText(`${BUTTON_IMPORT}<Button>Button</Button>`);
   // No control of the bar runs out of it, on pages with long choices too.
   for (const url of ['/docs/components/alert', '/docs/components/icon-button', '/docs/components/breadcrumbs']) {
     await page.goto(url);
@@ -206,7 +209,7 @@ test('playground on a phone: one Settings button, every setting in a sheet, choi
   await expect(sheet.getByRole('combobox')).toHaveCount(3);
   await expect(sheet.getByRole('switch', { name: 'Disabled' })).toBeVisible();
   await sheet.getByRole('combobox', { name: 'Size' }).selectOption('lg');
-  await expect(page.locator('.medo-code-block code').first()).toHaveText('<Button size="lg">Button</Button>');
+  await expect(page.locator('.medo-code-block code').first()).toHaveText(`${BUTTON_IMPORT}<Button size="lg">Button</Button>`);
 });
 
 test('a spec image keeps a readable size on a phone and scrolls', async ({ page }) => {
@@ -513,15 +516,39 @@ test('screen reader tutorial: the keys and steps of the chosen screen reader, an
   await phone.close();
 });
 
-test('playground code: an option that is no value of the prop is not written as one', async ({ page }) => {
-  const code = page.locator('[data-block="playground-controls"]').locator('xpath=../..').locator('code').first();
+/** Every sample with every setting is type-checked by scripts/check-samples.mjs; this is what reaches the page. */
+test('playground code: real content, its imports, and an option as the element it stands for', async ({ page }) => {
+  const code = page.locator('section', { has: page.locator('#playground') }).locator('.medo-code-block code');
   await page.goto('/docs/components/card?footer=buttons&href=link');
-  await expect(code).toHaveText(/href="#"/);
-  await expect(code).toHaveText(/footer=\{…\}/);
+  await expect(code).toContainText('href="/surveys/hillside"');
+  await expect(code).toContainText('<ButtonGroup context="footer">');
+  await expect(code).toContainText("import { Button, ButtonGroup } from '@med-o/ui/button';");
   await page.goto('/docs/components/button?icon=start');
-  await expect(code).toHaveText(/startIcon=\{<Plus \/>\}/);
+  await expect(code).toContainText('startIcon={<Plus />}');
+  await expect(code).toContainText("import { Plus } from 'lucide-react';");
   await page.goto('/docs/components/tooltip?placement=end');
-  await expect(code).toHaveText(/placement="end"/);
+  await expect(code).toContainText('<Tooltip placement="end">Copy link</Tooltip>');
+});
+
+test('playground code: Copy gives the code that shows, and nothing in it is a placeholder', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const [path, part] of [
+    ['accordion?size=lg', 'title="Notifications"'],
+    ['select?selectionMode=multiple', '<Option id="de">Germany</Option>'],
+    ['table', '<TableBody>'],
+  ]) {
+    await page.goto(`/docs/components/${path}`);
+    const block = page.locator('section', { has: page.locator('#playground') }).locator('.medo-code-block');
+    await expect(block).toContainText(part);
+    let copied = '';
+    await expect(async () => {
+      await block.getByRole('button', { name: /^Copy/ }).click();
+      copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toContain(part);
+    }).toPass();
+    expect(copied).toMatch(/^import \{/);
+    expect(copied).not.toContain('…');
+  }
 });
 
 test('an iPhone keeps the size of code: the build keeps the property only Safari knows', async ({ page, request }) => {
@@ -535,10 +562,8 @@ test('an iPhone keeps the size of code: the build keeps the property only Safari
 
 test('playground code: a component without content closes itself, and a function shows no code', async ({ page }) => {
   const code = page.locator('section', { has: page.locator('#playground') }).locator('.medo-code-block code');
-  await page.goto('/docs/components/number-field?size=lg');
-  await expect(code).toHaveText('<NumberField size="lg" />');
-  await page.goto('/docs/components/table');
-  await expect(code).toHaveText('<Table>…</Table>');
+  await page.goto('/docs/components/search?size=lg');
+  await expect(code).toContainText('<SearchField label="Search invoices" placeholder="Number or customer" size="lg" />');
   await page.goto('/docs/components/toast');
   await expect(code).toHaveCount(0);
 });

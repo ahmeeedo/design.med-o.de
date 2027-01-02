@@ -1,5 +1,6 @@
 ---
 tab: guidelines
+excerpt: Which surface to use where, which text colors work on it, and what to check in Light and Dark.
 ---
 
 ## Surfaces
@@ -10,7 +11,7 @@ At most three levels: page, container, inset.
 | --- | --- | --- |
 | Page | `surface-canvas` | The page background. |
 | Container | `surface-default` | Cards, inputs, panels. |
-| Inset | `surface-subtle` | Table headers, hover rows, code blocks. |
+| Inset | `surface-subtle` | Table headers, code blocks, filled cards. |
 | Floating | `surface-raised` | Dropdowns, dialogs, popovers, always with elevation. |
 
 ## Text on backgrounds
@@ -24,6 +25,7 @@ Use only these combinations. Each pair reaches 4.5 : 1 in Light and Dark.
 | `surface-brand-bold` | `text-on-brand, text-on-brand-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
 | `surface-inverse` | `text-inverse, text-inverse-secondary` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
 | `action-primary, -hover, -pressed` | `text-on-action` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
+| `action-control, -hover, -pressed` | `text-on-control` | <Badge tone="success" size="sm">≥ 4.5 : 1</Badge> |
 
 ## Brand surfaces
 
@@ -36,9 +38,9 @@ brand-subtle highlights an area and keeps the normal text colors. brand-bold is 
 
 ## Light and Dark
 
-Every semantic token switches with the theme. Design once in Light; Dark follows.
+Every semantic token has a value for each mode. Design once in Light; Dark follows.
 
-- Check every screen in both themes before handoff.
+- Check every screen in both modes before handoff.
 - Don’t add colors that exist only in Dark. Change a token instead (see the Theming guide).
 - Images and illustrations may need their own Dark version; colors don’t.
 
@@ -67,6 +69,8 @@ Every semantic token switches with the theme. Design once in Light; Dark follows
 <Grid minItemSize="var(--medo-size-width-lg)">
   <Card title="Typography" subtitle="Text styles and their tokens." href="/docs/foundations/typography" density="compact" />
   <Card title="Elevation & motion" subtitle="Shadows that lift floating surfaces." href="/docs/foundations/elevation-and-motion" density="compact" />
+  <Card title="Color checker" subtitle="Makes a theme from your color and tells you whether people can read it." href="/colors" density="compact" />
+  <Card title="Create" subtitle="The components in your theme, and its code to copy." href="/create" density="compact" />
   <Card title="Theming" subtitle="Your brand colors on top of the tokens." href="/docs/guides/theming" density="compact" />
   <Card title="Accessibility" subtitle="Contrast, focus and states." href="/docs/foundations/accessibility" density="compact" />
 </Grid>

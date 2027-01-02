@@ -19,7 +19,7 @@ keywords: [kbd, keyboard, shortcut, hotkey, keys, command]
 
 A Key names one key of the keyboard: Esc, Enter, an arrow. A Shortcut shows several keys in a row.
 
-Keys that are held together stand side by side. Keys that are pressed one after the other have the word “then” between them.
+Keys that are held together are side by side. Keys that are pressed one after the other have the word “then” between them.
 
 <UsageWhen />
 
@@ -73,8 +73,8 @@ Keys that are held together stand side by side. Keys that are pressed one after 
 | Keys of a shortcut | 4 px | `space-1` |
 | Label to the edge of a key | 6 px, in `sm` 4 px | `space-1-5`, `space-1` |
 
-- In running text a key stands in the line, in the middle of its height.
-- In a list the shortcut stands at the end of its row, so all shortcuts line up.
+- In running text a key is in the line, in the middle of its height.
+- In a list the shortcut goes at the end of its row, so all shortcuts line up.
 - A key is at least as wide as it is high. A single letter sits in a square.
 
 ## Content
@@ -86,7 +86,7 @@ Keys that are held together stand side by side. Keys that are pressed one after 
 | Then | `label-sm` | Built in, in the language of the app. |
 
 <DoDont>
-  <Do caption="Keys that are held together stand side by side, without a sign between them.">
+  <Do caption="Keys that are held together are side by side, without a sign between them.">
     <Shortcut keys="Mod+Shift+P" />
   </Do>
   <Dont caption="A plus sign reads like one more key.">
@@ -102,7 +102,7 @@ Keys that are held together stand side by side. Keys that are pressed one after 
   <Variant title="Sequence" body="Keys that are pressed one after the other."><Shortcut keys={['G', 'D']} /></Variant>
   <Variant title="Symbols" body="Arrow keys are symbols everywhere. Screen readers hear the name of each key."><KeyArrows /></Variant>
   <Variant title="Plain" body="The text alone, for a menu or a list where every row has a key."><Shortcut keys="Mod+S" variant="plain" /></Variant>
-  <Variant title="Inverse" body="On a surface that is dark in both themes, such as a tooltip."><KeyInverse /></Variant>
+  <Variant title="Inverse" body="On a surface that is dark in both modes, such as a tooltip."><KeyInverse /></Variant>
   <Variant title="A list of shortcuts" body="As in a help dialog: what happens at the start of the row, the keys at its end."><KeyList /></Variant>
 </Variants>
 

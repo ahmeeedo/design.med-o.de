@@ -38,9 +38,14 @@ import { pageMetadata } from './site-metadata';
 /** "Introduction" for a flat page, "Button · Styling" for a tab, the first one included. */
 export const docTitle = (doc: DocPage) => (doc.tab ? `${doc.title}, ${doc.tab.label}` : doc.title);
 
-/** Title (the layout's template adds the site name), description, canonical URL and share tags of one entry. */
-export const docMetadata = (doc: DocPage): Metadata =>
-  pageMetadata({ title: docTitle(doc), description: doc.excerpt, path: doc.href });
+/**
+ * Title (the layout's template adds the site name), description, canonical URL and share tags of one entry, and the
+ * address of the page as plain text (scripts/markdown.mjs), which has one file for all tabs of a page.
+ */
+export const docMetadata = (doc: DocPage): Metadata => {
+  const metadata = pageMetadata({ title: docTitle(doc), description: doc.excerpt, path: doc.href });
+  return { ...metadata, alternates: { ...metadata.alternates, types: { 'text/markdown': `${doc.pageHref}.md` } } };
+};
 
 /** The source file of a component on GitHub, from the exports of the installed package (`@med-o/source`). */
 async function sourceUrl(component: ManifestComponent): Promise<string> {

@@ -45,14 +45,26 @@ Syntax colors in Code Block. Plain code uses text-primary.
 
 <TokenTable groups={['code']} label="Code tokens" />
 
+## Data
+
+For charts and for marks that stand for a state. Each reaches 3 : 1 on every content surface. Take `data-1` to `data-8` in their order, and name each series in words.
+
+<TokenTable groups={['data']} label="Data tokens" />
+
 ## Shadow colors
 
 Used inside the elevation tokens, not directly.
 
 <TokenTable groups={['shadow']} label="Shadow color tokens" />
 
+## Brand color, base color and status
+
+The names the tokens above take their values from. A theme sets the steps of `primary`, its brand color, and of `neutral`, its base color: see [Theming](/docs/guides/theming). Products never use the steps directly.
+
+<TokenTable groups={['primary', 'neutral', 'success', 'warning', 'danger', 'info']} label="Steps of the brand color, the base color and the status colors" />
+
 ## Palette
 
 For reference only. Products never use these directly.
 
-<TokenTable groups={['brand', 'slate', 'sky', 'green', 'amber', 'red', 'violet', 'pink', 'white', 'black', 'white-alpha', 'black-alpha', 'slate-alpha']} label="Palette tokens" />
+<TokenTable groups={['brand', 'slate', 'sky', 'green', 'amber', 'red', 'violet', 'pink', 'orange', 'yellow', 'emerald', 'rose', 'white', 'black', 'white-alpha', 'black-alpha', 'slate-alpha']} label="Palette tokens" />

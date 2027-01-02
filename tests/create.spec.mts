@@ -55,7 +55,7 @@ test.describe('desktop', () => {
     await open(page);
     const [brand, radius] = [await onPage(page, '--medo-color-primary-600'), await onPage(page, '--medo-radius-md')];
     expect(await inPreview(page, '--medo-color-primary-600')).toBe(brand);
-    await choose(page, 'Theme', 'Blue');
+    await choose(page, 'Brand color', 'Blue');
     await choose(page, 'Radius', 'Large');
     await choose(page, 'Heading font', 'Space Grotesk');
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).not.toBe(brand);
@@ -76,7 +76,7 @@ test.describe('desktop', () => {
     const dialog = page.getByRole('dialog', { name: 'Your theme' });
     await expect(dialog.locator('pre')).toHaveText('/* Nothing to add: this is the default look of med.o. */');
     await dialog.getByRole('button', { name: 'Close' }).last().click();
-    await choose(page, 'Theme', 'Violet');
+    await choose(page, 'Brand color', 'Violet');
     await choose(page, 'Base color', 'Warm');
     await choose(page, 'Body font', 'Inter');
     await page.getByRole('button', { name: 'Get the code' }).click();
@@ -91,15 +91,15 @@ test.describe('desktop', () => {
   test('the theme stays after a reload, and Reset brings the look of med.o back', async ({ page }) => {
     await open(page);
     const brand = await onPage(page, '--medo-color-primary-600');
-    await choose(page, 'Theme', 'Rust');
+    await choose(page, 'Brand color', 'Rust');
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).not.toBe(brand);
     const rust = await inPreview(page, '--medo-color-primary-600');
     await page.reload();
-    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Rust/);
+    await expect(choices(page).getByRole('button', { name: /Brand color$/ })).toHaveText(/Rust/);
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe(rust);
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe(brand);
-    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Green/);
+    await expect(choices(page).getByRole('button', { name: /Brand color$/ })).toHaveText(/Green/);
   });
 
   test('the preview follows Light and Dark of the page', async ({ page }) => {
@@ -117,7 +117,7 @@ test.describe('desktop', () => {
 
   test('one component in the preview: its variants alone, in the look of the theme', async ({ page }) => {
     await open(page);
-    await choose(page, 'Theme', 'Berry');
+    await choose(page, 'Brand color', 'Berry');
     const berry = await inPreview(page, '--medo-color-primary-600');
     const field = (await previewOptions(page)).getByRole('combobox', { name: 'Show' });
     await field.fill('Badge');
@@ -147,7 +147,7 @@ test.describe('desktop', () => {
   test('the choices of the look fit without a scrollbar on a small laptop', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 720 });
     await open(page);
-    for (const label of ['Base color', 'Theme', 'Heading font', 'Body font', 'Radius']) await expect(choices(page).getByRole('button', { name: new RegExp(`${label}$`) })).toBeInViewport({ ratio: 1 });
+    for (const label of ['Base color', 'Brand color', 'Heading font', 'Body font', 'Radius']) await expect(choices(page).getByRole('button', { name: new RegExp(`${label}$`) })).toBeInViewport({ ratio: 1 });
     expect(await choices(page).evaluate((menu) => menu.firstElementChild!.scrollHeight - menu.firstElementChild!.clientHeight)).toBe(0);
   });
 
@@ -214,7 +214,7 @@ for (const width of [PHONE.width, 320]) {
     await page.getByRole('button', { name: 'Customize' }).click();
     const sheet = page.getByRole('dialog', { name: 'Your style' });
     // In a sheet on a phone a Select is the select of the system, not a second overlay.
-    await sheet.getByRole('combobox', { name: 'Theme' }).selectOption({ label: 'Blue' });
+    await sheet.getByRole('combobox', { name: 'Brand color' }).selectOption({ label: 'Blue' });
     await sheet.getByRole('button', { name: 'Done' }).click();
     await expect(sheet).toBeHidden();
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).not.toBe(brand);
@@ -246,7 +246,7 @@ test.describe('a theme from Colors', () => {
 
   test('a light yellow fails, a recommendation makes it pass, and Create shows the saved theme', async ({ page }) => {
     await page.goto('/colors');
-    const field = page.getByRole('textbox', { name: 'Theme color' });
+    const field = page.getByRole('textbox', { name: 'Brand color' });
     await expect(async () => {
       await field.fill('#F5C542');
       await field.press('Enter');
@@ -256,7 +256,7 @@ test.describe('a theme from Colors', () => {
     await expect(save).toBeDisabled();
     // The recommendations come with a reason, and none is chosen for people.
     await expect(page.getByText(/has a contrast of 1\.\d+ : 1 in Light and needs 4\.5 : 1/)).toBeVisible();
-    const ways = page.getByRole('radiogroup', { name: 'Recommendations for your theme color' });
+    const ways = page.getByRole('radiogroup', { name: 'Recommendations for your brand color' });
     await expect(ways.getByRole('radio', { checked: true })).toHaveCount(0);
     // The label covers the whole card, so the press goes to it.
     await ways.getByText('Dark text on your color').click({ force: true });
@@ -266,7 +266,7 @@ test.describe('a theme from Colors', () => {
     // The link opens Create with the theme, and the fonts and the radius stay.
     await page.getByRole('status').filter({ hasText: 'Sun is saved.' }).getByRole('link', { name: 'See it in Create' }).click();
     await expect(page).toHaveURL(/\/create$/);
-    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Sun/);
+    await expect(choices(page).getByRole('button', { name: /Brand color$/ })).toHaveText(/Sun/);
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe('#f5c542');
     await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeDisabled();
     // The button is yellow with dark text, the checkbox darker with a light check.
@@ -283,8 +283,8 @@ test.describe('a theme from Colors', () => {
     await page.getByRole('button', { name: 'Close' }).last().click();
     // It stays after a reload, and a theme of med.o takes its place.
     await page.reload();
-    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Sun/);
-    await choose(page, 'Theme', 'Blue');
+    await expect(choices(page).getByRole('button', { name: /Brand color$/ })).toHaveText(/Sun/);
+    await choose(page, 'Brand color', 'Blue');
     await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeEnabled();
   });
 
@@ -295,24 +295,24 @@ test.describe('a theme from Colors', () => {
       localStorage.setItem('medo-themes', JSON.stringify([{ name: 'Ocean', brand: '#395ED8', gray: 'slate' }, { name: 'Plum', brand: '#7139BF', gray: 'warm' }]));
     });
     await open(page);
-    await choose(page, 'Theme', 'Ocean');
+    await choose(page, 'Brand color', 'Ocean');
     await expect.poll(() => inPreview(page, '--medo-color-primary-600')).toBe('#395ed8');
 
     await page.goto('/colors');
     const saved = page.getByRole('grid', { name: 'Saved themes' });
     await saved.getByRole('row', { name: 'Plum' }).click();
-    await expect(page.getByRole('textbox', { name: 'Theme color' })).toHaveValue('#7139BF');
+    await expect(page.getByRole('textbox', { name: 'Brand color' })).toHaveValue('#7139BF');
     await page.reload();
     await saved.getByRole('row', { name: 'Ocean' }).click();
-    await expect(page.getByRole('textbox', { name: 'Theme color' })).toHaveValue('#395ED8');
+    await expect(page.getByRole('textbox', { name: 'Brand color' })).toHaveValue('#395ED8');
     await saved.getByRole('row', { name: 'Ocean' }).getByRole('button').click();
     await expect(saved.getByRole('row', { name: 'Ocean' })).toHaveCount(0);
 
     // The theme was in use: Create goes back to the theme of med.o that was chosen before.
     await open(page);
-    await expect(choices(page).getByRole('button', { name: /Theme$/ })).toHaveText(/Green/);
+    await expect(choices(page).getByRole('button', { name: /Brand color$/ })).toHaveText(/Green/);
     await expect(choices(page).getByRole('button', { name: /Base color$/ })).toBeEnabled();
-    await choices(page).getByRole('button', { name: /Theme$/ }).click();
+    await choices(page).getByRole('button', { name: /Brand color$/ }).click();
     await expect(page.getByRole('option', { name: 'Ocean' })).toHaveCount(0);
     await expect(page.getByRole('option', { name: 'Plum' })).toBeVisible();
   });
@@ -386,7 +386,7 @@ test.describe('a theme from Colors', () => {
 
   test('the result is said aloud after a change, in both tools', async ({ page }) => {
     await page.goto('/colors');
-    const field = page.getByRole('textbox', { name: 'Theme color' });
+    const field = page.getByRole('textbox', { name: 'Brand color' });
     await expect(async () => {
       await field.fill('#F5C542');
       await field.press('Enter');
@@ -408,7 +408,7 @@ test.describe('a theme from Colors', () => {
     await expect(page.getByRole('textbox', { name: 'Foreground color' })).toBeVisible();
     await page.getByRole('tab', { name: 'Create a theme' }).click();
     await expect(page).toHaveURL(/\/colors$/);
-    const field = page.getByRole('textbox', { name: 'Theme color' });
+    const field = page.getByRole('textbox', { name: 'Brand color' });
     await field.fill('#7139BF');
     await field.press('Enter');
     await page.getByRole('tab', { name: 'Contrast checker' }).click();
@@ -419,7 +419,7 @@ test.describe('a theme from Colors', () => {
 
   test('back to the color as it was, and the explanations open by keyboard', async ({ page }) => {
     await page.goto('/colors');
-    const field = page.getByRole('textbox', { name: 'Theme color' });
+    const field = page.getByRole('textbox', { name: 'Brand color' });
     await expect(async () => {
       await field.fill('#F5C542');
       await field.press('Enter');
@@ -438,4 +438,91 @@ test.describe('a theme from Colors', () => {
     await page.getByRole('button', { name: 'How it works' }).click();
     await expect(page.getByRole('dialog', { name: 'How the color checker works' })).toBeVisible();
   });
+
+  test('the settings stay in view while the results scroll, and scroll on their own in a low window', async ({ page }) => {
+    for (const height of [900, 560]) {
+      await page.setViewportSize({ width: 1440, height });
+      await page.goto('/colors');
+      await page.getByRole('heading', { name: 'What was checked' }).scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollTo(0, 1100));
+      const save = page.getByRole('button', { name: 'Save for Create' });
+      const card = page.getByRole('textbox', { name: 'Brand color' });
+      await expect(card).toBeInViewport();
+      // The card brings its last button into view while it stays where it is beside the results.
+      await save.focus();
+      await expect(save, `in a window ${height} px high`).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => window.scrollY)).toBeLessThan(1300);
+    }
+  });
+
+  test('on a phone the recommendations come before saving, and the result of every check shows', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto('/colors');
+    const field = page.getByRole('textbox', { name: 'Brand color' });
+    await expect(async () => {
+      await field.fill('#F5C542');
+      await field.press('Enter');
+      await expect(page.getByText('Your colors do not pass yet')).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    const save = page.getByRole('button', { name: 'Save for Create' });
+    await expect(save).toHaveCount(1);
+    const way = page.getByText('Dark text on your color');
+    expect((await way.boundingBox())!.y).toBeLessThan((await save.boundingBox())!.y);
+    const row = page.getByRole('table', { name: 'Checked pairs by group' }).getByRole('row').nth(1);
+    await row.scrollIntoViewIfNeeded();
+    await expect(row.getByText('Passes')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('contrast checker: the result is in view at once, its words stay whole, and no two controls share a name', async ({ page }) => {
+    for (const [width, height] of [[1440, 900], [390, 844], [360, 780], [320, 780]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/colors/contrast');
+      await expect(page.getByText('7.59 : 1'), `${width} px`).toBeInViewport({ ratio: 1 });
+      const title = page.getByText('Contrast ratio', { exact: true });
+      expect(await title.evaluate((el) => el.getClientRects().length + (el.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(el).lineHeight) ? 1 : 0)), `${width} px`).toBe(1);
+    }
+    for (const name of ['Foreground', 'Background']) {
+      await expect(page.getByRole('button', { name: `${name} color: choose a color` })).toHaveCount(1);
+      await expect(page.getByRole('slider', { name: `${name} lightness` })).toHaveCount(1);
+    }
+  });
+});
+
+test('Create on the narrowest phone: the buttons show their words', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/create');
+  for (const name of ['Customize', 'Get the code']) {
+    const cut = await page.getByRole('button', { name }).evaluate((button) => [button, ...button.querySelectorAll('*')].some((el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline'));
+    expect(cut, name).toBe(false);
+  }
+});
+
+/** The page around the frame outlives every preview: what a preview leaves behind there keeps the whole page in memory. */
+test('Create lets go of the previews that were shown before', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await open(page);
+  const session = await page.context().newCDPSession(page);
+  const documents = async () => {
+    await session.send('HeapProfiler.collectGarbage');
+    return (await session.send('Memory.getDOMCounters')).documents;
+  };
+  const show = (path: string) =>
+    page.locator('iframe').evaluate(
+      (frame: HTMLIFrameElement, src) =>
+        new Promise<void>((done) => {
+          frame.addEventListener('load', () => done(), { once: true });
+          frame.src = src;
+        }),
+      path,
+    );
+  await show('/docs/components/badge/preview');
+  const before = await documents();
+  for (const name of ['button', 'tag', 'link', 'note', 'key', 'avatar', 'divider', 'badge']) {
+    await show(`/docs/components/${name}/preview`);
+    await page.waitForTimeout(300);
+  }
+  await expect.poll(documents).toBeLessThanOrEqual(before + 3);
+  // The preview that shows still follows the page.
+  await choose(page, 'Brand color', 'Blue');
+  await expect.poll(() => inPreview(page, '--medo-color-primary-600')).not.toBe(await onPage(page, '--medo-color-primary-600'));
 });

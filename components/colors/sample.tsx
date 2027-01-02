@@ -44,7 +44,7 @@ export function Sample({ mode, vars, seen }: { mode: Mode; vars: CSSProperties; 
             <Checkbox defaultSelected>Send the invoice</Checkbox>
             <Badge tone="brand">New</Badge>
           </div>
-          <Switch defaultSelected>Renew by itself</Switch>
+          <Switch defaultSelected>Renew automatically</Switch>
           <div className={styles.row}>
             <Button>Save changes</Button>
             <Button variant="secondary">Cancel</Button>

@@ -45,7 +45,7 @@ A Tooltip has one size. It is as wide as its text, and from 240 px on the text w
 
 ### Alignment and spacing
 
-A Tooltip stands in the middle above its control. Without room it changes to the other side by itself.
+A Tooltip is in the middle above its control. Without room it changes to the other side automatically.
 
 <Measure
   label="A tooltip: 4 px padding at the top, 8 px at the start and 8 px between the text and the shortcut."
@@ -87,10 +87,10 @@ A Tooltip stands in the middle above its control. Without room it changes to the
 ## Variants and states
 
 <Variants>
-  <Variant title="Name" body="An Icon Button shows its name by itself."><TooltipIcon icon="download" label="Download invoice" /></Variant>
-  <Variant title="With a shortcut" body="The keys stand after the name, a little lighter."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
+  <Variant title="Name" body="An Icon Button shows its name automatically."><TooltipIcon icon="download" label="Download invoice" /></Variant>
+  <Variant title="With a shortcut" body="The keys are after the name, a little lighter."><TooltipIcon icon="link" label="Copy link to Invoice 2041" tooltip="Copy link" shortcut="Mod+Shift+C" /></Variant>
   <Variant title="Longer text" body="One sentence at most. When people need the text to decide, put it on the page."><TooltipButton label="Export" text="Export all selected invoices as a ZIP archive" /></Variant>
-  <Variant title="Cut label" body="Shows the whole text. Tag and Breadcrumbs do this by themselves."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
+  <Variant title="Cut label" body="Shows the whole text. Tag and Breadcrumbs do this automatically."><TooltipTag groupLabel="Filter invoices by status">Waiting for approval by the finance team</TooltipTag></Variant>
   <Variant title="At the side" body="Next to a vertical bar, so it does not cover the next button."><TooltipPlaced icon="settings" label="Open settings" placement="end" /></Variant>
 </Variants>
 

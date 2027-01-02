@@ -6,12 +6,12 @@
 /** The steps of a scale, from light to dark. */
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-/** Chroma per step, relative to the peak of a theme color: light and dark steps carry less color. */
+/** Chroma per step, relative to the peak of a brand color: light and dark steps carry less color. */
 export const PROFILE = [0.12, 0.22, 0.42, 0.66, 0.92, 1, 0.94, 0.8, 0.64, 0.5, 0.34];
 /**
  * In Dark the page is the step 950 and its cards are 900, so these two carry little color: the page of a product
  * takes the tone of its base color and stays calm, and fills and borders show the color.
- * Hue and chroma per step of the base colors that are not the gray of med.o. Tinted takes its hue from the theme color.
+ * Hue and chroma per step of the base colors that are not the gray of med.o. Tinted takes its hue from the brand color.
  */
 export const GRAY_CHROMA: Record<string, { hue?: number; chroma: number[] }> = {
   gray: { hue: 0, chroma: STEPS.map(() => 0) },
@@ -43,10 +43,8 @@ export function contrast(a: string, b: string) {
   return Math.floor(((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)) * 100 + 1e-6) / 100;
 }
 
-/** OKLCH to linear RGB. */
-function toLinear(L: number, C: number, h: number) {
-  const a = C * Math.cos((h * Math.PI) / 180);
-  const b = C * Math.sin((h * Math.PI) / 180);
+/** OKLab to linear RGB. */
+function toLinear(L: number, a: number, b: number) {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
@@ -64,18 +62,49 @@ export function partsOf(hex: string) {
 }
 export const hueOf = (hex: string) => partsOf(hex).h;
 const toHex = (linear: number[]) => '#' + linear.map((x) => Math.round(toChannel(Math.min(1, Math.max(0, x))) * 255).toString(16).padStart(2, '0')).join('');
-/** The color of one hue with exactly this luminance. The chroma gives way until the color exists on a screen. */
+/** Much faster than x ** 3. */
+const cube = (x: number) => x * x * x;
+/** What l, m and s in toLinear() add to the luminance of a color. */
+const LIGHT = [
+  0.2126 * 4.0767416621 - 0.7152 * 1.2684380046 - 0.0722 * 0.0041960863,
+  -0.2126 * 3.3077115913 + 0.7152 * 2.6097574011 - 0.0722 * 0.7034186147,
+  0.2126 * 0.2309699292 - 0.7152 * 0.3413193965 + 0.0722 * 1.707614701,
+];
+/** How much chroma gives way at a time. */
+const LESS = 0.004;
+/**
+ * The color of one hue with exactly this luminance. The chroma gives way until the color exists on a screen: less of
+ * it always fits better, so the first amount that fits is found by halving. Looking for a recommendation asks for
+ * thousands of colors while somebody types or drags.
+ */
 export function colorAt(target: number, chroma: number, hue: number) {
-  for (let c = chroma; ; c -= 0.004) {
-    let [lo, hi] = [0, 1];
+  const [x, y] = [Math.cos((hue * Math.PI) / 180), Math.sin((hue * Math.PI) / 180)];
+  const withChroma = (c: number) => {
+    const [a, b] = [c * x, c * y];
+    // toLinear() and luminanceOf() in one, without a list for each of the thirty tries.
+    const [l, m, s] = [0.3963377774 * a + 0.2158037573 * b, -0.1055613458 * a - 0.0638541728 * b, -0.0894841775 * a - 1.291485548 * b];
+    let lo = 0;
+    let hi = 1;
     for (let i = 0; i < 30; i++) {
       const mid = (lo + hi) / 2;
-      if (luminanceOf(toLinear(mid, Math.max(c, 0), hue)) < target) lo = mid;
+      if (LIGHT[0] * cube(mid + l) + LIGHT[1] * cube(mid + m) + LIGHT[2] * cube(mid + s) < target) lo = mid;
       else hi = mid;
     }
-    const value = toLinear(lo, Math.max(c, 0), hue);
-    if (c <= 0 || value.every((x) => x >= -0.0005 && x <= 1.0005)) return toHex(value);
+    return toLinear(lo, a, b);
+  };
+  const exists = (value: number[]) => value.every((x) => x >= -0.0005 && x <= 1.0005);
+  let value = withChroma(Math.max(chroma, 0));
+  if (exists(value)) return toHex(value);
+  // No chroma at all is a gray, which always exists.
+  let [tooMuch, enough] = [0, Math.ceil(chroma / LESS)];
+  value = withChroma(0);
+  while (enough - tooMuch > 1) {
+    const steps = Math.floor((tooMuch + enough) / 2);
+    const tried = withChroma(chroma - steps * LESS);
+    if (exists(tried)) [enough, value] = [steps, tried];
+    else tooMuch = steps;
   }
+  return toHex(value);
 }
 /** A color of this hue and chroma with the lightness L (0 to 1). */
 export const atLightness = (L: number, c: number, h: number) => colorAt(luminanceOf(toLinear(L, 0, 0)), c, h);

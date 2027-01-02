@@ -157,7 +157,7 @@ export const PREVIEWS: Record<string, Preview> = {
     render: () => (
       <Stack gap="content">
         <Switch defaultSelected>Notifications</Switch>
-        <Switch>Dark mode</Switch>
+        <Switch>Weekly summary</Switch>
       </Stack>
     ),
   },
@@ -393,7 +393,7 @@ export const PREVIEWS: Record<string, Preview> = {
     render: () => <CodeField label="Code" defaultValue="48" autoSubmit={false} />,
   },
   'color-field': {
-    render: () => <ColorField label="Theme color" defaultValue="#7139BF" />,
+    render: () => <ColorField label="Brand color" defaultValue="#7139BF" />,
   },
   'color-swatch': {
     render: () => <ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" />,

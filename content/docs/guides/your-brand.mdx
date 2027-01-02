@@ -1,0 +1,180 @@
+---
+title: Your brand in 10 minutes
+excerpt: "From one brand color to an app that wears it: check the color, choose fonts and corners, copy the code and look at the result in Light and Dark."
+type: guide
+area: guides
+order: 1
+keywords: [brand color, white label, rebrand, custom theme, corporate design]
+---
+
+## Goal
+
+Your app shows your color, your font and your corners, in Light and in Dark, and every text on it stays readable. You need the hex value of your brand color and an app with med.o in it. If you have no app yet, [Getting started](/docs/overview/getting-started) makes one.
+
+You write no color by hand. The site builds the eleven steps of your color, checks them and gives you one CSS file.
+
+## Steps
+
+### Check your color
+
+1. Open the [Color checker](/colors) and type your color into “Brand color”, such as `#0B5CAD`.
+2. Leave “Base color” on Slate. It is the gray of text, lines and areas, and you can change it later.
+3. Read the message below the two fields. “Your colors pass” means that every pair of text and background the components use has enough contrast. Go on with [Save the theme](#save-the-theme).
+
+### When your color does not pass
+
+The message then says “Your colors do not pass yet” or “Almost there”, and recommendations appear. Light and strong colors, such as yellow, orange and many greens, get there often: white text is hard to read on them. This is no mistake in your brand, and you can almost always keep the color.
+
+Each recommendation shows a button, a checkbox, an area and a link, in Light and in Dark. Choose one, and the whole page shows your theme that way.
+
+| If | Choose |
+| --- | --- |
+| One changes only the charts or only the smaller text | That one. Your color stays as it is everywhere else. |
+| People must recognize the color on buttons | The one that puts dark text on your color |
+| Your color is very light, and its buttons get lost on white | The one with dark or darker buttons, which keeps your color for large areas |
+| The color is not fixed yet, or only this shade is the problem | The one that changes the color. It replaces yours, so ask whoever owns the brand. |
+
+“Best match” marks the first one that keeps your color. It is a start, not a verdict: look at “How it looks” before you decide.
+
+### Save the theme
+
+Type a name, press “Save for Create”, then follow “See it in Create”. The theme is stored in this browser only. Another browser does not have it, so keep the code you copy at the end.
+
+### Choose fonts and corners
+
+On [Create](/create), choose “Heading font”, “Body font” and “Radius” at the left, on a phone behind “Customize”. The preview beside it changes at once. Look at a component with a lot of text, such as the Table, before you choose a font for its headline.
+
+Your font is not in the list? Take the closest one. You change one line in the code later.
+
+### Load the fonts
+
+The code you copy in the next step names the fonts, but it does not bring them. Without the files the app shows the font of the system, and nothing warns you. For Inter and Space Grotesk:
+
+<Install packages="@fontsource/inter @fontsource/space-grotesk" />
+
+### Copy the code into your app
+
+Press “Get the code”, copy `theme.css` and save it beside your main stylesheet: `app/theme.css` in Next.js, `src/theme.css` in Vite. Don’t edit the colors in it. They were checked together.
+
+Import it after the styles of med.o. Both set the same variables, and the later file wins.
+
+```css title="globals.css" lineNumbers
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/dm-mono/400.css";
+
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/design-tokens/css/typography.css";
+@import "@med-o/design-tokens/css/base.css";
+@import "@med-o/ui/styles.css";
+@import "./theme.css";
+```
+
+The first lines load the fonts: the body font in 400, 500, 600 and 700 and the heading font in 600, the weights the text styles use. They replace the lines of DM Sans, because nothing uses it any more. DM Mono stays for code. With Tailwind CSS the rest of the file is different, as in [Getting started](/docs/overview/getting-started#with-tailwind-css), and `theme.css` still comes last.
+
+## Examples
+
+### A page to look at
+
+This page shows every place where your color works, in both modes at once. Add it while you set up the brand, and delete it afterwards. In Next.js it is `app/brand/page.tsx`; in Vite, render it in `App.tsx`.
+
+```tsx title="BrandPage.tsx" lineNumbers
+import { Badge, Button, ButtonGroup, Card, CategoryBar, Checkbox, Link, Stack, Switch, TextField, ToggleButton, ToggleButtonGroup } from '@med-o/ui';
+
+const surface = {
+  background: 'var(--medo-color-surface-canvas)',
+  color: 'var(--medo-color-text-primary)',
+  padding: 'var(--medo-space-6)',
+};
+const bold = {
+  background: 'var(--medo-color-surface-brand-bold)',
+  color: 'var(--medo-color-text-on-brand)',
+  padding: 'var(--medo-space-6)',
+};
+
+export default function BrandPage() {
+  return (
+    <main>
+      {(['light', 'dark'] as const).map((mode) => (
+        <section key={mode} data-theme={mode} style={surface}>
+          <Stack>
+            <Card title="Team plan" subtitle="For up to 20 people.">
+              <Stack>
+                <ToggleButtonGroup aria-label="Billing" defaultSelectedKeys={['yearly']}>
+                  <ToggleButton id="yearly">Yearly</ToggleButton>
+                  <ToggleButton id="monthly">Monthly</ToggleButton>
+                </ToggleButtonGroup>
+                <TextField label="Email" type="email" />
+                <Checkbox defaultSelected>Send the invoice</Checkbox>
+                <Switch defaultSelected>Renew by itself</Switch>
+                <CategoryBar
+                  aria-label="Visits by source"
+                  items={[
+                    { label: 'Direct', value: 52 },
+                    { label: 'Search', value: 31 },
+                    { label: 'Social', value: 17 },
+                  ]}
+                />
+                <ButtonGroup context="content">
+                  <Button>Save changes</Button>
+                  <Button variant="secondary">Cancel</Button>
+                </ButtonGroup>
+                <p>
+                  <Badge>New</Badge> Read <Link href="/">what is in the plan</Link>.
+                </p>
+              </Stack>
+            </Card>
+            <div style={bold}>
+              <h2 className="medo-text-heading-md">A bold area</h2>
+              <p>Smaller text on it is the hardest to read.</p>
+            </div>
+          </Stack>
+        </section>
+      ))}
+    </main>
+  );
+}
+```
+
+### A font that is not in the list
+
+Change the line in `theme.css` and load the files of your font. Keep the fonts after it: they show until yours has loaded.
+
+```css title="theme.css"
+:root {
+  --medo-font-family-sans: "Acme Sans", system-ui, sans-serif;
+}
+```
+
+Without `--medo-font-family-heading` the headings take the same font. The name must be the one in the `font-family` of your `@font-face` rule, letter by letter.
+
+## Pitfalls
+
+- The import of `theme.css` before the tokens: the tokens come later and win, so the app stays green. Move it to the end.
+- Your hex value written straight on the buttons, in a class or a `style`: hover, pressed and Dark keep the old color, and nobody has checked the text on it. Change the ramp, as `theme.css` does.
+- Only a part of the code copied: with a light color it has one block for Light and two for Dark. Without the last two, Dark goes back to the text colors of med.o.
+- A brand color that is close to red, yellow or green: people may take it for an error, a warning or a success. Give those messages an icon and a title, as [Alert](/docs/components/alert) does.
+- Old code after a change on the Color checker: the app knows nothing about it. Save the theme again, and replace the whole file.
+
+## What to check
+
+Look at the page above, then at two screens of your app, in Light and in Dark. Your browser can switch the setting of the system in its developer tools, and `data-theme` on `<html>` does it as well.
+
+- The main button has your color and is the first thing you see. Hover it and press it: the text stays readable.
+- Links, the checked box, the switch and the selected button belong to the same color family.
+- Text on the bold area is easy to read, the smaller line too.
+- Headings and text show your fonts. An “a” or a “g” tells them apart from the font of the system.
+- Dark looks like the same brand, not like the green of med.o.
+- Charts and your own CSS follow. What does not follow has a fixed color somewhere.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Theming" subtitle="What the code does, and how to switch between Light and Dark." href="/docs/guides/theming" density="compact" />
+  <Card title="Color checker" subtitle="Your color, the recommendations and the contrast of two colors." href="/colors" density="compact" />
+  <Card title="Create" subtitle="Fonts, corners and a preview of every component." href="/create" density="compact" />
+  <Card title="Typography" subtitle="The text styles that use your fonts." href="/docs/foundations/typography" density="compact" />
+</Grid>

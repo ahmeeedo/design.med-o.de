@@ -109,7 +109,7 @@ export function FileActions() {
 
 ## Notes
 
-- Put the button and the dialog into a `DialogTrigger`. The focus then returns to the button by itself.
+- Put the button and the dialog into a `DialogTrigger`. The focus then returns to the button automatically.
 - Submit a form with `primaryAction.form` and the `id` of the form. On a phone the button then moves to the top.
 - Return a promise from `onAction`. The button shows that it saves, and a second press does nothing.
 - Set `backgroundToast` when people may close the window while it saves. A failure then shows a Toast with another try.

@@ -84,3 +84,17 @@ for (const [device, viewport] of Object.entries(VIEWPORTS)) {
     }
   });
 }
+
+/* There is one 404.html for every unknown address, built without knowing any: what it shows must not depend on the address. */
+for (const url of ['/nope', '/docs/nope', '/docs/components/nope', '/docs/components/nope/preview', '/screens/nope', '/colors/nope']) {
+  test(`${url}, a page that does not exist, hydrates without a mismatch`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => void (message.type() === 'error' && HYDRATION_ERROR.test(message.text()) && errors.push(message.text())));
+    page.on('pageerror', (error) => void errors.push(String(error)));
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+    await expect(page.locator('header').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}

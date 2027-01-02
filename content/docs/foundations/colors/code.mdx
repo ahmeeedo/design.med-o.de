@@ -5,7 +5,7 @@ excerpt: The color tokens as CSS variables, Tailwind classes and JavaScript valu
 
 ## CSS
 
-Every token is a CSS variable: `--medo-color-` plus the token name. It switches with the theme.
+Every token is a CSS variable: `--medo-color-` plus the token name. It switches with the mode.
 
 ```css title="styles/notice.css" lineNumbers
 .notice {
@@ -28,7 +28,7 @@ A state such as hover is a token of its own. Write it for the state, not as a li
 }
 ```
 
-To keep one area dark on a light page, set the theme on it. Every token inside follows.
+To keep one area dark on a light page, set the mode on it. Every token inside follows.
 
 ```html title="index.html" lineNumbers
 <footer data-theme="dark" class="medo-text-body-sm">
@@ -38,7 +38,7 @@ To keep one area dark on a light page, set the theme on it. Every token inside f
 
 ## Tailwind
 
-The theme maps the semantic tokens to classes. There are no palette classes, so `bg-slate-100` creates no CSS.
+The Tailwind theme maps the semantic tokens to classes. There are no palette classes, so `bg-slate-100` creates no CSS.
 
 | Tokens | Classes |
 | --- | --- |
@@ -49,7 +49,7 @@ The theme maps the semantic tokens to classes. There are no palette classes, so 
 | Feedback | `bg-feedback-*`, `text-feedback-*` |
 | States | `bg-state-hover`, `bg-state-pressed` |
 
-The word `text` stands twice for text colors: once for the property, once for the role.
+The word `text` appears twice for text colors: once for the property, once for the role.
 
 ```html title="index.html" lineNumbers
 <div class="border border-border-brand bg-surface-brand-subtle p-4">
@@ -58,11 +58,11 @@ The word `text` stands twice for text colors: once for the property, once for th
 </div>
 ```
 
-You need no `dark:` variants. The class stays, and the token changes with the theme.
+You need no `dark:` variants. The class stays, and the token changes with the mode.
 
 ## JavaScript
 
-For places without CSS variables, such as email, a canvas or a chart library that takes only color values. Values are resolved: Light in `tokens`, Dark in `darkColors`. They are med.o’s own values: with your own brand, read the variable from the page instead, as in [Theming](/docs/guides/theming).
+For places without CSS variables, such as email, a canvas or a chart library that takes only color values. Values are resolved: Light in `tokens`, Dark in `darkColors`. They are med.o’s own values: with a theme of your own, read the variable from the page instead, as in [Theming](/docs/guides/theming).
 
 ```ts title="chart.ts" lineNumbers
 import { tokens, darkColors } from '@med-o/design-tokens/js';

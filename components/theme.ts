@@ -8,8 +8,8 @@
 export const THEME_KEY = 'theme';
 
 /**
- * Sets the kept choice again. React renders <html> anew when the server HTML does not fit the address, as on the 404
- * page of an unknown docs path, and the attribute the Theme Script had set is gone then.
+ * Sets the kept choice again. The error page of the whole site (app/global-error.tsx) writes <html> anew, and the
+ * attribute the Theme Script had set is gone then.
  */
 export function restoreTheme() {
   try {

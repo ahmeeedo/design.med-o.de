@@ -19,11 +19,11 @@ excerpt: "Import, examples and every prop of the Switch, for the people who buil
 import { useState } from 'react';
 import { Switch } from '@med-o/ui/switch';
 
-export function DarkMode() {
+export function OnlineStatus() {
   const [isOn, setOn] = useState(false);
   return (
     <Switch isSelected={isOn} onChange={setOn}>
-      Dark mode
+      Show when I am online
     </Switch>
   );
 }
@@ -70,6 +70,6 @@ export function EmailReports({ save }: { save: (on: boolean) => Promise<void> })
 - `onChange` gets the new value, not an event. Set it with `isSelected`, or with `defaultSelected`.
 - Set `isLoading` while the request runs, not `isDisabled`. The switch then keeps the focus.
 - Set `isSelected` only after the request has succeeded. A failed one then leaves the switch where it was.
-- With `dir="rtl"` the thumb moves the other way by itself.
+- With `dir="rtl"` the thumb moves the other way automatically.
 
 <StorybookCard />

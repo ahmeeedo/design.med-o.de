@@ -1,7 +1,8 @@
 /**
  * Serves out/ locally the way nginx serves it in production: clean URLs (/docs/a → docs/a.html), the 404 page with
- * status 404 for unknown paths, the redirects of nginx.conf, and gzip as in nginx.conf (level 6, files from 1 KB, HTML and the text types listed
- * there), so Lighthouse measures the bytes a visitor downloads. No caching headers. The Playwright tests and
+ * status 404 for unknown paths, the redirects and the security headers of nginx.conf, and gzip as in nginx.conf (level 6,
+ * files from 1 KB, HTML and the text types listed there), so Lighthouse measures the bytes a visitor downloads and
+ * every test runs under the Content Security Policy of production. No caching headers. The Playwright tests and
  * Lighthouse start it; run it by hand with `node scripts/serve-out.mjs`. Port: PORT, default 4173.
  */
 import { createReadStream, readFileSync, statSync } from 'node:fs';
@@ -18,6 +19,7 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -30,8 +32,14 @@ const TYPES = {
 };
 
 /** What nginx compresses: text/html always, plus gzip_types (nginx serves .js as application/javascript). */
-const GZIP = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg']);
+const GZIP = new Set(['.html', '.js', '.css', '.json', '.txt', '.md', '.svg']);
 const GZIP_MIN_BYTES = 1024;
+
+const NGINX = readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8');
+
+/** The `add_header <name> "<value>" always;` lines of nginx.conf. A value with a variable is left out: caching, and the tag for search engines. */
+const HEADERS = Object.fromEntries([...NGINX.matchAll(/^\s*add_header (\S+) "([^"$]+)" always;$/gm)].map(([, name, value]) => [name, value]));
+if (!HEADERS['Content-Security-Policy']) throw new Error('nginx.conf: no Content-Security-Policy in the form add_header <name> "<value>" always;');
 
 /** Sends a file, gzipped when nginx would gzip it and the client accepts it. */
 function send(request, response, status, file) {
@@ -41,24 +49,22 @@ function send(request, response, status, file) {
     statSync(file).size >= GZIP_MIN_BYTES &&
     /\bgzip\b/.test(request.headers['accept-encoding'] ?? '');
   if (!compress) {
-    response.writeHead(status, { 'Content-Type': type });
+    response.writeHead(status, { ...HEADERS, 'Content-Type': type });
     createReadStream(file).pipe(response);
     return;
   }
-  response.writeHead(status, { 'Content-Type': type, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+  response.writeHead(status, { ...HEADERS, 'Content-Type': type, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
   createReadStream(file).pipe(createGzip({ level: 6 })).pipe(response);
 }
 
 /** The `rewrite <pattern> <target> permanent;` lines of nginx.conf, in order; the first match wins, as in nginx. */
-const REDIRECTS = [...readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8').matchAll(/^\s*rewrite (\S+) (\S+) permanent;$/gm)].map(
-  ([, pattern, target]) => [new RegExp(pattern), target],
-);
+const REDIRECTS = [...NGINX.matchAll(/^\s*rewrite (\S+) (\S+) permanent;$/gm)].map(([, pattern, target]) => [new RegExp(pattern), target]);
 
 const server = createServer((request, response) => {
   const path = new URL(request.url ?? '/', 'http://localhost').pathname.replace(/\/{2,}/g, '/');
   const redirect = REDIRECTS.find(([pattern]) => pattern.test(path));
   if (redirect) {
-    response.writeHead(301, { Location: path.replace(...redirect) }).end();
+    response.writeHead(301, { ...HEADERS, Location: path.replace(...redirect) }).end();
     return;
   }
   const file = resolveUrlPath(path);

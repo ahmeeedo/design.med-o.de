@@ -50,19 +50,33 @@ export function Preview({ children }: { children: ReactNode }) {
     const frame = window.frameElement;
     const element = preview.current;
     if (!frame || !element) return;
-    takeLook();
     const look = new MutationObserver(takeLook);
-    look.observe(frame, { attributes: true, attributeFilter: [LOOK] });
-    look.observe(frame.ownerDocument.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     // On a phone the page around the frame scrolls, not the frame: it has to know where this page ends. <main> grows
     // with the frame, so the end is measured at the content, and the room <main> leaves below it is added.
     const below = parseFloat(getComputedStyle(element.closest('main') ?? element).paddingBlockEnd) || 0;
     const tell = () => frame.dispatchEvent(new CustomEvent(HEIGHT, { detail: Math.ceil(element.getBoundingClientRect().bottom + window.scrollY + below) }));
     const size = new ResizeObserver(tell);
-    size.observe(element);
-    return () => {
+    const follow = () => {
+      takeLook();
+      look.observe(frame, { attributes: true, attributeFilter: [LOOK] });
+      look.observe(frame.ownerDocument.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      size.observe(element);
+    };
+    const stop = () => {
       look.disconnect();
       size.disconnect();
+    };
+    follow();
+    // The frame and the page around it outlive this page: what still watches them would keep every preview that was
+    // shown in memory. React does not clean up when a frame goes to another page, so the page does it as it leaves.
+    window.addEventListener('pagehide', stop);
+    // Back in the browser can bring the page again as it was, without loading it.
+    const onShow = (event: PageTransitionEvent) => event.persisted && follow();
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      stop();
+      window.removeEventListener('pagehide', stop);
+      window.removeEventListener('pageshow', onShow);
     };
   }, []);
   return (

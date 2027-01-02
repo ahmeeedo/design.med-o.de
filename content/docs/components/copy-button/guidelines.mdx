@@ -32,7 +32,7 @@ Without a label it is an Icon Button, with a label a Button. A Copy Value is a v
   parts={[
     { target: '.medo-copy-button', name: 'Button', text: 'A Button, or an Icon Button when it has no label.', side: 'left' },
     { target: '.medo-copy-button__face[data-shown] svg', name: 'Icon', text: 'Two sheets. A check for two seconds after the copy.' },
-    { target: '.medo-copy-value', name: 'Copy Value', text: 'The value itself is the button. Its icon stands at the end.', side: 'bottom' },
+    { target: '.medo-copy-value', name: 'Copy Value', text: 'The value itself is the button. Its icon is at the end.', side: 'bottom' },
   ]}
 >
   <CopyAnatomy />
@@ -75,8 +75,8 @@ The button has the sizes of every button. `md` is the default; on a phone it is 
 | Value and button | 8 px | `layout-gap-inline` |
 | Copy Value: text and icon | 6 px | `space-1-5` |
 
-- The button stands right after the value it copies, in the same line.
-- In a table the button stands in the cell of its value, not in a column of its own.
+- The button goes right after the value it copies, in the same line.
+- In a table the button is in the cell of its value, not in a column of its own.
 - The button keeps its width while its label changes to “Copied”.
 
 ## Content
@@ -91,7 +91,7 @@ The button has the sizes of every button. `md` is the default; on a phone it is 
   <Do caption="Say what is copied when the value is not in view.">
     <CopyButton value="https://example.com/invite/7f3k">Copy invitation link</CopyButton>
   </Do>
-  <Dont caption="Nobody knows what “Copy” takes when no value stands beside it.">
+  <Dont caption="Nobody knows what “Copy” takes when there is no value beside it.">
     <CopyButton value="https://example.com/invite/7f3k">Copy</CopyButton>
   </Dont>
 </DoDont>

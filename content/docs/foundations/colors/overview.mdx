@@ -1,6 +1,6 @@
 ---
 title: Colors
-excerpt: Roles that components use. Each token switches between Light and Dark.
+excerpt: The colors of the components, each with one job and with a value for Light and one for Dark.
 type: foundation
 area: foundations
 order: 2
@@ -20,9 +20,9 @@ Color is quiet and carries meaning. Most of a screen is neutral, the brand color
 
 <Principles>
   <ColorSample surface="surface-subtle" title="Neutral first" titleAs="h3" chips={['slate-50', 'slate-100', 'slate-200', 'slate-500', 'slate-900']} body="Surfaces and text use the neutral palette. Content leads, color supports it." />
-  <ColorSample surface="surface-subtle" title="Brand for action" titleAs="h3" chips={['brand-100', 'brand-400', 'brand-600', 'brand-800']} body="The primary color marks what you can do: buttons, links, selection, brand surfaces." />
+  <ColorSample surface="surface-subtle" title="Brand for action" titleAs="h3" chips={['brand-100', 'brand-400', 'brand-600', 'brand-800']} body="The brand color marks what you can do: buttons, links, selection, brand surfaces." />
   <ColorSample surface="surface-subtle" title="Meaning, not decoration" titleAs="h3" chips={['green-600', 'amber-500', 'red-600', 'sky-600']} body="Success, warning, danger and info only show status, always with an icon and text." />
-  <ColorSample surface="surface-subtle" title="Your brand, every theme" titleAs="h3" chips={['brand-600', 'violet-600', 'pink-600', 'sky-700']} body="Change the primary tokens and every component follows, in Light and Dark. Check the text pairs of your ramp: the Theming guide shows how." />
+  <ColorSample surface="surface-subtle" title="Your brand, both modes" titleAs="h3" chips={['brand-600', 'violet-600', 'pink-600', 'sky-700']} body="Set the steps of your brand color and every component follows, in Light and Dark. The Color checker makes them and measures them." />
 </Principles>
 
 ## Color layers
@@ -37,7 +37,7 @@ Colors come in three layers. Products use only the last one, the semantic tokens
 
 ## Palette
 
-The primitives behind every token. Products never use them directly: the alias names in brackets show where each ramp goes.
+The primitives behind every token. Products never use them directly: the names in brackets show where each palette goes.
 
 <PaletteRamp group="brand" label="Brand" alias="primary" />
 <PaletteRamp group="slate" label="Slate" alias="neutral" />
@@ -45,10 +45,18 @@ The primitives behind every token. Products never use them directly: the alias n
 <PaletteRamp group="green" label="Green" alias="success" />
 <PaletteRamp group="amber" label="Amber" alias="warning" />
 <PaletteRamp group="red" label="Red" alias="danger" />
-<PaletteRamp group="violet" label="Violet" alias="avatars, code" />
-<PaletteRamp group="pink" label="Pink" alias="avatars, code" />
+<PaletteRamp group="violet" label="Violet" alias="avatars, code, data" />
+<PaletteRamp group="pink" label="Pink" alias="avatars, code, data" />
+<PaletteRamp group="orange" label="Orange" alias="data" />
+<PaletteRamp group="yellow" label="Yellow" alias="data" />
+<PaletteRamp group="emerald" label="Emerald" alias="data" />
+<PaletteRamp group="rose" label="Rose" alias="data" />
 
 Plus white, black and their transparent steps (white-alpha, black-alpha, slate-alpha) for state layers, scrims and hairlines.
+
+## Your own colors
+
+The [Color checker](/colors) makes a theme from your brand color and tells you whether people can read it. In [Create](/create) you see the components in it and copy the code. [Theming](/docs/guides/theming) explains what follows your color.
 
 ## Layering model
 
@@ -58,16 +66,19 @@ Surfaces stack from the page inwards: at most three levels. Floating layers use 
 
 1. Page: surface-canvas.
 2. Container: surface-default: cards, panels, inputs.
-3. Inset: surface-subtle: table headers, code blocks, hover rows.
+3. Inset: surface-subtle: table headers, code blocks, filled cards.
 
 ## Implementing color
 
 | Term | Definition |
 | --- | --- |
-| Theme | Light or Dark. It follows the system setting; `data-theme` on the root element overrides it. |
-| Token | A named color with one value per theme, for example surface-default. |
+| Mode | Light or Dark. It follows the system setting; `data-theme` on the root element overrides it. |
+| Theme | A set of colors: a brand color and a base color. Every theme has both modes. |
+| Brand color | The color of buttons, links and what is selected. Its steps are the tokens `primary-50` to `primary-950`. |
+| Base color | The gray of text, lines and backgrounds. Its steps are the tokens `neutral-50` to `neutral-950`. |
+| Token | A named color with one value per mode, for example surface-default. |
 | Role | What the token is for: surface, text, border, action, state, feedback. |
-| Value | The palette color behind the token, per theme: white in Light, neutral-900 in Dark. |
+| Value | The palette color behind the token, per mode: white in Light, neutral-900 in Dark. |
 
 ## Interaction states
 
