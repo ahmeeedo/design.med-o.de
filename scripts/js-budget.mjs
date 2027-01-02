@@ -17,15 +17,17 @@ import { OUT, listPages, pageUrl, readTags, resolveUrlPath } from './out-files.m
 /**
  * Maximum gzip kB of JavaScript per page. Three limits, because three kinds of pages differ by what they are for:
  * READING_KB for pages people read (home, guides, foundations, legal pages): React, Next.js and the frame of the site
- * with its header and sidebar, nothing else. The heaviest are the foundations with a token table, 279.8.
- * BUDGET_KB for pages with live components and for the screens of the patterns: the heaviest is List View with 317.9.
- * PREVIEW_KB for the patterns in the preview of Create, which measure 360.2: every card of that page is a live
+ * with its header and sidebar, nothing else. The heaviest are the foundations with a token table, 280.7.
+ * BUDGET_KB for pages with live components and for the screens of the patterns: the heaviest is List View with 319.1.
+ * PREVIEW_KB for the patterns in the preview of Create, which measure 362.3: every card of that page is a live
  * example, it is the whole content, and the page loads only inside Create, whose own scripts the browser then has.
  * Loading the cards after the page, as Home does, would count less here and load the same bytes with a blink.
  * The site uses the parts of the library where it has one, also where a part of its own would be lighter: the Theme
  * Switch in the header brings Menu, Select and Toggle Button to every page (about 23 kB of the scripts a page starts
  * with), the Color Swatch before a color token the reading of colors (about 6 kB on pages with a token table). The
  * performance score of Lighthouse did not change with them beyond what differs from run to run.
+ * The two error pages of the site (app/error.tsx, app/global-error.tsx) come with every page, about 3 kB: a page whose
+ * scripts are gone could not fetch them any more.
  * What only some people open loads with the press or in idle time, not with the page: the search, the menus of a phone
  * and a tablet, the resources, the settings of a Playground (components/on-demand.ts).
  * Turbopack merges modules into blocks that routes share, so every new component adds a little to other pages too.

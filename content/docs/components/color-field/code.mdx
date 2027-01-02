@@ -19,9 +19,9 @@ The value is a hex text. `onChange` gets the new color, or an empty text when th
 import { useState } from 'react';
 import { ColorField } from '@med-o/ui/color-field';
 
-export function ThemeColor() {
+export function BrandColor() {
   const [color, setColor] = useState('#7139BF');
-  return <ColorField label="Theme color" description="Used for buttons and links." value={color} onChange={setColor} />;
+  return <ColorField label="Brand color" description="Used for buttons and links." value={color} onChange={setColor} />;
 }
 ```
 
@@ -59,7 +59,7 @@ export function OverlayColor() {
 
 ## Notes
 
-- People may type `rgb(113 57 191)` or `hsl(265 54% 49%)`. The field writes the color as hex when they leave it.
+- People may type `rgb(113, 57, 191)` or `hsl(265, 54%, 49%)`. The field writes the color as hex when they leave it.
 - A text that is no color stays in the field with a message. `onChange` is not called for it.
 - On a computer the color applies while it is chosen. On a phone the sheet applies it with “Done”.
 - `overlay` sets the Popover or the Bottom Sheet for every width.

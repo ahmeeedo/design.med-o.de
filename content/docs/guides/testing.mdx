@@ -1,0 +1,358 @@
+---
+title: Testing
+excerpt: "Test screens built with med.o: a setup for Vitest in jsdom that works, tests in a real browser, accessibility checks and pictures."
+type: guide
+area: guides
+order: 7
+keywords: [Vitest, Testing Library, jsdom, Playwright, axe, unit test, end-to-end, screenshot test, getAnimations, mock]
+---
+
+## Goal
+
+Your tests use a screen the way people do: they find a button by its name, press it and read what comes back. Such a test survives an update of med.o, because names and roles stay when the HTML inside a component changes.
+
+The components are tested already, with every release. Test what is yours: the right fields, what happens on save, the messages, and that people can use the whole screen.
+
+| Question | Where to test it |
+| --- | --- |
+| Does my form send the right data and show the error of the server? | In jsdom, with Vitest. Many tests, each in a few milliseconds. |
+| Can people get through the whole task, on a computer and on a phone? | In a real browser. A few tests for the main tasks. |
+| Is the contrast right, does everything have a name? | In a real browser, with axe. |
+| Does it still look right? | In a real browser, with pictures. |
+
+## Steps
+
+### Set up Vitest
+
+Install the test tools. Next.js needs two packages more: the React plugin, which a Vite app has already, and newer types for Node.js, because npm refuses Vitest next to the ones of a new Next.js app.
+
+<CodeTabs label="Build tool">
+
+```bash title="Next.js"
+npm install -D @vitejs/plugin-react @types/node@24
+npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom
+```
+
+```bash title="Vite"
+npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom
+```
+
+</CodeTabs>
+
+```ts title="vitest.config.mts" lineNumbers nocheck
+import react from '@vitejs/plugin-react';
+import { configDefaults, defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/vitest.setup.ts',
+    // The tests for the real browser, further down.
+    exclude: [...configDefaults.exclude, 'e2e/**'],
+    // The same dates on every computer.
+    env: { TZ: 'UTC' },
+  },
+});
+```
+
+```ts title="src/vitest.setup.ts" lineNumbers nocheck
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { toast } from '@med-o/ui/toast';
+import { afterEach } from 'vitest';
+
+// jsdom has no animations. Tabs, Toggle Button Group and Theme Switch ask for them when their marker moves.
+Element.prototype.getAnimations ??= () => [];
+
+afterEach(() => {
+  // Toasts live outside of the component tree, so the next test would still find them.
+  toast.clear();
+  cleanup();
+});
+```
+
+This is the whole setup. The file stands in `src`, because TypeScript then knows `toBeVisible` and the other additions in your tests as well. In a Next.js app without that folder, put it beside `package.json`.
+
+With jsdom 31 you need no stand-in for `matchMedia`, `ResizeObserver` or `PointerEvent`: jsdom brings the first and the last, and the components work without the other. In older projects, remove the ones you have if a test behaves strangely.
+
+### Give every test the same frame
+
+The components take their language from a provider, and toasts need a place to appear. Put both into one component, the same way your app does.
+
+```tsx title="src/TestApp.tsx" lineNumbers
+import type { ReactNode } from 'react';
+import { I18nProvider } from 'react-aria-components';
+import { ToastRegion } from '@med-o/ui/toast';
+
+export function TestApp({ children }: { children: ReactNode }) {
+  return (
+    <I18nProvider locale="en-US">
+      {children}
+      <ToastRegion />
+    </I18nProvider>
+  );
+}
+```
+
+### Write the first test
+
+This is a form as in [Forms with a server](/docs/guides/forms-with-a-server). It gets the function that sends, so a test can hand in its own.
+
+```tsx title="src/InviteForm.tsx" lineNumbers
+import { Button, ButtonGroup, FieldErrors, Form, Option, Select, Stack, TextField, toast } from '@med-o/ui';
+
+type Invite = (data: FormData) => Promise<{ errors?: Record<string, string> }>;
+
+export function InviteForm({ invite }: { invite: Invite }) {
+  return (
+    <Form
+      onSave={async (data) => {
+        const { errors } = await invite(data);
+        if (errors) throw new FieldErrors(errors);
+        toast('Invitation sent');
+      }}
+    >
+      <Stack gap="fields">
+        <TextField name="email" label="Email" type="email" isRequired />
+        <Select name="role" label="Role" isRequired>
+          <Option id="admin">Admin</Option>
+          <Option id="member">Member</Option>
+        </Select>
+        <ButtonGroup context="content">
+          <Button type="submit">Send invitation</Button>
+        </ButtonGroup>
+      </Stack>
+    </Form>
+  );
+}
+```
+
+```tsx title="src/InviteForm.test.tsx" lineNumbers nocheck
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, test, vi } from 'vitest';
+import { InviteForm } from './InviteForm';
+import { TestApp } from './TestApp';
+
+async function fillIn(email: string) {
+  const user = userEvent.setup();
+  await user.type(screen.getByRole('textbox', { name: 'Email' }), email);
+  await user.click(screen.getByRole('button', { name: /Role/ }));
+  await user.click(await screen.findByRole('option', { name: 'Member' }));
+  await user.click(screen.getByRole('button', { name: 'Send invitation' }));
+}
+
+test('sends the fields and says so', async () => {
+  const invite = vi.fn(async (_data: FormData) => ({}));
+  render(<InviteForm invite={invite} />, { wrapper: TestApp });
+
+  await fillIn('ada@example.com');
+
+  expect(await screen.findByText('Invitation sent')).toBeVisible();
+  expect(Object.fromEntries(invite.mock.calls[0][0])).toEqual({ email: 'ada@example.com', role: 'member' });
+});
+
+test('shows the error of the server and keeps the address', async () => {
+  const invite = async () => ({ errors: { email: 'Is a member already.' } });
+  render(<InviteForm invite={invite} />, { wrapper: TestApp });
+
+  await fillIn('taken@example.com');
+
+  const email = screen.getByRole('textbox', { name: 'Email' });
+  await waitFor(() => expect(email).toHaveAccessibleDescription('Is a member already.'));
+  expect(email).toHaveValue('taken@example.com');
+});
+
+test('sends nothing while a field is empty', async () => {
+  const invite = vi.fn(async () => ({}));
+  render(<InviteForm invite={invite} />, { wrapper: TestApp });
+
+  await userEvent.click(screen.getByRole('button', { name: 'Send invitation' }));
+
+  expect(screen.getByRole('textbox', { name: 'Email' })).toBeInvalid();
+  expect(invite).not.toHaveBeenCalled();
+});
+```
+
+### Find things by role and name
+
+Ask for the role and the name, as a screen reader does: `getByRole('textbox', { name: 'Email' })`. When a test can’t find a control that way, people with a screen reader can’t either, so the test has found a real fault.
+
+| Component | Role | Name |
+| --- | --- | --- |
+| Text Field, Number Field | `textbox` | The label |
+| Select | `button` | The chosen value and the label: “Member Role” |
+| Combobox | `combobox` | The label |
+| An option of both, once the list is open | `option` | Its text |
+| Checkbox | `checkbox` | The label |
+| Switch | `switch` | The label |
+| Toggle Button Group with one choice | `radio` | The text of the button |
+| Menu | `menuitem` | Its text |
+| Dialog, Drawer, Bottom Sheet | `dialog` | The title |
+| A row of a Table | `row` | The text of its row header, such as “Ada” |
+
+A list, a menu and a dialog need a moment to open, so wait for them with `findByRole`. A toast is found by its text, with `findByText('Invitation sent')`. The error of a field is its description: `expect(field).toHaveAccessibleDescription('Choose a role.')`.
+
+Don’t use classes such as `.medo-select__value`. Those of the inner parts can change in a minor release, and your tests break although nothing is wrong.
+
+### Add a few tests in a real browser
+
+jsdom knows no layout: everything is 0 pixels wide, and no stylesheet counts. Scrolling, sticky bars, the arrows of a Carousel, the phone layout and contrast exist only in a browser.
+
+```bash
+npm install -D @playwright/test @axe-core/playwright
+npx playwright install chromium webkit
+```
+
+```ts title="playwright.config.ts" lineNumbers
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: 'e2e',
+  use: { baseURL: 'http://localhost:4173', locale: 'en-US', timezoneId: 'UTC' },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', use: { ...devices['iPhone 15'] } },
+  ],
+  // The built app, as people get it. In Next.js: npm run build && npx next start -p 4173
+  webServer: { command: 'npm run build && npm run preview', port: 4173 },
+});
+```
+
+```ts title="e2e/invite.spec.ts" lineNumbers
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+test('invite a member', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com');
+  if (isMobile) {
+    // On a phone a Select opens the picker of the system.
+    await page.getByRole('combobox', { name: 'Role' }).selectOption('Member');
+  } else {
+    await page.getByRole('button', { name: /Role/ }).click();
+    await page.getByRole('option', { name: 'Member' }).click();
+  }
+  await page.getByRole('button', { name: 'Send invitation' }).click();
+  await expect(page.getByText('Invitation sent')).toBeVisible();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`accessible and as before in ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Send invitation' })).toBeVisible();
+
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(violations).toEqual([]);
+
+    await expect(page).toHaveScreenshot({ fullPage: true });
+  });
+}
+```
+
+- The same test runs on a phone, where some components are different on purpose: a Select with one choice is the picker of the system, a Menu or a Combobox opens as a sheet from the bottom. Roles and names stay, so most steps do too.
+- axe finds the faults a machine can see: missing names, wrong roles, low contrast. It checks only what shows, so open a dialog or an error first and scan again.
+- `toHaveScreenshot` fails on the first run, because it has no picture yet and makes one. From then on it compares. Fonts look different on each system, so make the pictures where the tests run, in CI, and not on your computer.
+
+## Examples
+
+### Something that opens
+
+Menus, lists and dialogs stand at the end of `body`, not inside your component. Search with `screen`, not with the `container` of `render`. While a dialog is open, the page behind it is hidden from everyone, also from `getByRole`.
+
+```tsx title="src/RenameProject.test.tsx" lineNumbers nocheck
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Button, Dialog, DialogTrigger } from '@med-o/ui';
+import { expect, test } from 'vitest';
+import { TestApp } from './TestApp';
+
+test('the dialog closes and gives the focus back', async () => {
+  const user = userEvent.setup();
+  render(
+    <DialogTrigger>
+      <Button>Rename</Button>
+      <Dialog title="Rename project">The new name shows everywhere.</Dialog>
+    </DialogTrigger>,
+    { wrapper: TestApp },
+  );
+
+  await user.click(screen.getByRole('button', { name: 'Rename' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Rename project' });
+  expect(within(dialog).getByText('The new name shows everywhere.')).toBeVisible();
+
+  await user.keyboard('{Escape}');
+  // The focus comes back a moment after the dialog has closed.
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Rename' })).toHaveFocus());
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+```
+
+### Dates and today
+
+A Date Picker has one part each for month, day and year, and people type the numbers one after the other. So does the test. Its calendar marks today, so fix the day first, or the test is different tomorrow.
+
+```tsx title="src/StartDate.test.tsx" lineNumbers nocheck
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { DatePicker } from '@med-o/ui';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { TestApp } from './TestApp';
+
+beforeEach(() => vi.setSystemTime('2026-10-12T09:00:00Z'));
+afterEach(() => vi.useRealTimers());
+
+test('takes a typed date', async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  render(<DatePicker label="Start" onChange={onChange} />, { wrapper: TestApp });
+
+  await user.click(screen.getByRole('spinbutton', { name: /month/ }));
+  await user.keyboard('10312026');
+
+  expect(String(onChange.mock.lastCall?.[0])).toBe('2026-10-31');
+});
+
+test('opens with today', async () => {
+  const user = userEvent.setup();
+  render(<DatePicker label="Start" />, { wrapper: TestApp });
+
+  await user.click(screen.getByRole('button', { name: /Open calendar/ }));
+
+  expect(await screen.findByRole('button', { name: /^Today, Monday, October 12/ })).toBeVisible();
+});
+```
+
+`vi.setSystemTime` on its own changes only the date, and the timers go on. With `vi.useFakeTimers()` every step of `user-event` waits forever, unless you pass `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })`.
+
+### Long lists
+
+The lists and tables of med.o put every row into the page, so a test finds the last one as easily as the first. If you put a list into the `Virtualizer` of React Aria, that still holds in Vitest: it knows that it is in a test and renders all rows. Test with 20 rows instead of 10,000, and leave the scrolling to the browser.
+
+## Pitfalls
+
+- `element.getAnimations is not a function`: the line in the setup file is missing, or the config does not name the file.
+- A toast from the test before: `toast.clear()` is missing in `afterEach`.
+- A Tooltip that does not open with `user.hover`: React Aria waits for a real movement of the mouse. Open it with `user.tab()`, which also tests the keyboard.
+- `getByRole('button', { name: 'Role' })` for a Select: its name holds the value as well. Use a pattern, `/Role/`.
+- Snapshots of the HTML: they change with every release of med.o and say nothing about people. Check what the screen says, or take a picture.
+- A stand-in for `@med-o/ui`, such as `vi.mock('@med-o/ui')`: the test then passes with props that do not exist. Use the real components; they are fast enough.
+
+## What to check
+
+- `npx vitest run` passes without “Unhandled Errors” at the end. They hide real faults.
+- Break the form on purpose, for example with another `name` for a field. A test has to fail.
+- No test file contains `medo-`. Search for it.
+- The browser tests pass on the computer and on the phone, in Light and in Dark.
+- A person has gone through the main screens with the keyboard and with a screen reader. [Screen reader testing](/docs/guides/screen-reader-testing) says how, and no tool here replaces it.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Screen reader testing" subtitle="What only a person can hear." href="/docs/guides/screen-reader-testing" density="compact" />
+  <Card title="Forms with a server" subtitle="The form these tests are written for." href="/docs/guides/forms-with-a-server" density="compact" />
+  <Card title="Accessibility" subtitle="What every component does for you, and how it is tested." href="/docs/foundations/accessibility" density="compact" />
+  <Card title="Versioning & support" subtitle="What may change in an update." href="/docs/guides/versioning-and-support" density="compact" />
+</Grid>

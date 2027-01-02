@@ -11,6 +11,7 @@
  * One word per thing: people, press, description, start and end, 64%, ⌘ K. The list is on the Content page, under Word
  * list. Code, quoted texts, link targets and the search keywords are left alone.
  * Tokens have hyphens (`surface-raised`), as in the code. The slash of Figma stands only where a page explains it.
+ * Every page and every tab has an excerpt of its own: it is the description search engines show.
  * No version typed by hand: a version of the packages is a fact, `{facts.version}` (scripts/facts.mjs), also in code.
  * The one exception is the release that Versioning & support quotes as an example.
  * And a note, not an error: list items that are hard to scan – more than 25 words, or more than two code terms. A
@@ -192,8 +193,15 @@ function check(file, source) {
 
 const long = new Map();
 const problems = [];
+/** What search engines show below the title. A tab without its own line would repeat the one of its page. */
+const descriptions = new Map();
 for (const file of files) {
-  const result = check(file, readFileSync(file, 'utf8'));
+  const source = readFileSync(file, 'utf8');
+  const result = check(file, source);
+  const description = /^excerpt: "?(.+?)"?$/m.exec(source.split('\n---')[0])?.[1];
+  if (!description) problems.push(`${file}: no excerpt: every page and every tab says in one line what is on it`);
+  else if (descriptions.has(description)) problems.push(`${file}: the excerpt of ${descriptions.get(description)}: write one of its own`);
+  else descriptions.set(description, file);
   problems.push(...result.problems);
   if (result.long) long.set(file, result.long);
 }

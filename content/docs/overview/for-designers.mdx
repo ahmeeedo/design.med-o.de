@@ -1,6 +1,6 @@
 ---
 title: For designers
-excerpt: "The Figma library, the tokens in it, and how to hand your work to development without a list of measures."
+excerpt: The Figma library, the tokens in it, your own colors, and how to hand your work to development without a list of measures.
 type: overview
 area: overview
 order: 3
@@ -10,7 +10,7 @@ related:
 link:
   label: Figma library
   href: https://www.figma.com/design/vOTfMtcpCwAJjuSZUkfpfj/med.o-Design-System
-keywords: [Figma, design library, handoff]
+keywords: [Figma, design library, handoff, brand color, theme]
 ---
 
 ## What is in the library
@@ -28,12 +28,20 @@ The component pages here link to the component in Figma, at the top of the page.
 
 ## Design with tokens
 
-Take colors, spacing and sizes from the variables and text from the text styles. Never type a hex value or a font size: a typed value does not change with the theme, and development has to guess what you meant.
+Take colors, spacing and sizes from the variables and text from the text styles. Never type a hex value or a font size: a typed value does not change between Light and Dark, and development has to guess what you meant.
 
-- Choose a color by its job, not by how it looks. `text/secondary` is for supporting text in both themes, even if its gray looks different in each.
+- Choose a color by its job, not by how it looks. `text/secondary` is for supporting text in both modes, even if its gray looks different in each.
 - Check your screen in Light and Dark. The colors have one mode for each, so switch the mode of the frame.
 - The layout variables have the modes Mobile, Tablet and Desktop. Switch them to see the margins and gaps for each width.
 - Use the [spacing rules](/docs/foundations/spacing-and-sizes) for the space between elements. There are six, and each has one purpose.
+
+## Bring your own colors
+
+med.o takes your brand. Start with one color, before you draw the first screen.
+
+- The [Color checker](/colors) makes a theme from your color: 11 steps from light to dark, measured for text, controls and charts. When something is hard to read, it recommends a way out that keeps your color.
+- [Create](/create) shows the components and a few whole screens in your theme, with the fonts and corners you choose. Development copies the code from there.
+- [Theming](/docs/guides/theming) says which tokens follow your color, and what a light color needs.
 
 ## Work with components
 

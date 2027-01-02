@@ -81,7 +81,7 @@ export function SortOrder() {
 
 ## Notes
 
-- Put the button and the sheet into a `DialogTrigger`. The focus then returns to the button by itself.
+- Put the button and the sheet into a `DialogTrigger`. The focus then returns to the button automatically.
 - Pass `footer` as a function when a button closes the sheet: `footer={(close) => …}`.
 - Save or discard in `onOpenChange`, not only in your buttons. The close button and the swipe always close the sheet.
 - Reset the view in `onOpenChange` when you use `onBack`. The sheet then opens on its first view again.

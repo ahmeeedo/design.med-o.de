@@ -6,9 +6,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { useSitePath } from './site-path';
 
 export function SiteChrome({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useSitePath();
   return pathname.startsWith('/screens/') || pathname.endsWith('/preview') ? null : children;
 }

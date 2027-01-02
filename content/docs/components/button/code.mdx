@@ -89,7 +89,7 @@ export function FooterActions({ onCancel }: { onCancel: () => void }) {
 ## Notes
 
 - Use `onPress` instead of `onClick`, and `isDisabled` instead of `disabled`.
-- The main button of a form needs `type="submit"`. Inside a `Form` it is pending by itself while the form saves.
+- The main button of a form needs `type="submit"`. Inside a `Form` it is pending automatically while the form saves.
 - Change the label together with `isPending`: “Save changes” becomes “Saving…”.
 - Pass a destructive action of a footer as `destructive`. It then stands alone at the start.
 - For a button as wide as its container, set `inlineSize: '100%'` in `style`.

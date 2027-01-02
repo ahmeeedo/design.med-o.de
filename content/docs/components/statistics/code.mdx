@@ -42,7 +42,7 @@ export function Today() {
 
 ### Loading, empty and failed
 
-`isLoading` shows a placeholder. Without a value the Stat says that there is no data yet. `errorMessage` stands in place of the number, with a way out.
+`isLoading` shows a placeholder. Without a value the Stat says that there is no data yet. `errorMessage` takes the place of the number, with a way out.
 
 ```tsx
 import { Button } from '@med-o/ui/button';
@@ -67,7 +67,7 @@ export function OpenOrders({ count, isLoading, hasFailed, onRetry }: { count: nu
 
 ### A number with what explains it
 
-The children of a Stat stand below the number: a Meter, a Category Bar, a Sparkline.
+The children of a Stat are below the number: a Meter, a Category Bar, a Sparkline.
 
 ```tsx
 import { Meter } from '@med-o/ui/meter';

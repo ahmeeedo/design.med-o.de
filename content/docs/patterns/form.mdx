@@ -6,7 +6,7 @@ area: patterns
 order: 1
 keywords: [validation, sign-up, contact form]
 related:
-  [/docs/patterns/multi-step-form, /docs/patterns/save-changes, /docs/components/form, /docs/components/text-field, /docs/components/checkbox, /docs/components/button]
+  [/docs/patterns/multi-step-form, /docs/patterns/save-changes, /docs/components/form, /docs/components/text-field, /docs/components/checkbox, /docs/components/button, /docs/guides/forms-with-a-server]
 ---
 
 ## Try it
@@ -53,7 +53,7 @@ Put it below the last field, at the start of the line, and name it with the resu
 
 ### Errors from the server
 
-Return a promise from `onSave`. Reject it with `FieldErrors` when the server refuses a field, and the message stands where the check of the browser would put it. For every other failure, the Form shows a Toast with “Retry”.
+Return a promise from `onSave`. Reject it with `FieldErrors` when the server refuses a field, and the message appears where the check of the browser would put it. For every other failure, the Form shows a Toast with “Retry”.
 
 ```tsx title="save-contact.ts"
 import { FieldErrors } from '@med-o/ui/form';

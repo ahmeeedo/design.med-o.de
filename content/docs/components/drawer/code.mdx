@@ -92,7 +92,7 @@ export function EditProfile({ save }: { save: (data: FormData) => Promise<void> 
 
 ## Notes
 
-- Put the button and the drawer into a `DialogTrigger`. The focus then returns to the button by itself.
+- Put the button and the drawer into a `DialogTrigger`. The focus then returns to the button automatically.
 - Set `isDirty` as soon as a field changes. Closing then asks first.
 - Children and `footer` can be functions. Their `close` closes without asking, their `cancel` asks.
 

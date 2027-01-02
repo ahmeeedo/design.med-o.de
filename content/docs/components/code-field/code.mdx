@@ -37,7 +37,7 @@ export function ConfirmEmail({ email, onConfirm }: { email: string; onConfirm: (
 
 ### Checked in the background
 
-Return a promise from `onComplete`. The field is locked and says that it checks. When the promise resolves, the code is right and the form is sent. When it rejects, the message of the error stands below the field and the code stays.
+Return a promise from `onComplete`. The field is locked and says that it checks. When the promise resolves, the code is right and the form is sent. When it rejects, the message of the error appears below the field and the code stays.
 
 ```tsx
 import { CodeField } from '@med-o/ui/code-field';

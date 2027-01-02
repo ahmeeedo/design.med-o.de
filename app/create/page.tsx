@@ -1,5 +1,5 @@
 /**
- * Create, /create: set a look (base color, theme, fonts, radius) and see the components in it, then copy the few
+ * Create, /create: set a look (base color, brand color, fonts, radius) and see the components in it, then copy the few
  * custom properties that make it (components/create/create.tsx). The colors of every choice are worked out and
  * checked here at build time (theme-colors.ts), so the page can say that each of them is accessible.
  */
@@ -15,7 +15,7 @@ import styles from '../../components/create/create.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Create',
-  description: 'Set the base color, theme, fonts and radius of med.o, see every component in your style and copy the code.',
+  description: 'Set the brand color, base color, fonts and radius of med.o, see every component in your style and copy the code.',
   path: '/create',
 });
 
@@ -54,7 +54,7 @@ export default async function Page() {
   return (
     <PageMain className={styles.main}>
       <div data-pagefind-body data-pagefind-meta="area:Pages, title:Create">
-        <p hidden>Set the base color, the theme, the fonts and the radius of med.o. See the patterns and every component in your style, on a desktop, a tablet or a phone, and copy the code of your theme.</p>
+        <p hidden>Set the brand color, the base color, the fonts and the radius of med.o. See the patterns and every component in your style, on a desktop, a tablet or a phone, and copy the code of your theme.</p>
       </div>
       <Create colors={colors} pages={pages} />
     </PageMain>

@@ -2,18 +2,23 @@
  * Create a theme: the settings in a card at the left, what comes out of them in cards at the right. When a color does
  * not pass, our recommendations come first, and the one that is chosen shows in all cards below: the steps, the
  * components in Light and Dark, what was checked, what still fails, and what is good to know although no rule asks.
+ * On a phone the cards stand in one column, and saving comes after the recommendations: people choose first. The form
+ * is therefore written twice, in the card of the settings and as a card of its own, and the width shows one of them.
+ * The fields and the verdict follow every key and every move of a pointer at once. The cards below are many
+ * components, so they follow as fast as the browser can draw them.
  */
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { Check, Lightbulb, Save, Square, Undo2, X } from 'lucide-react';
-import { Alert, Badge, Button, Card, ColorField, ColorSwatch, Link, Option, Select, TextField } from '@med-o/ui';
+import { Alert, Badge, Button, Card, ColorSwatch, Link, Option, Select, TextField } from '@med-o/ui';
 import { StaticTable } from '@med-o/ui/static-table';
 import { choose } from '../create/chosen';
 import { GRAYS, STEPS } from '../create/theme';
 import { advise, hints } from './advice';
 import { LARGE, brandSteps, check, graySteps, isHex, type Choice, type Mode, type Pair, type Result, type Rules, type SavedTheme, type Tokens } from './check';
+import { ColorInput } from './color-input';
 import { Explained } from './explained';
 import { Sample, VISIONS, VisionFilters, type Seen } from './sample';
 import { useKept } from './kept';
@@ -94,6 +99,7 @@ function Steps({ title, text, colors, own }: { title: string; text: string; colo
 
 const lowestIn = (pairs: Pair[], mode: Mode) => Math.min(...pairs.filter((pair) => pair.mode === mode).map((pair) => pair.ratio));
 
+/** The result stands beside the group, so it shows on a phone too, where the table scrolls sideways. */
 function Checked({ result }: { result: Result }) {
   const groups = [...new Set(result.pairs.map((pair) => pair.group))];
   return (
@@ -101,11 +107,11 @@ function Checked({ result }: { result: Result }) {
       <thead>
         <tr>
           <th>Group</th>
+          <th>Result</th>
           <th>Pairs</th>
           <th>Needs</th>
           <th>Lowest in Light</th>
           <th>Lowest in Dark</th>
-          <th>Result</th>
         </tr>
       </thead>
       <tbody>
@@ -115,13 +121,13 @@ function Checked({ result }: { result: Result }) {
           return (
             <tr key={group}>
               <th scope="row" className={styles.group}>{group}</th>
+              <td>
+                <Verdict pass={low >= pairs[0].min} large={low >= LARGE} />
+              </td>
               <td>{pairs.length}</td>
               <td>{`${pairs[0].min} : 1`}</td>
               <td>{ratio(lowestIn(pairs, 'light'))}</td>
               <td>{ratio(lowestIn(pairs, 'dark'))}</td>
-              <td>
-                <Verdict pass={low >= pairs[0].min} large={low >= LARGE} />
-              </td>
             </tr>
           );
         })}
@@ -169,6 +175,145 @@ function Failures({ failed }: { failed: Pair[] }) {
   );
 }
 
+/**
+ * The cards below the recommendations: what comes out of a choice. Kept as they are while the choice is the same, and
+ * given a choice that may be a moment old, so typing and dragging never wait for them.
+ */
+const Outcome = memo(function Outcome({ from, rules, onTry }: { from: { choice: Choice; brand: string; ownBase: string }; rules: Rules; onTry?: (tokens?: Tokens) => void }) {
+  const { choice, brand, ownBase } = from;
+  const [seen, setSeen] = useState<Seen>('all');
+  const result = useMemo(() => check(choice, rules), [choice, rules]);
+  const good = useMemo(() => hints(choice, rules), [choice, rules]);
+  const primary = useMemo(() => brandSteps(choice.brand, rules), [choice.brand, rules]);
+  const neutral = useMemo(() => graySteps(choice, rules), [choice, rules]);
+  const count = result.failed.length;
+  return (
+    <>
+      <Card
+        title={
+          <Explained about="About the steps" text="One color is not enough for a product. It needs light shades for backgrounds and dark ones for text, for hover and for Dark. We build these eleven steps from your color, from 50, the lightest, to 950, the darkest.">
+            The steps med.o builds
+          </Explained>
+        }
+        headingLevel={2}
+      >
+        <div className="medo-stack medo-gap-fields">
+          <Steps title="Brand color" text={choice.brand === brand ? 'Your color stands at step 600 as it is. The other steps follow its hue.' : 'The closest color that works stands at step 600.'} colors={primary} own={600} />
+          <Steps title="Base color" text={isHex(choice.gray) ? `${choice.gray === ownBase ? 'Your gray' : 'The closest gray that works'} stands at step ${choice.grayStep ?? 600}.` : 'The gray for text, lines and backgrounds.'} colors={neutral} own={isHex(choice.gray) ? (choice.grayStep ?? 600) : undefined} />
+        </div>
+      </Card>
+      <Card
+        title={
+          <Explained about="About the preview" text="A small piece of a product, made of our components in your theme. It follows every change you make, in Light and Dark at once.">
+            How it looks
+          </Explained>
+        }
+        headingLevel={2}
+      >
+        <div className="medo-stack medo-gap-content">
+          <div className={`medo-stack medo-gap-inline ${styles.seen}`}>
+            <div className={`medo-text-label-md ${styles.label}`}>
+              <Explained
+                about="About color blindness"
+                text="About 1 in 12 men and 1 in 200 women cannot tell some reds and greens apart, mostly from birth. Choose a group to see your theme the way they do."
+              >
+                Seen by
+              </Explained>
+            </div>
+            <Select aria-label="Seen by" value={seen} onChange={(value) => value != null && setSeen(value as Seen)}>
+              {VISIONS.map((each) => (
+                <Option key={each.id} id={each.id} description={each.description}>
+                  {each.name}
+                </Option>
+              ))}
+            </Select>
+          </div>
+          <VisionFilters />
+          <div className={styles.looks}>
+            {(['light', 'dark'] as const).map((mode) => (
+              <figure key={mode}>
+                <figcaption className="medo-text-label-md">{MODES[mode]}</figcaption>
+                <Sample mode={mode} vars={varsOf(choice, rules, mode)} seen={seen} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </Card>
+      <Card
+        title={
+          <Explained about="About the checks" text="Contrast is how far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. Each row is one use of color in our components and shows its weakest pair.">
+            What was checked
+          </Explained>
+        }
+        subtitle="Text needs 4.5 : 1, controls and charts need 3 : 1 (WCAG 2.2 AA)."
+        headingLevel={2}
+      >
+        <Checked result={result} />
+      </Card>
+      {count > 0 && (
+        <Card title="What does not pass" subtitle={`${count} ${count === 1 ? 'place that is' : 'places that are'} hard to see${count === 1 ? '' : ', the worst first'}.`} headingLevel={2}>
+          <Failures failed={result.failed} />
+        </Card>
+      )}
+      {good.length > 0 && (
+        <Card title="Good to know" subtitle="No rule asks for this, but it helps people." headingLevel={2}>
+          <ul className={styles.hints}>
+            {good.map((hint) => (
+              <li key={hint.id}>
+                <Lightbulb aria-hidden="true" />
+                <div className="medo-stack medo-gap-inline">
+                  <h3 className="medo-text-label-md-strong">{hint.title}</h3>
+                  <p className="medo-text-body-sm medo-text-secondary">{hint.text}</p>
+                  {hint.tokens && onTry && (
+                    <Button variant="secondary" size="sm" className={styles.take} onPress={() => onTry(hint.tokens)}>
+                      {hint.action}
+                    </Button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </>
+  );
+});
+
+interface Done {
+  theme: SavedTheme;
+  kept: boolean;
+}
+
+function SaveForm({ name, onName, button, isDisabled, done, onSave }: { name: string; onName: (name: string) => void; button: string; isDisabled: boolean; done: Done | null; onSave: () => void }) {
+  return (
+    <form
+      className="medo-stack medo-gap-content"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave();
+      }}
+    >
+      <TextField label="Name" placeholder="Brand blue" description="You find your theme under this name in Create." value={name} onChange={onName} />
+      <div>
+        <Button type="submit" startIcon={<Save />} isDisabled={isDisabled}>
+          {button}
+        </Button>
+        <p role="status" className={`medo-text-body-sm medo-text-secondary ${styles.done}`}>
+          {done && (
+            <>
+              {done.kept ? `${done.theme.name} is saved. ` : `Your browser does not store anything, so ${done.theme.name} is gone when you close this page. `}
+              <Link href="/create" onPress={() => choose(done.theme)}>
+                See it in Create
+              </Link>
+            </>
+          )}
+        </p>
+      </div>
+      {isDisabled && <p className="medo-text-body-sm medo-text-secondary">A theme can be saved as soon as all checks pass.</p>}
+    </form>
+  );
+}
+
 export function ThemeMaker({ rules }: { rules: Rules }) {
   const saved = useSaved();
   const [brand, setBrand] = useKept('brand', '#395ED8');
@@ -179,9 +324,8 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
   const [baseWay, setBaseWay] = useKept<string | null>('base-way', null);
   const [extra, setExtra] = useKept<Tokens | undefined>('extra', undefined);
   const [stored, setStored] = useKept<Choice | undefined>('stored', undefined);
-  const [seen, setSeen] = useState<Seen>('all');
   const [name, setName] = useState('');
-  const [done, setDone] = useState<{ theme: SavedTheme; kept: boolean } | null>(null);
+  const [done, setDone] = useState<Done | null>(null);
   const fresh = (change: () => void) => {
     change();
     setThemeWay(null);
@@ -190,12 +334,21 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
     setStored(undefined);
     setDone(null);
   };
-  /** Another way: a small change that was made to the one before does not fit it. */
-  const take = (set: (id: string | null) => void) => (id: string | null) => {
-    set(id);
+  // Another way: a small change that was made to the one before does not fit it.
+  const takeTheme = useCallback((id: string | null) => {
+    setThemeWay(id);
     setExtra(undefined);
     setDone(null);
-  };
+  }, [setThemeWay, setExtra]);
+  const takeBase = useCallback((id: string | null) => {
+    setBaseWay(id);
+    setExtra(undefined);
+    setDone(null);
+  }, [setBaseWay, setExtra]);
+  const tryOut = useCallback((tokens?: Tokens) => {
+    setExtra(tokens);
+    setDone(null);
+  }, [setExtra]);
 
   const plain: Choice = useMemo(() => ({ brand, gray: base === OWN ? ownBase : base }), [brand, base, ownBase]);
   const advice = useMemo(() => advise(plain, rules), [plain, rules]);
@@ -213,10 +366,7 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
   }, [brand, extra, stored, themeWay, themeWays, withBase]);
 
   const result = useMemo(() => check(choice, rules), [choice, rules]);
-  const good = useMemo(() => hints(choice, rules), [choice, rules]);
   const passes = result.level === 'success';
-  const primary = useMemo(() => brandSteps(choice.brand, rules), [choice.brand, rules]);
-  const neutral = useMemo(() => graySteps(choice, rules), [choice, rules]);
   const grayDot = (id: string) => graySteps({ brand, gray: id }, rules)[5];
   const count = result.failed.length;
   const ways = stored ? 0 : themeWays.length + baseWays.length;
@@ -235,6 +385,27 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
   const replaces = !done && saved.some((each) => each.name === title);
   const verdict = passes ? 'Your colors pass' : result.level === 'warning' ? 'Almost there' : 'Your colors do not pass yet';
   const summary = passes ? `All ${result.pairs.length} checks pass, in Light and Dark.` : `${count} of ${result.pairs.length} checks ${count === 1 ? 'fails' : 'fail'}.`;
+  const form = (
+    <SaveForm
+      name={name}
+      onName={(next) => {
+        setName(next);
+        setDone(null);
+      }}
+      button={replaces ? `Replace ${title}` : 'Save for Create'}
+      isDisabled={!passes}
+      done={done}
+      onSave={() => {
+        const theme = { name: title, ...choice };
+        setDone({ theme, kept: save(theme) });
+        setName(title);
+      }}
+    />
+  );
+  // What the cards at the right are drawn from: a moment behind while somebody types or drags.
+  const from = useDeferredValue(useMemo(() => ({ choice, brand, ownBase }), [choice, brand, ownBase]));
+  const shownBase = useDeferredValue(baseWays);
+  const shownTheme = useDeferredValue(themeWays);
 
   return (
     <div className={styles.maker}>
@@ -260,7 +431,7 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
               }}
             />
           )}
-          <ColorField label="Theme color" description="The color of buttons, links and what is selected." value={brand} onChange={(hex) => isHex(hex) && hex !== brand && fresh(() => setBrand(hex))} />
+          <ColorInput label="Brand color" description="The color of buttons, links and what is selected." value={brand} onChange={(hex) => fresh(() => setBrand(hex))} />
           <div className="medo-stack medo-gap-inline">
             <div className={`medo-text-label-md ${styles.label}`}>
               <Explained about="About the base color" text="The gray your product is made of: text, lines, borders and backgrounds. Slate is the gray of med.o. Warm and Tinted carry a touch of color, and you can bring a gray of your own.">
@@ -275,166 +446,54 @@ export function ThemeMaker({ rules }: { rules: Rules }) {
             ))}
             </Select>
           </div>
-          {base === OWN && <ColorField label="Your base color" description="A gray with a touch of color works best." value={ownBase} onChange={(hex) => isHex(hex) && hex !== ownBase && fresh(() => setOwnBase(hex))} />}
+          {base === OWN && <ColorInput label="Your base color" description="A gray with a touch of color works best." value={ownBase} onChange={(hex) => fresh(() => setOwnBase(hex))} />}
           <Alert tone={result.level} title={verdict}>
             {passes
               ? summary
               : `${summary} ${ways > 0 && !chosen ? `We have ${ways === 1 ? 'a recommendation' : `${ways} recommendations`} that ${ways === 1 ? 'makes' : 'make'} your ${baseWays.length > 0 && themeWays.length > 0 ? 'colors' : 'color'} work.` : ''}`}
           </Alert>
           <Spoken>{`${verdict}. ${summary}`}</Spoken>
-          <form
-            className={`medo-stack medo-gap-content ${styles.save}`}
-            onSubmit={(event) => {
-              event.preventDefault();
-              const theme = { name: title, ...choice };
-              setDone({ theme, kept: save(theme) });
-              setName(title);
-            }}
-          >
-            <TextField label="Name" placeholder="Brand blue" description="You find your theme under this name in Create." value={name} onChange={(next) => {
-              setName(next);
-              setDone(null);
-            }} />
-            <div>
-              <Button type="submit" startIcon={<Save />} isDisabled={!passes}>
-                {replaces ? `Replace ${title}` : 'Save for Create'}
-              </Button>
-              <p role="status" className={`medo-text-body-sm medo-text-secondary ${styles.done}`}>
-                {done && (
-                  <>
-                    {done.kept ? `${done.theme.name} is saved. ` : `Your browser does not store anything, so ${done.theme.name} is gone when you close this page. `}
-                    <Link href="/create" onPress={() => choose(done.theme)}>
-                      See it in Create
-                    </Link>
-                  </>
-                )}
-              </p>
-            </div>
-            {!passes && <p className="medo-text-body-sm medo-text-secondary">A theme can be saved as soon as all checks pass.</p>}
-          </form>
+          <div className={styles.saveHere}>{form}</div>
         </div>
       </Card>
 
       <div className={styles.results}>
-        {!stored && baseWays.length > 0 && (
+        {!stored && shownBase.length > 0 && (
           <Card
-            title={`Our ${baseWays.length === 1 ? 'recommendation' : 'recommendations'} for your base color`}
+            title={`Our ${shownBase.length === 1 ? 'recommendation' : 'recommendations'} for your base color`}
             subtitle={`${reason({ brand: rules.primary[6], gray: plain.gray }, baseWay === null ? 'Your gray does not work everywhere yet.' : 'As it was, your gray did not work everywhere.')} Choose one to try it, and everything below changes with it.`}
             headingLevel={2}
           >
             <div id="base-ways" className="medo-stack medo-gap-content">
-              <Ways kind="base" label="Recommendations for your base color" ways={baseWays} rules={rules} value={baseWay} onChange={take(setBaseWay)} />
+              <Ways kind="base" label="Recommendations for your base color" ways={shownBase} rules={rules} value={baseWay} onChange={takeBase} />
               {baseWay !== null && back(() => {
-                take(setBaseWay)(null);
+                takeBase(null);
                 focusIn('base-ways');
               })}
             </div>
           </Card>
         )}
-        {!stored && themeWays.length > 0 && (
+        {!stored && shownTheme.length > 0 && (
           <Card
-            title={`Our ${themeWays.length === 1 ? 'recommendation' : 'recommendations'} for your theme color`}
+            title={`Our ${shownTheme.length === 1 ? 'recommendation' : 'recommendations'} for your brand color`}
             subtitle={`${reason(withBase, themeWay === null ? 'Your color does not work everywhere yet.' : 'As it was, your color did not work everywhere.')} Choose one to try it, and everything below changes with it.`}
             headingLevel={2}
           >
             <div id="theme-ways" className="medo-stack medo-gap-content">
-              <Ways kind="theme" label="Recommendations for your theme color" ways={themeWays} rules={rules} value={themeWay} onChange={take(setThemeWay)} />
+              <Ways kind="theme" label="Recommendations for your brand color" ways={shownTheme} rules={rules} value={themeWay} onChange={takeTheme} />
               {themeWay !== null && back(() => {
-                take(setThemeWay)(null);
+                takeTheme(null);
                 focusIn('theme-ways');
               })}
             </div>
           </Card>
         )}
-        <Card
-          title={
-            <Explained about="About the steps" text="One color is not enough for a product. It needs light shades for backgrounds and dark ones for text, for hover and for Dark. We build these eleven steps from your color, from 50, the lightest, to 950, the darkest.">
-              The steps med.o builds
-            </Explained>
-          }
-          headingLevel={2}
-        >
-          <div className="medo-stack medo-gap-fields">
-            <Steps title="Theme" text={choice.brand === brand ? 'Your color stands at step 600 as it is. The other steps follow its hue.' : 'The closest color that works stands at step 600.'} colors={primary} own={600} />
-            <Steps title="Base color" text={isHex(choice.gray) ? `${choice.gray === ownBase ? 'Your gray' : 'The closest gray that works'} stands at step ${choice.grayStep ?? 600}.` : 'The gray for text, lines and backgrounds.'} colors={neutral} own={isHex(choice.gray) ? (choice.grayStep ?? 600) : undefined} />
-          </div>
-        </Card>
-        <Card
-          title={
-            <Explained about="About the preview" text="A small piece of a product, made of our components in your theme. It follows every change you make, in Light and Dark at once.">
-              How it looks
-            </Explained>
-          }
-          headingLevel={2}
-        >
-          <div className="medo-stack medo-gap-content">
-            <div className={`medo-stack medo-gap-inline ${styles.seen}`}>
-              <div className={`medo-text-label-md ${styles.label}`}>
-                <Explained
-                  about="About color blindness"
-                  text="About 1 in 12 men and 1 in 200 women cannot tell some reds and greens apart, mostly from birth. Choose a group to see your theme the way they do."
-                >
-                  Seen by
-                </Explained>
-              </div>
-              <Select aria-label="Seen by" value={seen} onChange={(value) => value != null && setSeen(value as Seen)}>
-                {VISIONS.map((each) => (
-                  <Option key={each.id} id={each.id} description={each.description}>
-                    {each.name}
-                  </Option>
-                ))}
-              </Select>
-            </div>
-            <VisionFilters />
-            <div className={styles.looks}>
-              {(['light', 'dark'] as const).map((mode) => (
-                <figure key={mode}>
-                  <figcaption className="medo-text-label-md">{MODES[mode]}</figcaption>
-                  <Sample mode={mode} vars={varsOf(choice, rules, mode)} seen={seen} />
-                </figure>
-              ))}
-            </div>
-          </div>
-        </Card>
-        <Card
-          title={
-            <Explained about="About the checks" text="Contrast is how far two colors lie apart in brightness, from 1 : 1 for the same color to 21 : 1 for black on white. Each row is one use of color in our components and shows its weakest pair.">
-              What was checked
-            </Explained>
-          }
-          subtitle="Text needs 4.5 : 1, controls and charts need 3 : 1 (WCAG 2.2 AA)."
-          headingLevel={2}
-        >
-          <Checked result={result} />
-        </Card>
-        {count > 0 && (
-          <Card title="What does not pass" subtitle={`${count} ${count === 1 ? 'place that is' : 'places that are'} hard to see${count === 1 ? '' : ', the worst first'}.`} headingLevel={2}>
-            <Failures failed={result.failed} />
+        <div className={styles.saveAfter}>
+          <Card title="Save your theme" headingLevel={2}>
+            {form}
           </Card>
-        )}
-        {good.length > 0 && (
-          <Card title="Good to know" subtitle="No rule asks for this, but it helps people." headingLevel={2}>
-            <ul className={styles.hints}>
-              {good.map((hint) => (
-                <li key={hint.id}>
-                  <Lightbulb aria-hidden="true" />
-                  <div className="medo-stack medo-gap-inline">
-                    <h3 className="medo-text-label-md-strong">{hint.title}</h3>
-                    <p className="medo-text-body-sm medo-text-secondary">{hint.text}</p>
-                    {hint.tokens && !stored && (
-                      <Button variant="secondary" size="sm" className={styles.take} onPress={() => {
-                        setExtra(hint.tokens);
-                        setDone(null);
-                      }}>
-                        {hint.action}
-                      </Button>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        )}
+        </div>
+        <Outcome from={from} rules={rules} onTry={stored ? undefined : tryOut} />
       </div>
     </div>
   );

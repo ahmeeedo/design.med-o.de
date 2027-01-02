@@ -5,13 +5,13 @@
 'use client';
 
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
 import type { Key } from 'react-aria-components';
 import { BottomSheet, NavItem, NavList, Stack, ToggleButton, ToggleButtonGroup, type OnThisPageItem } from '@med-o/ui';
 import { DocsNav } from './docs-nav';
 import { FeedbackLink } from './feedback-link';
 import { ResourcesNav } from './resources';
 import { PAGES, isWithin, type DocsArea } from './site-data';
+import { useSitePath } from './site-path';
 import styles from './site-sheets.module.css';
 
 /** Longer than the sheet takes to close and hand the focus back to the bar. */
@@ -41,7 +41,7 @@ export function SiteSheets({
   docsTree: DocsArea[];
   sections: OnThisPageItem[];
 }) {
-  const pathname = usePathname();
+  const pathname = useSitePath();
   const inDocs = isWithin(pathname, '/docs');
 
   return (

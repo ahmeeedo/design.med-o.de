@@ -1,7 +1,8 @@
 /*
  * Colors (/colors). Create a theme: the settings at the left (size-width-xl) stay in view while the results beside
- * them scroll, on a screen high enough for them; below 1024 px they stand above each other. Contrast checker: two cards side by side, the ratio below
- * them, then one card per use. Tokens only; the colors people choose come as inline styles.
+ * them scroll, and scroll on their own where the screen is lower than they are; below 1024 px they stand above each
+ * other. Contrast checker: the ratio first, so it is in view with every change, then the two colors side by side and
+ * one card per use. Tokens only; the colors people choose come as inline styles.
  */
 .hero {
   display: flex;
@@ -27,12 +28,15 @@
   gap: var(--medo-layout-gap-items);
 }
 
-.save {
+/* The form to save a theme ends the settings beside the results, and follows the recommendations on a phone (theme-maker.tsx). */
+.saveHere {
+  display: none;
   padding-block-start: var(--medo-space-5);
   border-block-start: var(--medo-border-width-thin) solid var(--medo-color-border-default);
 }
 
-.save button[type='submit'] {
+.saveHere button[type='submit'],
+.saveAfter button[type='submit'] {
   inline-size: 100%;
 }
 
@@ -276,6 +280,11 @@
   box-shadow: inset 0 0 0 var(--medo-border-width-thin) var(--medo-color-border-swatch);
 }
 
+/* On a narrow phone the button goes below the title instead of breaking its words apart. */
+.result :global(.medo-card__header) {
+  flex-wrap: wrap;
+}
+
 .ratio {
   display: grid;
   gap: var(--medo-space-5);
@@ -345,15 +354,28 @@
     grid-template-columns: var(--medo-size-width-xl) minmax(0, 1fr);
   }
 
+  .saveHere {
+    display: block;
+  }
+
+  .saveAfter {
+    display: none;
+  }
+
   .uses {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Only where the whole card fits: on a lower screen its end would stay out of reach until the page ends. */
-@media (min-width: 64em) and (min-height: 60em) {
+/* Between the header of the site and the end of the window; the rest of a low window scrolls inside the card. */
+@media (min-width: 64em) {
   .settings {
+    --_from-top: calc(var(--medo-space-16) + var(--medo-space-4));
+
     position: sticky;
-    inset-block-start: calc(var(--medo-space-16) + var(--medo-space-4));
+    inset-block-start: var(--_from-top);
+    max-block-size: calc(100dvh - var(--_from-top) - var(--medo-space-4));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }

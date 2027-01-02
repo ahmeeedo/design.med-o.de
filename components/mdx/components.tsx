@@ -51,6 +51,7 @@ import { getComponent, type ManifestComponent } from '../manifest';
 import { playgroundPictures } from '../overlay-pictures';
 import { Playground, type PlaygroundCondition, type PlaygroundControl } from '../playground';
 import { needsSelect } from '../playground-choice';
+import { playgroundSample } from '../playground-sample';
 import type { ChoiceSelectProps } from '../playground-select';
 import { RelatedComponent } from '../related-component';
 import { StorybookCard } from '../storybook-card';
@@ -87,19 +88,6 @@ export interface PlaygroundOptions {
 
 type ManifestControl = NonNullable<ManifestComponent['playground']>['controls'][number];
 
-/** Types whose value is no text: an element, a function, an object or a list. */
-const NO_TEXT = /ReactNode|=>|\[\]|\{|Action\b/;
-
-/**
- * How the code of the Playground writes an option. A text goes in as it is (`variant="ghost"`), a mapped option as the
- * text it stands for (`href="#"`) or as the prop it maps to (icon: start is `startIcon`). For a prop that takes an
- * element, a function or a list the option is only a name of this site ("buttons"), so the code shows `footer={…}`.
- */
-function codeOf(entry: ManifestComponent, control: ManifestControl): { code?: 'slot' | 'mapped' } {
-  if (control.mapping) return Object.values(control.mapping).some((name) => entry.props.some((prop) => prop.name === name)) ? {} : { code: 'mapped' };
-  return NO_TEXT.test(entry.props.find((prop) => prop.name === control.name)?.type ?? '') ? { code: 'slot' } : {};
-}
-
 /** One manifest control as the Playground takes it, or undefined for a kind it does not show (text, number, object). */
 function playgroundControl(entry: ManifestComponent, control: ManifestControl): PlaygroundControl | undefined {
   if (CHOICE.has(control.control) && control.options?.length) {
@@ -113,7 +101,6 @@ function playgroundControl(entry: ManifestComponent, control: ManifestControl): 
       optionLabels: control.optionLabels ?? options,
       default: String(control.default ?? options[0]),
       mapping: control.mapping,
-      ...codeOf(entry, control),
       ...(numeric && { numeric: true as const }),
     };
   }
@@ -186,16 +173,15 @@ function PlaygroundBlock({ page, entry, components, options }: { page: string; e
   }
   const select = options.select;
   const name = entry.import.name;
-  // The manifest leaves out the children that a Table takes from React Aria.
-  const hasContent = name === 'Table' || Boolean(entry.parts.find((part) => part.name === name)?.props.some((prop) => prop.name === 'children'));
-  if (options.stage) return <Playground stage={options.stage} label={entry.name} tag={name} hasContent={hasContent} controls={controls} pictures={playgroundPictures(page)} select={select} />;
+  const sample = playgroundSample(page);
+  if (options.stage) return <Playground stage={options.stage} label={entry.name} sample={sample} controls={controls} pictures={playgroundPictures(page)} select={select} />;
   const component = name ? components[name] : undefined;
   if (!component) {
     throw new Error(
       `Playground for ${entry.name}: its route does not pass ${name ?? 'a component'} – import it from ${entry.import.path} in app/docs/components/<page>/[[...tab]]/page.tsx, or give the route a playground.stage.`,
     );
   }
-  return <Playground component={component} label={entry.name} tag={name} hasContent={hasContent} controls={controls} select={select} />;
+  return <Playground component={component} label={entry.name} sample={sample} controls={controls} select={select} />;
 }
 
 export const componentsComponents: MDXComponents = {

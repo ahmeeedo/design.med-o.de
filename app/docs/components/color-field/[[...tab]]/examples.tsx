@@ -18,9 +18,9 @@ export function ColorSizes() {
   return (
     <ColorWidth>
       <Stack gap="content">
-        <ColorField aria-label="Theme color, small" size="sm" defaultValue="#7139BF" />
-        <ColorField aria-label="Theme color, medium" defaultValue="#7139BF" />
-        <ColorField aria-label="Theme color, large" size="lg" defaultValue="#7139BF" />
+        <ColorField aria-label="Brand color, small" size="sm" defaultValue="#7139BF" />
+        <ColorField aria-label="Brand color, medium" defaultValue="#7139BF" />
+        <ColorField aria-label="Brand color, large" size="lg" defaultValue="#7139BF" />
       </Stack>
     </ColorWidth>
   );

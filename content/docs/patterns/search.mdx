@@ -50,14 +50,14 @@ Never leave people at a dead end. Repeat their words, say what they can try, and
 
 ### Quick search
 
-Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K by itself. As long as the field is empty, show what people opened last. While they type, show up to 5 hits per kind.
+Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K automatically. As long as the field is empty, show what people opened last. While they type, show up to 5 hits per kind.
 
 ## Behavior
 
 | Moment | What happens |
 | --- | --- |
 | Typing | The results follow, and so does the number in the heading. |
-| The field is empty | All pages stand there, or what people opened last. |
+| The field is empty | All pages, or what people opened last. |
 | Searching takes a while | Gray rows in the shape of the results take their place. |
 | Results | The heading names the number and the words. |
 | Next page | The list starts at its top, and the focus goes to the heading. |
@@ -76,7 +76,7 @@ Render one `QuickSearch` for the whole app. It listens for ⌘ K and Ctrl K by i
 
 <List type="check" size="md">
   <ListItem>`<search>` makes the area a landmark, so screen readers can jump to it.</ListItem>
-  <ListItem>The heading stands in an element with `role="status"`, so screen readers hear the number without losing their place.</ListItem>
+  <ListItem>The heading is in an element with `role="status"`, so screen readers hear the number without losing their place.</ListItem>
   <ListItem>Matches are bold and not only colored.</ListItem>
   <ListItem>Every hit is one link, named by its title.</ListItem>
 </List>

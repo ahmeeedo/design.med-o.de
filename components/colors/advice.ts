@@ -3,7 +3,7 @@
  * change what stands on it: the text, or where the color is used. Changing the color itself comes last. Every way is a
  * whole choice, measured by the same check as any other, and is offered only when it helps.
  */
-import { brandSteps, check, closest, isHex, painter, type Choice, type Result, type Rules, type Tokens } from './check';
+import { brandSteps, check, closest, isHex, painter, passer, type Choice, type Result, type Rules, type Tokens } from './check';
 import { STEPS, contrast, luminance, partsOf } from './math';
 
 export interface Way {
@@ -41,29 +41,30 @@ const DARK_ON_AREA: Tokens = { 'surface/brand-bold': both('primary:6'), 'text/on
 export function advise(choice: Choice, rules: Rules): { theme: Way[]; base: Way[] } {
   const plain: Choice = { brand: choice.brand, gray: choice.gray };
   const own = isHex(choice.gray);
+  const passes = passer(rules);
   const baseFails = own && check({ brand: rules.primary[6], gray: choice.gray }, rules).failed.length > 0;
   const base: Way[] = [];
   if (baseFails) {
     const at = (grayStep: number): Choice => ({ brand: rules.primary[6], gray: choice.gray, grayStep });
     const light = luminance(choice.gray);
     const near = [...STEPS.keys()].sort((a, b) => Math.abs(Math.log((luminance(rules.neutral[a]) + 0.05) / (light + 0.05))) - Math.abs(Math.log((luminance(rules.neutral[b]) + 0.05) / (light + 0.05))));
-    const step = near.slice(0, 4).map((i) => STEPS[i]).find((each) => check(at(each), rules).failed.length === 0);
+    const step = near.slice(0, 4).map((i) => STEPS[i]).find((each) => passes(at(each)));
     if (step !== undefined) {
       base.push({ id: 'place', keeps: true, title: `Use your gray at step ${step}`, text: `It is ${light > luminance(rules.neutral[6]) ? 'too light' : 'too dark'} for quiet text, and right for step ${step}. It stays as it is, and the other steps follow its hue.`, choice: at(step), result: check(at(step), rules) });
     }
-    const gray = closest(choice.gray, (hex) => check({ brand: rules.primary[6], gray: hex }, rules).failed.length === 0);
+    const gray = closest(choice.gray, (hex) => passes({ brand: rules.primary[6], gray: hex }));
     if (gray) {
       const next = { brand: rules.primary[6], gray };
       base.push({ id: 'closest-base', keeps: false, title: `Change the base color to ${gray.toUpperCase()}`, text: 'The closest gray of the same hue that works at step 600.', choice: next, result: check(next, rules) });
     }
   }
 
-  // A base color that fails on its own is not the fault of the theme color: it is measured beside the gray of med.o.
+  // A base color that fails on its own is not the fault of the brand color: it is measured beside the gray of med.o.
   const beside: Choice = baseFails && choice.grayStep === undefined ? { brand: choice.brand, gray: 'slate' } : { ...plain, grayStep: choice.grayStep };
   const now = check(beside, rules);
   if (now.failed.length === 0) return { theme: [], base };
 
-  const shade = closest(choice.brand, (hex) => check({ ...beside, brand: hex }, rules).failed.length === 0);
+  const shade = closest(choice.brand, (hex) => passes({ ...beside, brand: hex }));
   const steps = shade && brandSteps(shade, rules);
   // Lines and bars in a light color are lost on white.
   const pale = now.failed.some((pair) => pair.group === 'Charts') && steps ? charts(steps) : undefined;

@@ -33,7 +33,7 @@ It is one text field, whatever it looks like. People can paste the code, a phone
     { target: '.medo-field__label', name: 'Label', text: 'Says what to enter: “Code”, “PIN”.', side: 'left' },
     { target: '.medo-code-field__place[data-filled]', name: 'Place', text: 'One per character. Filled from the start.' },
     { target: '.medo-code-field__place:not([data-filled])', name: 'Empty place', text: 'Waits for its character. With the focus in the field, the next one shows a caret.' },
-    { target: '.medo-field__footer', name: 'Description', text: 'Where the code was sent. An error stands in its place.', side: 'bottom' },
+    { target: '.medo-field__footer', name: 'Description', text: 'Where the code was sent. An error takes its place.', side: 'bottom' },
   ]}
 >
   <CodeField label="Code" description="We sent it to anna@example.com." defaultValue="48" autoSubmit={false} />

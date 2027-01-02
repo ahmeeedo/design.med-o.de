@@ -51,10 +51,10 @@ Three dots stand for the pages in between. On a phone only “Page 5 of 19” be
 
 ### Alignment and spacing
 
-Pagination stands right below its list and is as wide as it. The range is at the start, the pages at the end.
+Pagination goes right below its list and is as wide as it. The range is at the start, the pages at the end.
 
 <Measure
-  label="The pages of a list: a page is 40 px high, and 4 px stand between two of them."
+  label="The pages of a list: a page is 40 px high, and 4 px are between two of them."
   lines={[
     { kind: 'size', target: '.medo-pagination__pages > li:first-child > *', axis: 'block', token: 'size-control-md', place: 'left' },
     { kind: 'gap', from: '.medo-pagination__pages > li:nth-child(2)', to: '.medo-pagination__pages > li:nth-child(3)', axis: 'inline', token: 'space-1' },
@@ -96,7 +96,7 @@ Pagination stands right below its list and is as wide as it. The range is at the
   <Variant title="Full" body="Below every table with more than one page."><PaginationExample fill label="Customer pages" totalItems={380} defaultPage={5} /></Variant>
   <Variant title="With rows per page" body="For tables where people compare many rows."><PaginationRows label="Payment pages" /></Variant>
   <Variant title="Large" body="For a tablet, such as one at a counter."><PaginationExample fill label="Appointment pages" size="lg" totalItems={380} defaultPage={5} /></Variant>
-  <Variant title="Short" body="On a phone by itself, and in narrow panels."><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
+  <Variant title="Short" body="Automatic on a phone, and for narrow panels."><PaginationExample label="Message pages" variant="compact" defaultPage={5} totalPages={19} /></Variant>
   <Variant title="As links" body="For websites. Every page has its own address, and the back button works."><PaginationLinks label="Search result pages" /></Variant>
   <Variant title="Few pages" body="Up to 7 pages all show. With one page nothing shows."><PaginationExample label="Contract pages" defaultPage={4} totalPages={6} /></Variant>
   <Variant title="Many pages" body="The bar always has seven places, so it does not jump."><Stack gap="content"><PaginationExample label="Report pages, first page" defaultPage={1} totalPages={19} /><PaginationExample label="Report pages, page 10" defaultPage={10} totalPages={19} /></Stack></Variant>
@@ -104,7 +104,7 @@ Pagination stands right below its list and is as wide as it. The range is at the
 
 <Variants layout="full">
   <Variant title="Previous and next" body="At the end of a page that follows another one: docs, articles, the steps of a guide. Each link names the page it leads to."><PreviousNext previous={{ href: '#colors', title: 'Colors' }} next={{ href: '#typography', title: 'Typography' }} /></Variant>
-  <Variant title="Previous and next as cards" body="Each link is a card that is pressed as a whole. On a phone the cards stand below each other."><PreviousNext variant="cards" previous={{ href: '#colors', title: 'Colors' }} next={{ href: '#typography', title: 'Typography' }} /></Variant>
+  <Variant title="Previous and next as cards" body="Each link is a card that is pressed as a whole. On a phone the cards are below each other."><PreviousNext variant="cards" previous={{ href: '#colors', title: 'Colors' }} next={{ href: '#typography', title: 'Typography' }} /></Variant>
 </Variants>
 
 ### States

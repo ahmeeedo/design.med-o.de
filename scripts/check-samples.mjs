@@ -8,6 +8,10 @@
  * The code behind “Show code” is checked the same way, so what the site offers to copy compiles in an app: every entry of
  * public/example-code/<page>.json, written by scripts/example-code.mjs just before (npm run check:samples).
  *
+ * So is the code under every Playground (scripts/playground-code.mjs): with its defaults, with every option, and with
+ * every two options of different settings together. A placeholder in it (“…” for a value or a content) fails as well,
+ * because nobody can paste that.
+ *
  * Skip a block on purpose with the info string `tsx nocheck` or `ts nocheck`, e.g. for a fragment that is not a
  * complete module. Getting started has some: scripts/check-getting-started.mjs builds that page in real projects. Exit 1 on a type error, 0 when every block passes or there is nothing to check.
  */
@@ -16,6 +20,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { playgroundCode } from '../components/playground-code.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const LANGUAGES = new Set(['ts', 'tsx']);
@@ -139,13 +144,36 @@ for (const file of existsSync(join(ROOT, EXAMPLES)) ? readdirSync(join(ROOT, EXA
   }
 }
 
+/** No setting, every option alone, and every two options of different settings. */
+function choicesOf(settings) {
+  const options = Object.entries(settings).flatMap(([name, each]) => Object.keys(each).map((option) => [name, option]));
+  const pairs = options.flatMap((a, i) => options.slice(i + 1).filter((b) => a[0] !== b[0]).map((b) => [a, b]));
+  return [[], ...options.map((option) => [option]), ...pairs].map((chosen) => Object.fromEntries(chosen));
+}
+
+const placeholders = [];
+const PLAYGROUNDS = join(ROOT, 'generated/playground-code.json');
+for (const [page, sample] of Object.entries(existsSync(PLAYGROUNDS) ? JSON.parse(readFileSync(PLAYGROUNDS, 'utf8')) : {})) {
+  // Most pairs differ in a prop or two, so what comes out twice is checked once.
+  const written = new Map(choicesOf(sample.settings).map((chosen) => [playgroundCode(sample, chosen).code, chosen]));
+  for (const [code, chosen] of written) {
+    const name = `components/playground-samples.tsx, "${page}" with ${JSON.stringify(chosen)}`;
+    if (code.includes('…')) placeholders.push(name);
+    samples.push({ mdx: name, line: 1, lang: 'tsx', code, name: `playgrounds/${page}/${samples.length}.tsx` });
+  }
+}
+if (placeholders.length) {
+  console.error(`Code samples: a placeholder instead of code people can paste:\n  ${placeholders.join('\n  ')}`);
+  process.exitCode = 1;
+}
+
 if (samples.length === 0) {
   console.log('Code samples: no ts or tsx block in content/, nothing to check.');
 } else {
   // A sample in the text may show a value without using it.
   const output = typeCheck(samples)
     .split(/\r?\n/)
-    .filter((line) => !(line.includes('error TS6133') && !/samples[\\/]example-code/.test(line)))
+    .filter((line) => !(line.includes('error TS6133') && !/samples[\\/](example-code|playgrounds)/.test(line)))
     .join('\n')
     .trim();
   if (!output) {

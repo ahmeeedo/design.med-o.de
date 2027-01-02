@@ -22,7 +22,7 @@ Success means: someone new builds a correct form from the docs alone; a designer
 3. **Content first, interaction where it helps.** Every page is prerendered HTML that reads without JavaScript; React makes the examples and the page chrome interactive.
 4. **One source per fact.** Props, tokens, status and changelog come from the packages at build time; prose never repeats a value that can be read.
 5. **Accessible and fast by default.** WCAG 2.2 AA, keyboard and screen reader tested like the components; small pages, no tracking without consent.
-6. **Readable for machines.** Plain semantic HTML that search engines, browser translation and AI tools can read; an llms.txt for the whole site.
+6. **Readable for machines.** Plain semantic HTML that search engines, browser translation and AI tools can read; an llms.txt for the whole site, and every docs page as plain text at its address plus `.md` (`scripts/markdown.mjs`).
 7. **Carbon's depth, Apple's clarity.** Fixed sections per page type, decision tables and concrete numbers, each rule one sentence with its reason.
 
 ## Tech stack
@@ -83,7 +83,7 @@ Both sites are static builds deployed by Coolify; the docs site never imports co
 | Packages @med-o/ui, @med-o/design-tokens | medo-design_system | npm packages, incl. CHANGELOG.md and the token docs JSON |
 | Component manifest (new) | medo-design_system | `@med-o/ui/manifest.json`: per component its props with descriptions, status, Storybook id, Figma link, a11y keys |
 | Storybook | medo-design_system | storybook.med-o.de: playgrounds, tests, screenshots |
-| Docs site | design.med-o.de (new repo, public) | design.med-o.de: static HTML, search index, llms.txt |
+| Docs site | design.med-o.de (new repo, public) | design.med-o.de: static HTML, search index; llms.txt is planned |
 
 How the site reads its facts at build time:
 
@@ -112,7 +112,7 @@ Two kinds of pages: three site pages without a sidebar (Home, Create, Colors) an
 | Area | Pages, in sidebar order |
 |---|---|
 | Overview | Introduction, Getting started, For designers, Component status, Changelog, Migration, Contributing, Roadmap |
-| Guides | Theming, Languages, Styling, Versioning & support, Screen reader testing |
+| Guides | Your brand in 10 minutes, Theming, Languages, Styling, In an existing app, Forms with a server, Testing, Screen reader testing, Coding assistants, Versioning & support |
 | Foundations | Colors, Typography, Spacing & sizes, Elevation & motion, Icons, Accessibility, Content, Long content, Mobile |
 | Patterns | Tasks: Form, Multi-step form, Save changes, Search, Filter a list, Delete, Give feedback, Loading, empty and error. Screens: Sign in, Settings, Orders, Checkout |
 | Components | Layout (Container, Divider, Grid, Stack) · Actions (Button, Copy Button, Icon Button, Link, Menu, Theme Switch, Toggle Button) · Forms (Checkbox, Choice Card, Code Field, Color Field, Combobox, Date & Time, Form, Listbox, Number Field, Radio, Search, Select, Slider, Switch, Text Field, Upload) · Overlays (Alert Dialog, Bottom Sheet, Dialog, Drawer, Popover, Tooltip) · Feedback (Alert, Badge, Empty State, Progress, Toast) · Navigation (Breadcrumbs, Navigation, On This Page, Pagination, Site Footer, Stepper, Tabs) · Data display (Accordion, Avatar, Bulk Action Bar, Card, Carousel, Code Block, Color Swatch, Image & Media, Inline Code, Key, List, List View, Note, Person, Rating, Statistics, Table, Tag) |
@@ -141,7 +141,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 |---|---|---|
 | Skip link | "Skip to content", first focusable element | SkipLink |
 | Header (sticky) | Logo (links to Home) · Docs, Create and Colors in the middle · search · Give feedback · theme · resources menu | SiteHeader, QuickSearch trigger |
-| Area sidebar | Docs only: the five docs areas in one tree, a filter field, theme and language at the bottom; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
+| Area sidebar | Docs only: the five docs areas in one tree and a filter field; status badge on pages not Stable | NavList (sidebar variant), NavGroup, Badge |
 | Page header | Component pages: a hero box with category line (plain text, no links – sidebar groups are not pages), title, excerpt, status, last update and the links to Figma, Storybook, source and npm; the tab list below it. Foundation pages: the same hero with their own tabs, without status. Pattern and guide pages: the hero without tabs and status; foundation pages link to Figma. No breadcrumbs. | Site/Page header (docs only), Badge, Link, Tab list |
 | Content | Fixed sections of the page type, max width `container-prose` for text, examples up to `container-lg` | Container, Stack |
 | On this page | The page's sections, current one marked; a rail from 1440 px, a disclosure under the hero below | OnThisPage |
@@ -154,7 +154,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 - **Give feedback:** secondary button with the external icon, opens a GitHub issue.
 - **GitHub:** one of the resources in the header menu, and a link in the footer.
 - **Resources menu:** 9-dot icon button with a popover: Storybook, Figma library, GitHub, npm.
-- **Theme and language:** Selects at the bottom of the docs sidebar and in the mobile menu (System, Light, Dark · English, German).
+- **Light and Dark:** the Theme Switch as a Select in the header, on every page. A choice of the language comes with the second language of the site.
 - **Height and behavior:** sticky, one line, a bottom border; no hide on scroll, so search stays one step away.
 
 ### Breakpoints
@@ -168,7 +168,7 @@ Figma: "Design · Docs pages" (see docs/handoff.md).
 
 ### Mobile menu (< 768 px)
 
-One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, the docs tree with the current page open, and theme and language. On Home, Create and Colors it shows the page links, the resources, theme and language – no docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
+One sheet with the page links on top. On docs pages it adds a toggle Contents | Resources, and the docs tree with the current page open. On Home, Create and Colors it shows the page links and the resources, without a docs tree. Give feedback sits at the bottom of both. Esc and the close button return focus to the menu button.
 
 ### Gaps in the design system
 
@@ -198,7 +198,7 @@ Each page type has fixed sections in a fixed order; the content schema rejects a
 | Screen (a pattern for a whole page, such as Orders) | Try it (the running page in a frame, for a computer and a phone) · What it is made of (each part with the task that has its rules) · On a phone · Behavior · Do and don’t · Related | Example code, related pages |
 | Foundation | Four tabs after Carbon, each ending with Feedback. Overview: the model (for Colors: layers, layering model in Light and Dark, terms, interaction states, accessibility) · Guidelines: free sections for the combinations (for Colors: surfaces, text on backgrounds, brand surfaces), then Light and Dark, do and don't, related · Tokens: every group as a table (Light, Dark, token, Light → Dark, usage) · Code: CSS, Tailwind, JavaScript | All token values and contrast pairs |
 | Rules (a foundation without tokens: Accessibility, Content, Long content) | One page: Principles · the rules under the names of their topics · Testing · Related | Related pages, the numbers of the installed version |
-| Guide | Goal · Steps · Examples · Pitfalls · Related | Versions, commands |
+| Guide | Goal · Steps · Examples · Pitfalls · What to check (not in every guide) · Related | Versions, commands |
 | Reference | Facts to look up, such as Versioning & support: Overview · free sections · Pitfalls · Related | Versions, status |
 
 Site pages (Home, Create, Colors) have their own fixed layouts. The Changelog reads the changelogs of both packages, so nothing is written twice.
@@ -256,7 +256,7 @@ Server stack, the same as Storybook today: GitHub Actions builds a Docker image 
 | Docs | design.med-o.de | Merge to main in medo-docs | One preview URL per pull request |
 | Storybook | storybook.med-o.de | Merge to main in medo-design_system (today's workflow, new domain) | As today |
 
-Moving Storybook off design.med-o.de breaks shared links like `design.med-o.de/?path=/docs/components-actions-button--docs`. The docs home page reads `?path=` and forwards to the matching new page, or to storybook.med-o.de when there is none. A 301 is not possible for a query string on a static host, so a small script does it.
+Moving Storybook off design.med-o.de breaks shared links like `design.med-o.de/?path=/docs/components-actions-button--docs`. The plan was a small script on Home that reads `?path=` and forwards to the matching page. It is not built: such a link opens Home.
 
 Operations:
 

@@ -73,7 +73,7 @@ A ring of a Meter is 48, 72 or 96 px. Its bar is 8 px high, in `sm` 4 px.
 | Number and the area below | 12 px | `space-3` |
 | Stats of a group | 24 px with a line between | `space-6` |
 
-- Tiles stand in a Grid, so they are equally wide. Plain Stats that belong together stand in a Stat Group, with lines between them.
+- Tiles go in a Grid, so they are equally wide. Plain Stats that belong together go in a Stat Group, with lines between them.
 - A group has five Stats at most. With three or more it breaks into two columns in a narrow place, then into one.
 - Numbers use tabular figures, so numbers below each other line up.
 
@@ -103,7 +103,7 @@ A ring of a Meter is 48, 72 or 96 px. Its bar is 8 px high, in `sm` 4 px.
   <Variant title="Down is good" body="Set the tone when a falling number is good news, as with returns."><Stat label="Returns" value={18} change="-4" trend="down" tone="positive" comparison="from last week" /></Variant>
   <Variant title="Compact rows" body="Label and number on one line, for several numbers in little room."><StatRows /></Variant>
   <Variant title="Number first" body="The number above the label, for a page that shows off a number."><Stat label="Parcels delivered on time" value={0.984} formatOptions={{ style: 'percent', maximumFractionDigits: 1 }} order="value-first" size="lg" /></Variant>
-  <Variant title="Meter" body="A value in a known range. The numbers behind it stand below."><StatWide><Meter label="Storage used" value={64} description="6.4 of 10 GB" /></StatWide></Variant>
+  <Variant title="Meter" body="A value in a known range. The numbers behind it are below."><StatWide><Meter label="Storage used" value={64} description="6.4 of 10 GB" /></StatWide></Variant>
   <Variant title="Meter as a ring" body="For a tile, or beside a Stat."><Meter shape="ring" label="Goal reached" value={72} /></Variant>
   <Variant title="Sparkline" body="A small picture of how a number moved, as a line or as bars."><StatSparklines /></Variant>
 </Variants>

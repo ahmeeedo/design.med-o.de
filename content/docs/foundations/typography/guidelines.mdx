@@ -1,5 +1,6 @@
 ---
 tab: guidelines
+excerpt: Which text style to use for headings, running text, small text and numbers, and in which color.
 ---
 
 ## Choosing a style
@@ -63,16 +64,16 @@ Text outside components (a caption, a category line, secondary text) takes its c
 
 ## Numbers
 
-Numbers that change or stand in columns use tabular figures, so they do not jump while they count and their digits line up. Table, Pagination, Progress, Slider, Upload and the counts in Badge set them already.
+Numbers that change or are in columns use tabular figures, so they do not jump while they count and their digits line up. Table, Pagination, Progress, Slider, Upload and the counts in Badge set them already.
 
 - In your own layouts set `font-variant-numeric: tabular-nums` (Tailwind: `tabular-nums`).
 - In tables, numbers align to the end: `align="end"` or the class `medo-table__cell--number`.
 
 ## Light and Dark
 
-Text styles do not change with the theme; only the text colors do. Size, weight and line height stay the same in Light and Dark, so a screen keeps its layout when the theme switches.
+Text styles do not change with the mode; only the text colors do. Size, weight and line height stay the same in Light and Dark, so a screen keeps its layout when the mode switches.
 
-- Check text in both themes before handoff, especially secondary text on brand surfaces.
+- Check text in both modes before handoff, especially secondary text on brand surfaces.
 - Don’t make text bolder or larger in Dark to make up for contrast. Change a color token instead (see the Theming guide).
 
 ## Do and don’t

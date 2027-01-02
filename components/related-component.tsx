@@ -37,7 +37,7 @@ export async function RelatedComponent({ component, title, subtitle }: RelatedCo
 }
 
 /** Names in the rules that are a part of a page with another title. */
-const PARTS: Record<string, string> = { 'Button Group': 'button', 'Toggle Button Group': 'toggle-button', Skeleton: 'progress', Spinner: 'progress', Image: 'image-and-media' };
+const PARTS: Record<string, string> = { 'Button Group': 'button', 'Toggle Button Group': 'toggle-button', Skeleton: 'progress', Spinner: 'progress', Image: 'image-and-media', 'Bar List': 'statistics', Meter: 'statistics', 'List Row': 'list-view' };
 
 let names: Promise<Map<string, string>> | undefined;
 /** Every name a rule may use, with the page it leads to. */

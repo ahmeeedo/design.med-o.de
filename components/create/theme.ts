@@ -1,5 +1,5 @@
 /**
- * A theme of Create: five choices that stand for a few token values. A theme color replaces the steps of
+ * A theme of Create: five choices that stand for a few token values. A brand color replaces the steps of
  * color-primary, a base color the steps of color-neutral, and each step keeps the luminance of the step it replaces.
  * So every pair of text and background the design system checks holds for every choice: theme-colors.ts works the
  * colors out at build time and stops the build if one pair fails. A theme people made on /colors comes with its own
@@ -17,13 +17,13 @@ export interface Theme {
   radius: string;
   heading: string;
   font: string;
-  /** A theme from /colors. It brings the theme color and the base color, and the choices above rest. */
+  /** A theme from /colors. It brings the brand color and the base color, and the choices above rest. */
   own?: SavedTheme;
 }
 
 export const DEFAULT: Theme = { brand: 'green', gray: 'slate', radius: 'default', heading: 'dm-sans', font: 'dm-sans' };
 
-/** The theme colors by hue and chroma (OKLCH). The first one is the color of med.o as the tokens have it. */
+/** The brand colors by hue and chroma (OKLCH). The first one is the color of med.o as the tokens have it. */
 export const BRANDS = [
   { id: 'green', name: 'Green' },
   { id: 'blue', name: 'Blue', hue: 258, chroma: 0.2 },
@@ -33,7 +33,7 @@ export const BRANDS = [
   { id: 'graphite', name: 'Graphite', hue: 262, chroma: 0.03 },
 ];
 
-/** The base colors. Slate is the gray of med.o; Tinted takes the hue of the theme color. */
+/** The base colors. Slate is the gray of med.o; Tinted takes the hue of the brand color. */
 export const GRAYS = [
   { id: 'slate', name: 'Slate' },
   { id: 'gray', name: 'Gray' },
@@ -60,7 +60,7 @@ export const FONTS = [
   { id: 'system', name: 'System font', stack: 'system-ui, sans-serif' },
 ];
 
-/** What the build worked out: per theme color its steps and, per base color, the steps of the gray beside it. */
+/** What the build worked out: per brand color its steps and, per base color, the steps of the gray beside it. */
 export interface Colors {
   /** How many pairs of text and background the design system checks. Each holds for every choice, in Light and Dark. */
   pairs: number;
@@ -81,7 +81,7 @@ export const known = (theme: Partial<Theme>): Theme => ({
 
 /** The steps med.o has, which the colors of an own theme start from. */
 const scales = (colors: Colors): Scales => ({ primary: colors.brands[DEFAULT.brand].ramp, neutral: colors.brands[DEFAULT.brand].grays[DEFAULT.gray] });
-/** The steps of the theme color and of the base color. */
+/** The steps of the brand color and of the base color. */
 export function stepsOf(theme: Theme, colors: Colors) {
   const brand = colors.brands[theme.brand];
   return theme.own ? { ramp: brandSteps(theme.own.brand, scales(colors)), gray: graySteps(theme.own, scales(colors)) } : { ramp: brand.ramp, gray: brand.grays[theme.gray] };

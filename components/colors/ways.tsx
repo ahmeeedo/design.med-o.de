@@ -1,7 +1,7 @@
 /** Our recommendations for a color that does not pass, as cards to choose from. Each shows its own colors. */
 'use client';
 
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { Check } from 'lucide-react';
 import { Badge, ChoiceCard, RadioGroup } from '@med-o/ui';
 import type { Way } from './advice';
@@ -47,7 +47,8 @@ function Peek({ kind, choice, rules }: { kind: Kind; choice: Choice; rules: Rule
   );
 }
 
-export function Ways({ kind, label, ways, rules, value, onChange }: { kind: Kind; label: string; ways: Way[]; rules: Rules; value: string | null; onChange: (id: string) => void }) {
+/** Drawn again only for other ways or another choice, not for every key that is typed beside it. */
+export const Ways = memo(function Ways({ kind, label, ways, rules, value, onChange }: { kind: Kind; label: string; ways: Way[]; rules: Rules; value: string | null; onChange: (id: string) => void }) {
   return (
     <RadioGroup aria-label={label} value={value} onChange={onChange} className={styles.ways}>
       {ways.map((way, i) => (
@@ -68,4 +69,4 @@ export function Ways({ kind, label, ways, rules, value, onChange }: { kind: Kind
       ))}
     </RadioGroup>
   );
-}
+});

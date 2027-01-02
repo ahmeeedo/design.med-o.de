@@ -49,6 +49,14 @@ for (const [, selectors, body] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(
 }
 
 const { groups, contrast } = await getTokenDocs();
+const { higherContrast } = JSON.parse(readFileSync(`${ROOT}node_modules/@med-o/design-tokens/dist/docs/contrast.json`, 'utf8'));
+/* The colors that take their value from a step of the brand color, also over another token: action-control follows action-primary. */
+const colorTokens = new Map(groups.flatMap((group) => group.tokens).filter((token) => token.type === 'color').map((token) => [token.name, token]));
+const followsBrand = (name) => {
+  const { ref } = colorTokens.get(name) ?? {};
+  return ref !== undefined && (/^primary-\d+$/.test(ref) || followsBrand(ref));
+};
+
 const releases = (await getReleases()).filter((r) => r.package === '@med-o/ui');
 const minors = releases.filter((r) => r.kind === 'Minor');
 const breaking = releases.filter((r) => r.entries.some((e) => e.breaking));
@@ -82,7 +90,13 @@ const facts = {
   textStyles: [...styles].filter((name) => !name.startsWith('.medo-text-avatar-')).length,
   textColors: colors.size,
   themedColors: groups.flatMap((group) => group.tokens).filter((token) => token.type === 'color' && token.dark !== token.light).length,
+  brandTokens: [...colorTokens.keys()].filter((name) => !/^primary-\d+$/.test(name) && followsBrand(name)).length,
   contrastPairs: contrast.groups.reduce((sum, group) => sum + group.pairs.length, 0),
+  // The lowest contrast on content surfaces with “Increase contrast” in the system.
+  moreTextLight: higherContrast.light.textSecondary,
+  moreTextDark: higherContrast.dark.textSecondary,
+  moreBorderLight: higherContrast.light.borderDefault,
+  moreBorderDark: higherContrast.dark.borderDefault,
   releases: releases.length,
   minorReleases: minors.length,
   patchReleases: releases.length - minors.length,

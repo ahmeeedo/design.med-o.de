@@ -23,10 +23,10 @@ Change the name and press “All settings” without saving. Then save it and tr
 | --- | --- |
 | Several fields that belong together, such as a profile | Save them with one button. |
 | One setting that is on or off | Use a Switch. It is saved at once, and a Toast confirms it. |
-| A long text or a drawing people work on for hours | Save by itself every few seconds and say so: “Saved at 10:24”. |
+| A long text or a drawing people work on for hours | Save automatically every few seconds and say so: “Saved at 10:24”. |
 | A few fields in a Dialog | Save with the button of the Dialog. It asks about lost changes itself. |
 
-Don’t mix the first two in one group. If a switch stands between fields with a save button, nobody knows whether it already counts. Give each group a Card of its own.
+Don’t mix the first two in one group. If a switch sits between fields with a save button, nobody knows whether it already counts. Give each group a Card of its own.
 
 ## Building it
 
@@ -87,7 +87,7 @@ export function useUnsavedWarning(isChanged: boolean) {
 ## Accessibility
 
 <List type="check" size="md">
-  <ListItem>The Badge stands in an element with `role="status"`, so screen readers hear when something changes.</ListItem>
+  <ListItem>The Badge is in an element with `role="status"`, so screen readers hear when something changes.</ListItem>
   <ListItem>In the question, the focus starts on “Keep editing”. An Enter by accident loses nothing.</ListItem>
   <ListItem>After saving, the focus stays on the button. People can go on from there.</ListItem>
 </List>
@@ -105,7 +105,7 @@ export function useUnsavedWarning(isChanged: boolean) {
       'Ask when nothing has changed. The question loses its meaning.',
       'Write “Everything is saved” below every button. People read it and wonder why.',
       'Move people to another page after saving. They may want to change more.',
-      'Save by itself without saying so. People look for the button.',
+      'Save automatically without saying so. People look for the button.',
     ],
   }}
 />

@@ -7,11 +7,14 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Written by scripts/page-dates.mjs, scripts/example-pictures.mjs, scripts/facts.mjs, scripts/previews.mjs and scripts/example-code.mjs before every build
+# Written by scripts/page-dates.mjs, scripts/example-pictures.mjs, scripts/facts.mjs, scripts/previews.mjs, scripts/example-code.mjs, scripts/playground-code.mjs and scripts/overlay-pictures.mjs before every build
 generated/
 public/example-code/
 public/example-pictures/
 public/playground-pictures/
+# Written by scripts/markdown.mjs in every build
+public/docs/
+public/llms.txt
 
 # Playwright
 test-results/

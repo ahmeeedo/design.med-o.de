@@ -17,7 +17,7 @@ export function ResourcesMenu({ className }: { className?: string }) {
       isOpen={isOpen && Popover !== null}
       onOpenChange={(open) => {
         setIsOpen(open);
-        load();
+        void load();
       }}
     >
       <IconButton

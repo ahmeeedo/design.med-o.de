@@ -49,7 +49,7 @@
   gap: var(--medo-space-2);
 }
 
-/* The steps of the theme color, lightest first: a strip to look at, not a palette to pick from. */
+/* The steps of the brand color, lightest first: a strip to look at, not a palette to pick from. */
 .ramp {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
@@ -223,6 +223,13 @@
   /* The preview tells how high it is (preview.tsx). Until then it takes a screen. */
   .frame {
     block-size: var(--preview-height, 100dvh);
+  }
+}
+
+/* On the narrowest phones two buttons side by side would cut their words off. */
+@media (max-width: 22.4375em) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

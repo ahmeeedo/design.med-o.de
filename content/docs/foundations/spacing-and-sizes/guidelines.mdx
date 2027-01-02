@@ -1,5 +1,6 @@
 ---
 tab: guidelines
+excerpt: Which spacing rule fits, how much room a component has inside, and which size, radius and page width to take.
 ---
 
 ## Choosing a rule
@@ -44,7 +45,7 @@ Use md for controls unless the area asks for another size. All controls of one r
 | md | `size-control-md` | The default in forms, dialogs and pages. |
 | lg | `size-control-lg` | Every control on a phone, tablets, and a page’s main call to action. |
 
-- On a phone every control takes lg by itself, whatever size it has. More is under [Mobile](/docs/foundations/mobile).
+- On a phone every control takes lg automatically, whatever size it has. More is under [Mobile](/docs/foundations/mobile).
 - Icons follow the control: `size-icon-sm` in sm and md buttons with a label, `size-icon-md` in lg. An Icon Button takes the icon of its own size.
 
 ## Radius by element
@@ -73,10 +74,10 @@ Choose the narrowest container that holds the content. Long lines are hard to re
 
 ## Light and Dark
 
-Spacing and sizes are the same in Light and Dark: no space, size, radius or layout token changes with the theme.
+Spacing and sizes are the same in Light and Dark: no space, size, radius or layout token changes with the mode.
 
-- Design the spacing once; it holds in both themes and with “Increase contrast”.
-- Separate areas with a [Divider](/docs/components/divider), a surface or a border, not with extra space in one theme.
+- Design the spacing once; it holds in both modes and with “Increase contrast”.
+- Separate areas with a [Divider](/docs/components/divider), a surface or a border, not with extra space in one mode.
 - In forced colors mode, borders stay and shadows disappear; keep the gaps, because they carry the grouping there too.
 
 ## Do and don’t

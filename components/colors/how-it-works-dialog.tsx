@@ -16,7 +16,7 @@ export function HowItWorksDialog({ checks, isOpen, onOpenChange }: { checks: num
       <div className="medo-prose">
         <h3>Create a theme</h3>
         <ol>
-          <li>Enter your theme color, the color of your brand. Choose a base color, the gray for text, lines and backgrounds.</li>
+          <li>Enter your brand color, then choose a base color, the gray for text, lines and backgrounds.</li>
           <li>See at once whether your colors pass.</li>
           <li>If they do not, choose one of our recommendations. Most of them keep your color and change what stands on it.</li>
           <li>Look at the result in Light and Dark, also through the eyes of people who are color blind.</li>

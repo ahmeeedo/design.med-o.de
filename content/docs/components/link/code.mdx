@@ -73,7 +73,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
 - Always set `href`. Without it there is no real link, so nobody can open it in a new tab or copy its address.
 - For another website, set `external` and `target="_blank"` together. `external` only shows the icon.
-- With `target="_blank"` the link gets the hidden text and `rel="noopener noreferrer"` by itself.
+- With `target="_blank"` the link gets the hidden text and `rel="noopener noreferrer"` automatically.
 - Set `newTabLabel` only for another wording. The built-in text follows the language of the `I18nProvider`.
 - Wrap your app in `RouterProvider` once. Without it, every link inside the app loads the whole page again.
 

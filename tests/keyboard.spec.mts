@@ -588,4 +588,113 @@ test.describe('search results', () => {
     await expect(page.locator('#install-the-packages')).toBeFocused();
     await expect(page.locator('#install-the-packages')).toBeInViewport();
   });
+
+  // The search is a script of its own, and the first time it takes a moment: what is typed meanwhile waits for the field.
+  test('the first letters are not lost while the search opens for the first time', async ({ page }) => {
+    await page.route('**/_next/static/chunks/**', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      await route.continue();
+    });
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('toxoltip', { delay: 20 });
+    await expect(page.getByRole('searchbox', { name: 'Search the docs' })).toBeFocused();
+    await expect(page.getByRole('searchbox', { name: 'Search the docs' })).toHaveValue('toxoltip');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('Backspace');
+    await page.keyboard.type('oltip');
+    await expect(searchResults(page).first()).toContainText('Tooltip');
+    await expectActiveOption(page, (await searchResults(page).first().getAttribute('id'))!);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/docs/components/tooltip');
+  });
+
+  test('a slip of the finger finds the page, and a word that only looks like a name keeps its results', async ({ page }) => {
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    expect((await results(page, 'buton'))[0]).toBe('/docs/components/button');
+    expect((await results(page, 'color cheker'))[0]).toBe('/colors');
+  });
+
+  test('the tools of the site are found by their names and by what people want to do, each once', async ({ page }) => {
+    await open(page, '/');
+    await page.keyboard.press('Control+k');
+    expect((await results(page, 'create'))[0]).toBe('/create');
+    expect((await results(page, 'color checker'))[0]).toBe('/colors');
+    expect((await results(page, 'contrast checker'))[0]).toBe('/colors/contrast');
+    for (const query of ['theme', 'brand color', 'my color']) expect(await results(page, query), query).toEqual(expect.arrayContaining(['/create', '/colors']));
+    expect(await results(page, 'contrast')).toEqual(expect.arrayContaining(['/colors', '/colors/contrast']));
+    for (const query of ['color checker', 'contrast', 'theme']) {
+      await results(page, query);
+      const texts = await searchResults(page).allTextContents();
+      expect(new Set(texts).size, query).toBe(texts.length);
+    }
+  });
+
+  test('the browser’s Back closes the search, and it opens empty again', async ({ page }) => {
+    await open(page, '/docs/components/button');
+    await inHeader(page, 'link', 'Colors').click();
+    await page.waitForURL('/colors');
+    await page.keyboard.press('Control+k');
+    await results(page, 'button');
+    await page.goBack();
+    await page.waitForURL('/docs/components/button');
+    await expect(searchDialog(page)).toBeHidden();
+    await page.keyboard.press('Control+k');
+    await expect(page.getByRole('searchbox', { name: 'Search the docs' })).toHaveValue('');
+  });
+});
+
+/* A page that stays open while a new release goes online: the scripts it has not loaded yet are gone from the server. */
+test.describe('an open page after a release', () => {
+  /** Every script the HTML of the page does not name is gone, until `back()` or, with `untilReload`, the next load. */
+  async function release(page: Page, path: string, { untilReload }: { untilReload: boolean }) {
+    const html = await (await page.request.get(path)).text();
+    let gone = true;
+    let loads = 0;
+    await page.route('**/_next/static/chunks/**', (route) => (gone && !html.includes(new URL(route.request().url()).pathname) ? route.fulfill({ status: 404, body: '' }) : route.continue()));
+    page.on('load', () => {
+      loads += 1;
+      if (untilReload && loads === 2) gone = false;
+    });
+    return { loads: () => loads };
+  }
+
+  for (const name of ['Menu', 'Search']) {
+    test(`${name} loads the page again once, and then it opens`, async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      const { loads } = await release(page, '/colors', { untilReload: true });
+      await open(page, '/colors');
+      const button = page.getByRole('navigation', { name: 'Quick access' }).getByRole('button', { name });
+      await button.click();
+      await expect.poll(loads).toBe(2);
+      await expect(page.getByRole('heading', { name: 'Color checker', level: 1 })).toBeVisible();
+      await expect.poll(() => button.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactFiber')))).toBe(true);
+      await button.click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+    });
+  }
+
+  test('when loading again does not help, the page stays as it is and does not load in a loop', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    const { loads } = await release(page, '/colors', { untilReload: false });
+    await open(page, '/colors');
+    const button = page.getByRole('navigation', { name: 'Quick access' }).getByRole('button', { name: 'Menu' });
+    await button.click();
+    await expect.poll(loads).toBe(2);
+    await expect.poll(() => button.evaluate((el) => Object.keys(el).some((key) => key.startsWith('__reactFiber')))).toBe(true);
+    await button.click();
+    await page.waitForTimeout(1000);
+    expect(loads()).toBe(2);
+    await expect(page.getByRole('heading', { name: 'Color checker', level: 1 })).toBeVisible();
+  });
+
+  // The examples of Home are a script of their own, which the page cannot do without.
+  test('a part of a page that stays away gives the error page of the site, below its header', async ({ page }) => {
+    const { loads } = await release(page, '/', { untilReload: false });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'This page did not load' })).toBeVisible();
+    expect(loads()).toBe(2);
+    await expect(inHeader(page, 'link', 'Docs')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Load again' })).toBeVisible();
+  });
 });

@@ -4,7 +4,7 @@ excerpt: What the components do for WCAG 2.2 AA, how it is checked, and what sta
 type: rules
 area: foundations
 order: 7
-related: [/docs/guides/screen-reader-testing, /docs/foundations/colors, /docs/foundations/content, /docs/components/button]
+related: [/docs/guides/screen-reader-testing, /docs/guides/testing, /docs/foundations/colors, /docs/foundations/content, /docs/components/button]
 keywords: [a11y, WCAG, screen reader, contrast, keyboard]
 ---
 
@@ -91,7 +91,7 @@ Automatic checks run on every pull request and every push to main, and the relea
 | Interaction tests | Play functions test keyboard, focus and pointer. Every story runs in Chromium, WebKit (Safari) and Firefox. |
 | German | The stories of forms, dates, numbers and uploads run once more in de-DE: built-in texts, formats and long words. |
 | Text contrast | Every allowed text and background pair reaches 4.5 : 1 in Light and Dark, also with higher contrast. The token build fails otherwise; the pairs are under [Colors](/docs/foundations/colors/guidelines). |
-| Visual check | One screenshot per docs story and theme, in Chromium, catches a lost focus ring or a changed contrast. |
+| Visual check | One screenshot per docs story and mode, in Chromium, catches a lost focus ring or a changed contrast. |
 | Screen readers | A manual test per component with NVDA, VoiceOver and TalkBack. The steps and results are on each component’s Accessibility tab. |
 
 How to run a screen reader test and report the result is in [Screen reader testing](/docs/guides/screen-reader-testing). Which components have passed is their status, explained in [Versioning & support](/docs/guides/versioning-and-support).

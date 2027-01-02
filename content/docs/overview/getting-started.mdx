@@ -145,13 +145,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 - The providers file starts with `'use client'`, because React context needs a client component.
 - `RouterProvider` lets links and menus of `@med-o/ui` navigate with the Next.js router instead of loading the whole page. In Vite, add it with the `navigate` function of your router once you have one.
 - `viewportFit: 'cover'` lets the components leave room for the home bar of a phone. In Vite, add `viewport-fit=cover` to the viewport line in `index.html`. All rules for phones are under [Mobile](/docs/foundations/mobile).
-- Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it. In Vite it stands in `index.html`.
+- Set the same language on `<html lang="en">`. The provider does not write it, and screen readers choose their voice from it. In Vite it is in `index.html`.
 
 `@med-o/ui` ships its built-in texts in English and German. [Languages](/docs/guides/languages) shows how to switch to German, add another language or replace a single text.
 
 ## Build a first screen
 
-A first screen is a form with one Text Field and one Button, laid out by Container and Stack. It checks what the server answers and confirms the result with a Toast.
+A first screen is a form with one Text Field and one Button, laid out by Container and Stack. It checks the address, and a Toast confirms the result.
 
 <CodeTabs label="Build tool">
 
@@ -159,30 +159,28 @@ A first screen is a form with one Text Field and one Button, laid out by Contain
 // app/sign-up/page.tsx
 'use client';
 
-import { Button, ButtonGroup, Container, FieldErrors, Form, Stack, TextField, toast } from '@med-o/ui';
-
-async function signUp(data: FormData) {
-  const response = await fetch('/api/sign-up', { method: 'POST', body: data });
-  // A problem with one field shows at that field.
-  if (response.status === 409) throw new FieldErrors({ email: 'Already registered. Sign in instead.' });
-  // Any other failure shows the built-in message above the fields. The input stays.
-  if (!response.ok) throw new Error(`Sign-up failed with ${response.status}`);
-  toast('Account created');
-}
+import { Button, ButtonGroup, Container, Stack, TextField, toast } from '@med-o/ui';
 
 export default function SignUpPage() {
   return (
     <Container as="main" size="prose">
       <Stack>
         <h1 className="medo-text-heading-lg">Sign up</h1>
-        <Form onSave={signUp}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const email = new FormData(event.currentTarget).get('email');
+            // Here your app sends the address to its server.
+            toast(`We sent a link to ${email}`);
+          }}
+        >
           <Stack gap="fields">
             <TextField name="email" label="Email" type="email" isRequired />
             <ButtonGroup context="content">
               <Button type="submit">Create account</Button>
             </ButtonGroup>
           </Stack>
-        </Form>
+        </form>
       </Stack>
     </Container>
   );
@@ -191,30 +189,28 @@ export default function SignUpPage() {
 
 ```tsx title="Vite" lineNumbers
 // src/App.tsx
-import { Button, ButtonGroup, Container, FieldErrors, Form, Stack, TextField, toast } from '@med-o/ui';
-
-async function signUp(data: FormData) {
-  const response = await fetch('/api/sign-up', { method: 'POST', body: data });
-  // A problem with one field shows at that field.
-  if (response.status === 409) throw new FieldErrors({ email: 'Already registered. Sign in instead.' });
-  // Any other failure shows the built-in message above the fields. The input stays.
-  if (!response.ok) throw new Error(`Sign-up failed with ${response.status}`);
-  toast('Account created');
-}
+import { Button, ButtonGroup, Container, Stack, TextField, toast } from '@med-o/ui';
 
 export default function App() {
   return (
     <Container as="main" size="prose">
       <Stack>
         <h1 className="medo-text-heading-lg">Sign up</h1>
-        <Form onSave={signUp}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const email = new FormData(event.currentTarget).get('email');
+            // Here your app sends the address to its server.
+            toast(`We sent a link to ${email}`);
+          }}
+        >
           <Stack gap="fields">
             <TextField name="email" label="Email" type="email" isRequired />
             <ButtonGroup context="content">
               <Button type="submit">Create account</Button>
             </ButtonGroup>
           </Stack>
-        </Form>
+        </form>
       </Stack>
     </Container>
   );
@@ -223,27 +219,34 @@ export default function App() {
 
 </CodeTabs>
 
-In Next.js, open `/sign-up`. The address `/api/sign-up` stands for your own server: until it exists, the form shows “Could not save. Your input is kept. Try again.”
+In Next.js, open `/sign-up`. Press “Create account” while the field is empty, and the error appears below it. Enter an address and press again, and the Toast appears.
 
-- `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule (`content` by default, `fields` between form fields) so you choose no pixel value.
-- `Form` checks the fields on submit, shows each error at its field and moves the focus to the first one. The texts for a missing or wrong entry are built in.
-- `onSave` runs only when every field is valid. While its promise runs, the submit Button shows the pending state by itself. When the promise fails, the form says so.
+- `Container` limits the width, 680 px with `size="prose"`, and adds the page margin. `Stack` spaces its children with a spacing rule (`content` by default, `fields` between form fields), so you choose no pixel value.
+- `TextField` checks itself when the form is sent, with built-in texts for a missing or wrong entry. The focus goes to the first field with an error, and `onSubmit` runs only when every field is valid.
 - `ButtonGroup` with `context="content"` keeps the button at the start, in line with the fields.
 - The props follow React Aria: `onPress` instead of `onClick`, `isRequired` and `isDisabled` instead of `required` and `disabled`.
-- `'use client'` is needed in the Next.js App Router, because the page passes a function to `Form`. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript.
+- `'use client'` is needed in the Next.js App Router, because the page handles an event. `Container`, `Stack`, `Grid`, `Badge` and `Code` also render in server components, without JavaScript.
+
+When the form talks to a server, the [Form](/docs/components/form) component does the rest: it shows that it is saving, puts errors from the server at their fields and keeps what people typed when saving fails. It is Experimental, so its API can still change in a minor release. The components of this first screen are Beta or Stable: [Component status](/docs/overview/component-status) says what that means.
 
 Every component has its own page with its rules and examples: start with [Button](/docs/components/button), [Text Field](/docs/components/text-field), [Container](/docs/components/container) and [Stack](/docs/components/stack). The [Form](/docs/patterns/form) pattern shows validation, loading and errors in detail.
 
 ## Light and Dark
 
-Light and Dark need no setup: the tokens follow the system setting as soon as you import them. `data-theme` on `<html>` forces one theme for the whole page.
+Light and Dark need no setup: the tokens follow the system setting as soon as you import them. `data-theme` on `<html>` forces one mode for the whole page.
 
 ```html title="index.html"
 <!-- "light", "dark", or no attribute to follow the system -->
 <html lang="en" data-theme="dark">
 ```
 
-Each theme also sets `color-scheme`, so scrollbars and native form controls switch with it. [Theming](/docs/guides/theming) has a theme switch that remembers the choice, the script that avoids a flash on load, and how to set your own brand color.
+Each mode also sets `color-scheme`, so scrollbars and native form controls switch with it. [Theming](/docs/guides/theming) has a switch that remembers the choice, and the script that avoids a flash on load.
+
+## Your own colors
+
+The components come in the green of med.o. The [Color checker](/colors) makes a theme from your brand color and tells you whether people can read it. In [Create](/create) you see the components in it, choose the font and the corners, and copy the code.
+
+Save the code as `theme.css` and import it in your CSS file, after the tokens. [Theming](/docs/guides/theming) shows the lines and what follows your color.
 
 ## With Tailwind CSS
 
@@ -285,7 +288,7 @@ Then this is the whole CSS file:
 
 - Leave out `typography.css` and `base.css`. The text styles are utilities, `text-heading-lg` instead of `medo-text-heading-lg`, and Tailwind’s preflight resets the page.
 - Give `<body>` the page colors yourself, `className="bg-surface-canvas text-text-primary"`, because the preflight sets no background or text color.
-- The theme replaces Tailwind’s own colors, text sizes, shadows, radii and widths, so `bg-white` creates no CSS. Use the token names, such as `bg-surface-default`.
+- The Tailwind theme replaces Tailwind’s own colors, text sizes, shadows, radii and widths, so `bg-white` creates no CSS. Use the token names, such as `bg-surface-default`.
 - Utilities win over the component styles, because `@med-o/ui` orders its cascade layers as Tailwind v4 does. Use them for the layout around a component, not to restyle it.
 
 [Styling](/docs/guides/styling) lists the classes and what replaces each Tailwind default.
@@ -308,9 +311,12 @@ Your app loads only what it imports. These are the sizes in a production build, 
 
 These pages go deeper, in the order you are likely to need them.
 
+- [Your brand in 10 minutes](/docs/guides/your-brand): your color, your fonts and the code for both.
+- [In an existing app](/docs/guides/existing-app): med.o next to the styles you have, one screen at a time.
 - [Styling](/docs/guides/styling): your own screens with the tokens, in plain CSS or Tailwind.
-- [Theming](/docs/guides/theming): a theme switch and your brand on top of the tokens.
+- [Theming](/docs/guides/theming): a switch for Light and Dark, and your brand on top of the tokens.
 - [Languages](/docs/guides/languages): German, other languages and your own texts.
+- [Testing](/docs/guides/testing): your tests with the components, in a terminal and in a browser.
 - [Typography](/docs/foundations/typography): the text styles and when to use each.
 - [Settings](/docs/patterns/settings), [Orders](/docs/patterns/orders) and the other [patterns](/docs/patterns): whole screens built from the components, with their code.
 - [Versioning & support](/docs/guides/versioning-and-support): what an update may change, the browsers and the status of each component.

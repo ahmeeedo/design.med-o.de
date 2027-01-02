@@ -15,13 +15,11 @@
  * (components/mdx/components.tsx) turns the manifest into these controls and shows the choices and switches; free
  * text, numbers and objects stay in Storybook.
  *
- * The code block is the library's CodeBlock with the JSX for the current values: the props that differ from the
- * default, in the order of the controls. It is written here, token by token, in the roles the library's highlighter
- * gives to JSX, so no highlighting code reaches the browser. A line below says that defaults are left out, because
- * otherwise a missing prop looks like a mistake (Tooltip: no `placement` for Top). A composition (a stage) shows the component with its
- * props and "…" for its content, or without content when it takes none (`<NumberField />`); the Code tab has the whole
- * examples. A function has no JSX, so its Playground shows no code (toast()).
- *
+ * The code block is the library's CodeBlock with the code for the current settings, ready to paste: the imports, and the
+ * component with real content and the props that differ from the default. The build prepares it from a sample of the page
+ * (components/playground-samples.tsx), and playground-code.ts puts it together here, so no highlighting code reaches the
+ * browser. A line below says that defaults are left out, because otherwise a missing prop looks like a mistake
+ * (Tooltip: no `placement` for Top).
  * The component comes from the page's route (components/component-route.tsx) as a client reference, so this file
  * imports none and a page ships only its own component. The settings live in the query of the URL (`?variant=ghost`),
  * only the ones that differ from the default: a link shows somebody else the same state, and a reload keeps it. The
@@ -48,7 +46,6 @@
 'use client';
 
 import { useId, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
-import dynamic from 'next/dynamic';
 import { DialogTrigger } from 'react-aria-components';
 import { ArrowRight, Plus, SlidersHorizontal } from 'lucide-react';
 import {
@@ -59,17 +56,17 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   useMediaQuery,
-  type CodeToken,
-  type CodeTokens,
 } from '@med-o/ui';
 import { ExampleSandbox } from './example-sandbox';
+import { useOnDemand } from './on-demand';
+import { playgroundCode, type PlaygroundCode } from './playground-code';
 import { PlaygroundPicture, type OverlayPictures } from './playground-picture';
 import { needsSelect } from './playground-choice';
 import type { ChoiceSelectProps } from './playground-select';
 import styles from './playground.module.css';
 
 /** Loaded with the first press: the Popover, the Bottom Sheet and the Switch are not on the page before. */
-const PlaygroundSettings = dynamic(() => import('./playground-settings').then((module) => module.PlaygroundSettings), { ssr: false });
+const loadSettings = () => import('./playground-settings').then((module) => module.PlaygroundSettings);
 
 /**
  * When a control applies, in the form of Storybook's argTypes `if`, so a route copies it from the story: the value of
@@ -89,8 +86,6 @@ export type PlaygroundControl = (
       optionLabels: string[];
       default: string;
       mapping?: Record<string, string>;
-      /** How the code writes it, when the option is not the value of the prop: codeOf in mdx/components.tsx. */
-      code?: 'slot' | 'mapped';
       /** Every option is a number (page size 10, 25, 50): the prop gets a number, not its text. */
       numeric?: true;
     }
@@ -105,12 +100,11 @@ export type PlaygroundControl = (
 ) & { when?: PlaygroundCondition };
 export type ChoiceControl = Extract<PlaygroundControl, { kind: 'choice' }>;
 
-/** What a mapped option passes to the prop it maps to (icon: start → startIcon), and how the code names it. */
+/** What a mapped option passes to the prop it maps to (icon: start → startIcon). */
 const MAPPED: Record<string, ReactNode> = {
   startIcon: <Plus />,
   endIcon: <ArrowRight />,
 };
-const MAPPED_NAME: Record<string, string> = { startIcon: 'Plus', endIcon: 'ArrowRight' };
 
 type Values = Record<string, string | boolean>;
 
@@ -221,58 +215,11 @@ const AT_TOP = 24;
 /** Longer than the page takes to move the Playground to the top of the window. */
 const SETTLED = 600;
 
-/** One line up to this length; longer code puts each prop on its own line. */
-const LINE = 72;
-
-/**
- * The JSX for the current values, as text and as tokens in the roles the library's highlighter gives to JSX (tag
- * names constant, prop names function, "=" keyword, text values string, numbers and true/false constant).
- */
-function codeFor(tag: string, content: string | undefined, controls: PlaygroundControl[], values: Values): { code: string; tokens: CodeTokens } {
-  const props: CodeToken[][] = [];
-  for (const control of controls) {
-    const value = values[control.name];
-    if (value === control.default || (control.kind === 'choice' && control.code && value === 'none') || control.name === 'children') continue;
-    const name = (prop: string): CodeToken => ({ content: prop, role: 'function' });
-    const equals: CodeToken = { content: '=', role: 'keyword' };
-    if (control.kind === 'boolean') {
-      props.push(value ? [name(control.name)] : [name(control.name), equals, { content: '{' }, { content: 'false', role: 'constant' }, { content: '}' }]);
-    } else if (control.code === 'slot') {
-      props.push([name(control.name), equals, { content: '{…}' }]);
-    } else if (control.code === 'mapped') {
-      const text = control.mapping?.[String(value)];
-      // A picture written into the page as data is no code to copy.
-      if (text) props.push([name(control.name), equals, { content: `"${text.startsWith('data:') ? '…' : text}"`, role: 'string' }]);
-    } else if (control.mapping) {
-      const prop = control.mapping[String(value)];
-      if (prop) props.push([name(prop), equals, { content: '{<' }, { content: MAPPED_NAME[prop] ?? 'Icon', role: 'constant' }, { content: ' />}' }]);
-    } else if (control.numeric) {
-      props.push([name(control.name), equals, { content: '{' }, { content: String(value), role: 'constant' }, { content: '}' }]);
-    } else {
-      props.push([name(control.name), equals, { content: `"${value}"`, role: 'string' }]);
-    }
-  }
-  const open: CodeToken[] = [{ content: '<' }, { content: tag, role: 'constant' }];
-  const close: CodeToken[] = [{ content: '</' }, { content: tag, role: 'constant' }, { content: '>' }];
-  const text = (line: CodeToken[]) => line.map((token) => token.content).join('');
-  const end = content === undefined ? [{ content: ' />' }] : [{ content: '>' }, { content }, ...close];
-  const oneLine = [...open, ...props.flatMap((prop) => [{ content: ' ' }, ...prop]), ...end];
-  const lines = props.map((prop) => [{ content: '  ' }, ...prop]);
-  const tokens =
-    text(oneLine).length <= LINE
-      ? [oneLine]
-      : content === undefined
-        ? [open, ...lines, [{ content: '/>' }]]
-        : [open, ...lines, [{ content: '>' }], [{ content: `  ${content}` }], close];
-  return { code: tokens.map(text).join('\n'), tokens };
-}
-
 export function Playground({
   component: Component,
   stage: Stage,
   label,
-  tag,
-  hasContent = true,
+  sample,
   controls,
   pictures,
   select,
@@ -282,10 +229,8 @@ export function Playground({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each stage types the values it reads
   stage?: ComponentType<any>;
   label: string;
-  /** The component as the code names it ("IconButton"); none for a function, which shows no code. */
-  tag?: string;
-  /** False for a component that takes no children, such as a field. */
-  hasContent?: boolean;
+  /** The code of the page in pieces; none for a function, which shows no code. */
+  sample?: PlaygroundCode;
   controls: PlaygroundControl[];
   /** For a component that is a trigger: what it opens; see playground-picture.tsx. */
   pictures?: OverlayPictures;
@@ -298,8 +243,8 @@ export function Playground({
   // The sheet on a phone holds every setting; false on the server and until hydration, when only the bar shows.
   const phone = useMediaQuery(MOBILE_QUERY);
   const [open, setOpen] = useState(false);
-  // Stays true after the first press, so the Popover can close with its motion.
-  const [wasOpened, setOpened] = useState(false);
+  // Stays from the first press on, so the Popover can close with its motion.
+  const { part: PlaygroundSettings, prepare, load } = useOnDemand(loadSettings);
   const boxRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -329,7 +274,7 @@ export function Playground({
   const inSheet = phone ? shown : more;
   const changed = inSheet.filter((control) => values[control.name] !== control.default).length;
   const reset = () => writeValues(controls, Object.fromEntries(controls.map((c) => [c.name, c.default])));
-  const { code, tokens } = codeFor(tag ?? '', !hasContent ? undefined : Stage ? '…' : label, shown, values);
+  const written = sample && playgroundCode(sample, Object.fromEntries(shown.map(({ name }) => [name, values[name]])));
 
   /**
    * Opens the settings where the stage stays in view. From 640 px the Popover needs room below the bar; on a phone
@@ -339,7 +284,7 @@ export function Playground({
   const openSettings = (next: boolean) => {
     const [box, bar] = [boxRef.current, barRef.current];
     if (!next || !box || !bar) return setOpen(next);
-    setOpened(true);
+    void load();
     const room = roomFor(more.filter((c) => c.kind === 'choice').length, more.filter((c) => c.kind === 'boolean').length);
     const top = box.getBoundingClientRect().top - parseFloat(getComputedStyle(box).scrollMarginTop);
     const inPlace = phone ? Math.abs(top) < AT_TOP : window.innerHeight - bar.getBoundingClientRect().bottom >= room;
@@ -370,13 +315,13 @@ export function Playground({
             )}
             {/* Below 640 px the main choice is in the sheet too, so the button is there even when it is the only setting. */}
             <div className={more.length > 0 ? styles.more : `${styles.more} ${styles.phoneOnly}`}>
-              <DialogTrigger isOpen={open} onOpenChange={openSettings}>
-                <Button variant="secondary" size="sm" startIcon={<SlidersHorizontal />} className={styles.button}>
+              <DialogTrigger isOpen={open && PlaygroundSettings !== null} onOpenChange={openSettings}>
+                <Button variant="secondary" size="sm" startIcon={<SlidersHorizontal />} className={styles.button} onHoverStart={prepare} onFocus={prepare}>
                   <span className={styles.wideLabel}>More settings</span>
                   <span className={styles.phoneLabel}>Settings</span>
                   {changed > 0 && ` (${changed})`}
                 </Button>
-                {wasOpened && (
+                {PlaygroundSettings && (
                   <PlaygroundSettings
                     controls={inSheet}
                     values={values}
@@ -390,10 +335,10 @@ export function Playground({
           </div>
         )}
       </div>
-      {tag && (
+      {written && (
         <>
           <div translate="no">
-            <CodeBlock code={code} tokens={tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
+            <CodeBlock code={written.code} tokens={written.tokens} language="tsx" copyable aria-label={`Code for this ${label}`} />
           </div>
           <p className={`medo-text-caption medo-text-secondary ${styles.hint}`}>A prop that keeps its default is left out of the code.</p>
         </>

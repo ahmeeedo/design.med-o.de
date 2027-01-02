@@ -109,7 +109,7 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
         ))}
       </Select>
       <div className={styles.control}>
-        <Select label="Theme" value={own ? MINE + own.name : theme.brand} onChange={setTheme} leadingIcon={<Dot color={ramp[6]} />}>
+        <Select label="Brand color" value={own ? MINE + own.name : theme.brand} onChange={setTheme} leadingIcon={<Dot color={ramp[6]} />}>
           {saved.length > 0 ? (
             <>
               <ListBoxSection title="Your themes">
@@ -119,7 +119,7 @@ function Controls({ theme, colors }: { theme: Theme; colors: Colors }) {
                   </Option>
                 ))}
               </ListBoxSection>
-              <ListBoxSection title="Themes of med.o">{brands}</ListBoxSection>
+              <ListBoxSection title="Colors of med.o">{brands}</ListBoxSection>
             </>
           ) : (
             brands

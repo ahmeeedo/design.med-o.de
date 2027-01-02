@@ -1,0 +1,223 @@
+---
+title: In an existing app
+excerpt: "Add med.o next to the styles you have, move one screen at a time, and keep a way back."
+type: guide
+area: guides
+order: 5
+keywords: [migration, adopt, legacy, Tailwind, global CSS, reset, another component library, incremental]
+---
+
+## Goal
+
+Your app runs on its own styles, and med.o joins it without changing a screen you have not touched. You move one screen at a time, and any of them can go back with one revert.
+
+That works because the components keep to themselves: every rule in `@med-o/ui/styles.css` needs a class that starts with `medo-`, and the tokens only set variables that start with `--medo-`. Two things do meet, and the steps below settle both: rules of your app for whole elements, such as `button`, and Light and Dark.
+
+## Steps
+
+### Check what you need
+
+| Your app has | What it means |
+| --- | --- |
+| React 18 or older | Update React first. The components need React 19. |
+| Tailwind CSS v4 | Works, with your own Tailwind theme. |
+| Tailwind CSS v3 | Update Tailwind first. Version 3 takes the cascade layers of the components apart. |
+| CSS modules, Sass, CSS-in-JS or plain CSS | Works as it is. |
+
+### Take pictures of the app
+
+Take a screenshot of 5 to 10 important screens, in Light and, if you have it, in Dark. Two steps from here touch the whole app, and comparing pictures is the quickest way to see that nothing moved. [Testing](/docs/guides/testing) shows how a test does it for you.
+
+### Add the styles
+
+<Install packages="@med-o/ui @med-o/design-tokens react-aria-components" />
+
+Import two files at the top of your main stylesheet, after Tailwind if you have it.
+
+<CodeTabs label="Styles of the app">
+
+```css title="With Tailwind CSS"
+@import "tailwindcss";
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/ui/styles.css";
+
+/* Your own theme and rules stay below, as they are. */
+```
+
+```css title="Without Tailwind CSS"
+@import "@med-o/design-tokens/css/tokens.css";
+@import "@med-o/ui/styles.css";
+
+/* Your own rules stay below, as they are. */
+```
+
+</CodeTabs>
+
+Leave out two files that other pages of this site import, because both are for a whole app:
+
+- `base.css` removes the margins of every element and gives the page a new background and font.
+- `tailwind/theme.css` replaces the colors, text sizes and shadows of Tailwind, so classes such as `bg-white` stop working on your old screens.
+
+The components expect one thing from a reset: that a width includes padding and border. Tailwind and most resets do that. If your app has none, the rows of a Table get too high. These lines do it for med.o alone:
+
+```css title="globals.css"
+@layer base {
+  :where([class*="medo-"], [class*="medo-"] *) {
+    box-sizing: border-box;
+  }
+}
+```
+
+### Settle Light and Dark
+
+The tokens follow the system as soon as they are imported. An app that is always light then gets dark components, and dark checkboxes and scrollbars on its old screens, on every computer that is set to Dark. Say which mode your app is in:
+
+| Your app | What to do |
+| --- | --- |
+| Is always light | Write `<html data-theme="light">`. |
+| Follows the system | Nothing. med.o does the same. |
+| Has a switch of its own | Write `data-theme` in the same place where you set your class or attribute. |
+
+For the last one, one line is enough. Add it also to the script that sets the mode before the page shows, if you have one.
+
+```ts title="mode.ts"
+export function setMode(mode: 'light' | 'dark') {
+  const root = document.documentElement;
+  root.classList.toggle('dark', mode === 'dark'); // as before
+  root.dataset.theme = mode; // for med.o
+}
+```
+
+### Keep your element rules away from the components
+
+The components stand in a cascade layer, so that your classes win over them without a fight. A rule for a whole element has no layer either, and it wins as well: a global `button { padding: 4px 30px }` changes every med.o button, and the button inside each Select.
+
+Search your stylesheets for rules that start with `button`, `input`, `select`, `textarea`, `a`, `label`, `table` or a heading, and add the same addition to each of them:
+
+```css title="globals.css" lineNumbers
+/* Before */
+button {
+  padding: 4px 30px;
+  text-transform: uppercase;
+}
+
+/* After: the same rule, but not for med.o */
+button:where(:not([class*="medo-"])) {
+  padding: 4px 30px;
+  text-transform: uppercase;
+}
+```
+
+`:where()` adds nothing to the weight of the selector, so your old screens look exactly as before. Moving the rule into `@layer base` is shorter, but it does two things you don’t want here: what a component does not set itself, such as `text-transform`, still reaches it, and on old screens the classes of Tailwind now win over the rule.
+
+A reset for everything, such as `* { margin: 0; padding: 0 }`, is the one rule that belongs in a layer: `@layer base { * { margin: 0; padding: 0 } }`.
+
+Compare with your pictures now. Every old screen has to look the same.
+
+### Match font and brand
+
+One screen in another font or color looks like another product. Give the components your font and your brand before the first screen moves. [Your brand in 10 minutes](/docs/guides/your-brand) has the way to the color.
+
+```css title="globals.css"
+:root {
+  --medo-font-family-sans: "Your Font", system-ui, sans-serif;
+}
+```
+
+### Set the language
+
+Put one `I18nProvider` and one `ToastRegion` at the root, as in [Getting started](/docs/overview/getting-started#set-the-language-and-the-toasts). They show nothing on your old screens, and without the provider the built-in texts follow the browser.
+
+### Move one screen
+
+Choose a small screen that is used, but not the most important one: the profile, a settings page, a form for a new entry. Move it as a whole and ship it. Then take the next.
+
+Don’t go component by component through the whole app. A screen with two kinds of buttons looks broken to everyone who uses it, and you touch every screen twice. What appears on all screens, the header and the menu, comes last.
+
+Write the page around the components with the tokens, or with your own classes. Both work, and [Styling](/docs/guides/styling) lists the tokens.
+
+## Examples
+
+### One screen in an app with Tailwind
+
+The page keeps the classes of your app for its layout, and everything people use comes from med.o.
+
+```tsx title="app/members/InviteMember.tsx" lineNumbers
+'use client';
+
+import { Button, ButtonGroup, Card, Form, Option, Select, Stack, TextField, toast } from '@med-o/ui';
+
+async function invite(data: FormData) {
+  const response = await fetch('/api/members', { method: 'POST', body: data });
+  if (!response.ok) throw new Error(`Invitation failed with ${response.status}`);
+  toast('Invitation sent');
+}
+
+export function InviteMember() {
+  return (
+    <Card title="Invite a member" className="max-w-xl">
+      <Form onSave={invite}>
+        <Stack gap="fields">
+          <TextField name="email" label="Email" type="email" isRequired />
+          <Select name="role" label="Role" isRequired>
+            <Option id="admin">Admin</Option>
+            <Option id="member">Member</Option>
+          </Select>
+          <ButtonGroup context="content">
+            <Button type="submit">Send invitation</Button>
+          </ButtonGroup>
+        </Stack>
+      </Form>
+    </Card>
+  );
+}
+```
+
+`'use client'` is there because the page hands a function to the Form. The components are rendered on the server as well, so the screen is in the HTML before any script runs.
+
+### What a screen costs
+
+A screen loads only the components it uses, and what two screens share is loaded once. These are the scripts, minified and compressed with gzip, without React.
+
+| What you import | Size |
+| --- | --- |
+| One `Button`, with the base that all controls share | {facts.sizeButton} |
+| A form screen: `Form`, `TextField`, `Select`, `Checkbox`, `Button` | {facts.sizeForm} |
+| Every component | {facts.sizeAll} |
+| The stylesheet, on every screen | {facts.sizeStyles} |
+
+While you move, people load two libraries. That is a reason to finish, and to remove the old one when its last screen is gone.
+
+### The way back
+
+Keep one pull request per screen. To go back, revert it: the old screen returns, and nothing else depends on the new one.
+
+To take med.o out completely, remove the two imports, `data-theme`, the two providers and the packages. The additions to your element rules can stay, because without med.o they match everything.
+
+## Pitfalls
+
+- An overlay of one library inside an overlay of the other, such as a med.o Select in your old dialog: both want to hold the focus, and the list can’t be used. Move the dialog together with what is in it.
+- A header or a chat button with `z-index: 9999`: it covers the dialogs of med.o. Give it `var(--medo-layer-sticky)`, which is meant for bars like these and lies below every overlay.
+- `disabled` and `onClick` from your old button: med.o uses `isDisabled` and `onPress`. TypeScript reports every `disabled`. `onClick` goes on working, with the keyboard as well, so that one can wait.
+- Two copies of React Aria, when your app uses it already: the components then do not see your `I18nProvider`, and their texts follow the browser. `npm ls react-aria-components` has to list one version.
+- `!important` in your old CSS: it wins over every layer. Search for it when one property of a component refuses to change.
+- Screenshots on one computer only: switch the system to Dark once. This is where a forgotten `data-theme` shows.
+
+## What to check
+
+After the styles are in, and again after each screen:
+
+- The old screens look the same as on your pictures, with the system in Light and in Dark.
+- On the new screen, the buttons, fields and links look as they do on this site, apart from your color and font.
+- Tab through the new screen. Every stop shows a ring, and a Dialog gives the focus back when it closes.
+- Open the new screen on a phone. Nothing scrolls sideways, and the page does not zoom when you tap a field.
+- The browser console shows no warning about hydration.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Styling" subtitle="Tokens, classes and how to change one component." href="/docs/guides/styling" density="compact" />
+  <Card title="Theming" subtitle="Light and Dark, and a switch for them." href="/docs/guides/theming" density="compact" />
+  <Card title="Testing" subtitle="Pictures and tests that watch your old screens." href="/docs/guides/testing" density="compact" />
+  <Card title="Versioning & support" subtitle="What an update may change while you move." href="/docs/guides/versioning-and-support" density="compact" />
+</Grid>

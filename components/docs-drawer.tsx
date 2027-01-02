@@ -23,7 +23,7 @@ export function DocsDrawer({ areas }: { areas: DocsArea[] }) {
       isOpen={isOpen && Panel !== null}
       onOpenChange={(open) => {
         setIsOpen(open);
-        load();
+        void load();
       }}
     >
       <Button variant="secondary" size="sm" startIcon={<PanelLeft />} onHoverStart={prepare} onFocus={prepare}>

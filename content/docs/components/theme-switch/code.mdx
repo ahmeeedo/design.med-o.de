@@ -1,6 +1,6 @@
 ---
 tab: code
-excerpt: "Import, examples and every prop of Theme Switch, Theme Script and the functions that read and set the theme."
+excerpt: "Import, examples and every prop of Theme Switch, Theme Script and the functions that read and set the mode."
 ---
 
 ## Import
@@ -13,7 +13,7 @@ excerpt: "Import, examples and every prop of Theme Switch, Theme Script and the 
 
 ## Usage
 
-Put a `ThemeScript` into the head of the page and a `ThemeSwitch` where people look for it. The script applies the kept choice before the first paint, so the page never shows in the wrong theme first.
+Put a `ThemeScript` into the head of the page and a `ThemeSwitch` where people look for it. The script applies the kept choice before the first paint, so the page never shows in the wrong mode first.
 
 ```tsx
 import type { ReactNode } from 'react';
@@ -66,14 +66,14 @@ export function AccountAppearance({ theme, onSave }: { theme: Theme; onSave: (th
 
 ### From your own code
 
-`setTheme` sets the theme and keeps the choice, as the switch does. Every switch on the page follows.
+`setTheme` sets the mode and keeps the choice, as the switch does. Every switch on the page follows.
 
 ```tsx
 import { Button } from '@med-o/ui/button';
 import { setTheme } from '@med-o/ui/theme';
 
 export function UseDark() {
-  return <Button onPress={() => setTheme('dark')}>Use the dark theme</Button>;
+  return <Button onPress={() => setTheme('dark')}>Use Dark</Button>;
 }
 ```
 

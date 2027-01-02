@@ -19,7 +19,7 @@ keywords: [color, sample, palette, legend, color picker, swatches, hex, token, c
 
 A Color Swatch shows one color: the color of a label, a series in a legend, a step of a palette, the value of a token.
 
-Alone it is a small picture with a name for screen readers. With a name and a value the texts stand beside it, or below it in a palette. It can copy its value with a press. A Color Swatch Picker lets people choose one of a few given colors.
+Alone it is a small picture with a name for screen readers. With a name and a value the texts are beside it, or below it in a palette. It can copy its value with a press. A Color Swatch Picker lets people choose one of a few given colors.
 
 <UsageWhen />
 
@@ -78,8 +78,8 @@ Alone it is a small picture with a name for screen readers. With a name and a va
 | Name and value | 8 px, stacked 4 px | `space-2`, `space-1` |
 | Colors of a picker | 8 px | `space-2` |
 
-- A swatch stands in the line of its text, in the middle of its height.
-- The steps of one color family stand as stacked samples in a Grid. With less room the row breaks into several.
+- A swatch is in the line of its text, in the middle of its height.
+- The steps of one color family are as stacked samples in a Grid. With less room the row breaks into several.
 - A token is shown as a pair, one sample in Light and one in Dark.
 
 ## Content
@@ -108,7 +108,7 @@ Alone it is a small picture with a name for screen readers. With a name and a va
   <Variant title="Circle" body="For a legend, or where squares would read as controls."><ColorSwatch color="var(--medo-color-data-2)" shape="circle" size="xs" label="Online orders" /></Variant>
   <Variant title="No color and transparency" body="No color is a slash. A color that lets the ground through lies on a checkered ground."><SwatchSpecial /></Variant>
   <Variant title="Copies its value" body="A press copies the value. The pointer or the focus shows a copy icon, and a check confirms."><ColorSwatch color="var(--medo-color-action-primary)" label="Brand" value="#005F54" allowsCopying /></Variant>
-  <Variant title="A token in Light and Dark" body="Two samples side by side, each in its theme."><SwatchPair /></Variant>
+  <Variant title="A token in Light and Dark" body="Two samples side by side, one per mode."><SwatchPair /></Variant>
   <Variant title="Picker" body="One of a few given colors. A ring and a check mark the chosen one."><SwatchPicker /></Variant>
 </Variants>
 

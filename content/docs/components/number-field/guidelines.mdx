@@ -66,7 +66,7 @@ A Number Field takes an amount: a quantity, a price, a weight or a percentage. P
 
 ### Alignment and spacing
 
-It looks like a [Text Field](/docs/components/text-field) and stands in the same column. Make it narrower when only a few digits fit in, so the width hints at the amount.
+It looks like a [Text Field](/docs/components/text-field) and is in the same column. Make it narrower when only a few digits fit in, so the width hints at the amount.
 
 | Element | Distance | Token |
 | --- | --- | --- |
@@ -74,9 +74,9 @@ It looks like a [Text Field](/docs/components/text-field) and stands in the same
 | Field to the next field | 24 px, on a phone 16 px | `layout-gap-fields` |
 | Number to the edge of the field | 12 px, in `lg` 16 px | `space-3`, `space-4` |
 
-Minus and plus stand 8 px (`space-2`) beside the field. The field between them is at most 80 px wide (`size-width-3xs`), so both buttons are close to each other in a wide form too.
+Minus and plus are 8 px (`space-2`) beside the field. The field between them is at most 80 px wide (`size-width-3xs`), so both buttons are close to each other in a wide form too.
 
-The number stands at the start, like the text in every other field. Between minus and plus it is centered. In a table of amounts the column is aligned at the end instead.
+The number is at the start, like the text in every other field. Between minus and plus it is centered. In a table of amounts the column is aligned at the end instead.
 
 ## Content
 
@@ -88,7 +88,7 @@ The number stands at the start, like the text in every other field. Between minu
 | Error | `body-sm` | What is allowed: “Order at most 99.” |
 
 <DoDont>
-  <Do caption="The unit stands in the field, and the limits stand below it.">
+  <Do caption="The unit is in the field, and the limits are below it.">
     <div style={{ flexBasis: 'var(--medo-size-width-xl)' }}>
       <NumberField label="Parcel weight" description="Up to 31.5 kg" defaultValue={12.5} minValue={0} maxValue={31.5} step={0.5} formatOptions={{ style: 'unit', unit: 'kilogram' }} />
     </div>

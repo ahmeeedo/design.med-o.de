@@ -13,7 +13,7 @@ export function ColorFieldPlayground({ isInvalid, ...values }: Values) {
     <div style={{ inlineSize: 'var(--medo-size-width-md)', maxInlineSize: '100%' }}>
       <ColorField
         {...values}
-        label="Theme color"
+        label="Brand color"
         description="Used for buttons and links."
         defaultValue="#7139BF"
         isInvalid={isInvalid}

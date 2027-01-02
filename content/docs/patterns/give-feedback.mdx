@@ -38,7 +38,7 @@ Choose one place per message. A Toast and an Alert that say the same make people
 
 ### How long it stays
 
-A message about something that worked may leave by itself. A message people have to act on stays until they do. Set `persistent` on such a Toast.
+A message about something that worked may leave on its own. A message people have to act on stays until they do. Set `persistent` on such a Toast.
 
 ### The next step
 
@@ -54,7 +54,7 @@ Interrupt people only when they could lose something. A question stops everythin
 | --- | --- |
 | A Toast appears | The focus stays where it is, and nothing moves. |
 | The pointer or the focus is on the Toast | It waits. |
-| Several toasts | They stand above each other, the newest at the bottom. |
+| Several toasts | They stack, the newest at the bottom. |
 | An Alert appears | It pushes the content down, so it covers nothing. |
 | People close an Alert | It stays away until the reason changes. |
 
@@ -87,7 +87,7 @@ Interrupt people only when they could lose something. A question stops everythin
     ],
     dont: [
       'Confirm what people already see.',
-      'Let an error leave by itself. Whoever looks away misses it.',
+      'Let an error leave on its own. Whoever looks away misses it.',
       'Use a dialog for good news. It takes a press to get rid of it.',
     ],
   }}

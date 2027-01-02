@@ -1,0 +1,269 @@
+---
+title: Forms with a server
+excerpt: "Send a form to a server action or an API, show its errors at the fields, and keep what people typed, whatever goes wrong."
+type: guide
+area: guides
+order: 6
+keywords: [server action, useActionState, fetch, API, validation, server errors, submit, Next.js, pending]
+---
+
+## Goal
+
+A form that sends its fields to your server, shows each error at the field it belongs to, and never empties itself after a failure. The way through this guide is `onSave` of the Form. It is the same for a server action of Next.js and for any API, so you learn it once.
+
+The Form does most of it: it checks the fields, shows that it is sending, puts the errors in place, moves the focus to the first one, and offers “Retry” when the connection is gone. You write what is yours: the fields, the check on the server and the message at the end.
+
+Form is Experimental. Every automatic test passes, but its API can still change in a minor release, and a person has not tested it with a screen reader yet. [Component status](/docs/overview/component-status) says what the levels mean. Keep the code around it small, as here, and an update stays small too.
+
+How to choose, order and word the fields is in the pattern [Form](/docs/patterns/form).
+
+## Steps
+
+### Write the action
+
+The action answers with the errors, one per field name, or with nothing when all is well. An error people can fix is an answer, not an exception: throw only when something broke.
+
+```ts title="app/members/actions.ts" lineNumbers
+'use server';
+
+export interface InviteResult {
+  /** One message per field, under the name of the field. */
+  errors?: Record<string, string>;
+}
+
+export async function inviteMember(data: FormData): Promise<InviteResult> {
+  const email = String(data.get('email') ?? '').trim();
+  const role = String(data.get('role') ?? '');
+
+  // Check again what the form has checked: anyone can call an action without it.
+  const errors: Record<string, string> = {};
+  if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = 'Enter an email address, such as ada@example.com.';
+  if (!['admin', 'member'].includes(role)) errors.role = 'Choose a role.';
+  if (Object.keys(errors).length > 0) return { errors };
+
+  // Your database instead of this line.
+  if (email === 'taken@example.com') return { errors: { email: 'Is a member already. Invite someone else.' } };
+
+  return {};
+}
+```
+
+Check who is calling as well, as you do in every action. An action is a public address.
+
+### Build the form
+
+`onSave` gets the fields as `FormData` and runs only when every field is valid. Hand it on to the action, and throw the errors that come back as `FieldErrors`.
+
+```tsx title="app/members/InviteForm.tsx" lineNumbers
+'use client';
+
+import { Button, ButtonGroup, FieldErrors, Form, Option, Select, Stack, TextField, toast } from '@med-o/ui';
+import { inviteMember } from './actions';
+
+async function invite(data: FormData) {
+  const { errors } = await inviteMember(data);
+  if (errors) throw new FieldErrors(errors);
+  toast('Invitation sent');
+}
+
+export function InviteForm() {
+  return (
+    <Form onSave={invite} method="post">
+      {({ isPending }) => (
+        <Stack gap="fields">
+          <TextField name="email" label="Email" type="email" autoComplete="off" isRequired />
+          <Select name="role" label="Role" isRequired>
+            <Option id="admin">Admin</Option>
+            <Option id="member">Member</Option>
+          </Select>
+          <TextField name="note" label="Note" multiline />
+          <ButtonGroup context="content">
+            <Button type="submit">{isPending ? 'Sending…' : 'Send invitation'}</Button>
+          </ButtonGroup>
+        </Stack>
+      )}
+    </Form>
+  );
+}
+```
+
+- `name` connects everything: it is the key in `FormData` and the key of the error.
+- The button shows the pending state by itself, and a second press does nothing. The function around the fields is only there for the label.
+- The toast needs one `ToastRegion` in the app, as in [Getting started](/docs/overview/getting-started#set-the-language-and-the-toasts).
+- `method="post"` is for the moment before the scripts have loaded. The browser then sends the form itself, and without `post` it writes the fields into the address, passwords too.
+
+### Say what happened
+
+A toast is right when people stay and go on, as above. Three other ends are common:
+
+| At the end | What to write |
+| --- | --- |
+| Another page opens | `router.push('/members')` after the toast. The toast stays while the page changes. |
+| The server decides which page opens | `redirect('/members')` in the action. The Form knows that this is a success. |
+| The form is done for good, such as a contact form | An Alert in place of the form, as in the pattern [Form](/docs/patterns/form). |
+
+After a success the fields keep their values. To empty the form for the next entry, give it a `key` and change it, as in the first example.
+
+### Try what goes wrong
+
+Every line is worth one try before you ship, because this is where forms lose what people typed.
+
+| Do | What you see |
+| --- | --- |
+| Send the empty form | An error at each required field, and the focus in the first one. Nothing was sent. |
+| Send `taken@example.com` | The message of the server at Email, with the focus there. Role and note are still filled in. |
+| Change the address and leave the field | The message goes away. |
+| Turn off the network and send | A toast, “Could not save. Your input is kept. Try again.”, with “Retry”. Everything is still there. |
+
+## Examples
+
+### Empty the form after a success
+
+A new `key` makes a new form. Keep the number in the component around it.
+
+```tsx title="InviteNext.tsx" lineNumbers
+'use client';
+
+import { useState } from 'react';
+import { Button, Form, Stack, TextField, toast } from '@med-o/ui';
+
+export function InviteNext({ invite }: { invite: (data: FormData) => Promise<void> }) {
+  const [round, setRound] = useState(0);
+
+  return (
+    <Form
+      key={round}
+      method="post"
+      onSave={async (data) => {
+        await invite(data);
+        toast('Invitation sent');
+        setRound(round + 1);
+      }}
+    >
+      <Stack gap="fields">
+        <TextField name="email" label="Email" type="email" isRequired autoFocus={round > 0} />
+        <Button type="submit">Send invitation</Button>
+      </Stack>
+    </Form>
+  );
+}
+```
+
+### With fetch and your own API
+
+Only the function changes. Let the API answer with status 422 and the errors by field name; every other failure is one for “Retry”.
+
+```ts title="invite.ts" lineNumbers
+import { FieldErrors, toast } from '@med-o/ui';
+
+/** Hand it to the Form: <Form onSave={invite}> */
+export async function invite(data: FormData) {
+  const response = await fetch('/api/members', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.fromEntries(data)),
+  });
+  if (response.status === 422) {
+    const { errors } = (await response.json()) as { errors: Record<string, string> };
+    throw new FieldErrors(errors);
+  }
+  if (!response.ok) throw new Error(`The server answered with ${response.status}`);
+  toast('Invitation sent');
+}
+```
+
+`Object.fromEntries` keeps one value per name. For a Checkbox Group or a file, send `data` itself as the body, without the header.
+
+### With useActionState
+
+Use `useActionState` when the form has to work before the scripts have loaded, such as a sign-in on a slow connection. React then sends the form without JavaScript, and the page comes back with the errors in it.
+
+It asks more of you. React empties a form after every action, also after one with errors. So the action sends the values back, and each field takes its own as `defaultValue`.
+
+```ts title="app/sign-up/actions.ts" lineNumbers
+'use server';
+
+export interface SignUpState {
+  done?: boolean;
+  errors?: Record<string, string>;
+  values?: { name: string; email: string };
+}
+
+export async function signUp(_previous: SignUpState, data: FormData): Promise<SignUpState> {
+  const values = { name: String(data.get('name') ?? ''), email: String(data.get('email') ?? '') };
+  if (values.email === 'taken@example.com') {
+    return { errors: { email: 'Already registered. Sign in instead.' }, values };
+  }
+  return { done: true };
+}
+```
+
+```tsx title="app/sign-up/SignUpForm.tsx" lineNumbers nocheck
+'use client';
+
+import { useActionState } from 'react';
+import { Alert, Button, Form, Stack, TextField } from '@med-o/ui';
+import { signUp, type SignUpState } from './actions';
+
+const start: SignUpState = {};
+
+export function SignUpForm() {
+  const [state, action, isPending] = useActionState(signUp, start);
+
+  if (state.done) {
+    // The form is gone, so screen readers have to hear what took its place.
+    return (
+      <Alert tone="success" announce title="Account created">
+        We have sent you an email to confirm it.
+      </Alert>
+    );
+  }
+
+  return (
+    <Form action={action} validationErrors={state.errors}>
+      <Stack gap="fields">
+        <TextField name="name" label="Name" autoComplete="name" isRequired defaultValue={state.values?.name} />
+        <TextField name="email" label="Email" type="email" autoComplete="email" isRequired defaultValue={state.values?.email} />
+        <Button type="submit" isPending={isPending}>
+          {isPending ? 'Creating account…' : 'Create account'}
+        </Button>
+      </Stack>
+    </Form>
+  );
+}
+```
+
+What you give up against `onSave`:
+
+| | `onSave` | `useActionState` |
+| --- | --- | --- |
+| Typed values after an error | Stay by themselves | Come back from the server, field by field. Never send a password back. |
+| No connection, or the action throws | A toast with “Retry”, and the values stay | The nearest error page replaces the form, and the values are gone |
+| Pending button | By itself | `isPending` on the Button |
+| Before the scripts have loaded | Waits for the scripts | Works, with Text Fields. A Select needs the scripts. |
+
+## Pitfalls
+
+- An error under a name that no field has, such as `mail` for `email`: nobody sees it. Compare the names when a message is missing.
+- A problem that belongs to no field, such as an expired invitation, written at some field: throw `new FieldErrors({}, 'This invitation has expired. Ask for a new one.')`. It stands above the fields.
+- `throw new Error('Email is taken')` in a server action: in a production build Next.js replaces the text, so people only read that saving failed. Return the errors.
+- The result of the action ignored, as in `onSave={inviteMember}`: the promise fulfills with the errors in it, and the Form takes that for a success. Throw `FieldErrors`.
+- A submit button that stays disabled until all is right: it does not say what is missing. The errors do.
+- A Date Picker in a Next.js app with `cacheComponents`, which new apps turn on: the build stops, because the field reads today’s date. Put it into `<Suspense>`.
+
+## What to check
+
+- All four lines of [Try what goes wrong](#try-what-goes-wrong) behave as described.
+- The server refuses wrong data without the form. Send it once with a tool of your choice, or from a test.
+- Enter in a field with one line sends the form.
+- The message of the server says what to do next, not only what is wrong.
+- A test covers the error of the server and the success. [Testing](/docs/guides/testing) has both for this form.
+
+## Related
+
+<Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Form pattern" subtitle="Which fields, in which order, with which words." href="/docs/patterns/form" density="compact" />
+  <Card title="Form" subtitle="Every prop of the component and its states." href="/docs/components/form" density="compact" />
+  <Card title="Save changes" subtitle="Forms for something that already exists." href="/docs/patterns/save-changes" density="compact" />
+  <Card title="Toast" subtitle="How long it stays, and when an Alert is better." href="/docs/components/toast" density="compact" />
+</Grid>

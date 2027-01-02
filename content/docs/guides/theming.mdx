@@ -1,35 +1,35 @@
 ---
 title: Theming
-excerpt: Switch between Light and Dark and add your own brand, by changing tokens, not components.
+excerpt: Your brand color, your base color and your font in every component, and a switch between Light and Dark.
 type: guide
 area: guides
-order: 1
-keywords: [dark mode, brand color, theme switch, white label]
+order: 2
+keywords: [dark mode, brand color, base color, theme switch, white label, custom colors]
 ---
 
 ## Goal
 
-Your app shows Light, Dark and your own brand without a change to any component. A theme is a set of token values, and the components read only tokens, so a new value reaches all of them at once.
+Your app shows your own brand, in Light and in Dark, without a change to any component. The components read only tokens, so a new value reaches all of them at once.
 
-{facts.themedColors} color tokens take another value in Dark than in Light. A brand sets 11 tokens, the `primary` ramp, and 14 color tokens follow in both themes. Use `data-theme` when your app needs its own theme switch, and the ramp when buttons, links and brand surfaces take your color.
+A theme is a set of colors: a brand color and a base color, the gray beside it. Light and Dark are the two modes every theme has. {facts.themedColors} color tokens take another value in Dark than in Light, and {facts.brandTokens} follow the brand color in both.
 
 ## Steps
 
-### Follow the system or force a theme
+### Follow the system or force a mode
 
-Light and Dark need no setup: the tokens follow the system setting as soon as you import them. `data-theme` on `<html>` forces one theme.
+Light and Dark need no setup: the tokens follow the system setting as soon as you import them. `data-theme` on `<html>` forces one mode.
 
-| On `<html>` | Theme |
+| On `<html>` | Mode |
 | --- | --- |
 | No `data-theme` | Follows the system setting |
 | `data-theme="light"` | Always Light |
 | `data-theme="dark"` | Always Dark |
 
-Each theme also sets `color-scheme`, so scrollbars and native form controls switch with it.
+Each mode also sets `color-scheme`, so scrollbars and native form controls switch with it.
 
-### Add a theme switch
+### Add a switch for Light and Dark
 
-A theme switch only sets or removes `data-theme` on `<html>` and keeps the choice, so the next visit starts in the same theme. The library has both parts: the [Theme Switch](/docs/components/theme-switch) to choose with, and the Theme Script that applies the kept choice before the first paint. A script that runs later paints the system theme first, so the page flashes.
+The switch sets or removes `data-theme` on `<html>` and keeps the choice, so the next visit starts in the same mode. The library has both parts: the [Theme Switch](/docs/components/theme-switch) to choose with, and the Theme Script that applies the kept choice before the first paint. A script that runs later paints the mode of the system first, so the page flashes.
 
 ```tsx title="app/layout.tsx" lineNumbers
 import type { ReactNode } from 'react';
@@ -71,121 +71,215 @@ A page that cannot render a component into its head, such as the `index.html` of
 </head>
 ```
 
-To set the theme from your own code, call `setTheme` from `@med-o/ui/theme`. Every switch on the page follows.
+To set the mode from your own code, call `setTheme` from `@med-o/ui/theme`. Every switch on the page follows.
 
-### Set your brand
+### Make a theme from your color
 
-Your brand is one ramp of 11 steps, `--medo-color-primary-50` to `--medo-color-primary-950`. Set it on `:root`: Light and Dark each take their steps from it, so one ramp covers both themes.
+You need one color to start with. Two pages of this site do the rest.
 
-```css title="brand.css" lineNumbers
+1. Enter the color of your brand in the [Color checker](/colors). It makes 11 steps from it, from the lightest to the darkest, and measures every text, control and chart in Light and Dark.
+2. Choose one of its recommendations when something does not pass. Most of them keep your color and change what is on it.
+3. Save the theme and open it in [Create](/create). There you see the components in it, and choose the corners and the fonts.
+4. Press “Get the code” and copy the lines into a file of your app, such as `theme.css`.
+
+For the blue `#0b5cad` the file looks like this:
+
+```css title="theme.css" lineNumbers
 :root {
-  --medo-color-primary-50: #f0f6fc;
-  --medo-color-primary-100: #dceafa;
-  --medo-color-primary-200: #b9d4f3;
-  --medo-color-primary-300: #8bb8ea;
-  --medo-color-primary-400: #5a9ae0;
-  --medo-color-primary-500: #2f7bcc;
+  --medo-color-primary-50: #eef6ff;
+  --medo-color-primary-100: #dcebfe;
+  --medo-color-primary-200: #b4d4fc;
+  --medo-color-primary-300: #86b7f4;
+  --medo-color-primary-400: #4a8fe2;
+  --medo-color-primary-500: #1065bb;
   --medo-color-primary-600: #0b5cad;
-  --medo-color-primary-700: #094a8c;
-  --medo-color-primary-800: #073a6e;
-  --medo-color-primary-900: #052a50;
-  --medo-color-primary-950: #03182f;
+  --medo-color-primary-700: #014384;
+  --medo-color-primary-800: #043365;
+  --medo-color-primary-900: #05254a;
+  --medo-color-primary-950: #021229;
 }
 ```
 
-Import the file after the tokens. Both write to `:root`, and the later rule wins.
+Your color is at `600`. Light and Dark each take their steps from the same 11, so one rule covers both modes.
+
+### Import it after the tokens
+
+Both files write to `:root`, and the later rule wins.
 
 ```css title="globals.css" lineNumbers
 @import "@med-o/design-tokens/css/tokens.css";
 @import "@med-o/ui/styles.css";
-@import "./brand.css";
+@import "./theme.css";
 ```
 
-Make each step darker than the one before. The themes count on that order: Light puts white labels on `600`, and Dark puts `neutral-950` labels on `400`. The Tailwind classes read the same variables, so `bg-action-primary` follows too.
+The Tailwind classes read the same variables, so `bg-action-primary` follows too.
+
+### Choose a base color
+
+The base color is the gray of your product: text, lines, borders and backgrounds. Its tokens are called `neutral`, and it has 11 steps like the brand color. Slate is the gray of med.o. Create also has a plain gray, a warm one and one that is tinted with your brand color, and the Color checker takes a gray of your own. The steps come with the code from Create:
+
+```css title="theme.css" lineNumbers
+:root {
+  --medo-color-neutral-50: #fbfaf8;
+  --medo-color-neutral-100: #f6f4f2;
+  --medo-color-neutral-200: #eae7e4;
+  --medo-color-neutral-300: #d7d3ce;
+  --medo-color-neutral-400: #a59f98;
+  --medo-color-neutral-500: #78726a;
+  --medo-color-neutral-600: #59534c;
+  --medo-color-neutral-700: #453f39;
+  --medo-color-neutral-800: #2c2824;
+  --medo-color-neutral-900: #191716;
+  --medo-color-neutral-950: #070706;
+}
+```
 
 ### Check the contrast
 
-Every text pair must reach 4.5 : 1, the WCAG 2.2 AA minimum for text. The token build checks {facts.contrastPairs} pairs with med.o’s colors and fails below that, but 36 of them read the ramp, so your values need their own check.
+Text must reach 4.5 : 1 to its background, controls and the colors of charts 3 : 1. These are the minimums of WCAG 2.2 AA. The token build checks {facts.contrastPairs} pairs of text and background with med.o’s own colors, so your colors need a check of their own.
 
-Nine pairs decide for a ramp that gets darker with each step: when they pass, every checked pair that reads the ramp passes. Check them with any contrast tool, or with the script under Examples.
-
-| Theme | Text | Background | Decides |
-| --- | --- | --- | --- |
-| Light | `white-0` | Your `600` | Labels on filled buttons and on the bold brand surface |
-| Light | Your `100` | Your `600` | Secondary text on the bold brand surface |
-| Light | Your `700` | `neutral-100` | Links and brand text on page surfaces |
-| Light | Your `700` | Your `100` | Links and brand text on brand surfaces |
-| Light | `sky-700` | Your `100` | Every other text on brand surfaces |
-| Dark | `neutral-950` | Your `400` | Labels on filled buttons |
-| Dark | Your `300` | `neutral-800` | Links and brand text on page surfaces |
-| Dark | Your `300` | Your `900` | Links and brand text on brand surfaces |
-| Dark | `red-400` | Your `900` | Every other text on brand surfaces |
+A theme from the Color checker or from Create has passed it. When you write or change the values by hand, run the script under Examples: it measures the same pairs in your file.
 
 ## Examples
 
-### What follows the ramp
+### What follows the brand color
 
-14 color tokens read the ramp, each with one step for Light and one for Dark. The focus ring, the feedback colors and the neutral surfaces keep their values.
+{facts.brandTokens} color tokens take a step of the brand color, one for Light and one for Dark. The focus ring, the feedback colors and the other colors for charts keep their values.
 
 | Tokens | Light | Dark | For |
 | --- | --- | --- | --- |
-| `action-primary, -hover, -pressed` | `600`, `700`, `800` | `400`, `300`, `200` | Filled buttons, checkboxes, switches, sliders |
+| `action-primary, -hover, -pressed` | `600`, `700`, `800` | `400`, `300`, `200` | Filled buttons |
+| `action-control, -hover, -pressed` | `600`, `700`, `800` | `400`, `300`, `200` | Checkboxes, switches, sliders and other controls that are on |
 | `text-brand, -hover, -pressed` | `700`, `800`, `900` | `300`, `200`, `100` | Links and brand text |
 | `action-selected, -hover, -pressed` | `100`, `200`, `300` | `900`, `800`, `700` | Selected toggle buttons, table rows and navigation items |
 | `surface-brand-subtle, brand-muted` | `50`, `100` | `950`, `900` | Brand surfaces with the normal text colors |
 | `surface-brand-bold` | `600` | `700` | Heroes and calls to action |
 | `text-on-brand-secondary` | `100` | `100` | Secondary text on the bold brand surface |
 | `border-brand` | `200` | `800` | Borders of brand surfaces |
+| `data-1, data-strong, data-muted` | `600`, `600`, `400` | `400`, `200`, `400` | The first color of a chart, and the bars of a Sparkline |
 
-### Check the ramp with a script
+`action-control` has no step of its own: it follows `action-primary` until a theme gives it another color.
 
-The script computes the nine pairs with the WCAG formula and ends with an error code when one is below 4.5 : 1. It reads med.o’s fixed colors from the tokens package, so it stays right after an update.
+### Dark text on a light brand color
 
-```ts title="scripts/brand-contrast.ts" lineNumbers
-import { tokens } from '@med-o/design-tokens/js';
+White text is not readable on a light color, such as the yellow `#ffe600`. Such a theme keeps the color and changes the tokens around it. The Color checker recommends it, and Create writes it into the code.
 
-// The steps of your ramp that the nine pairs use.
-const brand = { 100: '#dceafa', 300: '#8bb8ea', 400: '#5a9ae0', 600: '#0b5cad', 700: '#094a8c', 900: '#052a50' };
-const medo = (name: string) => String(tokens[`color-${name}`]);
+| Tokens | In Light | In Dark |
+| --- | --- | --- |
+| `action-primary`, `surface-brand-bold` | Your color | Your color |
+| `text-on-action`, `text-on-brand` | `neutral-950` | `neutral-950` |
+| `action-control` | A darker shade, because yellow is lost on white | Your color |
+| `text-on-control` | White | `neutral-950` |
+| `data-1`, `data-strong`, `data-muted` | Darker shades | Steps of your color |
 
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+A single color token needs a rule for each mode. The tokens set their own Dark values with these three selectors, so a theme uses the same ones:
+
+```css title="theme.css" lineNumbers
+:root,
+[data-theme="light"] {
+  --medo-color-action-control: #766a03;
+}
+
+@media screen {
+  [data-theme="dark"] {
+    --medo-color-action-control: var(--medo-color-primary-600);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --medo-color-action-control: var(--medo-color-primary-600);
+  }
+}
+```
+
+`screen` keeps paper in Light: a page printed in Dark would be pale text on white.
+
+### Check the theme with a script
+
+The script reads your file and the tokens package, and measures the pairs the Color checker measures, in Light and Dark. It ends with an error code when one is too low, so it can run with your other checks.
+
+```ts title="scripts/theme-contrast.ts" lineNumbers
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+type Token = { name: string; cssVar: string; value: string; ref?: string };
+type Checked = { groups: { pairs: { surface: string; text: string }[] }[] };
+
+const json = (file: string) =>
+  JSON.parse(readFileSync(fileURLToPath(import.meta.resolve(`@med-o/design-tokens/docs/${file}.json`)), 'utf8'));
+const light: Token[] = json('tokens.light');
+const dark: Token[] = json('tokens.dark');
+const { groups }: Checked = json('contrast');
+
+// Your theme. Another file: node scripts/theme-contrast.ts styles/theme.css
+const css = readFileSync(process.argv[2] ?? 'app/theme.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+
+const cssVars = new Map(light.map((token) => [token.name, token.cssVar]));
+/** Every variable of a mode: the tokens first, then your theme on top. */
+function valuesIn(mode: 'light' | 'dark') {
+  const values = new Map<string, string>();
+  for (const { cssVar, value, ref } of mode === 'dark' ? [...light, ...dark] : light) {
+    values.set(cssVar, ref ? `var(${cssVars.get(ref)})` : String(value));
+  }
+  for (const [, selector, body] of rules) {
+    if (mode === 'light' && /data-theme=["']?dark|:not\(/.test(selector)) continue;
+    for (const [, name, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) values.set(name, value.trim());
+  }
+  return values;
+}
+
+const colorOf = (cssVar: string, values: Map<string, string>): string => {
+  const value = values.get(cssVar) ?? '';
+  const next = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
+  if (next) return colorOf(next, values);
+  if (!/^(#[\da-f]{6}|rgba?\([\d., ]+\))$/i.test(value)) throw new Error(`${cssVar} is “${value}”. Write it as #rrggbb.`);
+  return value;
+};
+
+const luminance = (color: string) => {
+  const parts = color.startsWith('#') ? [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) : (color.match(/[\d.]+/g) ?? []).map(Number);
+  // A transparent color is measured over white.
+  const alpha = parts[3] ?? 1;
+  const [r, g, b] = parts.slice(0, 3).map((part) => {
+    const c = (part / 255) * alpha + 1 - alpha;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-// Text on background: five pairs for Light, then four for Dark.
-const pairs = [
-  [medo('white-0'), brand[600]],
-  [brand[100], brand[600]],
-  [brand[700], medo('neutral-100')],
-  [brand[700], brand[100]],
-  [medo('sky-700'), brand[100]],
-  [medo('neutral-950'), brand[400]],
-  [brand[300], medo('neutral-800')],
-  [brand[300], brand[900]],
-  [medo('red-400'), brand[900]],
-];
+// Text needs 4.5 : 1. Controls and the colors of charts need 3 : 1.
+const text = groups.flatMap((group) => group.pairs.map((pair) => ({ ...pair, min: 4.5 })));
+const surfaces = ['surface/canvas', 'surface/default', 'surface/raised'];
+const on = (names: string[], grounds: string[]) => grounds.flatMap((surface) => names.map((name) => ({ surface, text: name, min: 3 })));
+const charts = light.map((token) => token.name).filter((name) => name.startsWith('data/'));
+const pairs = [...text, ...on(['action/control', 'border/strong', 'action/toggle-off'], surfaces), ...on(charts, [...surfaces, 'surface/subtle'])];
 
-for (const [text, background] of pairs) {
-  const [lighter, darker] = [luminance(text), luminance(background)].sort((a, b) => b - a);
-  const ratio = (lighter + 0.05) / (darker + 0.05);
-  if (ratio < 4.5) process.exitCode = 1;
-  console.log(`${ratio < 4.5 ? 'fail' : 'pass'} ${ratio.toFixed(2)} : 1  ${text} on ${background}`);
+let failed = 0;
+for (const mode of ['light', 'dark'] as const) {
+  const values = valuesIn(mode);
+  for (const pair of pairs) {
+    const [a, b] = [pair.text, pair.surface].map((name) => luminance(colorOf(cssVars.get(name) ?? name, values)));
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    if (ratio >= pair.min) continue;
+    failed += 1;
+    console.log(`${mode}: ${pair.text} on ${pair.surface} has ${ratio.toFixed(2)} : 1 and needs ${pair.min} : 1`);
+  }
 }
+console.log(failed ? `${failed} of ${pairs.length * 2} pairs fail.` : `All ${pairs.length * 2} pairs pass.`);
+if (failed) process.exitCode = 1;
 ```
 
-Node.js 24 runs the file as it is. The ramp above passes all nine pairs; the lowest is 4.79 : 1 for `sky-700` on step `100`.
+Node.js 24 runs the file as it is.
 
 ```bash
-node scripts/brand-contrast.ts
+node scripts/theme-contrast.ts app/theme.css
 ```
 
 ### A dark area on a light page
 
-`data-theme` works on any element, and everything inside uses that theme, shadows and `color-scheme` included. The attribute only changes token values, so give the element a surface and a text color of its own; without them it keeps the colors it inherits from the page.
+`data-theme` works on any element, and everything inside uses that mode, shadows and `color-scheme` included. The attribute only changes token values, so give the element a surface and a text color of its own; without them it keeps the colors it inherits from the page.
 
 ```html title="index.html" lineNumbers
 <main>
@@ -201,41 +295,48 @@ node scripts/brand-contrast.ts
 }
 ```
 
-### Font and corners
+### Fonts and corners
 
-A brand font and other corners are tokens too. They have one value for both themes, so `:root` is enough.
+Fonts and corners are tokens too. They have one value for both modes, so `:root` is enough. Create has them under “Heading font”, “Body font” and “Radius”.
 
-```css title="brand.css" lineNumbers
+```css title="theme.css" lineNumbers
 :root {
   --medo-font-family-sans: "Inter", system-ui, sans-serif;
+  --medo-font-family-heading: "Source Serif 4", Georgia, serif;
+  --medo-radius-sm: 2px;
   --medo-radius-md: 4px;
+  --medo-radius-lg: 6px;
+  --medo-radius-xl: 8px;
 }
 ```
 
-Load the font files in your app, because the packages contain none. `--medo-radius-md` is 8px by default and rounds buttons.
+`--medo-font-family-heading` is the font of headings and of large numbers. Without it they take the font of the text. Load the font files in your app, because the packages contain none. `--medo-radius-md` is 8px by default and rounds buttons and fields.
 
 ### Higher contrast
 
-The system setting “Increase contrast” strengthens secondary text and borders, with no setup. The numbers are the lowest contrast on content surfaces with med.o’s ramp.
+The system setting “Increase contrast” strengthens secondary text and borders, with no setup. The numbers are the lowest contrast on content surfaces with med.o’s colors.
 
 | Token | With higher contrast | Light | Dark |
 | --- | --- | --- | --- |
-| `text-secondary` | `neutral-700` in Light, `neutral-300` in Dark | 8.58 : 1 | 9.83 : 1 |
-| `border-default` | The value of `border-strong` | 3.94 : 1 | 5.56 : 1 |
+| `text-secondary` | `neutral-700` in Light, `neutral-300` in Dark | {facts.moreTextLight} : 1 | {facts.moreTextDark} : 1 |
+| `border-default` | The value of `border-strong` | {facts.moreBorderLight} : 1 | {facts.moreBorderDark} : 1 |
 
 In forced colors mode the components use system colors for focus rings and borders, so your brand does not show there.
 
 ## Pitfalls
 
-- One color token on `:root`, such as `--medo-color-action-primary`: when the system is dark and `<html>` has no `data-theme`, the tokens’ own Dark rule is more specific and wins, so med.o’s color comes back. Set the ramp instead.
-- The ramp on an element below `<html>`: the 14 tokens take their values where the theme is set, so they keep med.o’s ramp. Set the ramp on `:root`, or put `data-theme` on the same element.
+- One color token on `:root` alone, such as `--medo-color-action-primary`: when the system is dark and `<html>` has no `data-theme`, the tokens’ own Dark rule is more specific and wins, so med.o’s color comes back. Set the steps of the brand color instead, or write the token for both modes, as under Dark text on a light brand color.
+- The steps on an element below `<html>`: the {facts.brandTokens} tokens take their values where the mode is set, so they keep med.o’s color. Set the steps on `:root`, or put `data-theme` on the same element.
+- Steps in another order: each one is darker than the one before. Light puts white labels on `600`, and Dark puts `neutral-950` labels on `400`.
 - `@media (prefers-color-scheme: dark)` in your own CSS: it ignores `data-theme`, so a page forced to Light still gets your Dark styles. Use the tokens, which follow both.
-- A component class for the brand color, such as `.medo-button { background: #0b5cad; }`: your CSS wins over the component styles, and the one value replaces hover, pressed and Dark as well. Change the ramp, and keep class overrides for a single local exception.
-- `tokens` and `darkColors` from `@med-o/design-tokens/js` in charts: they hold med.o’s values, not your ramp. Read the variable from the page with `getComputedStyle`.
+- A component class for the brand color, such as `.medo-button { background: #0b5cad; }`: your CSS wins over the component styles, and the one value replaces hover, pressed and Dark as well. Change the steps of the brand color, and keep class overrides for a single local exception.
+- `tokens` and `darkColors` from `@med-o/design-tokens/js` in charts: they hold med.o’s values, not yours. Read the variable from the page with `getComputedStyle`.
 
 ## Related
 
 <Grid minItemSize="var(--medo-size-width-lg)">
+  <Card title="Color checker" subtitle="Makes a theme from your color and tells you whether people can read it." href="/colors" density="compact" />
+  <Card title="Create" subtitle="The components in your theme, and its code to copy." href="/create" density="compact" />
   <Card title="Styling" subtitle="The tokens in plain CSS and in Tailwind." href="/docs/guides/styling" density="compact" />
   <Card title="Colors" subtitle="The semantic color tokens and their checked pairs." href="/docs/foundations/colors" density="compact" />
   <Card title="Typography" subtitle="Text styles and their classes." href="/docs/foundations/typography" density="compact" />

@@ -117,6 +117,20 @@ export function check(choice: Choice, rules: Rules): Result {
   return { pairs, failed, lowest, level };
 }
 
+/**
+ * Whether every pair of a choice passes, without measuring the rest after the first that fails. What failed for one
+ * color mostly fails for the next one too, so those pairs come first. For closest(), which asks for many colors.
+ */
+export function passer(rules: Rules) {
+  const order = (['light', 'dark'] as const).flatMap((mode) => rules.pairs.map((pair) => ({ ...pair, mode })));
+  return (choice: Choice) => {
+    const paint = painter(choice, rules);
+    const at = order.findIndex((pair) => contrast(paint(pair.text, pair.mode), paint(pair.surface, pair.mode)) < pair.min);
+    if (at > 0) order.unshift(...order.splice(at, 1));
+    return at < 0;
+  };
+}
+
 /** The same hue and strength, as near in lightness as it can be while `holds` is true. Looks both ways. */
 export function closest(hex: string, holds: (hex: string) => boolean) {
   const { L, c, h } = partsOf(hex);
